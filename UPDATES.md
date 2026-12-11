@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 009 – Fliehkraftblüte
+**Kernidee:** Ein TPU-Spinnerrotor mit beschwerten Blütenblättern an Biegegelenken. Je schneller man einholt, desto weiter öffnet die Fliehkraft die Blüte: berechnet 14° bei 0,2 m/s, 58° bei 1 m/s.
+**Zielfisch / Kategorie:** Forelle, Barsch, Döbel / Spinner
+**Verhalten:** sinkend, ca. 7 g (mit Messingkörper), Rotor Ø 19–41 mm
+**Druck:** 1 Teil (Rotor, TPU 95A), Stützen nein
+**Markt-Check:** Nur Blätter mit festem Durchmesser und feste Spreizer gefunden, kein Fliehkraft-Mechanismus. Tesla-Ventil-Idee verworfen (verwandtes Fluidik-Patent, kleiner Effekt).
+**Offene Punkte:** Kennlinie im Wasser prüfen. Hält das TPU-Gelenk dauerhaft? Rotor muss gleichmäßig gewuchtet sein.
+**Dateien:** lures/009-fliehkraftbluete/
+
 ## 2026-12-11 – 🎣 Neuer Köder 008 – Schwebungspaar
 **Kernidee:** Zwei Mini-Wobbler nebeneinander an einem Joch, verbunden durch eine weiche TPU-Feder und mit absichtlich verstimmten Schaufeln. Die Schwebung lässt sie etwa im Sekundentakt zwischen „synchron“ und „gegeneinander“ wechseln.
 **Zielfisch / Kategorie:** Barsch, Forelle, Döbel / Wobbler (Doppelkörper)
