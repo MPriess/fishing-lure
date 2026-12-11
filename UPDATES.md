@@ -1,5 +1,18 @@
 # Updates
 
+## 2026-12-11 – Köder 019: Wallerherz
+
+- **Kernidee:** Ein Tesla-Ventil (ventillose Kanalschleifen) in der Teilungsebene macht aus dem Auf und Ab beim Vertikaljiggen einen Netto-Durchfluss durch eine Lockstoffkammer. Duft gibt es nur, wenn der Köder arbeitet. Keine beweglichen Teile.
+- **Zielfisch / Kategorie:** Wels, Aal, Quappe / Wels-Vertikaljig (Durchlauf)
+- **Verhalten:**
+  - sinkend, ≈ 79 g (+22 g Abtrieb), 123 mm;
+  - Re im Kanal ≈ 350–530, also über der Einsatzschwelle des Ventils (Re ≈ 200);
+  - ≈ 0,05–0,15 ml netto pro Jig-Zyklus.
+- **Druck:** 2 Halbschalen (PLA/PETG, 100 % Infill, ohne Stützen), 1 PETG-Stopfen, 4 Stahlkugeln Ø10.
+- **Markt-Check:** Durchfluss-Duftköder mit beweglichem Rückschlagventil (US 5,155,947) und Tropfventil-Jigs (US 5,321,906) gibt es. Ein Tesla-Ventil als bewegungsgesteuerte Lockstoffpumpe ist nicht bekannt.
+- **Offene Punkte:** Die Diodizität ist eine Schätzung, ein Farbtest in der Wanne steht aus. Beim Kleben dürfen die Kanäle nicht zulaufen.
+- **Dateien:** [lures/019-wallerherz](lures/019-wallerherz/)
+
 ## 2026-12-11 – Köder 018: Drohkrebs
 
 - **Kernidee:** Die Scheren sind „umgekehrte Fahnen“: dünne TPU-Platten, hinten eingespannt, mit dem freien Ende gegen die Strömung. Nur in einem Tempo-Fenster schlagen sie selbsterregt mit großer Amplitude, wie bei der Drohgebärde eines Krebses. Rückwärts gezogen liegen sie ruhig an.
