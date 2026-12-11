@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 015 – Glasbrut
+**Kernidee:** Ein Dropshot-Köder als glasklare Fischbrut aus transparentem PETG, unbemalt. Jede Muskelrippe ist genau eine Druckbahn, dadurch werden die Rippen doppelbrechend; Rücken- und Bauchrippen stehen gegenläufig (±60°). Für Menschen ist der Köder fast unsichtbar, für Fische mit Polarisationssehen zeigt er ein flimmerndes Brut-Muster, wie es echte Glaslarven haben.
+**Zielfisch / Kategorie:** Barsch, Forelle, Saibling, Zander / Dropshot (Fischbrut-Imitat)
+**Verhalten:** langsam sinkend, ≈ 2,1 g, 68 mm; offenes Gerippe vibriert beim Zittern
+**Druck:** 1 Teil flach, Stützen nein; kühl und schnell drucken (Linienbreite 0,5 mm)
+**Markt-Check:** Kein Köder mit Polarisationsmuster gefunden. US8240078 hat nur einen Polfilter vor LEDs. Die Forschung bestätigt doppelbrechende Myomere und Polarisationsjagd, ist aber zur Wirksamkeit uneins (SICB-Gegenstudie). Verworfen: Seerosen-Frosch, „Nervöses-Wasser“-Teaser, Resonanz-Dropshot (Abgrenzung zu schwach).
+**Offene Punkte:** Die tatsächliche Doppelbrechung der Druckbahnen mit LCD und Polbrille prüfen. Ob sie Fische lockt, kann nur ein Vergleich am Wasser zeigen (Glasbrut gegen klaren Gummifisch).
+**Dateien:** lures/015-glasbrut/
+
 ## 2026-12-11 – 🎣 Neuer Köder 014 – Flettnerkopf
 **Kernidee:** Ein Seitenläufer mit einem selbstdrehenden Savonius-Rotor vor dem Kopf, eingebaut zwischen zwei Endscheiben. Über den Magnus-Effekt erzeugt der Rotor eine Querkraft, und der Köder schert beim geraden Einholen ≈ 30° zur Seite aus, unter Stege und an Schilfkanten. Der Winkel hängt nicht vom Tempo ab, und mit Rotor R oder L wählt man die Richtung.
 **Zielfisch / Kategorie:** Hecht, Barsch, Rapfen, Döbel / Seitenläufer (Uferkanten-/Stegköder)
