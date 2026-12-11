@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 006 – Windmotte
+**Kernidee:** Ein schwimmendes Insekt mit Savonius-Windrotor, der Monofil-Beine zupft. Der Köder zappelt im Wind, während er stillliegt, ohne Einholen und ohne Batterie.
+**Zielfisch / Kategorie:** Döbel, Aland, Forelle / Oberflächenköder (Insekt)
+**Verhalten:** schwimmend, ca. 8 g, Tiefgang 7 mm, aufrichtend (GM +4,9 mm), 44 mm
+**Druck:** 2 Teile (Körper, Rotor), PETG, Stützen nein
+**Markt-Check:** Nur wassergetriebene Propeller und Insektenköder mit Batterie, Zug- oder Wurfantrieb gefunden, kein windgetriebener Köder.
+**Offene Punkte:** Anlaufwindgeschwindigkeit und Zupfstärke im Freien testen. Beim Wurf können die Beine verbiegen.
+**Dateien:** lures/006-windmotte/
+
 ## 2026-12-11 – 🎣 Neuer Köder 005 – Grundelpflug
 **Kernidee:** Eine Grundel-Imitation mit Kinnschaufel. Beim Schleifen über den Grund wird Sediment durch zwei Kopfkanäle gedrückt und tritt hinter den Augen als Wolke aus.
 **Zielfisch / Kategorie:** Zander, Barsch / Grundköder (Bottom-Crawler)
