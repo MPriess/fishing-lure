@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 004 – Schirmqualle
+**Kernidee:** Ein einteiliger TPU-Schirm schließt sich beim Anheben und springt beim Absinken als Fallschirm auf. Jeder Zupfer wird zum Quallen-Pulsschlag.
+**Zielfisch / Kategorie:** Dorsch, Makrele, Wolfsbarsch (mit 1 Mutter Barsch) / Vertikal-/Meeresjig
+**Verhalten:** sinkend, 13–29 g je nach Anzahl der M8-Edelstahlmuttern, Schirm Ø 45 mm
+**Druck:** 3 Teile (Schirm TPU, Kern PETG, Platzhalter PETG), Stützen nein
+**Markt-Check:** Nur starre Brems-Jigs, Skirts und Jerk-Squids gefunden, kein nachgiebiger Schirm. Venturi-Schnorchel (US5915945) und Hüpfstein-Köder verworfen.
+**Offene Punkte:** Schirmhärte (TPU 85A/95A, `bell_t`) im Wasser abstimmen, 48°-Überhang beim TPU-Druck testen.
+**Dateien:** lures/004-schirmqualle/
+
 ## 2026-12-11 – 🎣 Neuer Köder 003 – Wirbelharfe
 **Kernidee:** Ein Steckkiel unter dem Bauch löst eine Kármánsche Wirbelstraße ab und schaukelt den Köder mit f ≈ 0,2 · v / D. Wechselkiele von 6 bis 12 mm stimmen die Frequenz.
 **Zielfisch / Kategorie:** Barsch, Zander, Hecht / Lipless-Swimbait
