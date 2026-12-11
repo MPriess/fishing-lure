@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 008 – Schwebungspaar
+**Kernidee:** Zwei Mini-Wobbler nebeneinander an einem Joch, verbunden durch eine weiche TPU-Feder und mit absichtlich verstimmten Schaufeln. Die Schwebung lässt sie etwa im Sekundentakt zwischen „synchron“ und „gegeneinander“ wechseln.
+**Zielfisch / Kategorie:** Barsch, Forelle, Döbel / Wobbler (Doppelkörper)
+**Verhalten:** suspending (15 % Füllung), ca. 8 g, 2 × 63 mm
+**Druck:** 8 Teile (2× zwei Körperhälften, 2 Schaufeln, Joch, TPU-Feder), Stützen nein
+**Markt-Check:** Nur Gummi-Twin-Minnows (ungekoppelt) und gegliederte Wobbler (in Reihe) gefunden. Frosch mit Propellerbeinen und Tiefen-Auftriebsköder wegen bestehender Patente verworfen.
+**Offene Punkte:** Federhärte und Verstimmung im Wasser abstimmen; zu steif rasten die Körper ein.
+**Dateien:** lures/008-schwebungspaar/
+
 ## 2026-12-11 – 🎣 Neuer Köder 007 – Jalousiefisch
 **Kernidee:** Das Mittelteil ist ein Lamellen-Skelett. Aufrecht ist es von der Seite durchsichtig, ab ca. 18° Rollwinkel geschlossen und blitzend. Jeder Twitch lässt den Fisch auftauchen und verschwinden.
 **Zielfisch / Kategorie:** Hecht, Zander, Barsch / Twitchbait
