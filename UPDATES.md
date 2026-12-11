@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 014 – Flettnerkopf
+**Kernidee:** Ein Seitenläufer mit einem selbstdrehenden Savonius-Rotor vor dem Kopf, eingebaut zwischen zwei Endscheiben. Über den Magnus-Effekt erzeugt der Rotor eine Querkraft, und der Köder schert beim geraden Einholen ≈ 30° zur Seite aus, unter Stege und an Schilfkanten. Der Winkel hängt nicht vom Tempo ab, und mit Rotor R oder L wählt man die Richtung.
+**Zielfisch / Kategorie:** Hecht, Barsch, Rapfen, Döbel / Seitenläufer (Uferkanten-/Stegköder)
+**Verhalten:** sinkend (+3,8 g netto), ≈ 14 g, 88 mm; Rotor 300–1000 U/min
+**Druck:** 3 Teile (2 Hälften, 1 Rotor, R und L als Varianten), Stützen nein
+**Markt-Check:** Kein Magnus-Köder gefunden, bekannte Seitenläufer nutzen schräge Platten oder Gleitflügel (US5732502, US9700028). Verworfen: Gleit-Pilker (US5732502, US4845883, US4926577), „Galopp-Köder“ mit Schwellgeschwindigkeit (Schaufelschwanz-Effekt bekannt), Stick-Slip-Krebs (zu wenig Mehrwert).
+**Offene Punkte:** c_A und c_W des Rotors sind Literatur-Schätzwerte; den tatsächlichen Ausscherwinkel am Ufer messen. Prüfen, ob Kraut im Rotorkäfig hängen bleibt.
+**Dateien:** lures/014-flettnerkopf/
+
 ## 2026-12-11 – 🎣 Neuer Köder 013 – Kurzflügler
 **Kernidee:** Ein schwimmender Käfer mit Marangoni-Eigenantrieb nach dem Vorbild des Kurzflüglers Stenus. Ein Docht gibt aus einem kleinen Tank Trinkalkohol am Heck ab, die Oberflächenspannung dahinter sinkt, und der Käfer wird ohne Einholen nach vorn gezogen. Über drei Heckdüsen fährt er geradeaus oder auf einer Kreisbahn.
 **Zielfisch / Kategorie:** Döbel, Rotfeder, Aland, Forelle / Oberflächenköder, selbstfahrend
