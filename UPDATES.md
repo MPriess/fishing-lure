@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 007 – Jalousiefisch
+**Kernidee:** Das Mittelteil ist ein Lamellen-Skelett. Aufrecht ist es von der Seite durchsichtig, ab ca. 18° Rollwinkel geschlossen und blitzend. Jeder Twitch lässt den Fisch auftauchen und verschwinden.
+**Zielfisch / Kategorie:** Hecht, Zander, Barsch / Twitchbait
+**Verhalten:** sinkend, ca. 22 g (empfohlene Trimmung, netto +3,3 g), 122 mm
+**Druck:** 3 Teile (2 Hälften, Tauchschaufel), PETG/PLA, Stützen nein (alle Lamellen stehen senkrecht)
+**Markt-Check:** Nur durchsichtige Köder, Hohlkammer-Fenster und Lamellen-Blätter gefunden, keine winkelabhängige Silhouette. Schwappkammer-Gleiter (US5044110) verworfen.
+**Offene Punkte:** Rollwinkel im Wasser prüfen (muss ≥ 18° sein). Beim Lackieren dürfen die Spalte nicht zulaufen.
+**Dateien:** lures/007-jalousiefisch/
+
 ## 2026-12-11 – 🎣 Neuer Köder 006 – Windmotte
 **Kernidee:** Ein schwimmendes Insekt mit Savonius-Windrotor, der Monofil-Beine zupft. Der Köder zappelt im Wind, während er stillliegt, ohne Einholen und ohne Batterie.
 **Zielfisch / Kategorie:** Döbel, Aland, Forelle / Oberflächenköder (Insekt)
