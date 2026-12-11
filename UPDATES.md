@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 012 – Pusteblume
+**Kernidee:** Ein Eis- und Vertikalköder nach dem Löwenzahn-Prinzip. Ein flacher Speichenkranz mit 82–92 % Porosität bildet beim Fall einen abgelösten Wirbelring. Der Köder segelt dadurch senkrecht mit ≈ 13–17 cm/s statt ≈ 80 cm/s; der Kranz bleibt immer oben. Die Fallrate ist über die Speichenzahl wählbar (6 = Taumel, 10 = Ruhig, 16 = Bremse).
+**Zielfisch / Kategorie:** Barsch, Forelle, Saibling / Eis- und Vertikalköder (Mikro-Fallköder)
+**Verhalten:** sinkend, ≈ 1,4 g mit Haken, Kranz Ø 44 mm
+**Druck:** 1 Teil, in einem Stück stehend gedruckt (Kranz aufs Bett), 3 Varianten, Stützen nein
+**Markt-Check:** Nur die Strömungsforschung gefunden (Cummins et al., Nature 2018), keinen Köder. Die Fallbremsen im Bestand arbeiten mit Rotoren (US4033065) oder Röckchen (US4945669). Verworfen: Eisjig mit Fluoreszenz-Lichtsammler-Flossen (US4700504, US7520085) und ein Bristlebot-Krebs (ohne Antrieb nicht machbar).
+**Offene Punkte:** c_w-Werte sind Schätzungen; Fallzeit im Rohr messen. Speichenbruch bei Hakenlösern prüfen.
+**Dateien:** lures/012-pusteblume/
+
 ## 2026-12-11 – 🎣 Neuer Köder 011 – Jagdszene
 **Kernidee:** Ein Beutefisch vorn, ein junger Hecht auf einer Drahtschiene dahinter. Ein Gummizug zieht ihn heran, seine große Schaufel bremst ihn: Beim Twitch fällt der Jäger bis 40 mm zurück, in der Pause schnappt er vor. Zielt auf Futterneid.
 **Zielfisch / Kategorie:** Hecht, Zander, großer Barsch / Swimbait-Gespann
