@@ -34,6 +34,7 @@ zuerst den aktuellen Stand des Repos und baut darauf auf.
 ```
 agent.md                 ← diese Datei (nicht verändern, außer der Nutzer will es)
 KATALOG.md               ← Register aller Köder inkl. „Fingerabdruck“ (siehe Abschnitt 3)
+UPDATES.md               ← Update-Log, ein Eintrag pro Iteration (neueste oben)
 lures/
   001-kurzname/
     001-kurzname.scad    ← parametrisches Modell
@@ -166,15 +167,38 @@ Neue Zeile in `KATALOG.md` mit vollständigem Fingerabdruck (Abschnitt 3) und Li
 
 ### Schritt 8 – Commit & Push
 ```
-git add lures/NNN-kurzname KATALOG.md
+git add lures/NNN-kurzname KATALOG.md UPDATES.md
 git commit -m "Köder NNN: <Name> – <Ein-Satz-Konzept, gekürzt>"
 git push -u origin <aktueller-branch>
 ```
 Bei Netzwerkfehlern bis zu 4× mit wachsender Pause erneut versuchen.
 
-### Schritt 9 – Kurzbericht
-Am Ende der Iteration 3–5 Zeilen ausgeben: Nummer, Name, Kernidee, Schwimmverhalten,
-offene Punkte. Dann die Iteration beenden – die nächste startet der Loop.
+### Schritt 9 – Update an den Nutzer (Pflicht nach jedem Köder)
+Nach jedem erfolgreich gepushten Köder bekommt der Nutzer ein Update – **immer, ohne Ausnahme**.
+
+1. **Push-Benachrichtigung:** Wenn ein Benachrichtigungs-Tool verfügbar ist (z. B.
+   `PushNotification`), eine kurze Nachricht senden:
+   > „Neuer Köder NNN: <Name> – <Kernidee in einem Satz>. <Verhalten>, <Gewicht> g.“
+2. **Update im Chat** nach diesem Muster ausgeben:
+
+   ```markdown
+   ## 🎣 Neuer Köder NNN – <Name>
+   **Kernidee:** <ein Satz, was daran neu ist>
+   **Zielfisch / Kategorie:** <…> / <…>
+   **Verhalten:** <schwimmend/suspending/sinkend>, ca. <Gewicht> g, <Länge> mm
+   **Druck:** <Anzahl Teile>, <Material>, Stützen <ja/nein>
+   **Markt-Check:** <Ergebnis in einem Satz>
+   **Offene Punkte:** <z. B. „Lauf im Wasser ungetestet“, „Vorschau nicht gerendert“>
+   **Dateien:** lures/NNN-kurzname/
+   ```
+3. **Update-Log im Repo:** Denselben Eintrag oben (neueste zuerst) in `UPDATES.md` einfügen,
+   mit Datum (`JJJJ-MM-TT`). Datei anlegen, falls sie fehlt. Diese Änderung gehört in denselben
+   Commit wie der Köder (in Schritt 8 also `UPDATES.md` mit `git add`).
+
+Wenn eine Iteration **ohne** fertigen Köder endet (z. B. Export gescheitert), ebenfalls ein
+Update senden: was versucht wurde, woran es scheiterte, was die nächste Iteration tun soll.
+
+Danach die Iteration beenden – die nächste startet der Loop.
 
 ---
 
@@ -240,4 +264,6 @@ UV-/Leucht-Einleger · Bausatz aus mehreren Druckteilen ohne Kleber · Größens
 - [ ] `preview.png` vorhanden (falls Rendern nicht möglich: im README begründen)
 - [ ] README vollständig nach Vorlage
 - [ ] `KATALOG.md` aktualisiert
+- [ ] `UPDATES.md` ergänzt
 - [ ] Commit erstellt und gepusht
+- [ ] Update an den Nutzer gesendet (Push + Chat, Schritt 9)
