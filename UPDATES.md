@@ -1,5 +1,22 @@
 # Updates
 
+## 2026-12-11 – Köder 018: Drohkrebs
+
+- **Kernidee:** Die Scheren sind „umgekehrte Fahnen“: dünne TPU-Platten, hinten eingespannt, mit dem freien Ende gegen die Strömung. Nur in einem Tempo-Fenster schlagen sie selbsterregt mit großer Amplitude, wie bei der Drohgebärde eines Krebses. Rückwärts gezogen liegen sie ruhig an.
+- **Zielfisch / Kategorie:** Barsch, Rapfen, Döbel, Aal / Krebs (Grund)
+- **Verhalten:**
+  - Unterhalb der Schwelle verharrt der Krebs ruhig.
+  - Im Fenster drohen die Scheren mit ≈ 2–5 Hz.
+  - Darüber klappen die Scheren an.
+  - Fenster je nach Plattendicke: 0,4 mm ≈ 0,28–0,49 m/s, 0,5 mm ≈ 0,39–0,68 m/s, 0,6 mm ≈ 0,52–0,90 m/s.
+- **Druck:**
+  - 2 PLA-Halbschalen, flach und ohne Stützen;
+  - Scheren in TPU 95A mit 0,1-mm-Schichten;
+  - ≈ 8,2 g, sinkt mit ≈ +2,2 g.
+- **Markt-Check:** Krebsköder mit Anströmflächen-Scheren (z. B. US 6,393,755) wackeln stetig mit dem Tempo. Das Flatterfenster der umgekehrten Fahne (Kim et al. 2013, JFM) ist bisher in keinem Köder genutzt.
+- **Offene Punkte:** E-Modul des TPU schwankt je nach Hersteller, deshalb das Fenster im Flachwasser einmessen. Die Haltbarkeit der 0,4-mm-Platte gegen Hechtzähne ist ungetestet.
+- **Dateien:** [lures/018-drohkrebs](lures/018-drohkrebs/)
+
 ## 2026-12-11 – 🎣 Neuer Köder 017 – Fahrstuhl
 **Kernidee:** Eine Zuckmücken-Puppe, die an der Hauptschnur hochklettert. Eine TPU-Klemmzunge im Brustteil lässt sie nur nach oben gleiten. Lässt man die Rute mit 3–5 Hz zittern, beschleunigt die Schnur nach unten schneller, als die Puppe sinken kann; bei jedem Zittern rutscht sie ein paar Millimeter höher, genau wie eine schlüpfende Puppe. In Pausen steht sie still.
 **Zielfisch / Kategorie:** Forelle, Barsch, Rotauge, Saibling / Dropshot- und Vertikal-Element
