@@ -2,3 +2,4 @@
 
 | Nr | Name | Kategorie | Zielfisch | Aktionsprinzip | Körperform | Besonderheit | Verhalten | Link |
 |---|---|---|---|---|---|---|---|---|
+| 001 | Ahornflieger | Vertikalköder/Jig-Hybrid | Barsch, Zander | Autorotation beim Absinken + einflügliger Unwucht-Propeller um Drahtachse | Bionisch (Ahornsamen) | Integrierter Wirbel (Körper dreht frei auf Draht), Gewicht in Samenkapsel | sinkend, ~1,5 g netto | [lures/001-ahornflieger](lures/001-ahornflieger/) |
