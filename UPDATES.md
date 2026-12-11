@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 005 – Grundelpflug
+**Kernidee:** Eine Grundel-Imitation mit Kinnschaufel. Beim Schleifen über den Grund wird Sediment durch zwei Kopfkanäle gedrückt und tritt hinter den Augen als Wolke aus.
+**Zielfisch / Kategorie:** Zander, Barsch / Grundköder (Bottom-Crawler)
+**Verhalten:** sinkend, ca. 16 g, 89 mm, steht kippstabil auf Kufe und Schaufel
+**Druck:** 2 Teile (Körper + Bauchplatte), PETG, Stützen nein (Rautenkanäle mit 45°-Decke)
+**Markt-Check:** Kein Köder mit Sedimentkanälen gefunden, nur Bottom-Crawler-Patente und Plow-Wobbler. Korkenzieher-Köder (US5121567, US 2022/0394962) verworfen.
+**Offene Punkte:** Wolkenbildung hängt vom Grund ab (Schlamm gut, grober Sand fraglich), im Wasser ungetestet.
+**Dateien:** lures/005-grundelpflug/
+
 ## 2026-12-11 – 🎣 Neuer Köder 004 – Schirmqualle
 **Kernidee:** Ein einteiliger TPU-Schirm schließt sich beim Anheben und springt beim Absinken als Fallschirm auf. Jeder Zupfer wird zum Quallen-Pulsschlag.
 **Zielfisch / Kategorie:** Dorsch, Makrele, Wolfsbarsch (mit 1 Mutter Barsch) / Vertikal-/Meeresjig
