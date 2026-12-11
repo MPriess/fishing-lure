@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 010 – Steinschatten
+**Kernidee:** Ein beschwerter „Stein“ löst in der Strömung Wirbel ab, ein biegeweicher TPU-Fisch dahinter schlängelt sich darin passiv („Kármán-Gang“ wie eine Forelle hinter einem Stein). Der Köder arbeitet im Stand.
+**Zielfisch / Kategorie:** Bachforelle, Äsche, Döbel, Barbe / Strömungsköder
+**Verhalten:** sinkend, ca. 9,4 g, Wirbelfrequenz 4–14 Hz bei 0,3–1 m/s Strömung
+**Druck:** 2 Teile (Stein PETG, Fisch TPU 85A), Stützen nein
+**Markt-Check:** Nur Forschung zum Kármán-Gang (Beal 2006, Liao), kein Köder. Vier andere Ideen verworfen (Magnetgelenk-Swimbait existiert, Bergungsboje patentiert, Gyro-Darter zu schwach, Sanduhr-Timer physikalisch nicht zyklisch).
+**Offene Punkte:** Abstand `gap` und TPU-Härte im Bach abstimmen; in starker Strömung Zusatzgewicht nötig.
+**Dateien:** lures/010-steinschatten/
+
 ## 2026-12-11 – 🎣 Neuer Köder 009 – Fliehkraftblüte
 **Kernidee:** Ein TPU-Spinnerrotor mit beschwerten Blütenblättern an Biegegelenken. Je schneller man einholt, desto weiter öffnet die Fliehkraft die Blüte: berechnet 14° bei 0,2 m/s, 58° bei 1 m/s.
 **Zielfisch / Kategorie:** Forelle, Barsch, Döbel / Spinner
