@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 011 – Jagdszene
+**Kernidee:** Ein Beutefisch vorn, ein junger Hecht auf einer Drahtschiene dahinter. Ein Gummizug zieht ihn heran, seine große Schaufel bremst ihn: Beim Twitch fällt der Jäger bis 40 mm zurück, in der Pause schnappt er vor. Zielt auf Futterneid.
+**Zielfisch / Kategorie:** Hecht, Zander, großer Barsch / Swimbait-Gespann
+**Verhalten:** Beute schwebend, Jäger leicht schwimmend, ca. 12,5 g, 15–19 cm
+**Druck:** 7 Teile (4 Hälften, 2 Schaufeln, TPU-Feder optional), Stützen nein
+**Markt-Check:** Nur Fachartikel zu Futterneid und feste Tandem- und Schwarm-Rigs gefunden, keine dynamische Jagdszene. Kiemendeckel-Klapper (Acme Hyper-Glide, US9271481) und Farbwechsel per Schnurzug (US4676020) verworfen.
+**Offene Punkte:** Federhärte (k ≈ 4 N/m) abstimmen. Die Schiene schwächt die Schwanzflosse des Jägers. Prüfen, ob der Jäger auf der Schiene klemmt.
+**Dateien:** lures/011-jagdszene/
+
 ## 2026-12-11 – 🎣 Neuer Köder 010 – Steinschatten
 **Kernidee:** Ein beschwerter „Stein“ löst in der Strömung Wirbel ab, ein biegeweicher TPU-Fisch dahinter schlängelt sich darin passiv („Kármán-Gang“ wie eine Forelle hinter einem Stein). Der Köder arbeitet im Stand.
 **Zielfisch / Kategorie:** Bachforelle, Äsche, Döbel, Barbe / Strömungsköder
