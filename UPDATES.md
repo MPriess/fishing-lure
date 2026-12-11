@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 003 – Wirbelharfe
+**Kernidee:** Ein Steckkiel unter dem Bauch löst eine Kármánsche Wirbelstraße ab und schaukelt den Köder mit f ≈ 0,2 · v / D. Wechselkiele von 6 bis 12 mm stimmen die Frequenz.
+**Zielfisch / Kategorie:** Barsch, Zander, Hecht / Lipless-Swimbait
+**Verhalten:** sinkend (100 % Füllung, ca. 17 g) oder schwimmend (15 % Füllung, ca. 9 g), 88 mm
+**Druck:** 2 Körperhälften + 4 Kiele + Stopfen, PLA/PETG, Stützen nein
+**Markt-Check:** Kein Köder mit abstimmbarem Wirbelablöser gefunden, nur Seitenlinien-Forschung. Klick-Ruder und Überschlag-Köder wegen bestehender Patente verworfen.
+**Offene Punkte:** Lauf im Wasser ungetestet. Ob die Wirbelkräfte für sichtbares Schaukeln reichen, muss sich zeigen; notfalls `keel_h` vergrößern.
+**Dateien:** lures/003-wirbelharfe/
+
 ## 2026-12-11 – 🎣 Neuer Köder 002 – Möbius-Rotor
 **Kernidee:** Ein geschlossenes Möbiusband dreht sich als Rotor auf einer Drahtachse um einen Messingkern. Der Halbtwist allein erzeugt das Drehmoment.
 **Zielfisch / Kategorie:** Forelle, Barsch, Rapfen / Spinner-Hybrid
