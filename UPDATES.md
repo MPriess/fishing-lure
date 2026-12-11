@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 017 – Fahrstuhl
+**Kernidee:** Eine Zuckmücken-Puppe, die an der Hauptschnur hochklettert. Eine TPU-Klemmzunge im Brustteil lässt sie nur nach oben gleiten. Lässt man die Rute mit 3–5 Hz zittern, beschleunigt die Schnur nach unten schneller, als die Puppe sinken kann; bei jedem Zittern rutscht sie ein paar Millimeter höher, genau wie eine schlüpfende Puppe. In Pausen steht sie still.
+**Zielfisch / Kategorie:** Forelle, Barsch, Rotauge, Saibling / Dropshot- und Vertikal-Element
+**Verhalten:** langsam sinkend (+0,5 g), 2,1 g, 35 mm; steigt rechnerisch ≈ 1–2 cm/s
+**Druck:** 3 Teile (2 Hälften PETG, Klemmzunge TPU in zwei Härten), Stützen nein
+**Markt-Check:** Keinen Köder gefunden, der an der Schnur klettert. Gleit-Clips (US7980022) und Köderlöser sind etwas anderes. Verworfen: Thermo-Wobbler (Bimetall-Patente US3973349, US3796000, US4079539 u. a.), Luftfilm-Rückenschwimmer (Sparkle-Pupa-Prinzip), Wirbelring-Spurleger (zu nah an Squirt-Ködern).
+**Offene Punkte:** Klemmwirkung und Steiggeschwindigkeit mit verschiedenen Schnüren testen (Mono, Fluo, Geflecht als Hauptschnur). Zurücksetzen per Hand ist umständlich; später eine Löse-Taste vorsehen.
+**Dateien:** lures/017-fahrstuhl/
+
 ## 2026-12-11 – 🎣 Neuer Köder 016 – Pulsfisch
 **Kernidee:** Ein TPU-Pilker mit auxetischem Gitter-Mittelteil aus rotierenden Quadraten mit Biegestegen. Unter Zug wird er länger und höher zugleich. Beim Anjiggen zieht das träge Edelstahlgewicht im Schwanz das Gitter auf: Der Fisch pumpt sich um ca. 15 % auf, und die Lichtfenster öffnen sich von 29 % auf 46 %. Beim Absinken wird er wieder schlank.
 **Zielfisch / Kategorie:** Dorsch, Pollack, Zander, Barsch / Pilker bzw. Vertikalköder
