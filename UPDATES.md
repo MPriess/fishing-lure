@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 013 – Kurzflügler
+**Kernidee:** Ein schwimmender Käfer mit Marangoni-Eigenantrieb nach dem Vorbild des Kurzflüglers Stenus. Ein Docht gibt aus einem kleinen Tank Trinkalkohol am Heck ab, die Oberflächenspannung dahinter sinkt, und der Käfer wird ohne Einholen nach vorn gezogen. Über drei Heckdüsen fährt er geradeaus oder auf einer Kreisbahn.
+**Zielfisch / Kategorie:** Döbel, Rotfeder, Aland, Forelle / Oberflächenköder, selbstfahrend
+**Verhalten:** schwimmend (84–89 % eingetaucht, GM +2 mm), ≈ 7 g, 54 mm; geschätzt ≈ 3–5 cm/s, schubweise
+**Druck:** 3 Teile (2 Hälften PETG, Stopfen), Stützen nein; Luftkammern mit 45°-Giebeldecken
+**Markt-Check:** Marangoni-Antrieb nur bei Spielzeugbooten (US5213616) und in der Physik-Literatur gefunden. US6113895 („surface active lure“) ist ein Gummiköder, der Lockstoff freisetzt, ohne Antrieb. Verworfen: galvanischer Bioelektrik-Köder (US4970808, US7240453) und Gömböc-Jig (kein Mehrwert gegenüber Stand-up-Jigs).
+**Offene Punkte:** Schub und Laufzeit am Wasser messen und Docht-Material abstimmen. Bei Wind und Oberflächenfilm ist der Effekt schwach.
+**Dateien:** lures/013-kurzfluegler/
+
 ## 2026-12-11 – 🎣 Neuer Köder 012 – Pusteblume
 **Kernidee:** Ein Eis- und Vertikalköder nach dem Löwenzahn-Prinzip. Ein flacher Speichenkranz mit 82–92 % Porosität bildet beim Fall einen abgelösten Wirbelring. Der Köder segelt dadurch senkrecht mit ≈ 13–17 cm/s statt ≈ 80 cm/s; der Kranz bleibt immer oben. Die Fallrate ist über die Speichenzahl wählbar (6 = Taumel, 10 = Ruhig, 16 = Bremse).
 **Zielfisch / Kategorie:** Barsch, Forelle, Saibling / Eis- und Vertikalköder (Mikro-Fallköder)
