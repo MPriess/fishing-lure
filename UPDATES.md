@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-11 – 🎣 Neuer Köder 016 – Pulsfisch
+**Kernidee:** Ein TPU-Pilker mit auxetischem Gitter-Mittelteil aus rotierenden Quadraten mit Biegestegen. Unter Zug wird er länger und höher zugleich. Beim Anjiggen zieht das träge Edelstahlgewicht im Schwanz das Gitter auf: Der Fisch pumpt sich um ca. 15 % auf, und die Lichtfenster öffnen sich von 29 % auf 46 %. Beim Absinken wird er wieder schlank.
+**Zielfisch / Kategorie:** Dorsch, Pollack, Zander, Barsch / Pilker bzw. Vertikalköder
+**Verhalten:** sinkend, ≈ 40 g (≈ 18 g im Wasser), 106 mm; pulsiert im Takt der Rute
+**Druck:** 1 Teil TPU 85A, flach, Stützen nein; Gewicht 5 × Mutter M6, Stahlvorfach als Sicherung
+**Markt-Check:** Kein auxetischer Köder gefunden, nur Metamaterial-Forschung. Verworfen: Tiefenschreiber-Wobbler (Boyle-Gauge US5191719 existiert) und Zungenpfeifen-Welsköder (Durchfluss-Summer US4453335, US4098017).
+**Offene Punkte:** Stegsteifigkeit hängt stark von Druckbreite und TPU-Härte ab; Puls-Amplitude am Wasser filmen. Dauerhaltbarkeit der 0,5-mm-Stege prüfen.
+**Dateien:** lures/016-pulsfisch/
+
 ## 2026-12-11 – 🎣 Neuer Köder 015 – Glasbrut
 **Kernidee:** Ein Dropshot-Köder als glasklare Fischbrut aus transparentem PETG, unbemalt. Jede Muskelrippe ist genau eine Druckbahn, dadurch werden die Rippen doppelbrechend; Rücken- und Bauchrippen stehen gegenläufig (±60°). Für Menschen ist der Köder fast unsichtbar, für Fische mit Polarisationssehen zeigt er ein flimmerndes Brut-Muster, wie es echte Glaslarven haben.
 **Zielfisch / Kategorie:** Barsch, Forelle, Saibling, Zander / Dropshot (Fischbrut-Imitat)
