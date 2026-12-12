@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-12 – Köder 061: Lichtfänger
+- Winter-Barsch-Schwebeköder mit gedrucktem Lumineszenz-Konzentrator: Flossen aus orange fluoreszierendem PETG sammeln grünes Tiefenlicht, Totalreflexion im 0,3-mm-Wasserspalt leitet es zu Pupillen und Kiemenfleck (3–5× heller als Fluo-Lack, je nach Klarheit des Drucks).
+- 3 gedruckte Teile (2 Körperhälften + Lichtplatte), Luftkammern für Schwebe, Nasenöse ≈ 190 N.
+- Rechnung `lichtbudget.py`, Renderings preview/mechanik/farben.
+- Offen: Dämpfungslänge des gedruckten PETG, Anregungsspektrum des Filaments.
+
 ## 2026-12-12 – Köder 060: Grundpaddler
 - **Kernidee:** Gedrucktes Schaufelrad unter dem Bauch rollt beim Schleppen am Grund ab; 8 Rippentaschen werfen Schlamm hoch – Fresswolke proportional zum Weg, auch bei Schleichtempo.
 - **Zielfisch / Kategorie:** Barsch im Winter (Grund 3–12 m) / Grundköder für Texas-, Free-, Carolina-Rig
