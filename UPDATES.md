@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 023: Nullfeder
+
+- **Kernidee:** Zwei abstoßende Mini-Magnete (Rückenflosse über Schwanz) machen das Gelenk eines Zweiteilers negativ steif. Bei einem einstellbaren Tempo hebt das die Strömungssteifigkeit auf: Das Gelenk ist quasi federlos, der Schwanz schlägt schon bei Schleichtempo voll aus.
+- **Zielfisch / Kategorie:** Hecht, Zander, Barsch, Black Bass / Swimbait (zweiteilig)
+- **Verhalten:** Langsam sinkend, ≈ 17,5 g, 107 mm. Das Nulltempo liegt bei ≈ 0,26–0,38 m/s je nach Wechselflosse. In der Pause kippt der Schwanz in die C-Pose, beim Anzug gibt es einen Kick-Start.
+- **Druck:** Kopf, Schwanz und 3 Wechselflossen aus PLA/PETG, ohne Stützen. Dazu 2 Neodym-Magnete Ø3 × 2, Draht und 2 Kugeln Ø5.
+- **Markt-Check:** Magnete in Gelenkködern halten bisher die Mitte (positiv). Abstoßende Magnete gibt es nur als Rassel bzw. Wirbelpuffer (US 6,301,822, US 8,087,844). Verworfen wurden Brausetabletten-Köder (US 2,910,800), der Flut-Timer (US 2,871,609) und das Hydrofoil (US 11,751,551).
+- **Offene Punkte:** Die Strömungssteifigkeit ist grob geschätzt, die passende Flosse muss im Wasser ermittelt werden. Ob die Magnete im Salzwasser korrodieren, ist offen (vernickelte Magnete einkleben).
+- **Dateien:** [lures/023-nullfeder](lures/023-nullfeder/)
+
 ## 2026-12-12 – Köder 022: Spurleger
 
 - **Kernidee:** Ein fluidischer Oszillator (Schwingdüse ohne bewegliche Teile) im Körper lässt den Heckstrahl links-rechts pendeln. So entsteht eine künstliche Schwimmspur, deren Frequenz wie beim Schwanzschlag eines Fischs mit dem Tempo steigt.
