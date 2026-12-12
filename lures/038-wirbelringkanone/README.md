@@ -36,7 +36,7 @@ Beim Abbremsen nach dem Ruck und in der Pause rollt die Kugel durch die Neigung 
 | Ringgeschwindigkeit (≈0,4–0,5 × Strahl) | ≈0,8 m/s (Stahl) / ≈1,3 m/s (Wolfram) |
 | Stoßdauer | ≈12 ms, also deutlich kürzer als ein Rutenschlag (≈100 ms): Der Hub läuft vollständig durch |
 | Rückstellung (nur Neigung, ohne Abbremsen) | ≈1,5 m/s² entlang der Bohrung → ≈0,1–0,2 s |
-| Leckspalt um die Kugel | ≈3,2 mm² gegenüber 23,8 mm² Düse (≈12 %) |
+| Leckspalt um die Kugel (Ringspalt 0,2 mm) | ≈6,4 mm² gegenüber 23,8 mm² Düse (≈27 % – mindert den Strahl etwas; Bohrung Ø10,2 halbiert den Spalt) |
 
 **Masse und Auftrieb** (Auftrieb = Feststoff + Luftkammer, die Kanone ist geflutet):
 
