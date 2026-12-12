@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 032: Galopper
+
+- **Kernidee:** Ein Swimbait, dessen Schwanz durch Galoppieren schlägt, dieselbe Instabilität wie bei vereisten Hochspannungsseilen. Der Schwanz ist ein scharfkantiges Quadratprisma an einer Parallelfeder aus zwei TPU-Blättern und kann sich nur quer verschieben, nicht drehen. Ab ≈0,35 m/s schaukelt er sich selbst auf, und der Ausschlag wächst mit dem Tempo.
+- **Zielfisch / Kategorie:** Barsch, Zander, Hecht, Rapfen, Wolfsbarsch / Swimbait, schwebend
+- **Verhalten:** ≈13,8 g, schwebt, 84 mm. Langsam geführt läuft er ruhig, ab mittlerem Tempo setzt der Schwanzschlag ein (≈4,5 Hz, etwa ±5–10 mm), schnell gekurbelt wird er wild statt überzudrehen.
+- **Druck:** Kopfhälften und Prisma aus PLA, Parallelfeder aus TPU 95A stehend gedruckt, ohne Stützen. Drei Blattdicken (0,45/0,5/0,6 mm) für verschiedene Einsatztempi.
+- **Markt-Check:** Gummi- und Gelenkschwänze arbeiten über einen angestellten, drehenden Schwanz. US 3,218,750 ist ein allgemeines Feder-Masse-System. Galoppieren eines stumpfen Prismas an rein translatorischer Führung habe ich bei Ködern nicht gefunden. Belege: Parkinson & Smith 1964, Nemes et al. 2012 (JFM). Verworfen wurden Knopfkreisel (Physik), Kartesischer Taucher (US 5,355,613), Farbtrommel (US 2,884,732) und Rattleback.
+- **Offene Punkte:** Der E-Modul von TPU streut, und TPU dämpft stärker als Stahlfedern. Das Einsatztempo muss im Wasser bestätigt werden.
+- **Dateien:** [lures/032-galopper](lures/032-galopper/)
+
 ## 2026-12-12 – Köder 031: Würfelwobbler
 
 - **Kernidee:** Ein schwimmender Crankbait mit Würfelkammer. Eine Kugel fällt nach jedem Wurf zufällig in eine von vier Taschen (vorn, hinten, links, rechts) und legt Trimm und Schlagseite für diesen Wurf fest. Der Köder läuft jedes Mal anders, gegen das Köder-Lernen von Räubern (Beukema 1970, Hecht).
