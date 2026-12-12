@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 035: Momentaufnahme
+
+- **Kernidee:** Ein Gliederfisch nach dem Prinzip des Kamera-Gelenkarms. Die Schnur läuft durch die Mittelpunkte von vier Kugelgelenken bis zum Schwanzhaken. Ist sie locker, wird die Kette schlaff und faltet sich in der Pause zufällig. Zieht sie an, verriegeln alle Gelenke durch Reibung in genau dieser Pose. Da der Zug durch die Kugelmitten geht, richtet er die Kette nicht gerade. Jeder Ruck ergibt eine neue Krümmung und eine neue Fluchtrichtung.
+- **Zielfisch / Kategorie:** Hecht, Barsch, Zander, Rapfen, Wolfsbarsch / Gliederköder, Jerkbait (Line-Thru)
+- **Verhalten:** ≈11 g, 90 mm, schwimmt leicht auf (+0,35 g) und lässt sich mit Wolframpaste auf schwebend tarieren. Knickwinkel bis ±24° seitlich und ±19° senkrecht je Gelenk. Das Haltemoment beim Ruck (1–3 N) beträgt 1–10 N·mm.
+- **Druck:** 4 Glieder stehend mit der Pfanne auf dem Bett, Kopf als Hälften, alles aus PLA, ohne Stützen. Die Kugeln für mehr Reibung mit Flüssiggummi einstreichen.
+- **Markt-Check:** Gelenk- und Line-Thru-Köder (US 9,433,196, US 6,460,286, US 12,284,994) haben unter Zug freie Gelenke. US 2,845,743 nutzt Federschlaufen. Eine zugverriegelte Reibkette mit zufälliger Pose habe ich nicht gefunden. Verworfen wurde ein Körper, der sich unter Zug verdreht (US 3,054,209, US 5,121,567).
+- **Offene Punkte:** Wie zufällig die Fluchtrichtungen im Wasser wirklich sind, ist ungetestet. Die Reibwerte nass hängen stark von der Oberfläche ab.
+- **Dateien:** [lures/035-momentaufnahme](lures/035-momentaufnahme/)
+
 ## 2026-12-12 – Köder 034: Knallkrebs
 
 - **Kernidee:** Ein Krebs-Jig mit einer Schnappschere nach dem Vorbild des Pistolenkrebses. Ein Magnet hält die Schere offen. Erst ein kräftiger Rutenruck (≈0,7 N) reißt sie los: Der Kolben am Finger schlägt in eine Pfanne, und ein Wasserstrahl schießt aus der Kinndüse („Plopp“). In der Pause öffnet eine TPU-Feder die Schere wieder bis zum Magneten.
