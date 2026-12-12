@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 049: Spieluhr
+
+- **Kernidee:** Ein Stickbait, den der Wurf aufzieht. Die Trägheit eines Wolfram-Schlittens schiebt beim Wurf eine 1-ml-Spritze zusammen und spannt eine Feder. Das Silikonöl strömt dabei schnell über ein Entenschnabelventil in eine Ausgleichsspritze. Zurück kann es nur durch eine 7,2-mm-Dosiernadel. Das ergibt ein hydraulisches Uhrwerk ohne Batterie.
+- **Zielfisch / Kategorie:** Barsch, Zander, Schwarzbarsch, Forelle – sinkender Stickbait / Dead-Stick
+- **Verhalten:** Simulation: Ab ≈ 14 g Wurfbeschleunigung zieht er auf, ab ≈ 24 g voll. Danach läuft der Schlitten in ≈ 53 s (25G, 100 cSt, 20 °C) wieder vor. Ein Sägezahnkamm zupft dabei 24-mal abwechselnd die linke und rechte Brustflosse. Die Laufzeit stellt man über Kanüle und Öl ein (10 s … 3 min). Ein scharfer Rutenschlag zieht neu auf.
+- **Druck:** Körper in 2 Hälften (PLA 75 %), Schlitten in 2 Hälften mit 3× Wolfram Ø6, Ventilblock und Flossen aus PETG. Dazu 2 Einwegspritzen, Mini-Entenschnabel, Dosiernadel und Druckfeder. ≈ 32 g, sinkt. Haken am Sprengring an der Bauchöse, Einzelhaken-Option am Heck.
+- **Markt-Check:** Wurf-Trägheit mit Feder gibt es nur zur Wurfweite (US11785927), ohne Zeitglied. Federwerk-Köder werden per Hand oder über die Schnur aufgezogen (US5035075, US4674223, US6631581). Ein wurfgespanntes, öl-verzögertes Flossenwerk habe ich nicht gefunden.
+- **Offene Punkte:** reale Wurfbeschleunigung, Streuung der Stopfenreibung, Öldichtheit, Zupfkraft des Kamms, Sand im gefluteten Kanal.
+- **Dateien:** `lures/049-spieluhr/`
+
 ## 2026-12-12 – Köder 048: Tiefenknacker
 
 - **Kernidee:** Vertikaljig mit zwei hydrostatischen Knackkapseln. Der Wasserdruck drückt über Gummimembran und Druckteller eine handelsübliche Metall-Schnappscheibe (Tastdome Ø12) gegen eine Luftkammer durch. Der Köder klickt genau beim Durchqueren einer Tiefenschwelle, mit Hysterese ab- und aufwärts. Tellerfläche und Scheibenkraft legen die Tiefe fest.
