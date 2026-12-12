@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 038: Wirbelringkanone
+- **Kernidee:** Eine Trägheitskugel in einer geneigten Bohrung drückt bei jedem Ruck Wasser durch eine scharfkantige Heckdüse. Hub und Düse sind auf L/D ≈ 3,9 ausgelegt (Formationszahl ≈ 4), sodass pro Ruck genau ein kompakter Wirbelring nach hinten läuft, als Druckpuls für Nachläufer.
+- **Zielfisch / Kategorie:** Hecht, Barsch, Zander, Rapfen, Wolfsbarsch / Twitchbait, langsam sinkend
+- **Verhalten:** Ausbruch, Klick, Ring; in der Pause rollt die Kugel durch 10° Neigung zurück (zweiter Klick) und saugt die Kammer wirbelarm voll. Strahl ≈1,8 m/s (Stahl) bzw. ≈3 m/s (Wolfram).
+- **Druck:** 2 Hälften ohne Stützen, 40 % Gyroid, Kugel Ø10 (Stahl/Wolfram), 2× Wolfram Ø5, ≈17 g, 85 mm
+- **Markt-Check:** Keinen Köder mit Wirbelringen gefunden. Ködereigene Kolben pumpen nur für Farbeffekte (US4676020), Wirbelringkanonen gibt es nur aktiv außerhalb des Angelns (US8556674).
+- **Offene Punkte:** Ringreichweite per Farbtest messen, Rückstellzeit bei schnellen Twitches
+- **Dateien:** [lures/038-wirbelringkanone](lures/038-wirbelringkanone/)
+
 ## 2026-12-12 – Köder 037: Schrittmacher
 - **Kernidee:** Ein Malteserkreuzgetriebe im Köder: Der Frontpropeller dreht gleichmäßig, die Schwanzflosse schnappt in 90°-Schritten (aufrecht ↔ flach) mit verriegelter Pause dazwischen. Stop-and-Go ohne Rutenarbeit.
 - **Zielfisch / Kategorie:** Hecht, Zander, Barsch, Rapfen, Wolfsbarsch / Propeller-Swimbait mit Getriebe, sinkend
