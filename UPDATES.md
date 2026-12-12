@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-12 – Köder 066: Wendeblatt
+- Winter-Barsch-Vertikalköder (13,6 g) mit Autorotations-Blatt: Eine freie PETG-Platte (16 × 15 mm) im Schwanzrahmen dreht sich beim Absenken und Anheben um die Längsachse quer zur Strömung (Fallkarten-Prinzip) und blinkt, ohne die Schnur zu verdrallen.
+- Abgeschätzt 1,7–5 Blitze/s bei 0,1–0,3 m/s, Anlauf ab ≈ 0,1 m/s auch bei 4 °C; Lagerreibung ≈ 2 % des Strömungsmoments; lockere Schnur → stiller Sturzflug Kopf voran.
+- 5 gedruckte Teile (Kupfer-PLA-Körper, PETG-Rückgrat mit Rahmen und allen Ösen, Blatt, Achsstift), Blatt bei 6 Drehwinkeln kollisionsfrei; Rechnung `wendeblatt.py`.
+- Offen: Autorotation (Schnelllaufzahl, Anlauf) nur empirisch abgeschätzt, Nicken über 0,3 m/s.
+
 ## 2026-12-12 – Köder 065: Kippbild
 - Winter-Barsch-Vibe (23,5 g) mit gedruckter Wackelbild-Flanke: klare PETG-Zylinderlinsen (p 2,0 / R 1,625) innen gegen einen abgedichteten Luftspalt von 1,75 mm über 0,5-mm-Streifen (Orange/Dunkel).
 - Alle 8,3° Rollwinkel wechselt die ganze Flanke die Farbe (Kontrast 0,92); die Vibration beim Anheben wird zum Flackern, Schaukeln in der Pause zu Blinzlern.
