@@ -14,7 +14,7 @@ Der Lichtfänger hat ein **Lichtskelett**: eine durchgehende Platte aus orange f
 - Barsche jagen träge Winterfische gezielt über die **Augen** und den Kiemenbereich. Die hellsten Punkte des Köders liegen genau dort.
 - Das System funktioniert umso besser, je dunkler und grüner das Wasser ist, also gerade in der Wintertiefe.
 - Der Körper ist **schwebend austariert**. Am Dropshot oder an der Carolina-Montage steht er ruhig im Wasser, und das Leuchten wirkt auch ohne Bewegung.
-- Mit 6,5 cm Körper (7 cm mit Schwanz) hat er die typische Größe eines Wintertrichters (Fisch im Wintermagen).
+- Mit 6,5 cm Körper (7 cm mit Schwanz) entspricht er der typischen Beutefischgröße im Winter (Jungbarsch, Rotauge).
 
 ## Was ist neu?
 
