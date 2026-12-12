@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-12 – Köder 067: Totsteller
+- Winter-Barsch-Vertikalköder (12,2 g), absichtlich kopflastig: Kupfer-PLA-Rücken, PETG-Bauch mit geschlossenen Luftkammern, Schwerpunkt 1,35 mm über dem Auftriebspunkt.
+- An gespannter Schnur hält die Rückenöse ihn aufrecht; unter ≈ 0,09·W' Schnurzug kentert er in 0,25–0,4 s und taumelt bauchoben (sterbender Fisch), Zug rollt ihn in ≈ 0,1 s zurück (Kenterblitz).
+- 5 gedruckte Teile ohne bewegliche Mechanik, kollisionsfrei; Rollrechnung `kentern.py` aus STL-Massen mit Zusatzträgheit und Dämpfung.
+- Offen: Kentern beim kopfvoran Absinken, Schnurdrall, Dichtigkeit der Luftkammern.
+
 ## 2026-12-12 – Köder 066: Wendeblatt
 - Winter-Barsch-Vertikalköder (13,6 g) mit Autorotations-Blatt: Eine freie PETG-Platte (16 × 15 mm) im Schwanzrahmen dreht sich beim Absenken und Anheben um die Längsachse quer zur Strömung (Fallkarten-Prinzip) und blinkt, ohne die Schnur zu verdrallen.
 - Abgeschätzt 1,7–5 Blitze/s bei 0,1–0,3 m/s, Anlauf ab ≈ 0,1 m/s auch bei 4 °C; Lagerreibung ≈ 2 % des Strömungsmoments; lockere Schnur → stiller Sturzflug Kopf voran.
