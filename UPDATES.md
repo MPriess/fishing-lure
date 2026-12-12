@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 046: Specht
+
+- **Kernidee:** Klopfspecht-Prinzip als Köder: Eine Hülse mit Spiel läuft auf der straffen Hauptschnur und trägt über eine Federstahl-Spiralfeder einen Wolfram-Fisch. Die Hülse klemmt und gleitet abwechselnd, ein selbsterregter Grenzzyklus. Der Köder pickt sich so ohne Rutenarbeit an der Schnur zum Grund, und die Kinnöse klopft bei jedem Zyklus an die Hülse.
+- **Zielfisch / Kategorie:** Barsch, Zander, Dorsch, Eisangeln – Vertikalköder / Schnurläufer
+- **Verhalten:** Simulation (Dämpfung ×1 bis ×3): 3–6 Klopfer/s, 11–25 cm/s Abstieg in ruckartigen Schritten. Rig: Hauptschnur → Specht → Stopper → Wirbel → Grundgewicht ≥ 30 g (bleifrei).
+- **Druck:** Hülse stehend mit 100 % Infill, Körper in 2 Hälften ohne Stützen. Edelstahlröhrchen 1,5×0,25, Feder 0,5 mm (4 Windungen, k ≈ 0,0144 Nm/rad, 170 MPa), 2× Wolfram Ø6, ≈ 7,1 g. Einzelhaken am Sprengring, Geflecht-Sicherungsschlaufe.
+- **Markt-Check:** Den Klopfspecht gibt es nur als Spielzeug und Physik-Demo. Schnurgleiter wie Slide Diver und US7980022 sind passiv. Verworfen: Luftzellen (US4197667), Druck-Tauchschaufel (US9738361), Segnerrad (US3728811), Thermokline-Wachs (US3974590), Galvanik (US7240453).
+- **Offene Punkte:** Läuft der Zyklus im Wasser selbsttätig? Reibwert Röhrchen/Schnur, geflochtene Schnur, Hörweite des Klopfens.
+- **Dateien:** `lures/046-specht/`
+
 ## 2026-12-12 – Köder 045: Schuppenfahne
 
 - **Kernidee:** Jigkopf mit Kettenhemd-Fahne statt Gummischwanz: 37 Glieder in einem Stück print-in-place gedruckt. Die Fahne hat keine Biegesteifigkeit, flattert deshalb schon bei ca. 0,1 m/s und im Absinken; die Schuppen kippen, blitzen und klicken einzeln.
