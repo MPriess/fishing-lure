@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 041: Drehzug
+- **Kernidee:** Kopf und Schwanz sind durch ein **Zug-Dreh-Gelenk** aus TPU verbunden: sechs schräge Stäbe als Hyperboloid-Korb. Zug richtet die Stäbe auf und verdreht dabei die Scheiben. Jeder Ruck rollt den Schwanz um ≈20–50° (0,3 N → 30°), in der Pause dreht er zurück.
+- **Zielfisch / Kategorie:** Barsch, Forelle, Rapfen, Zander · sinkender Twitchbait, zweiteilig, 80 mm, ≈10 g.
+- **Verhalten:** Beim Kurbeln ruhig und gerade (1–4°). Bei jedem Twitch blitzt nur das Hinterteil zur Seite, und zwar umso weiter, je härter der Ruck ist.
+- **Druck:** 4 PLA-Hälften ohne Stützen und ein TPU-95A-Gelenk stehend (obere Scheibe als Brücke). Durchgangsdraht mit 1,6-mm-Anschlag an der Schwanzöse, die Fischlast geht nie über das TPU.
+- **Markt-Check:** Nur durch Strömung verdrehte oder fest verdrehte Schwänze (US7168203, US8782945) und Zug-Biegung bzw. -Knick (US10206381, US6546663). Keine Zug-Dreh-Kopplung gefunden. Verworfen: Knick-Rücken (US5456039), Wasser-Sirene (US6427375), Fin-Ray-Schwanz (Effekt im Modell zu schwach).
+- **Offene Punkte:** Twitch-Zug im Becken verifizieren; TPU-Kriechen; Brückenqualität der oberen Gelenkscheibe.
+- **Dateien:** [lures/041-drehzug](lures/041-drehzug/) (SCAD, 5 STLs, Kennlinie, Simulation)
+
 ## 2026-12-12 – Köder 040: Schluckreflex
 - **Kernidee:** Ein mechanischer Druck-Hochpass im Kopf: Luftpolster + Kapillare (Dosiernadel, τ ≈ 90 ms) gleichen langsame Druckänderungen aus. Nur der schnelle Unterdruck beim Saugschnappen öffnet ein Entenschnabelventil und spritzt Lockstoff direkt ins Maul.
 - **Zielfisch / Kategorie:** Barsch, Schwarzbarsch, Döbel, Forelle, Zander / Twitchbait, nahezu schwebend
