@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 034: Knallkrebs
+
+- **Kernidee:** Ein Krebs-Jig mit einer Schnappschere nach dem Vorbild des Pistolenkrebses. Ein Magnet hält die Schere offen. Erst ein kräftiger Rutenruck (≈0,7 N) reißt sie los: Der Kolben am Finger schlägt in eine Pfanne, und ein Wasserstrahl schießt aus der Kinndüse („Plopp“). In der Pause öffnet eine TPU-Feder die Schere wieder bis zum Magneten.
+- **Zielfisch / Kategorie:** Barsch, Schwarzbarsch, Wolfsbarsch, Dorade, Zander / Krebs-Jig, sinkend
+- **Verhalten:** ≈14,3 g, sinkt mit −5,1 g und liegt fast waagerecht. Beim Einholen bleibt er still, jeder Ruck gibt einen Knall, und danach spannt er sich selbst neu. Kolben ≈2 m/s, Strahl bis ≈9 m/s (keine Kavitation).
+- **Druck:** Hälften aus PLA, Finger aus PETG, Öffnerfeder aus TPU, ohne Stützen. Dazu 2 Magnete Ø3×2, ein Stahlstift Ø1,5 und Wolfram.
+- **Markt-Check:** Clicker- und Klopfköder (Jitterbug Clicker, MagTap) sowie US 4,970,808 schlagen bzw. rasseln. Ein Plunger-Pfanne-Schnappmechanismus mit Magnetsperre ist mir bei Ködern nicht bekannt. Verworfen wurden Kurvenwerfer (Rollage instabil, Seitenläufer gibt es schon), Tilger (US 4,380,132), Klick-Kuppel (US 9,220,247), Bioelektrik (US 7,240,453) und Speichenrad (US 2,341,234).
+- **Offene Punkte:** Die Lautstärke unter Wasser ist ungemessen, und die Magnetstärke streut je nach Hersteller. Der Fischzug läuft über den Achsstift, deshalb ist der Köder nicht für Hecht gedacht.
+- **Dateien:** [lures/034-knallkrebs](lures/034-knallkrebs/)
+
 ## 2026-12-12 – Köder 033: Stimmzunge
 
 - **Kernidee:** Ein Stick-Bait mit einer Durchschlagzunge wie in einer Mundharmonika. Der Staudruck am Maul treibt Wasser durch den Spalt einer Stimmplatte, und die PETG-Zunge schwingt selbsterregt durch den Schlitz. Es entsteht ein reiner Ton bei ≈150–300 Hz, im Hörbereich von Barsch, Hecht und Karpfenartigen. Die Tonhöhe wählt man über die Zungenlänge.
