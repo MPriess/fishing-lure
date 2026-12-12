@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 056: Wechselfeder
+
+- **Kernidee:** Ein Vertikal-Pilker als Wilberforce-Pendel: zwei gleiche Dreiflügel-Körper, verbunden durch eine gedruckte dreigängige PETG-Steilfeder (Helixwinkel 50°), die Dehnung und Verdrehung koppelt. Abgestimmt über Stahlkugeln in den Flügeln wandert die Energie nach einem Rutenhub zwischen Wippen und Gegendrehen hin und her.
+- **Zielfisch / Kategorie:** Dorsch, Zander, Barsch, Seelachs – Vertikalköder / Pilker (Boot, Eis)
+- **Verhalten (Simulation):** Hub 5,4 Hz, Kopplungsgrad 0,16. Nach 15 mm Anheben: Drehung ±86° nach 0,33 s, dann Wechsel im ≈ 0,6-s-Takt, sichtbar 3–5 s. Verstimmt (+3 mm Kugelradius) bleibt meist nur das Wippen.
+- **Druck:** 2 Körper (PLA 100 %, mit 15 g Stahlschrot + 3 Kugeln Ø8 je Körper), Feder PETG stehend ohne Stützen, Distanzringe; Sicherungsvorfach im Federinneren trägt die Fischlast. ≈ 62 g. Haken am Sprengring an der Rumpföse, Einzel-/Assist-Haken-Option.
+- **Markt-Check:** Federn in Ködern nur als Vibrator (US4380132) oder Kreisschwimm-Antrieb (US5065542); Wilberforce-Kopplung als Köderaktion nicht gefunden. Verworfen: Aufzieh-/Gummimotor-Insekt (US6050022, US2468877).
+- **Offene Punkte:** Druckqualität, Kriechen und Ermüdung der Feder; Dämpfung im Wasser; Schnur- und Bootsbewegung; Wirkung auf Fische.
+- **Dateien:** `lures/056-wechselfeder/`
+
 ## 2026-12-12 – Köder 055: Leuchtsehne
 
 - **Kernidee:** Ein zweiteiliger Swimbait, dessen Gelenk links und rechts von je einer Silikonsehne mit mechanolumineszentem ZnS:Cu-Leuchtstoff überspannt wird. Jeder Schwanzschlag dehnt die äußere Sehne um 15–30 %, und sie blitzt grün auf. Selbstleuchten aus der eigenen Bewegung, ohne Batterie und ohne Aufladen.
