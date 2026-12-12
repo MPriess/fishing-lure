@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 022: Spurleger
+
+- **Kernidee:** Ein fluidischer Oszillator (Schwingdüse ohne bewegliche Teile) im Körper lässt den Heckstrahl links-rechts pendeln. So entsteht eine künstliche Schwimmspur, deren Frequenz wie beim Schwanzschlag eines Fischs mit dem Tempo steigt.
+- **Zielfisch / Kategorie:** Wels, Zander, Hecht (nachts) / schaufelloser Swimbait (Seitenlinienköder)
+- **Verhalten:** Langsam sinkend, ≈ 25 g, 73 mm. Pendelfrequenz ≈ 5,7 Hz pro m/s, also 3–7 Hz bei 0,5–1,2 m/s. Für das Auge läuft er ruhig.
+- **Druck:** 2 Teile (Ober- und Unterteil, waagerecht geteilt), PLA/PETG 100 % Infill, ohne Stützen. Dazu Draht und 2 Stahlkugeln Ø6.
+- **Markt-Check:** Fluidische Oszillatoren gibt es nur als Düsen (US 4,955,547, US 6,253,782). Kein Köder bekannt. Dass Welse Schwimmspuren verfolgen, ist belegt (Pohlmann et al. 2001, PNAS).
+- **Offene Punkte:** Die Mindestgeschwindigkeit für den Schwingungseinsatz (≈ 0,5 m/s geschätzt) muss im Wasser geprüft werden. Kanäle beim Kleben freihalten.
+- **Dateien:** [lures/022-spurleger](lures/022-spurleger/)
+
 ## 2026-12-12 – Köder 021: Igelwurm
 
 - **Kernidee:** Ein TPU-Egel mit Kirigami-Band (27 Reihen versetzter Schnitte). Zieht die Schwanzschaufel beim Ruck daran, knicken die Stege aus der Ebene und stellen sich als Schuppen auf. In der Pause liegt alles wieder glatt.
