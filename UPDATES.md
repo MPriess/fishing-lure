@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 033: Stimmzunge
+
+- **Kernidee:** Ein Stick-Bait mit einer Durchschlagzunge wie in einer Mundharmonika. Der Staudruck am Maul treibt Wasser durch den Spalt einer Stimmplatte, und die PETG-Zunge schwingt selbsterregt durch den Schlitz. Es entsteht ein reiner Ton bei ≈150–300 Hz, im Hörbereich von Barsch, Hecht und Karpfenartigen. Die Tonhöhe wählt man über die Zungenlänge.
+- **Zielfisch / Kategorie:** Barsch, Hecht, Zander, Döbel, Karpfenartige / Stick-Bait, Klangköder, sinkend
+- **Verhalten:** ≈14 g, 69 mm, sinkt mit −2,8 g und liegt waagerecht. Der Ton läuft beim Einholen, solange Wasser durch das Maul strömt.
+- **Druck:** Körperhälften aus PLA, Stimmplatte und Zunge aus PETG flach mit 0,1 mm Schicht, ohne Stützen. Drei Zungensätze (L 12/14/17 mm).
+- **Markt-Check:** US 5,497,581 nutzt eine anschlagende Ratschenzunge, US 4,102,075 eine Resonanzkammer, US 5,177,891 und US 7,207,135 Elektronik. Einen Köder mit strömungsangeregter Durchschlagzunge habe ich nicht gefunden. Verworfen wurden ein Sanduhr-Köder (Verstopfen, verwandt mit US 4,630,389), ein Tragflügel-Köder (US 5,956,889, US 11,751,551) und ein Stoßheber-Klopfer.
+- **Offene Punkte:** Ob die Zunge unter Wasser anspricht (Dämpfung) und ab welchem Tempo, ist nicht nachgewiesen. Notfalls eine dünnere Zunge und einen kleineren Ruhespalt nehmen. Die Lautstärke ist ungemessen.
+- **Dateien:** [lures/033-stimmzunge](lures/033-stimmzunge/)
+
 ## 2026-12-12 – Köder 032: Galopper
 
 - **Kernidee:** Ein Swimbait, dessen Schwanz durch Galoppieren schlägt, dieselbe Instabilität wie bei vereisten Hochspannungsseilen. Der Schwanz ist ein scharfkantiges Quadratprisma an einer Parallelfeder aus zwei TPU-Blättern und kann sich nur quer verschieben, nicht drehen. Ab ≈0,35 m/s schaukelt er sich selbst auf, und der Ausschlag wächst mit dem Tempo.
