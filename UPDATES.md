@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 027: Heberpopper
+
+- **Kernidee:** Ein Popper mit Glockenheber-Taktgeber. Der Staudruck im Becher füllt über eine Düse einen Tank im Kopf über der Wasserlinie. Der Kopf wird schwer und der Becher gräbt tiefer, bis der Heber anspringt und den Tank schlagartig leert. Die Nase schnellt hoch und der Zyklus beginnt neu. So nickt der Köder bei gleichmäßigem Kurbeln von selbst.
+- **Zielfisch / Kategorie:** Barsch, Black Bass, Rapfen, Hecht, Wolfsbarsch / Popper
+- **Verhalten:** Schwimmend, ≈17,6 g, 70 mm. Der Takt setzt ab ≈0,37 m/s ein, die Periode liegt bei ≈8–12 s (über die Düse einstellbar).
+- **Druck:** 2 Hälften mit modellierter Luftkammer, ohne Stützen. Düse, Heber und Tank liegen als Halbrinnen in der Teilungsebene.
+- **Markt-Check:** Bekannt sind einmalige oder chemische Auftauchköder (US 2,871,609, US 2,636,316) und ein Gas-Tauchspielzeug (US 670,727). Einen Heber-Kippschwinger fand ich nicht. Verworfen wurden das Lichtleiter-Auge (US 6,318,016) und ein selbstlaufender Walker (physikalisch nicht tragfähig).
+- **Offene Punkte:** Die Takt- und Schwellenwerte sind geschätzt. Ob der Heber in Wellen sauber abreißt, muss ein Test im Becken bzw. am Wasser zeigen.
+- **Dateien:** [lures/027-heberpopper](lures/027-heberpopper/)
+
 ## 2026-12-12 – Köder 026: Wellengleiter
 
 - **Kernidee:** Ein Fischköder mit einem frei kippenden Flügelpaar auf einer Querwelle (Anschläge ±25°), nach dem Prinzip der Wave-Glider-Meeresdrohne. Heben UND Sinken erzeugen Vortrieb: Unter einer Pose schwimmt er im Wellengang selbstständig vom Angler weg, an der Rute gleitet er bei jedem Hub vorwärts.
