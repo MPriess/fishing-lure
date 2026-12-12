@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 044: Jojo
+- **Kernidee:** Ein Vertikalköder nach dem Jojo-Prinzip: Das 25-cm-Vorfach ist auf eine Nabe zwischen zwei Scheiben mit Wolfram im Rand gewickelt. Der Fall wird zur Drehung (≈23 U/s), am Fadenende kehrt er um und klettert von selbst wieder hoch.
+- **Zielfisch / Kategorie:** Barsch, Zander, Forelle (Eis), Dorsch · Vertikal-/Eisköder, Ø24 mm, ≈15 g.
+- **Verhalten:** Gebremster, flimmernder Fall (25 cm in 0,76 s), Rücksprung 6,6 cm, ausklingendes Hüpfen; mit Rutenzupfern im Takt tanzt er dauerhaft auf und ab, Drehrichtung wechselt je Zyklus.
+- **Druck:** 2 × dieselbe Scheibe, ohne Stützen; 16 × Wolfram Ø4, Edelstahlstift Ø2, Drahtbügel mit Haken (dreht nicht mit).
+- **Markt-Check:** „Yo-yo“ nur als Jigging-Technik oder Handrolle; drehende Fallköder nutzen Blätter. Kein Köder, der sich selbst an seinem Vorfach ab- und aufwickelt. Verworfen: Langusten-Schnarre (Reibegeräusch-Köder existieren).
+- **Offene Punkte:** Drehreibung gedruckter Oberflächen; Vorfach in Strömung; Verfangen im Bügel prüfen.
+- **Dateien:** [lures/044-jojo](lures/044-jojo/) (SCAD, STL, Simulation `jojo_sim.py` + Diagramm)
+
 ## 2026-12-12 – Köder 043: Meeresleuchten
 - **Kernidee:** Ein Glasfläschchen mit lebender Pyrocystis-Kultur (Meeresleuchten) sitzt in einem gefensterten Körper. Die Zellen blitzen nur bei Scherung; jeder Twitch wirft eine Glasperle durchs Fläschchen, und der Köder leuchtet blau auf. Tagsüber laden die Algen per Photosynthese wieder auf.
 - **Zielfisch / Kategorie:** Wolfsbarsch, Makrele, Hornhecht, Dorsch (nachts) · Nacht-Twitchbait fürs Meer, 84 mm, ≈18 g.
