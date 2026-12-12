@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 028: Biegeblinker
+
+- **Kernidee:** Ein Blinker mit steifem Vorderteil und dünner, vorgekrümmter Biegezunge. Der Staudruck streckt die Zunge mit zunehmendem Tempo (∝ v²): Langsam taumelt er weit, schnell flacht er sich selbst ab und überdreht nicht.
+- **Zielfisch / Kategorie:** Forelle, Barsch, Rapfen, Meerforelle, Hecht beim Schleppen / Blinker-Hybrid
+- **Verhalten:** Sinkend, ≈6,6 g (Stahlstift) bzw. ≈10 g (Wolfram), 67 mm. Die Zunge ist bei 2 m/s zu ≈75 % gestreckt (0,45er) und flattert erst über ≈3 m/s.
+- **Druck:** Ein Teil aus PETG, hochkant gedruckt, die Zunge als einzelne Wandbahn. Zwei Varianten: 0,45 mm (Werfen) und 0,60 mm (Schleppen).
+- **Markt-Check:** US 4,713,906 und US 5,009,023 lösen das Tempoproblem mit starrer Form bzw. Ballast, US 5,412,901 ist von Hand verbiegbar. Verworfen wurden der Schnapp-Bein-Frosch (US 5,088,227) und der Induktions-Spinner (US 10,856,533, US 11,229,192).
+- **Offene Punkte:** Die Durchbiegung ist nur als Balken geschätzt. Die Aktion über den Tempobereich muss im Wasser verglichen werden, auch wie lange die dünne Zunge hält.
+- **Dateien:** [lures/028-biegeblinker](lures/028-biegeblinker/)
+
 ## 2026-12-12 – Köder 027: Heberpopper
 
 - **Kernidee:** Ein Popper mit Glockenheber-Taktgeber. Der Staudruck im Becher füllt über eine Düse einen Tank im Kopf über der Wasserlinie. Der Kopf wird schwer und der Becher gräbt tiefer, bis der Heber anspringt und den Tank schlagartig leert. Die Nase schnellt hoch und der Zyklus beginnt neu. So nickt der Köder bei gleichmäßigem Kurbeln von selbst.
