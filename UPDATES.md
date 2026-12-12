@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-12 – Köder 065: Kippbild
+- Winter-Barsch-Vibe (23,5 g) mit gedruckter Wackelbild-Flanke: klare PETG-Zylinderlinsen (p 2,0 / R 1,625) innen gegen einen abgedichteten Luftspalt von 1,75 mm über 0,5-mm-Streifen (Orange/Dunkel).
+- Alle 8,3° Rollwinkel wechselt die ganze Flanke die Farbe (Kontrast 0,92); die Vibration beim Anheben wird zum Flackern, Schaukeln in der Pause zu Blinzlern.
+- 7 gedruckte Teile (Kupfer-PLA-Kern, PETG-Rückgrat mit allen Ösen, Kämme, Linsen), kollisionsfrei; 2D-Raytracing `linsen.py`.
+- Offen: Klarheit gedruckter Linsen, Dichtigkeit der Luftkammer, Vibe-Aktion nicht simuliert.
+
 ## 2026-12-12 – Köder 064: Schreckstart
 - Winter-Barsch-Vertikalköder mit Sehnenantrieb: Das Vorfach läuft durch einen Kopfkanal und dann 2,4 mm seitlich neben einem TPU-Rückgrat durch drei Kupferwirbel bis zur Hakenöse am Schwanz.
 - Schnurzug krümmt den Hinterleib zur C-Form (Fluchtstart, +65…100° beim Ruck bei 4 °C), hängend gerade, bei lockerer Schnur −30° Vorkrümmung; Seilreibung sorgt für Schwanzschlag beim Absenken.
