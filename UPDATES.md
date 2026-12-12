@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 060: Grundpaddler
+- **Kernidee:** Gedrucktes Schaufelrad unter dem Bauch rollt beim Schleppen am Grund ab; 8 Rippentaschen werfen Schlamm hoch – Fresswolke proportional zum Weg, auch bei Schleichtempo.
+- **Zielfisch / Kategorie:** Barsch im Winter (Grund 3–12 m) / Grundköder für Texas-, Free-, Carolina-Rig
+- **Verhalten:** 1–5 cm/s → 0,24–1,2 U/s, 2–10 Rippen/s, ≈ 26–128 mm³/s Sediment; rollt mit 8× Haftreserve (≥ 3,9× bei zähem Schlamm).
+- **Druck:** Körper Kupfer-Filament (≈ 18 g, ohne Blei), Rad + Achse PETG; Ösen ≈ 105 N; nur Einzelhaken + Sprengring zugekauft.
+- **Markt-Check:** ohne Online-Recherche (Nutzervorgabe); grundgetriebenes Schaufelrad am Köder nicht bekannt.
+- **Offene Punkte:** harter Grund → Rutschen; Taschenfüllung geschätzt; Kraut an der Achse; Kufen-Design noch kantig.
+- **Dateien:** `lures/060-grundpaddler/`
+
 ## 2026-12-12 – Köder 059: Zitterkrebs
 - **Kernidee:** Gedruckte TPU-Blattfeder stimmt den Schwanzfächer auf ≈ 4,4 Hz – das Rutenzittern wird resonant verstärkt (bis 5×), nach dem Stopp schwingt der Fächer 0,7 s nach.
 - **Zielfisch / Kategorie:** Barsch im Winter (4–12 m) / Vertikal- und Eisköder in Balancer-Lage
