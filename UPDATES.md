@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 052: Tiefenchamäleon
+
+- **Kernidee:** Ein Tieftauch-Crankbait mit mechanischer, druckgesteuerter Farbblende: Eine verschlossene 5-ml-Spritze ist eine Luftfeder; der Wasserdruck schiebt den Stopfen hinein und die Kolbenstange einen Farbschieber hinter den Kiemenfenstern von Zone A (Rot) zu Zone B (Chartreuse). Beim Aufsteigen kommt das Rot zurück.
+- **Zielfisch / Kategorie:** Zander, Barsch, Schwarzbarsch, Hecht – Crankbait (Floating Diver)
+- **Verhalten:** Kolbenweg (L0 24 mm) 2,1 mm bei 1 m, 5,4 mm bei 3 m → voll Chartreuse ab ≈ 2,8 m; mit L0 32/18 mm ab ≈ 2/4 m. Hysterese ≈ ±0,3 m durch Stopfenreibung. Begründung: Rot ist im klaren See bei 6 m auf ≈ 12 % gefallen, Gelbgrün noch bei ≈ 65 %.
+- **Druck:** 2 Körperhälften (PLA 50 %) mit angeformter Tauchschaufel, Farbschieber (zweifarbig oder bemalt); Einwegspritze 5 ml + Luer-Kappe. ≈ 23 g, schwimmt (≈ +5 g). Haken am Sprengring an Bauchöse und Heckauge, Einzelhaken-Option.
+- **Markt-Check:** Druck-/temperaturfühlende Farbflüssigkeit (US4676020), Thermochromie (US4835899) und Flüssigkristall (US4787167) – kein mechanischer, einstellbarer Tiefenschieber gefunden. Verworfen: Sanduhr-Gewicht (US12185703), kartesischer Taucher (US4630389), Fluoreszenz-Lichtsammler (US4700504), Klappflügel (US2760294), Magnetpendel (US3196574), Kurbel-Gliederkörper (US4055018).
+- **Offene Punkte:** Stopfenreibung/Hysterese, Luftdichtheit, Schwimm- und Lauflage nur geschätzt, Wirkung auf Fische.
+- **Dateien:** `lures/052-tiefenchamaeleon/`
+
 ## 2026-12-12 – Köder 051: Leierkasten
 
 - **Kernidee:** Mechanisch programmierbarer Köder wie eine Drehorgel: Ein Heckpropeller dreht eine Welle, deren Daumen ein Zählrad je Umdrehung um einen Zahn weiterrückt. Darunter eine Stiftwalze mit 2 Spuren × 12 Plätzen, in die der Angler Filamentstücke als „Noten“ steckt – Spur A zupft die linke, Spur B die rechte TPU-Brustflosse.
