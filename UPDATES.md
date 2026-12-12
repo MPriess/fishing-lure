@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 021: Igelwurm
+
+- **Kernidee:** Ein TPU-Egel mit Kirigami-Band (27 Reihen versetzter Schnitte). Zieht die Schwanzschaufel beim Ruck daran, knicken die Stege aus der Ebene und stellen sich als Schuppen auf. In der Pause liegt alles wieder glatt.
+- **Zielfisch / Kategorie:** Barsch, Zander, Forelle, Döbel / Wurm/Egel (TPU-Softbait)
+- **Verhalten:** Langsam sinkend, ≈ 4,3 g, 75 mm. Die Schaltschwelle liegt geschätzt bei ≈ 0,7 m/s (Band 0,5 mm) bzw. ≈ 0,9 m/s (0,7 mm). Bei langsamem Einholen bleibt er glatt, beim Ruck sträubt er sich.
+- **Druck:** 1 Teil in TPU 85A–95A, flach, ohne Stützen, 0,1-mm-Schichten. Dazu Draht und eine Stahlkugel Ø5.
+- **Markt-Check:** Kirigami-Häute gibt es nur in der Soft-Robotik (Schlangenroboter, Sohlen), nicht als Köder. Verworfen wurden die Druckdosen-Tauchschaufel (US 9,738,361) und der Delfinsprung-Köder (US 2,758,409).
+- **Offene Punkte:** Die Schwelle muss mit dem verwendeten TPU eingemessen werden. Fädchen in den Schnitten nach dem Druck entfernen. Die Haltbarkeit der 1-mm-Gelenke ist ungetestet.
+- **Dateien:** [lures/021-igelwurm](lures/021-igelwurm/)
+
 ## 2026-12-12 – Köder 020: Phantomrad
 
 - **Kernidee:** Ein Moiré-Teaser. Ein strömungsgetriebener Innenkäfig mit 7 schraubigen Stäben dreht in einem feststehenden Außenkäfig mit 8 Stäben. Das entstehende dunkle Moiré-Band läuft 7-mal schneller und gegen die Drehrichtung um.
