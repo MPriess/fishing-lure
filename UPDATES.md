@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 054: Resonanzrassel
+
+- **Kernidee:** Eine Rassel als abgestimmter Resonator: Zwei Stahlkugeln rollen in quer liegenden Kreisbahnen (rollende Pendel). Sie schlagen nur an die Bahnenden, wenn die Wobbelfrequenz des Köders ihre Eigenfrequenz trifft. Der Klang wird so zur Funktion des Einholtempos.
+- **Zielfisch / Kategorie:** Barsch, Schwarzbarsch, Zander, Hecht – Crankbait (Floating Diver)
+- **Verhalten (Simulation):** Still unter 0,55 m/s, dumpfes Klopfen (Ø8) bei 0,6–0,85 m/s, still bei 0,9–1,0 m/s, helles Klopfen (Ø6) bei 1,0–1,25 m/s, darüber still. Fenster über `U_A`/`U_B` einstellbar; Annahme 6 Hz Wobbeln je m/s.
+- **Druck:** 2 Körperhälften (PLA 35 %) mit Bahnen als Halbrinnen, ohne Stützen; Stahlkugeln Ø8/Ø6, 0,8-Edelstahldraht. ≈ 25 g, schwimmt (≈ +5 g, geschätzt). Haken am Sprengring an zwei Bauchösen, Einzelhaken-Option.
+- **Markt-Check:** Rasselpatente wollen Klappern bei jedem Tempo (US7827730, US8601737, US6155000); kein tempoabgestimmter Resonator gefunden. Verworfen: Thermostat-Köder (US3974590, US3796000), Lochsirene (US4135323), Venturi-Blasen (US5915945), galvanisches Feld (US7240453), Gleitring-Öse (US5119581).
+- **Offene Punkte:** Wobbelfrequenz pro Druck messen; Einfluss von Seitenschwanken und Tilgereffekt; Wirkung auf Fische.
+- **Dateien:** `lures/054-resonanzrassel/`
+
 ## 2026-12-12 – Köder 053: Tastfisch
 
 - **Kernidee:** Ein Crankbait mit mechanischem Ausweichreflex: Zwei Fühler an der Nase sitzen auf einem Drehbügel, eine gekreuzte Schubstange stellt ein Heckruder. Berührt der linke Fühler ein Hindernis, bricht der Köder nach rechts weg, und umgekehrt. Ohne Kontakt zentriert die Anströmung das Ruder (keine Feder).
