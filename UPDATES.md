@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 029: Knackquappe
+
+- **Kernidee:** Eine Kaulquappe, deren Schwanz ein vorgespannter, bistabiler TPU-Streifen in einem Klemmrahmen ist. Oberhalb einer kritischen Geschwindigkeit schnappt er in der Strömung von selbst periodisch von Seite zu Seite (strömungsinduziertes Durchschlagen, Kim et al. 2021). So entsteht Schlag-Pause-Schwimmen statt gleichmäßigen Wedelns.
+- **Zielfisch / Kategorie:** Barsch, Hecht, Döbel, Forelle, Black Bass / Kaulquappe
+- **Verhalten:** Langsam sinkend, ≈7,7 g, 82 mm. Die Schwelle liegt geschätzt bei 0,65 / 1,0 / 1,4 m/s, je nach Streifen (0,6 / 0,8 / 1,0 mm TPU).
+- **Druck:** 2 PLA-Kopfhälften, ein PETG-Rahmen und 3 TPU-Streifen zum Wechseln, alles ohne Stützen.
+- **Markt-Check:** Bistabile Schwänze gibt es nur motorgetrieben in der Robotik, das Durchschlagen nur in der Strömungsforschung. Verworfen wurde der Wirbelring-Köder: Ohne Pumpe ist er physikalisch nicht tragfähig, und schnurbetätigte Pumpen gibt es schon (US 4,267,658, US 7,788,841).
+- **Offene Punkte:** Die Schwellen sind nur in der Größenordnung geschätzt. Schnappfrequenz und Dauerhaltbarkeit der TPU-Streifen müssen im Wasser gemessen werden.
+- **Dateien:** [lures/029-knackquappe](lures/029-knackquappe/)
+
 ## 2026-12-12 – Köder 028: Biegeblinker
 
 - **Kernidee:** Ein Blinker mit steifem Vorderteil und dünner, vorgekrümmter Biegezunge. Der Staudruck streckt die Zunge mit zunehmendem Tempo (∝ v²): Langsam taumelt er weit, schnell flacht er sich selbst ab und überdreht nicht.
