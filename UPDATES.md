@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 055: Leuchtsehne
+
+- **Kernidee:** Ein zweiteiliger Swimbait, dessen Gelenk links und rechts von je einer Silikonsehne mit mechanolumineszentem ZnS:Cu-Leuchtstoff überspannt wird. Jeder Schwanzschlag dehnt die äußere Sehne um 15–30 %, und sie blitzt grün auf. Selbstleuchten aus der eigenen Bewegung, ohne Batterie und ohne Aufladen.
+- **Zielfisch / Kategorie:** Zander, Barsch, Hecht, Meerforelle/Wolfsbarsch nachts – Swimbait (zweiteilig)
+- **Verhalten:** 4–6 Blitze/s abwechselnd links/rechts bei 2–3 Hz Schwanzschlag, in Pausen dunkel. Sehnen aus Shore 00-30…00-50 bremsen den Schwanz kaum (0,55 mNm bei 25° gegenüber 0,8–5 mNm Strömungsmoment).
+- **Druck:** 4 Körperhälften (PLA 40 %, dunkel) + Gießform für die Sehnen; Platin-Silikon + 30–50 % ZnS:Cu-EL-Phosphor; Drahtösen-Gelenk aus 0,8-Edelstahl. ≈ 18 g, steigt langsam (geschätzt). Haken am Sprengring an zwei Bauchösen, Einzelhaken-Option.
+- **Markt-Check:** Leuchtköder nur nachleuchtend (US5490344) oder chemisch (US4638584); ZnS:Cu-Dehnungsleuchten nur in Forschung/Sensorik (US11047750). Verworfen: Brausetabletten-Kammer (US2910800, US4044490), Glitzer-Flüssigkeitskammer (US5044110, US11930796).
+- **Offene Punkte:** Tatsächliche Helligkeit in weichem Silikon; Leuchtschwelle; Pulverqualität; Haltbarkeit der Sehnen; Wirkung auf Fische.
+- **Dateien:** `lures/055-leuchtsehne/`
+
 ## 2026-12-12 – Köder 054: Resonanzrassel
 
 - **Kernidee:** Eine Rassel als abgestimmter Resonator: Zwei Stahlkugeln rollen in quer liegenden Kreisbahnen (rollende Pendel). Sie schlagen nur an die Bahnenden, wenn die Wobbelfrequenz des Köders ihre Eigenfrequenz trifft. Der Klang wird so zur Funktion des Einholtempos.
