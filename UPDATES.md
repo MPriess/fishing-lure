@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-12 – Köder 062: Fächler
+- Winter-Barsch-Vertikalköder: Ein gedrucktes TPU-Flossenkreuz hängt den Kupfer-PLA-Körper an einen PETG-Schieber, die Schnurspannung stellt die Brustflossen (Fall: V 25°, Hängen: waagerecht, Ruck: Anschnappen bei −40°).
+- Rutenzittern 3–5 Hz lässt die Flossen ±10–35° fächeln (Eigenfrequenz 9,1 Hz); Fischlast läuft nur durch den Schieber (≈ 50 N).
+- 6 gedruckte Teile, kollisionsfrei in allen Stellungen geprüft; Rechnung `faecheln.py`.
+- Offen: Temperaturabhängigkeit des TPU (Auslegung 4 °C), Reibung in der Taille, Gelenk-Dauerfestigkeit.
+
 ## 2026-12-12 – Köder 061: Lichtfänger
 - Winter-Barsch-Schwebeköder mit gedrucktem Lumineszenz-Konzentrator: Flossen aus orange fluoreszierendem PETG sammeln grünes Tiefenlicht, Totalreflexion im 0,3-mm-Wasserspalt leitet es zu Pupillen und Kiemenfleck (3–5× heller als Fluo-Lack, je nach Klarheit des Drucks).
 - 3 gedruckte Teile (2 Körperhälften + Lichtplatte), Luftkammern für Schwebe, Nasenöse ≈ 190 N.
