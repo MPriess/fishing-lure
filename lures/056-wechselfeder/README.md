@@ -19,7 +19,7 @@ Ein Vertikalköder (≈ 60 g, Boot und Eis), gebaut als **Wilberforce-Pendel**:
 
 ![Schnitt](mechanik.png)
 
-*Schnitt durch einen Körper: Draht-Achse, Stahlschrot-Kammern oben und unten, Kugelkanäle in den Flügeln mit Trimmkugeln, außen der Haltestift-Querloch.*
+*Schnitt durch einen Körper: Draht-Achse, Stahlschrot-Kammern oben und unten, Kugelkanäle in den Flügeln mit Trimmkugeln, außen das Querloch für den Haltestift.*
 
 ## Was ist neu?
 
