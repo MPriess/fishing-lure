@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 036: Blasenglocke
+- **Kernidee:** Nach unten offene Luftglocke im Lipless-Vibe. Luft (Feder) und Wasser im Hals (Masse) bilden einen Blasen-/Helmholtz-Resonator, den eine Stahlkugel in der Luft anschlägt. Das gibt einen tiefen Gong-Ton direkt ins Wasser.
+- **Zielfisch / Kategorie:** Barsch, Zander, Hecht, Döbel, Karpfenartige / Lipless-Vibe, sinkend
+- **Verhalten:** Wackelt beim Zug. Jeder Zupfer klingt mit ≈53 Hz (Oberfläche), ≈69 Hz (3 m) bzw. ≈107 Hz (10 m); der Ton steigt mit der Tiefe.
+- **Druck:** 2 Hälften ohne Stützen, PLA/PETG, 2× Wolfram Ø6, 1× Stahl Ø6, ≈20 g, 76 mm
+- **Markt-Check:** Luft-Köder lassen Luft entweichen (US4197667, US2871609), Klangkammern sind geschlossen (US5497581, US4744169). Einen offenen, wassergekoppelten Blasenresonator fand ich nicht.
+- **Offene Punkte:** Dämpfung bzw. Nachklingen per Hydrofon prüfen; kopfüber eingetaucht läuft die Glocke voll.
+- **Dateien:** [lures/036-blasenglocke](lures/036-blasenglocke/)
+
 ## 2026-12-12 – Köder 035: Momentaufnahme
 
 - **Kernidee:** Ein Gliederfisch nach dem Prinzip des Kamera-Gelenkarms. Die Schnur läuft durch die Mittelpunkte von vier Kugelgelenken bis zum Schwanzhaken. Ist sie locker, wird die Kette schlaff und faltet sich in der Pause zufällig. Zieht sie an, verriegeln alle Gelenke durch Reibung in genau dieser Pose. Da der Zug durch die Kugelmitten geht, richtet er die Kette nicht gerade. Jeder Ruck ergibt eine neue Krümmung und eine neue Fluchtrichtung.
