@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 053: Tastfisch
+
+- **Kernidee:** Ein Crankbait mit mechanischem Ausweichreflex: Zwei Fühler an der Nase sitzen auf einem Drehbügel, eine gekreuzte Schubstange stellt ein Heckruder. Berührt der linke Fühler ein Hindernis, bricht der Köder nach rechts weg, und umgekehrt. Ohne Kontakt zentriert die Anströmung das Ruder (keine Feder).
+- **Zielfisch / Kategorie:** Barsch, Schwarzbarsch, Hecht, Döbel – Crankbait (Floating Diver)
+- **Verhalten:** Tastkraft ≈ 8 mN. Bei 0,4 s Kontakt Ausweichen ≈ 3,7 / 5,4 / 7,8 cm bei 0,5 / 0,8 / 1,2 m/s, Gieren ≈ 13°. Ein kurzer Ausbrecher, kein Umfahren.
+- **Druck:** 2 Körperhälften (PLA 50 %) mit Tauchschaufel und geschlossener Auftriebskammer, Fühlerbügel, Heckruder; 0,8-Edelstahldraht, Fühler aus Federstahl/Mono, Filamentstifte. ≈ 17 g, schwimmt (≈ +7 g, geschätzt). Haken am Sprengring an zwei Bauchösen, Einzelhaken-Option.
+- **Markt-Check:** Krautschutz-Bügel (US2921400, US5379544, US2539605, US4819365) und Deko-Barteln (D654980, US1893686, US2817921) steuern nichts; keine Berührungs-Lenkung gefunden. Verworfen: Kreisel-Präzession, Propeller-Laufbeine (US3791064, US6000165), Schwungrad (US6631581), Plastron, Metronom-Hemmung.
+- **Offene Punkte:** Strömungsmodell grob; Rollen durch das hoch sitzende Ruder; Rückstellung bei sehr langsamer Führung; Kraut im Bügelraum; Wirkung auf Fische.
+- **Dateien:** `lures/053-tastfisch/`
+
 ## 2026-12-12 – Köder 052: Tiefenchamäleon
 
 - **Kernidee:** Ein Tieftauch-Crankbait mit mechanischer, druckgesteuerter Farbblende: Eine verschlossene 5-ml-Spritze ist eine Luftfeder; der Wasserdruck schiebt den Stopfen hinein und die Kolbenstange einen Farbschieber hinter den Kiemenfenstern von Zone A (Rot) zu Zone B (Chartreuse). Beim Aufsteigen kommt das Rot zurück.
