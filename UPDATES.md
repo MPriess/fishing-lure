@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 039: Wechseltaucher
+- **Kernidee:** Kugelschreiber-Mechanik im Jerkbait: Ein Wolfram-Schlitten schießt bei jedem Twitch nach hinten. Ein Drahtfühler in einer Herzkurve lässt ihn abwechselnd hinten einrasten und wieder frei. Ein mechanisches T-Flipflop für den Schwerpunkt.
+- **Zielfisch / Kategorie:** Barsch, Hecht, Zander, Forelle, Rapfen / Jerkbait mit Tauchschaufel, langsam sinkend (tarierbar)
+- **Verhalten:** Pausenlage wechselt bei jedem kräftigen Twitch zwischen kopfunter (≈ +32°) und kopfhoch (≈ −20°). Schwache Zupfer schalten nicht. Herzkurve per 2D-Simulation geprüft (H-V-H-V…, robust bei ±0,4 mm Anschlagtoleranz).
+- **Druck:** 4 Teile ohne Stützen (2 Hälften, Schlitten, Lippe), 2× Wolfram Ø5, Stahl Ø6, weiche Feder Ø4,5, Fühlerdraht Ø0,8, ≈14–15 g, 88 mm
+- **Markt-Check:** Bewegliche Ködergewichte gibt es nur für den Weitwurf (US6609326, US6718684, US5992084) oder motorisch (US9700029). Eine Push-Push-Raste nur im Rutenzubehör (US4177594).
+- **Offene Punkte:** Reibung im nassen Kanal, Zustand nach dem Wurf zufällig, feine Kurvenkanten (0,25-mm-Düse empfohlen)
+- **Dateien:** [lures/039-wechseltaucher](lures/039-wechseltaucher/)
+
 ## 2026-12-12 – Köder 038: Wirbelringkanone
 - **Kernidee:** Eine Trägheitskugel in einer geneigten Bohrung drückt bei jedem Ruck Wasser durch eine scharfkantige Heckdüse. Hub und Düse sind auf L/D ≈ 3,9 ausgelegt (Formationszahl ≈ 4), sodass pro Ruck genau ein kompakter Wirbelring nach hinten läuft, als Druckpuls für Nachläufer.
 - **Zielfisch / Kategorie:** Hecht, Barsch, Zander, Rapfen, Wolfsbarsch / Twitchbait, langsam sinkend
