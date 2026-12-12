@@ -1,0 +1,226 @@
+solid OpenSCAD_Model
+  facet normal 1 -0 0
+    outer loop
+      vertex 11.4 -5.4 1.2
+      vertex 11.4 5.4 0
+      vertex 11.4 5.4 1.2
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 11.4 5.4 0
+      vertex 11.4 -5.4 1.2
+      vertex 11.4 -5.4 0
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 11.4 5.4 1.2
+      vertex 10 4 1.2
+      vertex 11.4 -5.4 1.2
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 11.4 5.4 1.2
+      vertex -10 4 1.2
+      vertex 10 4 1.2
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -10 4 1.2
+      vertex -11.4 5.4 1.2
+      vertex -10 -4 1.2
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex -11.4 5.4 1.2
+      vertex -10 4 1.2
+      vertex 11.4 5.4 1.2
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex 10 -4 1.2
+      vertex 11.4 -5.4 1.2
+      vertex 10 4 1.2
+    endloop
+  endfacet
+  facet normal -0 0 1
+    outer loop
+      vertex -10 -4 1.2
+      vertex 11.4 -5.4 1.2
+      vertex 10 -4 1.2
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -10 -4 1.2
+      vertex -11.4 -5.4 1.2
+      vertex 11.4 -5.4 1.2
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -11.4 -5.4 1.2
+      vertex -10 -4 1.2
+      vertex -11.4 5.4 1.2
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 11.4 -5.4 0
+      vertex 10 -4 0
+      vertex 11.4 5.4 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 11.4 -5.4 0
+      vertex -10 -4 0
+      vertex 10 -4 0
+    endloop
+  endfacet
+  facet normal -0 0 -1
+    outer loop
+      vertex -10 -4 0
+      vertex -11.4 -5.4 0
+      vertex -10 4 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -11.4 -5.4 0
+      vertex -10 -4 0
+      vertex 11.4 -5.4 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 10 4 0
+      vertex 11.4 5.4 0
+      vertex 10 -4 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -10 4 0
+      vertex 11.4 5.4 0
+      vertex 10 4 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -10 4 0
+      vertex -11.4 5.4 0
+      vertex 11.4 5.4 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -11.4 5.4 0
+      vertex -10 4 0
+      vertex -11.4 -5.4 0
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -11.4 -5.4 0
+      vertex -11.4 5.4 1.2
+      vertex -11.4 5.4 0
+    endloop
+  endfacet
+  facet normal -1 -0 0
+    outer loop
+      vertex -11.4 5.4 1.2
+      vertex -11.4 -5.4 0
+      vertex -11.4 -5.4 1.2
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex 11.4 5.4 0
+      vertex -11.4 5.4 1.2
+      vertex 11.4 5.4 1.2
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -11.4 5.4 1.2
+      vertex 11.4 5.4 0
+      vertex -11.4 5.4 0
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -11.4 -5.4 0
+      vertex 11.4 -5.4 1.2
+      vertex -11.4 -5.4 1.2
+    endloop
+  endfacet
+  facet normal 0 -1 -0
+    outer loop
+      vertex 11.4 -5.4 1.2
+      vertex -11.4 -5.4 0
+      vertex 11.4 -5.4 0
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 10 -4 0
+      vertex 10 4 1.2
+      vertex 10 4 0
+    endloop
+  endfacet
+  facet normal -1 -0 0
+    outer loop
+      vertex 10 4 1.2
+      vertex 10 -4 0
+      vertex 10 -4 1.2
+    endloop
+  endfacet
+  facet normal 1 -0 0
+    outer loop
+      vertex -10 -4 1.2
+      vertex -10 4 0
+      vertex -10 4 1.2
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -10 4 0
+      vertex -10 -4 1.2
+      vertex -10 -4 0
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -10 4 0
+      vertex 10 4 1.2
+      vertex -10 4 1.2
+    endloop
+  endfacet
+  facet normal 0 -1 -0
+    outer loop
+      vertex 10 4 1.2
+      vertex -10 4 0
+      vertex 10 4 0
+    endloop
+  endfacet
+  facet normal 0 1 -0
+    outer loop
+      vertex 10 -4 0
+      vertex -10 -4 1.2
+      vertex 10 -4 1.2
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -10 -4 1.2
+      vertex 10 -4 0
+      vertex -10 -4 0
+    endloop
+  endfacet
+endsolid OpenSCAD_Model

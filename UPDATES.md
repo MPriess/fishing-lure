@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 048: Tiefenknacker
+
+- **Kernidee:** Vertikaljig mit zwei hydrostatischen Knackkapseln. Der Wasserdruck drückt über Gummimembran und Druckteller eine handelsübliche Metall-Schnappscheibe (Tastdome Ø12) gegen eine Luftkammer durch. Der Köder klickt genau beim Durchqueren einer Tiefenschwelle, mit Hysterese ab- und aufwärts. Tellerfläche und Scheibenkraft legen die Tiefe fest.
+- **Zielfisch / Kategorie:** Zander, Barsch, Dorsch – Vertikaljig / Pilker
+- **Verhalten:** Mit 250-gf-Scheiben: Klack beim Absinken bei ≈ 1,9 m (Rücken, A = 133 mm²) und ≈ 4,5 m (Bauch, A = 55 mm²), beim Aufsteigen bei ≈ 2,3 m und ≈ 0,9 m. Mit 160–450 gf ergibt sich der Bereich 1,2–8,2 m.
+- **Druck:** Körper in 2 Hälften mit 100 % Infill (luftdicht verkleben), Teller und Rahmen als Kleinteile, 2× Wolfram Ø6, ≈ 22,9 g, sinkt. Haken am Sprengring an der Schwanzöse.
+- **Markt-Check:** Keinen Schnappscheiben- oder Tiefenschalter-Köder gefunden (nur Kugel-Klangkammern US4744169, Luftkammern US5355613). Verworfen: Doppelpendel-Chaos (eigene Simulation: nur schmales Fenster), Dynamo-LED (US4114305), Schnorchel-Venturi (US5915945).
+- **Offene Punkte:** Auslösedruck eichen, Dichtheit über die Zeit, Alterung der Membran, Hörweite des Klicks.
+- **Dateien:** `lures/048-tiefenknacker/`
+
 ## 2026-12-12 – Köder 047: Ringelwurm
 
 - **Kernidee:** Ein flacher Egel aus 8 print-in-place Schnapp-Zellen (vorgekrümmte PETG-Doppelbalken, Q = 1,8). Die Zellen sind monostabil mit Hysterese, die Schnappkräfte steigen vom Kopf zum Schwanz (0,25 → 0,37 N). Ein Twitch löst eine Klick-Salve aus, die als Streckwelle vom Kopf zum Schwanz läuft. Beim Stopp ziehen sich die Ringe wieder zusammen.
