@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 047: Ringelwurm
+
+- **Kernidee:** Ein flacher Egel aus 8 print-in-place Schnapp-Zellen (vorgekrümmte PETG-Doppelbalken, Q = 1,8). Die Zellen sind monostabil mit Hysterese, die Schnappkräfte steigen vom Kopf zum Schwanz (0,25 → 0,37 N). Ein Twitch löst eine Klick-Salve aus, die als Streckwelle vom Kopf zum Schwanz läuft. Beim Stopp ziehen sich die Ringe wieder zusammen.
+- **Zielfisch / Kategorie:** Barsch, Zander, Forelle – Jig-Trailer / Twitchbait
+- **Verhalten:** Simulation: Twitch 1,2 m/s streckt 2 Ringe (4 Klicks), 1,6 m/s alle 8 Ringe (18 Klicks, Welle in ≈ 30 ms). Bei langsamem Einholen klickt nichts. Die Twitch-Stärke wählt die Wellenlänge.
+- **Druck:** Band flach aus PETG mit 0,2 mm Schicht (Balken 0,4 mm als eine Bahn), Saugnapf, Kopf in 2 Hälften (PLA) mit Wolfram Ø6. ≈ 7,6 g, sinkt. Einzelhaken am Sprengring an der Bauchöse, keine Last auf dem Band.
+- **Markt-Check:** Zugwürmer gibt es nur stetig ohne Schnappen (US4890412). Bistabile Peristaltik gibt es nur in der Robotik (arXiv 1906.04091).
+- **Offene Punkte:** Druckbarkeit und Haltbarkeit der 0,4-mm-Balken, reale Schnappkräfte, Klick-Lautstärke, Laufstabilität.
+- **Dateien:** `lures/047-ringelwurm/`
+
 ## 2026-12-12 – Köder 046: Specht
 
 - **Kernidee:** Klopfspecht-Prinzip als Köder: Eine Hülse mit Spiel läuft auf der straffen Hauptschnur und trägt über eine Federstahl-Spiralfeder einen Wolfram-Fisch. Die Hülse klemmt und gleitet abwechselnd, ein selbsterregter Grenzzyklus. Der Köder pickt sich so ohne Rutenarbeit an der Schnur zum Grund, und die Kinnöse klopft bei jedem Zyklus an die Hülse.
