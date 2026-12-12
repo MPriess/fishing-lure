@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 037: Schrittmacher
+- **Kernidee:** Ein Malteserkreuzgetriebe im Köder: Der Frontpropeller dreht gleichmäßig, die Schwanzflosse schnappt in 90°-Schritten (aufrecht ↔ flach) mit verriegelter Pause dazwischen. Stop-and-Go ohne Rutenarbeit.
+- **Zielfisch / Kategorie:** Hecht, Zander, Barsch, Rapfen, Wolfsbarsch / Propeller-Swimbait mit Getriebe, sinkend
+- **Verhalten:** ¾ Stillstand, ¼ Schnappen; ≈2 Schritte/s bei 0,25 m/s, ≈4/s bei 0,5 m/s, ≈8/s bei 1 m/s. Kinematik kollisionsfrei geprüft.
+- **Druck:** 4 Teile ohne Stützen (2 Körperhälften, 2 Rotoren), Draht Ø1,2, 3× Wolfram Ø5, ≈28 g, 84 mm Körper
+- **Markt-Check:** Propellerantriebe in Ködern erzeugen Rotation oder Hin-und-her-Bewegung (US3791064, US4819361). Ein Genfer Getriebe gibt es nur in einer Rolle (US6446895), nicht im Köder.
+- **Offene Punkte:** Anlaufen bei sehr langsamem Einholen, Schmutz im offenen Getriebe, schlanker Rotor 1
+- **Dateien:** [lures/037-schrittmacher](lures/037-schrittmacher/)
+
 ## 2026-12-12 – Köder 036: Blasenglocke
 - **Kernidee:** Nach unten offene Luftglocke im Lipless-Vibe. Luft (Feder) und Wasser im Hals (Masse) bilden einen Blasen-/Helmholtz-Resonator, den eine Stahlkugel in der Luft anschlägt. Das gibt einen tiefen Gong-Ton direkt ins Wasser.
 - **Zielfisch / Kategorie:** Barsch, Zander, Hecht, Döbel, Karpfenartige / Lipless-Vibe, sinkend
