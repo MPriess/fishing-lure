@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 059: Zitterkrebs
+- **Kernidee:** Gedruckte TPU-Blattfeder stimmt den Schwanzfächer auf ≈ 4,4 Hz – das Rutenzittern wird resonant verstärkt (bis 5×), nach dem Stopp schwingt der Fächer 0,7 s nach.
+- **Zielfisch / Kategorie:** Barsch im Winter (4–12 m) / Vertikal- und Eisköder in Balancer-Lage
+- **Verhalten:** ±0,5 mm Zittern bei 4–5 Hz → Fächerspitze ±2,5 mm (6°); ±2 mm → 15–16°; hängt waagrecht (Schwerpunkt 0,2 mm hinter der Öse).
+- **Druck:** Körper Kupfer-Filament (≈ 13 g, ohne Blei), 2 Hälften liegend; Schwanz TPU 95A flach; gedruckte Ösen ≈ 130 N; nur Drilling + Sprengring zugekauft.
+- **Markt-Check:** ohne Online-Recherche (Nutzervorgabe); abgestimmter Feder-Masse-Schwanz als Zitterverstärker nicht bekannt.
+- **Offene Punkte:** TPU-Steifigkeit temperaturabhängig (f₀ 3,7–5,2 Hz) → Glas-Test zum Stimmen; Dämpfung geschätzt.
+- **Dateien:** `lures/059-zitterkrebs/`
+
 ## 2026-12-12 – Köder 058: Klepsydra
 - **Kernidee:** Gedruckte Wasseruhr im Wobbler: Ein Kapillar-Labyrinth (34 mm, 1,0 × 0,8 mm) flutet nach dem Absinken langsam einen 2,3-ml-Tank, die Luft perlt aus der Schnorchelflosse – der Auftrieb sinkt von selbst, der nächste Wurf entleert den Tank wieder.
 - **Zielfisch / Kategorie:** Barsch im Winter (4–12 m) / Schwebe-Wobbler für Carolina- und Dropshot-Rig
