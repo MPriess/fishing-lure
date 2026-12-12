@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 020: Phantomrad
+
+- **Kernidee:** Ein Moiré-Teaser. Ein strömungsgetriebener Innenkäfig mit 7 schraubigen Stäben dreht in einem feststehenden Außenkäfig mit 8 Stäben. Das entstehende dunkle Moiré-Band läuft 7-mal schneller und gegen die Drehrichtung um.
+- **Zielfisch / Kategorie:** Meerforelle, Makrele, Hecht, Zander / Teaser/Flasher (Schlepp-Vorläufer)
+- **Verhalten:** Langsam sinkend, ≈ 20 g, Ø30 × 66 mm. Der Rotor dreht ≈ 0,45–1 U/s, das Band läuft mit ≈ 3–7 Hz um (Schlepptempo 0,6–1,4 m/s). Ein Kiel mit Kugel hält den Stator aufrecht.
+- **Druck:** 3 Teile (Stator, Deckel, Rotor) aus PLA/PETG, am besten schwarz, ohne Stützen. Dazu Draht, 2 Glasperlen und eine Stahlkugel Ø8.
+- **Markt-Check:** Flasher und Dodger arbeiten mit Spiegelreflex, Lichtköder mit Elektronik (US 5,003,719, US 3,213,562). Ein Teaser mit zwei koaxialen Gittern und Moiré war nicht zu finden. Verworfen wurde das Ratschenruder wegen US 6,122,854.
+- **Offene Punkte:** Die Rotordrehzahl ist geschätzt. Bei zu langsamem Lauf `helix` auf 15° erhöhen. Ob die Moiré-Wirkung bei trübem Wasser reicht, ist ungetestet.
+- **Dateien:** [lures/020-phantomrad](lures/020-phantomrad/)
+
 ## 2026-12-11 – Köder 019: Wallerherz
 
 - **Kernidee:** Ein Tesla-Ventil (ventillose Kanalschleifen) in der Teilungsebene macht aus dem Auf und Ab beim Vertikaljiggen einen Netto-Durchfluss durch eine Lockstoffkammer. Duft gibt es nur, wenn der Köder arbeitet. Keine beweglichen Teile.
