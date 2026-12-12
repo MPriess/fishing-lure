@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 025: Kipplippe
+
+- **Kernidee:** Ein schwimmender Crankbait, dessen Tauchschaufel auf einer Achse sitzt und nur von Magneten gehalten wird. Bei Hindernis-Kontakt klappt sie nach hinten weg, der Köder steigt über das Hindernis, und ein abstoßender Magnet stellt die Lippe mit einem Klick wieder zurück.
+- **Zielfisch / Kategorie:** Barsch, Black Bass, Zander, Hecht im Totholz / Crankbait
+- **Verhalten:** Schwimmend (+2,3 g), ≈14,5 g, 66 mm. Hält bis ≈1,5 m/s, löst bei ≈0,45 N an der Lippenspitze aus.
+- **Druck:** 2 PLA-Hälften (20 % Infill, Pflicht für den Auftrieb) und eine PETG-Lippe, ohne Stützen. Dazu 3 Magnete Ø4×2, Achse Ø1,5 und Draht.
+- **Markt-Check:** Snag-Release-Clips (US 6,722,079, US 7,735,256) lösen die Schnur. US 6,041,539 hat eine Wurf-Lippe, US 11,224,210 eine verstellbare Lippe. Keine magnetisch nachgebende und rückstellende Lippe gefunden.
+- **Offene Punkte:** Die Magnetmomente sind geschätzt. Die Auslöseschwelle muss im Wasser getestet und über `gap_m` angepasst werden.
+- **Dateien:** [lures/025-kipplippe](lures/025-kipplippe/)
+
 ## 2026-12-12 – Köder 024: Sandgräber
 
 - **Kernidee:** Ein Sandaal mit Sägezahn-Haut, Schnur am Schwanz und schwerem Kopf. Zittern der Rutenspitze lässt ihn sich nasenvoran in den Sand graben (Ratschen-Prinzip und lokale Sandauflockerung). Ein kräftiger Zug reißt ihn mit einer Sandwolke heraus.
