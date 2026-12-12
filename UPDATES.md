@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 051: Leierkasten
+
+- **Kernidee:** Mechanisch programmierbarer Köder wie eine Drehorgel: Ein Heckpropeller dreht eine Welle, deren Daumen ein Zählrad je Umdrehung um einen Zahn weiterrückt. Darunter eine Stiftwalze mit 2 Spuren × 12 Plätzen, in die der Angler Filamentstücke als „Noten“ steckt – Spur A zupft die linke, Spur B die rechte TPU-Brustflosse.
+- **Zielfisch / Kategorie:** Barsch, Schwarzbarsch, Zander, Forelle – Slow-Sinking-Propbait / Swimbait
+- **Verhalten:** Ab ≈ 0,45 m/s spielt er das gesteckte Muster, 5–11 Noten/s, Programm 2,2 s (0,5 m/s) bis 1,1 s (1 m/s), Flosse ≈ 14° je Note. Beispiele: „Standard“, „Flucht“, „Wechsel“, „Lahm“. Umprogrammieren am Wasser über die Bodenklappe in einer Minute.
+- **Druck:** Körper 2 Hälften (PLA 50 %), Walze/Klappe/Daumen/Propeller als Kleinteile, Flossen TPU 95A; Edelstahlwelle Ø1,5, 2× Wolfram Ø6. ≈ 32 g, sinkt langsam. Haken am Sprengring an zwei Bauchösen (Einzelhaken möglich).
+- **Markt-Check:** Propeller-Kurbel-/Nockenantriebe spielen feste Muster (US3791064, US2737748, US6622419); programmierbar nur elektronisch (US6807766). Verworfen: Krebs-Laufbeine (US3791064), Schwungrad-Nachlauf (US6631581, US3035367), Kreisel-Seitensprung (Moment zu klein).
+- **Offene Punkte:** Zählrad ohne Rastfeder, reale Propellerleistung/Einsatzschwelle, Verschleiß Daumen/Zähne, Sand in der Kammer, Laufstabilität.
+- **Dateien:** `lures/051-leierkasten/`
+
 ## 2026-12-12 – Köder 050: Widder
 
 - **Kernidee:** Ein Wakebait mit eingebautem hydraulischem Widder (Stoßheber). Der Staudruck am Kinn beschleunigt Wasser in einem 76-mm-Treibrohr. Ab einer Grenzgeschwindigkeit reißt die Strömung eine Glaskugel gegen ihren Sitz, und das Stoßventil schlägt zu. Der Wasserschlag drückt über ein Entenschnabelventil Wasser in einen Windkessel, der Rückprall öffnet das Ventil wieder. Eine Dosiernadel im Rücken spritzt aus dem Windkessel eine feine Fontäne.
