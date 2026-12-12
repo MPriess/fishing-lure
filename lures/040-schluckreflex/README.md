@@ -49,7 +49,7 @@ Nach einer Abgabe strömt durch die Kapillare langsam Wasser nach. Das Luftvolum
 |---|---|
 | Kategorie | Twitchbait / Suspender mit Lockstoff-Ventil |
 | Zielfisch | Barsch, Schwarzbarsch, Döbel, Forelle, Zander (Saugschnapper) |
-| Länge / Gewicht | 72 mm / ≈13 g (befüllt) |
+| Länge / Gewicht | 75 mm / ≈13 g (befüllt) |
 | Laufverhalten | Neutraler, fast schwebender Twitchbait. In der Pause steht er still. Beim Biss bekommt der Fisch einen Geschmacksstoß ins Maul und hält länger fest. |
 
 ## Druckeinstellungen

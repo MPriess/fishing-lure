@@ -4,7 +4,7 @@
 - **Kernidee:** Ein mechanischer Druck-Hochpass im Kopf: Luftpolster + Kapillare (Dosiernadel, τ ≈ 90 ms) gleichen langsame Druckänderungen aus. Nur der schnelle Unterdruck beim Saugschnappen öffnet ein Entenschnabelventil und spritzt Lockstoff direkt ins Maul.
 - **Zielfisch / Kategorie:** Barsch, Schwarzbarsch, Döbel, Forelle, Zander / Twitchbait, nahezu schwebend
 - **Verhalten:** Beim Führen, Twitchen, Absinken und Jiggen bleibt das Ventil zu (≤0,9 kPa gegenüber ≈2 kPa Öffnungsdruck). Beim Biss werden ≈0,02–0,12 ml Lockstoff abgegeben.
-- **Druck:** 2 Hälften ohne Stützen (+ optional TPU-Ventil), Dosiernadel 22G, Mini-Entenschnabelventil, 2× Wolfram Ø4, ≈13 g, 72 mm
+- **Druck:** 2 Hälften ohne Stützen (+ optional TPU-Ventil), Dosiernadel 22G, Mini-Entenschnabelventil, 2× Wolfram Ø4, ≈13 g, 75 mm
 - **Markt-Check:** Duftköder geben passiv, per Anströmung oder per Angler-Ruck ab (US5155947, US5321906, US6412214). Eine Auslösung durch das Einsaugen des Fisches fand ich nicht. Verworfen: Druck-Tiefenregler (US3973350), Brausetabletten-Pulser (US4038773), Kugelkaskade (zu schwach), Lichtleiter-Auge (US7520085).
 - **Offene Punkte:** Echter Ventil-Öffnungsdruck und Saugdrücke der Zielarten, kleiner Stoß beim Aufschlag, Kapillare sauber halten
 - **Dateien:** [lures/040-schluckreflex](lures/040-schluckreflex/)
