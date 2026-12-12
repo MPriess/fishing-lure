@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-12 – Köder 064: Schreckstart
+- Winter-Barsch-Vertikalköder mit Sehnenantrieb: Das Vorfach läuft durch einen Kopfkanal und dann 2,4 mm seitlich neben einem TPU-Rückgrat durch drei Kupferwirbel bis zur Hakenöse am Schwanz.
+- Schnurzug krümmt den Hinterleib zur C-Form (Fluchtstart, +65…100° beim Ruck bei 4 °C), hängend gerade, bei lockerer Schnur −30° Vorkrümmung; Seilreibung sorgt für Schwanzschlag beim Absenken.
+- 7 gedruckte Teile, kollisionsfrei geprüft bei −30°/0°/+60°; Rechnung `sehne.py`.
+- Offen: Reibwert im Kopfbogen, Temperaturabhängigkeit TPU, Schnurverschleiß.
+
 ## 2026-12-12 – Köder 063: Zweitakt
 - Winter-Barsch-Vertikalköder mit parametrischer Roll-Resonanz: Senkrechtes Zittern mit doppelter Eigenfrequenz (4,7–5,9 Hz) lässt ihn seitlich rollen (±20–45°, Flankenblitz auf der Stelle), bei anderen Frequenzen bleibt er ruhig.
 - Stimmbare Rückenflosse mit 3 Ösenhöhen (f₀ 2,4 / 2,6 / 2,9 Hz); PETG-Rückgrat verbindet Schnur- und Hakenöse, Körper aus poliertem Kupfer-PLA (14,6 g).
