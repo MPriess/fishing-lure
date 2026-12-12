@@ -13,6 +13,13 @@ zuerst den aktuellen Stand des Repos und baut darauf auf.
 
 ## 0. Feste Regeln
 
+> ⚠️ **Aktuelle Nutzervorgabe (gilt bis auf Widerruf): Nur noch Köder für das WINTER-BARSCHANGELN.**
+> Zielfisch ist immer der Barsch (Flussbarsch) bei kaltem Wasser (≈ 2–8 °C) und meist tief (4–15 m):
+> langsame, kleine, zaghafte Aktion; lange Pausen und Absinkphasen; Präsentationen wie Vertikal,
+> Dropshot, Carolina/Texas, Faulenzen, Eisangeln. Größe typ. 4–9 cm, Gewicht passend zu 4–15 m Tiefe.
+> Jede README erklärt im Abschnitt „Konzept“, **warum der Köder im Winter beim Barsch funktioniert**
+> (Stoffwechsel, Tempo, Tiefe, Sinnesreize). Kategorie im KATALOG mit Präfix „Winter-Barsch / …“.
+
 1. **Ein Köder pro Iteration.** Nicht mehrere, nicht halbfertig. Lieber kleiner, aber vollständig.
 2. **Einzigartig UND schön.** Eine Idee, die es schon gibt, wird verworfen. Gleichzeitig muss jeder
    Köder **modern, elegant und verkaufsfähig** aussehen (siehe Abschnitt 6 „Design & Vermarktung“).
@@ -80,7 +87,10 @@ Für jeden Kandidaten:
    Ein Kandidat ist nur zulässig, wenn er sich von *jedem* vorhandenen Köder in
    **mindestens 2 Fingerabdruck-Feldern** unterscheidet und eines davon
    `Aktionsprinzip` oder `Besonderheit` ist.
-2. **Markt-Check:** Wenn Websuche verfügbar ist, 2–3 Suchen pro Kandidat
+2. **Markt-Check:** ⚠️ **Nutzervorgabe: KEINE Web-Recherche mehr (Tokens sparen).** Keine WebSearch/WebFetch
+   aufrufen. Markt-Check nur aus eigenem Wissen + `KATALOG.md`; im README unter „Abgrenzung“
+   vermerken: „Markt-Check ohne Online-Recherche (Nutzervorgabe), aus Fachwissen“.
+   *(Alter Ablauf, nur falls der Nutzer Recherche wieder erlaubt:)* Wenn Websuche verfügbar ist, 2–3 Suchen pro Kandidat
    (deutsch + englisch, z. B. „Wobbler mit Rotor im Bauch“, „lure with internal propeller“,
    plus eine Suche auf Google Patents). Findest du ein Produkt oder Patent, das im Kern
    dasselbe Prinzip nutzt → Kandidat verwerfen oder so abwandeln, dass er sich klar unterscheidet.

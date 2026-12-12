@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 058: Klepsydra
+- **Kernidee:** Gedruckte Wasseruhr im Wobbler: Ein Kapillar-Labyrinth (34 mm, 1,0 × 0,8 mm) flutet nach dem Absinken langsam einen 2,3-ml-Tank, die Luft perlt aus der Schnorchelflosse – der Auftrieb sinkt von selbst, der nächste Wurf entleert den Tank wieder.
+- **Zielfisch / Kategorie:** Barsch im Winter (4–12 m) / Schwebe-Wobbler für Carolina- und Dropshot-Rig
+- **Verhalten:** Nach dem Absinken +1,4–1,9 g Reserve (steigt 13–15 cm/s), Halbwert ≈ 25 s, Endzustand +0,36 g (Zeitlupen-Steigen 6 cm/s) + Blasenfaden.
+- **Druck:** PETG 100 %, 2 liegende Hälften + 2 Augen, ohne Stützen; Luftschale 2,8 mm (druckfest bis 12 m), gedruckte Ösen ≈ 190 N; nur Haken/Sprengringe zugekauft.
+- **Markt-Check:** ohne Online-Recherche (Nutzervorgabe): bekannt sind befüllbare Wurfposen/Bombarden und Suspender mit festem Trimm, keine zeitgesteuerte Auftriebsabnahme.
+- **Offene Punkte:** Endreserve 0,36 g ist empfindlich gegen Extrusionstoleranz (Wassertest, Hakengröße trimmt); Labyrinth kann verschlammen.
+- **Dateien:** `lures/058-klepsydra/`; außerdem `agent.md`: keine Web-Recherche mehr, nur noch Winter-Barschköder.
+
 ## 2026-12-12 – Köder 057: Zwitscherpopper
 - **Kernidee:** Der Popper-Becher pumpt beim Ruck Wasser in eine Kammer; die verdrängte Luft bläst eine komplett gedruckte Schneidenpfeife mit Helmholtz-Resonator (≈ 2,2 kHz) an.
 - **Zielfisch / Kategorie:** Barsch, Rapfen, Hecht, Schwarzbarsch / Popper (Topwater)
