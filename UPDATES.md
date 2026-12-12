@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 050: Widder
+
+- **Kernidee:** Ein Wakebait mit eingebautem hydraulischem Widder (Stoßheber). Der Staudruck am Kinn beschleunigt Wasser in einem 76-mm-Treibrohr. Ab einer Grenzgeschwindigkeit reißt die Strömung eine Glaskugel gegen ihren Sitz, und das Stoßventil schlägt zu. Der Wasserschlag drückt über ein Entenschnabelventil Wasser in einen Windkessel, der Rückprall öffnet das Ventil wieder. Eine Dosiernadel im Rücken spritzt aus dem Windkessel eine feine Fontäne.
+- **Zielfisch / Kategorie:** Rapfen, Barsch, Schwarzbarsch, Hecht, Döbel – Wakebait / Oberfläche
+- **Verhalten:** Modell: Mit Glaskugel läuft der Widder ab ≈ 0,5 m/s und klopft 3 bis 15 Mal pro Sekunde. Die Fontäne steigt 4–19 cm hoch, der Windkessel erreicht bis 2,4 kPa. Mit einer Keramik- oder Stahlkugel liegt das Einsatztempo bei 0,6 bzw. 1,1 m/s. Langsam geführt ist er ein stiller Wakebait.
+- **Druck:** Zwei Hälften mit 15 % Infill, schwimmt (≈ 19 g, Nase 4,5° hoch, Düse über Wasser). Dazu 3× Wolfram Ø6 als Trimm, Glaskugel Ø5, Mini-Entenschnabel und Dosiernadel 21G. Haken am Sprengring an der Bauch- und Heckauge, Einzelhaken-Option am Heck.
+- **Markt-Check:** Bekannt sind durchströmte Klangköder (US4098017), Kugelschwingung in einer Bohrung (US4453335), Ventil-Hohlköder auf Zug (US5265368) und Spritz-Popper mit Schaufel (US8020338). Einen Wasserschlag-Widder mit Windkessel habe ich nicht gefunden.
+- **Offene Punkte:** Zuverlässigkeit des Rückpralls im gedruckten Rohr, Schwimmlage je nach Infill, Luftverlust im Windkessel, verstopfte Düse.
+- **Dateien:** `lures/050-widder/`
+
 ## 2026-12-12 – Köder 049: Spieluhr
 
 - **Kernidee:** Ein Stickbait, den der Wurf aufzieht. Die Trägheit eines Wolfram-Schlittens schiebt beim Wurf eine 1-ml-Spritze zusammen und spannt eine Feder. Das Silikonöl strömt dabei schnell über ein Entenschnabelventil in eine Ausgleichsspritze. Zurück kann es nur durch eine 7,2-mm-Dosiernadel. Das ergibt ein hydraulisches Uhrwerk ohne Batterie.
