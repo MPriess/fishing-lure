@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 045: Schuppenfahne
+
+- **Kernidee:** Jigkopf mit Kettenhemd-Fahne statt Gummischwanz: 37 Glieder in einem Stück print-in-place gedruckt. Die Fahne hat keine Biegesteifigkeit, flattert deshalb schon bei ca. 0,1 m/s und im Absinken; die Schuppen kippen, blitzen und klicken einzeln.
+- **Zielfisch / Kategorie:** Barsch, Zander, Forelle – Jig / Trailer
+- **Verhalten:** Sinkt mit +2,1 g netto (≈7,6 g gesamt, 86 mm), Fahne wimpelt wie Stoff, chaotisches Einzelblitzen.
+- **Druck:** Fahne flach mit 0,2 mm Schicht und 100 % Infill (Spalt 0,40 mm), Kopf in 2 Hälften ohne Stützen. Wolfram Ø5, Stinger-Vorfach mit Einzelhaken am Sprengring.
+- **Markt-Check:** Print-in-place-Kettenhemd gibt es nur als Stoff oder Schmuck (MakerWorld, All3DP, Instructables), als Köder nicht. Verworfen: Nockenwalze (US6622419), Tiefenanzeige (US5191719), Sprungköder (US6966141).
+- **Offene Punkte:** Spiel `c` an den Drucker anpassen, Bissfestigkeit der Glieder, Strömungskanal-Test.
+- **Dateien:** `lures/045-schuppenfahne/`
+
 ## 2026-12-12 – Köder 044: Jojo
 - **Kernidee:** Ein Vertikalköder nach dem Jojo-Prinzip: Das 25-cm-Vorfach ist auf eine Nabe zwischen zwei Scheiben mit Wolfram im Rand gewickelt. Der Fall wird zur Drehung (≈23 U/s), am Fadenende kehrt er um und klettert von selbst wieder hoch.
 - **Zielfisch / Kategorie:** Barsch, Zander, Forelle (Eis), Dorsch · Vertikal-/Eisköder, Ø24 mm, ≈15 g.
