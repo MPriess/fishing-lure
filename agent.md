@@ -14,17 +14,29 @@ zuerst den aktuellen Stand des Repos und baut darauf auf.
 ## 0. Feste Regeln
 
 1. **Ein Köder pro Iteration.** Nicht mehrere, nicht halbfertig. Lieber kleiner, aber vollständig.
-2. **Einzigartigkeit hat Vorrang vor Schönheit.** Eine Idee, die es schon gibt, wird verworfen.
+2. **Einzigartig UND schön.** Eine Idee, die es schon gibt, wird verworfen. Gleichzeitig muss jeder
+   Köder **modern, elegant und verkaufsfähig** aussehen (siehe Abschnitt 6 „Design & Vermarktung“).
+   Ein technisch neuer, aber klobiger oder „bastelig“ wirkender Köder ist nicht fertig.
 3. **Keine Kopien:** keine Marken-, Modell- oder Produktnamen von Herstellern im Namen oder im
    Design, keine Nachbildung bestehender Köder, keine geschützten Logos.
 4. **Druckbar auf einem normalen FDM-Drucker** (0,4-mm-Düse, Bauraum ≥ 180 × 180 × 180 mm),
    möglichst **ohne Stützstrukturen**. Wenn Stützen nötig wären: Köder in Hälften teilen.
-5. **Fischwaidgerecht und legal:** kein Blei im Design (Stahl-/Wolframkugeln oder
-   Messingschrauben als Gewicht), Hakenbefestigung über Sprengringe, Option für
-   Einzelhaken/schonhakig im README erwähnen.
-6. **Alles parametrisch in OpenSCAD.** Die `.scad`-Datei ist die Quelle der Wahrheit,
+5. **Nur gedruckte Teile.** Der Köder besteht ausschließlich aus 3D-gedruckten Teilen –
+   keine Drähte, Stahlkugeln, Metallachsen, Federn, Magnete, Folien oder Fremdteile.
+   Einzige Ausnahme: **Haken und Sprengringe** (marktübliches Zubehör, das der Angler einhängt).
+   - Achsen, Stifte, Federn, Rasselkugeln, Gewichte, Augen: alles gedruckt (Print-in-Place,
+     Schnappverbindungen, gedruckte Stifte).
+   - Gewicht/Trimm nur über Geometrie, Füllgrad, Luftkammern oder **gedrucktes schweres Filament**
+     (z. B. metallgefülltes PLA, 3–4 g/cm³) – im README angeben.
+   - Kleben der Hälften ist erlaubt (Kleber ist kein Bauteil).
+6. **Fischwaidgerecht und legal:** kein Blei, Hakenbefestigung über Sprengringe an **gedruckten
+   Ösen**, Option für Einzelhaken/schonhakig im README erwähnen.
+7. **Belastbarkeit ohne Draht:** Schnuröse und Hakenösen hängen an einem **gedruckten Rückgrat**,
+   das **in den Druckschichten** verläuft (Zugrichtung parallel zur Bauplatte, nie quer zu den
+   Schichten). Nachweis im README: Querschnitt × Festigkeit ≥ 100 N (≈ 10 kg), Material PETG/PA.
+8. **Alles parametrisch in OpenSCAD.** Die `.scad`-Datei ist die Quelle der Wahrheit,
    STL-Dateien werden daraus erzeugt.
-7. **Nichts löschen oder überschreiben**, was frühere Iterationen erstellt haben – außer um
+9. **Nichts löschen oder überschreiben**, was frühere Iterationen erstellt haben – außer um
    einen eindeutigen Fehler im *eigenen* gerade erstellten Köder zu beheben.
 
 ---
@@ -99,10 +111,10 @@ Konstruktionsregeln (FDM):
 | Wandstärke | ≥ 1,2 mm (3 Perimeter), Tauchschaufel ≥ 1,6 mm |
 | Überhänge | ≤ 45°, sonst Teil drehen oder teilen |
 | Ösen / Sprengringlöcher | Innen-Ø ≥ 1,6 mm, Materialsteg ringsum ≥ 1,5 mm |
-| Durchgehende Drahtachse | Kanal Ø 1,2 mm (für 0,8-mm-Edelstahldraht) von Leine- bis Schwanzöse – Haken dürfen nie nur am Kunststoff hängen |
-| Teilungsfuge | Mit Passstiften Ø 2 mm / Löchern Ø 2,2 mm, damit Hälften verklebt werden können |
-| Gewichtskammer | Für Stahlkugeln Ø 4,5 / 6 / 8 mm, Position bestimmt die Lage im Wasser |
-| Bewegliche Teile | Spiel ≥ 0,3 mm, Achsen aus Draht oder Zahnstocher, nicht gedruckt |
+| Gedrucktes Rückgrat | Massiver Steg (≥ 2 × 3 mm je Hälfte) von Schnur- zu Hakenösen, in der Schichtebene; Ösenring ≥ 2 mm breit, Innen-Ø ≥ 2,5 mm |
+| Teilungsfuge | Gedruckte Passnoppen/-löcher (Ø 2,0 / 2,3 mm), damit Hälften verklebt werden können |
+| Gewicht / Trimm | Massive Kielzone unten, geschlossene Luftkammern oben; optional Kiel aus Metall-Filament |
+| Bewegliche Teile | Spiel ≥ 0,3 mm (Print-in-Place ≥ 0,4 mm), Achsen als gedruckte Stifte oder Schnappzapfen |
 | Hohlräume | Wasserdicht schließen, damit der Köder nicht vollläuft (oder bewusst fluten – dann begründen) |
 | Kanten | Grate vermeiden; Kontur mit `hull()`/`minkowski()`/Rotationskörpern glätten |
 
@@ -157,6 +169,9 @@ Stückliste (Draht, Sprengringe, Haken-Größe, Kugeln, Kleber, Lack) und nummer
 
 ## Parameter zum Anpassen
 Die wichtigsten Variablen aus der .scad und was sie bewirken.
+
+## Design & Vermarktung
+Claim (ein Satz), 3 USP-Stichpunkte, 3 Farbvarianten (Name + Druckfarben), Zielgruppe.
 
 ## Ideen für Varianten
 2–3 Stichpunkte (dürfen spätere Iterationen aufgreifen, aber nur als echte Weiterentwicklung).
@@ -259,7 +274,8 @@ UV-/Leucht-Einleger · Bausatz aus mehreren Druckteilen ohne Kleber · Größens
 - [ ] Markt-Check durchgeführt oder ehrlich als nicht möglich vermerkt
 - [ ] `.scad` rendert ohne Fehler und Warnungen zu nicht-mannigfaltiger Geometrie
 - [ ] Jedes Druckteil als eigene STL, wasserdicht (`is_watertight`)
-- [ ] Durchgehende Drahtachse oder gleichwertig belastbare Hakenbefestigung
+- [ ] Nur gedruckte Teile (außer Haken/Sprengringe); gedrucktes Rückgrat mit Festigkeitsnachweis
+- [ ] Design-Abnahme: moderner Look, Hero-Rendering, 3 Farbvarianten, Claim (Abschnitt 6)
 - [ ] Schwimmverhalten berechnet und plausibel
 - [ ] `preview.png` vorhanden (falls Rendern nicht möglich: im README begründen)
 - [ ] README vollständig nach Vorlage
@@ -267,3 +283,33 @@ UV-/Leucht-Einleger · Bausatz aus mehreren Druckteilen ohne Kleber · Größens
 - [ ] `UPDATES.md` ergänzt
 - [ ] Commit erstellt und gepusht
 - [ ] Update an den Nutzer gesendet (Push + Chat, Schritt 9)
+
+---
+
+## 6. Design & Vermarktung (Pflicht)
+
+Jeder Köder soll so aussehen, dass man ihn sofort in ein Ladenregal oder einen Online-Shop
+stellen könnte.
+
+**Formsprache**
+- Fließende, gespannte Konturen (Rotationskörper, `hull()` über Ellipsoid-Ketten, weiche Übergänge),
+  keine sichtbaren Kanten- oder Treppenreste; Teilungsfuge möglichst auf einer Designlinie.
+- Erkennbare **Anatomie-Details** wo passend: 3D-Augen (eigenes Druckteil in Kontrastfarbe zum
+  Einklipsen), Kiemendeckel-Linie, Seitenlinie, Flossenansätze, dezente Schuppen-/Facettenstruktur.
+- Funktionsteile (Mechanik, Öffnungen) wirken **gewollt** – als Designelement eingefasst,
+  nicht als Bohrloch.
+
+**Farbe & Druck**
+- Mehrfarbig denken: Farbwechsel per Schichthöhe (z. B. dunkler Rücken/heller Bauch beim
+  liegenden Druck), separate Augen/Flossen in Kontrastfarbe, transluzentes PETG für Lichteffekte.
+- Im README **3 Farbvarianten** mit Namen und Filamentfarben (z. B. „Ghost Perch“: transluzent-grün +
+  orange Augen).
+
+**Präsentation**
+- `preview.png` ist ein **Hero-Rendering**: schräg von vorn oben, Köder bildfüllend, mit Farben
+  (`color()`), ruhiger Hintergrund. Zusätzlich `mechanik.png` für die Technik und
+  `farben.png` mit den 3 Farbvarianten nebeneinander.
+- Claim in einem Satz + 3 USPs, die ein Käufer versteht (Nutzen, nicht Physik).
+
+**Abnahme:** Würde ein Angler den Köder auf dem Foto kaufen wollen? Wenn nein → Form überarbeiten,
+bevor committet wird.
