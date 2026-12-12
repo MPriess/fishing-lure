@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 026: Wellengleiter
+
+- **Kernidee:** Ein Fischköder mit einem frei kippenden Flügelpaar auf einer Querwelle (Anschläge ±25°), nach dem Prinzip der Wave-Glider-Meeresdrohne. Heben UND Sinken erzeugen Vortrieb: Unter einer Pose schwimmt er im Wellengang selbstständig vom Angler weg, an der Rute gleitet er bei jedem Hub vorwärts.
+- **Zielfisch / Kategorie:** Makrele, Hornhecht, Wolfsbarsch, Dorsch; Hecht und Zander unter der Pose / Posen-Gleiter, Vertikalköder
+- **Verhalten:** Sinkend, ≈31 g, 92 mm, Spannweite 86 mm. Geschätzt ≈0,1 m/s Eigenfahrt bei 30-cm-Wellen.
+- **Druck:** 2 PLA-Hälften (100 % Infill) und ein PETG-Flügel mit Welle, alles ohne Stützen. Dazu 3 Stahlkugeln, Draht und ein Drilling.
+- **Markt-Check:** Der Wave Glider (US 8,764,498) ist ein Fahrzeug, kein Köder. US 5,197,221 hat einen festen Flügel. Verworfen wurden der Helmholtz-Popper (US 5,497,581), Blasen-Pumpköder (US 4,197,667), Luftschuppen und Polarisationsmuster (US 3,631,625).
+- **Offene Punkte:** Die Vortriebswerte sind geschätzt. Wannen- und Wellentest stehen aus, der Anschlagwinkel muss eventuell angepasst werden.
+- **Dateien:** [lures/026-wellengleiter](lures/026-wellengleiter/)
+
 ## 2026-12-12 – Köder 025: Kipplippe
 
 - **Kernidee:** Ein schwimmender Crankbait, dessen Tauchschaufel auf einer Achse sitzt und nur von Magneten gehalten wird. Bei Hindernis-Kontakt klappt sie nach hinten weg, der Köder steigt über das Hindernis, und ein abstoßender Magnet stellt die Lippe mit einem Klick wieder zurück.
