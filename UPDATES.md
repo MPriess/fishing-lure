@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 057: Zwitscherpopper
+- **Kernidee:** Der Popper-Becher pumpt beim Ruck Wasser in eine Kammer; die verdrängte Luft bläst eine komplett gedruckte Schneidenpfeife mit Helmholtz-Resonator (≈ 2,2 kHz) an.
+- **Zielfisch / Kategorie:** Barsch, Rapfen, Hecht, Schwarzbarsch / Popper (Topwater)
+- **Verhalten:** Plopp + 40–110 ms Zwitschern je Ruck (0,8–1,8 m/s); stärkerer Ruck = längerer, lauterer Ton; Kammer flutet nicht (max. 1,13 von 1,45 ml).
+- **Druck:** PETG, 2 liegende Hälften + 2 Augen, 0,12 mm, 3 Perimeter/20 % Gyroid, ohne Stützen; nur Haken/Sprengringe zugekauft, gedruckte Ösen ≈ 190 N.
+- **Markt-Check:** Popper mit Rasselkammern/Resonanzkammer bekannt, angeblasene Pfeife nicht gefunden (Einzelsuche, kein FTO).
+- **Offene Punkte:** Luftschall dringt kaum ins Wasser (Hydrofon-Test); Schneidengüte druckerabhängig; Spritzwasser im Fenster.
+- **Dateien:** `lures/057-zwitscherpopper/`
+
 ## 2026-12-12 – Köder 056: Wechselfeder
 
 - **Kernidee:** Ein Vertikal-Pilker als Wilberforce-Pendel: zwei gleiche Dreiflügel-Körper, verbunden durch eine gedruckte dreigängige PETG-Steilfeder (Helixwinkel 50°), die Dehnung und Verdrehung koppelt. Abgestimmt über Stahlkugeln in den Flügeln wandert die Energie nach einem Rutenhub zwischen Wippen und Gegendrehen hin und her.
