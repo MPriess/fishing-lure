@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 042: Tragflügler
+- **Kernidee:** Ein oberflächendurchstoßender V-Tragflügel unter dem Vorderbauch hebt den Köder ab ≈0,75 m/s ganz aus dem Wasser („foilen“). Steigt er, tauchen die Flügelspitzen aus, und die Flughöhe regelt sich selbst.
+- **Zielfisch / Kategorie:** Rapfen, Wolfsbarsch, Hecht, Schwarzbarsch · Oberflächenköder, 76 mm, ≈7,7 g.
+- **Verhalten:** Langsam ein ruhiger Wake-Bait; schnell rennt der Körper über dem Wasser (Bauch 5–10 mm frei), nur Steg und Flügel zischen durch die Oberfläche. Beim Stopp setzt er auf.
+- **Druck:** 2 Hälften ohne Stützen, Flügel und Stege massiv, Brim empfohlen; gerader Durchgangsdraht, Stahl Ø5, Drilling hinten.
+- **Markt-Check:** Tragflügel-Köder nur als getauchter Schleppköder (US11751551). Skitter- und Wake-Baits gleiten auf dem Rumpf (Rapala Flash-X Skitter, 6th Sense Speed Wake, Sebile Flat Belly Walker). Kein Köder, der auf einem Flügel abhebt. Verworfen: Kreisel-Köder (Effekt zu klein), Wilberforce-Pendel (zu nah an 041), Bodeneffekt-Gleiter.
+- **Offene Punkte:** c_A bei kleiner Reynoldszahl (Abheben 0,65–1 m/s); Nickdynamik beim Abheben; Verhalten im Wellengang.
+- **Dateien:** [lures/042-tragfluegler](lures/042-tragfluegler/) (SCAD, 2 STLs, Vorschau, Schnitt)
+
 ## 2026-12-12 – Köder 041: Drehzug
 - **Kernidee:** Kopf und Schwanz sind durch ein **Zug-Dreh-Gelenk** aus TPU verbunden: sechs schräge Stäbe als Hyperboloid-Korb. Zug richtet die Stäbe auf und verdreht dabei die Scheiben. Jeder Ruck rollt den Schwanz um ≈20–50° (0,3 N → 30°), in der Pause dreht er zurück.
 - **Zielfisch / Kategorie:** Barsch, Forelle, Rapfen, Zander · sinkender Twitchbait, zweiteilig, 80 mm, ≈10 g.
