@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 024: Sandgräber
+
+- **Kernidee:** Ein Sandaal mit Sägezahn-Haut, Schnur am Schwanz und schwerem Kopf. Zittern der Rutenspitze lässt ihn sich nasenvoran in den Sand graben (Ratschen-Prinzip und lokale Sandauflockerung). Ein kräftiger Zug reißt ihn mit einer Sandwolke heraus.
+- **Zielfisch / Kategorie:** Wolfsbarsch, Dorsch, Meerforelle, Plattfisch / Meeresköder (Sandaal, Grund)
+- **Verhalten:** Sinkend, 13 g (Stahl) bzw. 19 g (Wolfram), 113 mm. Eingraben geschätzt in 5–15 s, dann verharren und ausbrechen.
+- **Druck:** 2 Hälften aus PLA/PETG, ohne Stützen. Dazu 5 Kugeln Ø6, Draht und ein Einzelhaken an der Rückenschlaufe.
+- **Markt-Check:** Sandaal-Köder schwimmen bzw. hüpfen. US 2,955,378 steht kopfunter auf dem Grund, gräbt aber nicht. Verworfen wurden die Kurbelwellen-Beine (US 3,791,064), der Spiegelschwarm (ES1119082U) und der cartesische Taucher (US 5,355,613).
+- **Offene Punkte:** Grabgeschwindigkeit und Haltekraft sind geschätzt, Wannentest mit Sand steht aus. In Kies ist er nicht geeignet.
+- **Dateien:** [lures/024-sandgraeber](lures/024-sandgraeber/)
+
 ## 2026-12-12 – Köder 023: Nullfeder
 
 - **Kernidee:** Zwei abstoßende Mini-Magnete (Rückenflosse über Schwanz) machen das Gelenk eines Zweiteilers negativ steif. Bei einem einstellbaren Tempo hebt das die Strömungssteifigkeit auf: Das Gelenk ist quasi federlos, der Schwanz schlägt schon bei Schleichtempo voll aus.
