@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 031: Würfelwobbler
+
+- **Kernidee:** Ein schwimmender Crankbait mit Würfelkammer. Eine Kugel fällt nach jedem Wurf zufällig in eine von vier Taschen (vorn, hinten, links, rechts) und legt Trimm und Schlagseite für diesen Wurf fest. Der Köder läuft jedes Mal anders, gegen das Köder-Lernen von Räubern (Beukema 1970, Hecht).
+- **Zielfisch / Kategorie:** Hecht, Barsch, Zander, Schwarzbarsch / Crankbait, schwimmend
+- **Verhalten:** ≈17 g mit Wolframkugel, +1,3 g Auftrieb. Trimm −2,5° bis 17,6°, Schlagseite ±10°. Ein harter Jerk kann den Zustand wechseln.
+- **Druck:** Zwei Hälften PLA/PETG mit 15–20 % Infill, Steckschaufel aus PETG, ohne Stützen. Dazu Kugel Ø6 (Wolfram empfohlen) und Durchzugsdraht.
+- **Markt-Check:** Weight-Transfer-Systeme (Fenwick Frantic Action, Magnet-Kugel-Wobbler) schieben die Kugel immer in dieselbe Laufposition. US 2010/0000145 A1 lässt eine Kugel quer rollen, US 6,718,684 ist ein von Hand verstellbares Gewicht. Eine zufällige Auswahl eines stabilen Trimmzustands pro Wurf habe ich nicht gefunden.
+- **Offene Punkte:** Die Taschen werden wohl nicht gleich oft getroffen, vermutlich gewinnt „vorn“. Das muss im Wasser ausgezählt und dann mit `hill`/`cx` ausgeglichen werden.
+- **Dateien:** [lures/031-wuerfelwobbler](lures/031-wuerfelwobbler/)
+
 ## 2026-12-12 – Köder 030: Gleichtakt
 
 - **Kernidee:** Ein Schwarm-Gespann für den Außenseiter-Effekt. Vier hakenlose Mini-Löffel hängen an einem frei hängenden Koppelsteg und laufen sich wie Huygens' Pendeluhren in einen gemeinsamen Takt ein. Der einzige Hakenköder ist ungekoppelt, stärker gekrümmt und läuft deshalb immer aus dem Takt. Räuber greifen nachweislich bevorzugt den Ausreißer an.
