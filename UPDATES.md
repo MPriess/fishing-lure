@@ -1,5 +1,14 @@
 # Updates
 
+## 2026-12-12 – Köder 043: Meeresleuchten
+- **Kernidee:** Ein Glasfläschchen mit lebender Pyrocystis-Kultur (Meeresleuchten) sitzt in einem gefensterten Körper. Die Zellen blitzen nur bei Scherung; jeder Twitch wirft eine Glasperle durchs Fläschchen, und der Köder leuchtet blau auf. Tagsüber laden die Algen per Photosynthese wieder auf.
+- **Zielfisch / Kategorie:** Wolfsbarsch, Makrele, Hornhecht, Dorsch (nachts) · Nacht-Twitchbait fürs Meer, 84 mm, ≈18 g.
+- **Verhalten:** In der Pause dunkel, jeder Ruck ein Lichtblitz wie bei einem Fischchen, das durch leuchtendes Plankton flieht („Einbrecher-Alarm“). Langsam sinkend (75 % Füllung) oder schwimmend (60 %).
+- **Druck:** 2 Körper- und 2 Schwanzhälften ohne Stützen; Fläschchen von hinten in den Tunnel, Schwanzstopfen mit Querstift; kein Wolfram nötig.
+- **Markt-Check:** Leuchtköder nur mit Knicklicht, Phosphoreszenz, Elektronik oder Blitz-Simulator (US4697374); kein Köder mit lebender Kultur. Verworfen: Sanduhr-Trimm (US4257182), Gummimotor vom Propeller (US6631581), Twitch-Lenkung (US6122854).
+- **Offene Punkte:** Helligkeit unter Wasser messen; Glasbruch (Kryoröhrchen als Alternative); Tagesrhythmus und Temperatur der Kultur.
+- **Dateien:** [lures/043-meeresleuchten](lures/043-meeresleuchten/) (SCAD, 4 STLs, Vorschau, Schnitt)
+
 ## 2026-12-12 – Köder 042: Tragflügler
 - **Kernidee:** Ein oberflächendurchstoßender V-Tragflügel unter dem Vorderbauch hebt den Köder ab ≈0,75 m/s ganz aus dem Wasser („foilen“). Steigt er, tauchen die Flügelspitzen aus, und die Flughöhe regelt sich selbst.
 - **Zielfisch / Kategorie:** Rapfen, Wolfsbarsch, Hecht, Schwarzbarsch · Oberflächenköder, 76 mm, ≈7,7 g.
