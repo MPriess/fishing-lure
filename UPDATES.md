@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-12 – Köder 063: Zweitakt
+- Winter-Barsch-Vertikalköder mit parametrischer Roll-Resonanz: Senkrechtes Zittern mit doppelter Eigenfrequenz (4,7–5,9 Hz) lässt ihn seitlich rollen (±20–45°, Flankenblitz auf der Stelle), bei anderen Frequenzen bleibt er ruhig.
+- Stimmbare Rückenflosse mit 3 Ösenhöhen (f₀ 2,4 / 2,6 / 2,9 Hz); PETG-Rückgrat verbindet Schnur- und Hakenöse, Körper aus poliertem Kupfer-PLA (14,6 g).
+- Simulation `zweitakt.py` aus den STL-Trägheiten inkl. Zusatzmassen und quadratischer Dämpfung.
+- Offen: Dämpfungsbeiwert, frei pendelnder Drilling, Hubverlust über lange Schnur.
+
 ## 2026-12-12 – Köder 062: Fächler
 - Winter-Barsch-Vertikalköder: Ein gedrucktes TPU-Flossenkreuz hängt den Kupfer-PLA-Körper an einen PETG-Schieber, die Schnurspannung stellt die Brustflossen (Fall: V 25°, Hängen: waagerecht, Ruck: Anschnappen bei −40°).
 - Rutenzittern 3–5 Hz lässt die Flossen ±10–35° fächeln (Eigenfrequenz 9,1 Hz); Fischlast läuft nur durch den Schieber (≈ 50 N).
