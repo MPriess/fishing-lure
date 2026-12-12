@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-12 – Köder 030: Gleichtakt
+
+- **Kernidee:** Ein Schwarm-Gespann für den Außenseiter-Effekt. Vier hakenlose Mini-Löffel hängen an einem frei hängenden Koppelsteg und laufen sich wie Huygens' Pendeluhren in einen gemeinsamen Takt ein. Der einzige Hakenköder ist ungekoppelt, stärker gekrümmt und läuft deshalb immer aus dem Takt. Räuber greifen nachweislich bevorzugt den Ausreißer an.
+- **Zielfisch / Kategorie:** Barsch, Zander, Rapfen, Forelle, Makrele, Wolfsbarsch / Schwarm-Gespann
+- **Verhalten:** ≈6,2 g plus Vorschaltblei, Gespann ≈180 mm, für 0,4–1 m/s. Nur ein Haken im ganzen System.
+- **Druck:** Steg und 5 Löffel aus PETG, Löffel hochkant gedruckt, ohne Stützen.
+- **Markt-Check:** Umbrella-Rigs haben ungekoppelte, regellose Teaser. Synchronisation als Gestaltungsmittel habe ich nicht gefunden. Belege: Landeau & Terborgh 1986, Ioannou et al. 2012 (Science). Verworfen wurden der Wurfenergie-Speicher (US 6,631,581), ein auxetischer Körper (schon 016) und der Tiefenschreiber (US 5,191,719).
+- **Offene Punkte:** Ob und wie schnell die Löffel einlaufen, ist nicht berechnet und muss im Wasser getestet werden. Bei Bedarf die Stegmasse anpassen.
+- **Dateien:** [lures/030-gleichtakt](lures/030-gleichtakt/)
+
 ## 2026-12-12 – Köder 029: Knackquappe
 
 - **Kernidee:** Eine Kaulquappe, deren Schwanz ein vorgespannter, bistabiler TPU-Streifen in einem Klemmrahmen ist. Oberhalb einer kritischen Geschwindigkeit schnappt er in der Strömung von selbst periodisch von Seite zu Seite (strömungsinduziertes Durchschlagen, Kim et al. 2021). So entsteht Schlag-Pause-Schwimmen statt gleichmäßigen Wedelns.
