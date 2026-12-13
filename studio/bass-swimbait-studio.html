@@ -84,6 +84,11 @@ footer{color:var(--mute);font-size:13px;padding-block:26px 34px;border-top:1px s
 #clist li b{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--ink);font-size:13px}
 #clist li.warn b{background:var(--ink);color:var(--inv)}
 #clist strong{display:block;font-size:13px}
+#cverdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:8px 0 10px;border-bottom:1px solid var(--line)}
+#cverdict b{font-size:22px;font-weight:800;white-space:nowrap}
+#cverdict .bar{height:8px;border:1px solid var(--ink);position:relative}
+#cverdict .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+#cverdict p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
 .cmpt{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
 .cmpt th,.cmpt td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--hair);white-space:nowrap}
 .cmpt th:first-child,.cmpt td:first-child{text-align:left;white-space:normal}
@@ -130,10 +135,11 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     </div>
   </div>
   <div class="check" id="checkbox">
-    <div class="chead"><h3>Bait check</h3>
+    <div class="chead"><h3>Bait check</h3><button id="suggest" title="Pick preset, retrieve and speed for the water temperature, clarity and light">Suggest for conditions</button>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Water<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="38" max="88" step="1"></label>
       <label class="mini" for="i_depth" style="flex:0 1 160px">Depth<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="30" step="1"></label>
       <div class="seg" data-k="view" role="group" aria-label="View"><button data-v="human">Human</button><button data-v="klar">Bass · clear</button><button data-v="trueb">Bass · stained</button><button data-v="nacht">Low light</button></div></div>
+    <div id="cverdict"></div>
     <ul id="clist"></ul>
   </div>
   <div class="check" id="cmpbox">
@@ -179,15 +185,15 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
  {name:"Gizzard Shad 7",len:178,hr:.3,tp:.36,belly:.56,hump:.32,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1.1,joints:2,back:"#3a4a55",flank:"#c3cdd2",bellyC:"#f5f6f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#1b1f24",band:0,bandColor:"#fff",latLine:.4,flash:"chrome",flashA:.45,gloss:.75,ghost:0,finColor:"#b9a77a",finA:.55,dorsal:1,gill:.45,gillColor:"#d23a3a",eyeColor:"#f2e9c8",eyeSize:.6,tremble:.55,freq:7,speed:.3,slow:.5,style:"steady",view:"human",temp:62,depth:8,tilt:0,wall:1.2,infill:20,rig:"single",ballast:6,mat:"soft",seed:4711},
- {name:"Threadfin 3.5",len:90,hr:.27,tp:.35,belly:.55,hump:.2,nose:.6,stalk:.2,wr:.42,tail:"paddle",tailSize:1,joints:0,back:"#4e5f73",flank:"#d4dbe0",bellyC:"#fafafa",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.35,spots:0,spotSize:.4,spotColor:"#22262b",band:0,bandColor:"#fff",latLine:.35,flash:"holo",flashA:.4,gloss:.7,ghost:.2,finColor:"#f0dc6a",finA:.7,dorsal:1,gill:.5,gillColor:"#e03a3a",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.4,ballast:4,mat:"soft",seed:315},
+ {name:"Threadfin 3.5",len:90,hr:.27,tp:.35,belly:.55,hump:.2,nose:.6,stalk:.2,wr:.42,tail:"paddle",tailSize:1,joints:0,back:"#4e5f73",flank:"#d4dbe0",bellyC:"#fafafa",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.35,spots:0,spotSize:.4,spotColor:"#22262b",band:0,bandColor:"#fff",latLine:.35,flash:"holo",flashA:.4,gloss:.7,ghost:.2,finColor:"#f0dc6a",finA:.7,dorsal:1,gill:.5,gillColor:"#e03a3a",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.4,ballast:1,mat:"tpe",seed:315},
  {name:"Bluegill Glide",len:165,hr:.34,tp:.42,belly:.54,hump:.3,nose:.7,stalk:.26,wr:.36,tail:"fork",tailSize:.9,joints:1,back:"#3f4a24",flank:"#8a9a45",bellyC:"#e9a43c",blend:.55,bars:7,barW:.7,barDark:.6,barColor:"#2a3216",scale:.4,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.2,flash:"none",flashA:0,gloss:.7,ghost:0,finColor:"#6f7a3a",finA:.75,dorsal:1,gill:.3,gillColor:"#1d2030",eyeColor:"#1a1a1a",eyeSize:.55,tremble:.75,ballast:16,mat:"hollow",seed:808,rig:"both"},
- {name:"Rainbow Trout 9",len:229,hr:.22,tp:.33,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.48,tail:"paddle",tailSize:1.15,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:70,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.6,ballast:28,mat:"soft",seed:913,rig:"both"},
+ {name:"Rainbow Trout 9",len:229,hr:.22,tp:.33,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.48,tail:"paddle",tailSize:1.15,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:70,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#f0e6c0",eyeSize:.65,tremble:.6,ballast:8,mat:"soft",seed:913,rig:"both"},
  {name:"Golden Shiner 6",len:152,hr:.26,tp:.38,belly:.55,hump:.18,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1,joints:2,back:"#5d5a26",flank:"#e3c766",bellyC:"#fbf1cf",blend:.55,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.45,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:.25,bandColor:"#7a6a2a",latLine:.45,flash:"gold",flashA:.5,gloss:.75,ghost:0,finColor:"#e08a3a",finA:.7,dorsal:1,gill:.5,gillColor:"#d8403a",eyeColor:"#f0d27a",eyeSize:.5,tremble:.55,ballast:10,mat:"soft",seed:6060},
  {name:"Hitch 8",len:203,hr:.24,tp:.37,belly:.55,hump:.15,nose:.5,stalk:.24,wr:.44,tail:"wedge",tailSize:1,joints:3,back:"#2f3a44",flank:"#bfc5c2",bellyC:"#f2efe8",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.4,spots:0,spotSize:.4,spotColor:"#111",band:.35,bandColor:"#c9a24a",latLine:.5,flash:"chrome",flashA:.5,gloss:.75,ghost:0,finColor:"#d0b070",finA:.6,dorsal:1,gill:.45,gillColor:"#c93a3a",eyeColor:"#efe6c8",eyeSize:.5,tremble:.45,ballast:20,mat:"resin",seed:2024,rig:"both"},
  {name:"Ghost Shad 5",len:127,hr:.27,tp:.36,belly:.56,hump:.2,nose:.6,stalk:.22,wr:.44,tail:"paddle",tailSize:1,joints:2,back:"#9fb3b8",flank:"#e8eef0",bellyC:"#ffffff",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#555",scale:.5,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.3,flash:"holo",flashA:.5,gloss:.8,ghost:.55,finColor:"#e8eef0",finA:.35,dorsal:1,gill:.4,gillColor:"#ff5a6a",eyeColor:"#f4f6f8",eyeSize:.6,tremble:.5,ballast:7,mat:"soft",seed:808},
  {name:"Chartreuse Shad 4",len:102,hr:.28,tp:.36,belly:.56,hump:.22,nose:.6,stalk:.21,wr:.44,tail:"boot",tailSize:1.05,joints:1,back:"#1c2a2e",flank:"#c8e04a",bellyC:"#f4f7d8",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.3,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.3,flash:"holo",flashA:.3,gloss:.7,ghost:0,finColor:"#ff3d1a",finA:.85,dorsal:1,gill:.85,gillColor:"#ff1e00",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.55,ballast:5,mat:"soft",seed:1312}
 ];
-const MAT={soft:["Soft plastic",1.12],hollow:["Hollow hard body",.85],resin:["Resin",1.15],print:["3D-print PETG",1.27],wood:["Wood (basswood)",.45]};
+const MAT={soft:["Soft plastic",1.12],tpe:["TPE (floating plastic)",.95],hollow:["Hollow hard body",.85],resin:["Resin",1.15],print:["3D-print PETG",1.27],wood:["Wood (basswood)",.45]};
 const inch=v=>(v/25.4).toFixed(1)+" in";
 const UI=[
  ["Shape",[
@@ -541,7 +547,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  else if(inL<=band[1])add(1,"Size fits the season",`${de(inL)} in sits in the usual ${band[0]}–${band[1]} in range for ${band[2]}.`);
  else add(T>=57,"Big-bait size",T>=57?`${de(inL)} in is a big-fish bait; bass start eating larger baits in the upper 50s and warmer.`:`${de(inL)} in is large for ${band[2]}. Pros downsize to ${band[0]}–${band[1]} in when baitfish are small and bass are sluggish.`);
  // speed by temperature
- const sp=T<48?[.06,.15,"dead slow"]:T<58?[.1,.25,"slow"]:T<70?[.18,.45,"moderate"]:[.25,.8,"moderate to fast, with speed changes"],u=D.speed;
+ const sp=T<48?[.06,.15,"dead slow"]:T<58?[.1,.25,"slow"]:T<70?[.18,.45,"moderate"]:[.25,.8,"moderate-to-fast"],u=D.speed;
  if(u>sp[1])add(0,`Too fast for ${T} °F`,`At ${T} °F bass want a ${sp[2]} retrieve, about ${de(sp[0]*3.281)}–${de(sp[1]*3.281)} ft/s.`);
  else if(u<sp[0]*.8&&T>=70)add(0,"Slow for warm water","In warm water faster retrieves and speed changes trigger more reaction strikes.");
  else add(1,`Speed suits ${T} °F`,`${de(u*3.281)} ft/s matches a ${sp[2]} retrieve.`);
@@ -593,6 +599,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  const blue=[D.back,D.flank].map(hsv).filter(c=>c.h>=200&&c.h<=290&&c.s>.35);
  if(blue.length)add(0,"Blue and violet","Bass have red and green cones; blues and violets read as gray. Rely on brightness and contrast.");
  if(D.ghost>.4)add(1,"Ghost finish","Very natural in clear water; loses visibility quickly in stained water.");
+ {const n=out.length,ok=out.filter(o=>o[0]).length,bad=out.filter(o=>!o[0]).map(o=>o[1]);$("cverdict").innerHTML=`<b>${ok} / ${n}</b><div class="bar" role="img" aria-label="${ok} of ${n} checks pass"><i style="width:${(ok/n*100).toFixed(0)}%"></i></div><p>${bad.length?"Fix first: "+bad.slice(0,3).map(esc).join(" · "):"Every check passes – ready for a water test."}</p>`}
  $("clist").innerHTML=out.map(([ok,t,x])=>`<li class="${ok?"ok":"warn"}"><b aria-label="${ok?"good":"note"}">${ok?"✓":"!"}</b><span><strong>${esc(t)}</strong>${esc(x)}</span></li>`).join("")}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -669,6 +676,13 @@ $("dice").onclick=()=>{const R=rng(Date.now()%99991),p=PAL[R()*PAL.length|0],pic
 $("pinb").onclick=()=>{CMP=JSON.parse(JSON.stringify(D));if(!CMP.name)CMP.name="B";cmpRender();msg("Pinned as B")};
 $("swapb").onclick=()=>{if(!CMP){msg("Pin a design as B first");return}const a=JSON.parse(JSON.stringify(D));setD(CMP);CMP=a;cmpRender();msg("Swapped A and B")};
 $("clearb").onclick=()=>{CMP=null;cmpRender()};
+$("suggest").onclick=()=>{const T=D.temp,v=D.view,pick=n=>PRE.find(p=>p.name===n);let n,st,sp,extra={};
+ if(T<50){n=v==="trueb"?"Chartreuse Shad 4":"Threadfin 3.5";st="steady";sp=.1}
+ else if(T<57){n=v==="trueb"?"Chartreuse Shad 4":v==="nacht"?"Golden Shiner 6":"Ghost Shad 5";st="stopgo";sp=.15}
+ else if(T<70){n=v==="klar"||v==="human"?"Bluegill Glide":"Gizzard Shad 7";st=n==="Bluegill Glide"?"glide":"steady";sp=.2}
+ else if(v==="nacht"){n="Hitch 8";st="wake";sp=.25;extra={mat:"wood",ballast:2}}
+ else{n=v==="trueb"?"Gizzard Shad 7":"Rainbow Trout 9";st="steady";sp=.35}
+ setD(Object.assign({},pick(n),extra));D.style=st;D.speed=sp;S.tl=0;S.gt=0;S.trail=[];syncUI();stats();push();msg(`${n} · ${st} · ${(sp*3.281).toFixed(1)} ft/s for ${T} °F`)};
 $("undo").onclick=()=>goHist(-1);$("redo").onclick=()=>goHist(1);
 const togglePlay=()=>{playing=!playing;S.last=0;$("play").textContent=playing?"Pause":"Play"};
 $("play").onclick=togglePlay;$("play").textContent=playing?"Pause":"Play";

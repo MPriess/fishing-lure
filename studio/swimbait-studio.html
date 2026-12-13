@@ -84,6 +84,11 @@ footer{color:var(--mute);font-size:13px;padding-block:26px 34px;border-top:1px s
 #clist li b{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--ink);font-size:13px}
 #clist li.warn b{background:var(--ink);color:var(--inv)}
 #clist strong{display:block;font-size:13px}
+#cverdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:8px 0 10px;border-bottom:1px solid var(--line)}
+#cverdict b{font-size:22px;font-weight:800;white-space:nowrap}
+#cverdict .bar{height:8px;border:1px solid var(--ink);position:relative}
+#cverdict .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+#cverdict p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
 .cmpt{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
 .cmpt th,.cmpt td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--hair);white-space:nowrap}
 .cmpt th:first-child,.cmpt td:first-child{text-align:left;white-space:normal}
@@ -136,6 +141,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
       <div class="seg" data-k="flowdir" role="group" aria-label="Zugrichtung zur Strömung"><button data-v="quer">quer</button><button data-v="gegen">gegen</button><button data-v="mit">mit</button></div>
       <label class="mini" for="i_depth" style="flex:0 1 160px">Tiefe<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="10" step=".5"></label>
       <div class="seg" data-k="view" role="group" aria-label="Ansicht"><button data-v="human">Mensch</button><button data-v="klar">Barsch klar</button><button data-v="trueb">Barsch trüb</button><button data-v="nacht">Dämmerung</button></div></div>
+    <div id="cverdict"></div>
     <ul id="clist"></ul>
   </div>
   <div class="check" id="cmpbox">
@@ -592,6 +598,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
   if(acc.length){const lost=acc.filter(([n,a,b])=>b.s<a.s*.45);add(!lost.length,`Rot in ${String(D.depth).replace(".",",")} m Tiefe`,lost.length?`${lost.map(x=>x[0]).join(", ")}: das Rot verliert in ${D.view==="klar"?"klarem":"trübem"} Wasser auf dieser Tiefe den Großteil seiner Farbe und wirkt dunkel. Dann zählt der Hell-Dunkel-Kontrast.`:D.view==="trueb"?"In bräunlichem Wasser trägt Rot-Orange vergleichsweise weit – der Akzent bleibt sichtbar.":"Der rote Akzent ist auf dieser Tiefe noch gut zu sehen.")}}
  if(D.flash!=="none"&&D.flashA>.2)add(1,"Flash",D.view==="trueb"||D.view==="nacht"?"In trübem Wasser oder Dämmerung wirkt Flash schwächer; Silhouette und Druckwelle zählen mehr.":"Blitzt beim Rollen – lockt in klarem Wasser und bei Sonne auf Distanz.");
  if(D.ghost>.4)add(1,"Ghost-Finish","Halbtransparent wirkt sehr natürlich in klarem Wasser, verliert aber in trübem Wasser schnell an Sichtbarkeit.");
+ {const n=out.length,ok=out.filter(o=>o[0]).length,bad=out.filter(o=>!o[0]).map(o=>o[1]);$("cverdict").innerHTML=`<b>${ok} / ${n}</b><div class="bar" role="img" aria-label="${ok} von ${n} Punkten passen"><i style="width:${(ok/n*100).toFixed(0)}%"></i></div><p>${bad.length?"Baustellen: "+bad.slice(0,3).map(esc).join(" · "):"Alle Punkte passen – bereit für den Test im Wasser."}</p>`}
  $("clist").innerHTML=out.map(([ok,t,x])=>`<li class="${ok?"ok":"warn"}"><b aria-label="${ok?"passt":"Hinweis"}">${ok?"✓":"!"}</b><span><strong>${esc(t)}</strong>${esc(x)}</span></li>`).join("")}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
