@@ -155,14 +155,22 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </div>
   <div id="msg" role="status"></div>
 </section>
-<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet, plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
+<section>
+  <h2>3D-Druck-Export</h2>
+  <p class="hint" style="margin:0 0 10px">Außenform als OpenSCAD-Datei: Maße in mm, Nase bei +x, Segmente an den Gelenken mit 0,8 mm Spalt getrennt. Ösen, Gelenkbolzen und Bleikammer ergänzt du im Modell.</p>
+  <div class="code">
+    <textarea id="scad" aria-label="OpenSCAD-Code" spellcheck="false" style="min-height:140px"></textarea>
+    <div class="cbtn"><button id="copyscad">Kopieren</button></div>
+  </div>
+</section>
+<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
 </div>
 
 <script>
 {
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
- {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",view:"human",temp:4,depth:3,rig:"single",ballast:4,mat:"soft",seed:4711},
+ {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",view:"human",temp:4,depth:3,wall:1.2,infill:20,rig:"single",ballast:4,mat:"soft",seed:4711},
  {name:"Rotauge",len:120,hr:.31,tp:.38,belly:.55,hump:.15,nose:.55,stalk:.2,wr:.42,tail:"fork",tailSize:1,joints:1,back:"#2c3e55",flank:"#b9c6cf",bellyC:"#f4f4f0",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.45,flash:"chrome",flashA:.55,gloss:.75,ghost:0,finColor:"#d9442f",finA:.7,dorsal:1,gill:.5,gillColor:"#c8202a",eyeColor:"#c8202a",eyeSize:.55,tremble:.5,freq:9,mat:"resin",seed:2201},
  {name:"Regenbogenforelle",len:180,hr:.22,tp:.32,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.5,tail:"paddle",tailSize:1.1,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:60,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.55,freq:6,mat:"soft",seed:913},
  {name:"Hecht junior",len:200,hr:.18,tp:.3,belly:.52,hump:0,nose:.3,stalk:.3,wr:.62,tail:"wedge",tailSize:1,joints:3,back:"#2f3b1a",flank:"#6f7d35",bellyC:"#efe8c4",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.25,spots:45,spotSize:.6,spotColor:"#e8e2a8",band:0,bandColor:"#fff",latLine:.35,flash:"none",flashA:0,gloss:.5,ghost:0,finColor:"#a4552b",finA:.75,dorsal:0,gill:.45,gillColor:"#b8452e",eyeColor:"#e0b030",eyeSize:.4,tremble:.45,freq:5,mat:"print",seed:3307},
@@ -190,7 +198,7 @@ const UI=[
  ["Finish",[
   ["flash","Flash",{none:"ohne",holo:"Holo",chrome:"Chrom",gold:"Gold",pearl:"Perlmutt"}],["flashA","Flash-Stärke",0,1,.01,pc],["gloss","Glanz",0,1,.01,pc],
   ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],
-  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
+  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
@@ -385,10 +393,14 @@ function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz,
  const press=Math.sqrt(A)*a*L/180;   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
  return{a,App,ppm,lat,press,roll:4+10*D.tremble,fOf:U=>.28*U*1000/App}}
 function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
- for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm;hm=Math.max(hm,h);V+=Math.PI/4*h*w*dx;A+=w*dx}
- V=V*1.03/1000;const rho=MAT[D.mat][1],m=V*rho+D.ballast,net=m-V;   // g Übergewicht gegenüber Wasser
+ let Sf=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);V+=Math.PI/4*h*w*dx;A+=w*dx;
+  Sf+=Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))*dx}   // Oberfläche (Ellipsenumfang nach Ramanujan)
+ V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
+ if(D.mat==="print"){const r=1.27e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // gedruckt: Hülle massiv, innen Infill, Rest Luft
+ else m=V*1e-3*MAT[D.mat][1]+D.ballast;
+ V/=1000;const net=m-V;   // g Übergewicht gegenüber Wasser
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
- return{V,m,net,vs,hm,A}}
+ return{V,m,net,vs,hm,A,shell:shell/1000,need}}
 let PH=null;
 function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
  S.tl+=dt;
@@ -502,6 +514,9 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  if(D.style==="jig"){if(vs<=0)add(0,"Faulenzen geht so nicht","Der Köder steigt in der Pause auf und erreicht den Grund nicht. Haken und Blei deutlich erhöhen.");
   else{const td=40/vs+.5,tgt=40/2,need=P.net*((tgt/vs)**2),dg=need-P.net;   // +0,5 s für Umkehr und Beschleunigung, wie in der Simulation
    add(td>=1.8&&td<=3.5,`Absinkzeit ${de(td)} s`,td<1.8?`Für Barsch sind beim Faulenzen etwa 2–3 s pro 40-cm-Sprung üblich. Etwa ${de(-dg)} g Blei weniger probieren.`:td>3.5?`Sinkt sehr langsam ab – gut für zögerliche Fische, aber schwer am Grund zu führen. Etwa ${de(dg)} g mehr Blei probieren.`:"Liegt im üblichen Bereich von etwa 2–3 s pro Sprung für Barsch und Zander.")}}
+ if(D.mat==="print"){
+  add(D.wall>=1.2,D.wall>=1.2?"Druck: Hülle dicht":"Druck: Wand zu dünn",D.wall>=1.2?`${String(D.wall).replace(".",",")} mm Wand (3–4 Perimeter bei 0,4-mm-Düse) hält dicht. Dazu mindestens 5 Deck- und Bodenschichten.`:"Unter etwa 3 Perimetern (1,2 mm) wird die Hülle oft undicht – der Köder läuft voll Wasser und sinkt.");
+  const n=P.need;add(n>=0&&n<=100,"Druck: Infill für schwebend",n<0?"Selbst ohne Infill zu schwer: Wand dünner, weniger Blei oder Hohlraum vorsehen.":n>100?"Selbst massiv gedruckt zu leicht: mehr Blei einplanen.":`Etwa ${Math.round(n)} % Infill machen den Köder mit dieser Wand und ${String(D.ballast).replace(".",",")} g Blei schwebend. Im Eimer nachprüfen.`)}
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -535,7 +550,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Haken und Blei bestimmen mit dem Material, ob der Köder in der Pause sinkt oder steigt. Bei „Stop &amp; Go“ siehst du das direkt: Strömungslinien kippen, der Schwanz flattert beim Absinken weiter.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
@@ -550,7 +565,30 @@ function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nichts mehr rü
 function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
-function codeOut(){$("code").value="SBS1:"+enc(D)}
+function codeOut(){$("code").value="SBS1:"+enc(D);if(BK)$("scad").value=scadOut()}
+function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st=[];
+ for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h<.4)continue;st.push([f((g.xMax-g.X[i])/ppm),f(h*D.wr/2),f(h/2),f(-((g.T[i]+g.B[i])/2-g.cy)/ppm)])}
+ const J=[];for(let j=0;j<D.joints;j++)J.push(f((g.xMax-g.at(.3+.52*(j+1)/(D.joints+1)).x)/ppm));J.sort((a,b)=>a-b);
+ const H=g.Hp/ppm,L=g.Lp/ppm,ts=D.tailSize,xr=f((g.xMax-g.xe)/ppm),zt=f(-(g.cyT-g.cy)/ppm),ht=f((g.Bt-g.Tt)/ppm/2);let tail;
+ if(D.tail==="paddle")tail=`hull(){translate([${xr},0,${zt}]) scale([1,${f(ht*D.wr)},${ht}]) sphere(1,$fn=32); translate([${f(xr-H*.12*ts)},0,${zt}]) scale([${f(H*.03)},${f(H*.11*ts)},${f(H*.4*ts)}]) sphere(1,$fn=48);}`;
+ else{const P=D.tail==="fork"?[[0,ht],[-.06*L*ts,.18*H*ts],[-.17*L*ts,.5*H*ts],[-.08*L*ts,0],[-.17*L*ts,-.5*H*ts],[-.06*L*ts,-.18*H*ts],[0,-ht]]:D.tail==="boot"?[[0,ht],[-.05*L*ts,.06*H],[-.075*L*ts,.34*H*ts],[-.1*L*ts,.3*H*ts],[-.11*L*ts,-.1*H],[-.07*L*ts,-.44*H*ts],[0,-ht]]:[[0,ht],[-.08*L*ts,.1*H*ts],[-.16*L*ts,.03*H],[-.16*L*ts,-.03*H],[-.08*L*ts,-.1*H*ts],[0,-ht]];
+  tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
+ return`// Swimbait Studio – ${(D.name||"Entwurf").replace(/[^\wäöüÄÖÜß .-]/g,"")}
+// Außenform in mm, Nase bei +x, Rücken bei +z. Länge ${D.len} mm, ${D.joints} Gelenk(e).
+// Druckvorschlag: PETG, ${String(D.wall).replace(".",",")} mm Wand, ${D.infill} % Infill, mindestens 5 Deck- und Bodenschichten.
+gap = 0.8;   // Spalt an den Gelenken
+S = ${JSON.stringify(st)};   // Stationen [x, halbe Breite, halbe Höhe, Mitte z]
+J = ${JSON.stringify(J)};   // Gelenkebenen x
+module station(s) translate([s[0],0,s[3]]) scale([0.01,s[1],s[2]]) sphere(1,$fn=48);
+module body() for(i=[0:len(S)-2]) hull(){ station(S[i]); station(S[i+1]); }
+module tail() ${tail}
+module whole() union(){ body(); tail(); }
+C = concat([-60], J, [${D.len+10}]);
+for(i=[0:len(C)-2]) intersection(){
+  whole();
+  translate([C[i]+(i>0?gap/2:0),-80,-80]) cube([C[i+1]-C[i]-(i>0?gap/2:0)-(i<len(C)-2?gap/2:0),160,160]);
+}
+`}
 const msg=t=>{$("msg").textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$("msg").textContent="",3500)};
 
 function thumb(cv,d){const k=.32,b=bake(Object.assign({},d,{view:"human"}),k),x=cv.getContext("2d");cv.width=DW*k;cv.height=DH*k;
@@ -583,6 +621,7 @@ document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="TEXTA
 $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push();
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Speichern ist in diesem Browser gesperrt – bitte den Design-Code kopieren.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Entwurf")+(j>=0?" aktualisiert":" gemerkt"))}catch(e){msg("Speichern fehlgeschlagen – bitte den Design-Code kopieren.")}saved()};
+$("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD-Code kopiert")}catch(e){$("scad").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design-Code kopiert")}catch(e){$("code").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
 $("load").onclick=()=>{try{const s=$("code").value.replace(/^SBS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code geladen")}catch(e){msg("Das ist kein gültiger Design-Code.")}};
 
