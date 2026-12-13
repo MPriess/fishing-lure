@@ -115,7 +115,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <canvas id="tank" aria-label="Side view of the swimbait on the drafting sheet"></canvas>
     <div class="runbar" id="runbar">
       <button id="play" title="Play/pause (Space)">Pause</button>
-      <div class="seg" data-k="style" role="group" aria-label="Retrieve"><button data-v="steady">Steady</button><button data-v="stopgo">Stop &amp; go</button></div>
+      <div class="seg" data-k="style" role="group" aria-label="Retrieve"><button data-v="steady">Steady</button><button data-v="stopgo">Stop &amp; go</button><button data-v="glide">Glide</button></div>
       <label class="mini" for="i_speed">Speed<output id="o_speed"></output><input type="range" id="i_speed" data-k="speed" min=".05" max=".9" step=".01"></label>
       <label class="mini" for="i_tremble">Action<output id="o_tremble"></output><input type="range" id="i_tremble" data-k="tremble" min="0" max="1" step=".01"></label>
       <div class="seg" data-k="slow" role="group" aria-label="Playback"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
@@ -154,7 +154,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </div>
   <div id="msg" role="status"></div>
 </section>
-<footer>Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid, plus hook and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
+<footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid, plus hook and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
 </div>
 
 <script>
@@ -163,14 +163,14 @@ const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
  {name:"Gizzard Shad 7",len:178,hr:.3,tp:.36,belly:.56,hump:.32,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1.1,joints:2,back:"#3a4a55",flank:"#c3cdd2",bellyC:"#f5f6f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#1b1f24",band:0,bandColor:"#fff",latLine:.4,flash:"chrome",flashA:.45,gloss:.75,ghost:0,finColor:"#b9a77a",finA:.55,dorsal:1,gill:.45,gillColor:"#d23a3a",eyeColor:"#f2e9c8",eyeSize:.6,tremble:.55,freq:7,speed:.3,slow:.5,style:"steady",view:"human",temp:62,rig:"single",ballast:6,mat:"soft",seed:4711},
  {name:"Threadfin 3.5",len:90,hr:.27,tp:.35,belly:.55,hump:.2,nose:.6,stalk:.2,wr:.42,tail:"paddle",tailSize:1,joints:0,back:"#4e5f73",flank:"#d4dbe0",bellyC:"#fafafa",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.35,spots:0,spotSize:.4,spotColor:"#22262b",band:0,bandColor:"#fff",latLine:.35,flash:"holo",flashA:.4,gloss:.7,ghost:.2,finColor:"#f0dc6a",finA:.7,dorsal:1,gill:.5,gillColor:"#e03a3a",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.4,ballast:4,mat:"soft",seed:315},
- {name:"Bluegill Glide",len:165,hr:.34,tp:.42,belly:.54,hump:.3,nose:.7,stalk:.26,wr:.36,tail:"fork",tailSize:.9,joints:1,back:"#3f4a24",flank:"#8a9a45",bellyC:"#e9a43c",blend:.55,bars:7,barW:.7,barDark:.6,barColor:"#2a3216",scale:.4,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.2,flash:"none",flashA:0,gloss:.7,ghost:0,finColor:"#6f7a3a",finA:.75,dorsal:1,gill:.3,gillColor:"#1d2030",eyeColor:"#1a1a1a",eyeSize:.55,tremble:.75,ballast:30,mat:"resin",seed:808,rig:"both"},
+ {name:"Bluegill Glide",len:165,hr:.34,tp:.42,belly:.54,hump:.3,nose:.7,stalk:.26,wr:.36,tail:"fork",tailSize:.9,joints:1,back:"#3f4a24",flank:"#8a9a45",bellyC:"#e9a43c",blend:.55,bars:7,barW:.7,barDark:.6,barColor:"#2a3216",scale:.4,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.2,flash:"none",flashA:0,gloss:.7,ghost:0,finColor:"#6f7a3a",finA:.75,dorsal:1,gill:.3,gillColor:"#1d2030",eyeColor:"#1a1a1a",eyeSize:.55,tremble:.75,ballast:16,mat:"hollow",seed:808,rig:"both"},
  {name:"Rainbow Trout 9",len:229,hr:.22,tp:.33,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.48,tail:"paddle",tailSize:1.15,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:70,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.6,ballast:28,mat:"soft",seed:913,rig:"both"},
  {name:"Golden Shiner 6",len:152,hr:.26,tp:.38,belly:.55,hump:.18,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1,joints:2,back:"#5d5a26",flank:"#e3c766",bellyC:"#fbf1cf",blend:.55,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.45,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:.25,bandColor:"#7a6a2a",latLine:.45,flash:"gold",flashA:.5,gloss:.75,ghost:0,finColor:"#e08a3a",finA:.7,dorsal:1,gill:.5,gillColor:"#d8403a",eyeColor:"#f0d27a",eyeSize:.5,tremble:.55,ballast:10,mat:"soft",seed:6060},
  {name:"Hitch 8",len:203,hr:.24,tp:.37,belly:.55,hump:.15,nose:.5,stalk:.24,wr:.44,tail:"wedge",tailSize:1,joints:3,back:"#2f3a44",flank:"#bfc5c2",bellyC:"#f2efe8",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.4,spots:0,spotSize:.4,spotColor:"#111",band:.35,bandColor:"#c9a24a",latLine:.5,flash:"chrome",flashA:.5,gloss:.75,ghost:0,finColor:"#d0b070",finA:.6,dorsal:1,gill:.45,gillColor:"#c93a3a",eyeColor:"#efe6c8",eyeSize:.5,tremble:.45,ballast:20,mat:"resin",seed:2024,rig:"both"},
  {name:"Ghost Shad 5",len:127,hr:.27,tp:.36,belly:.56,hump:.2,nose:.6,stalk:.22,wr:.44,tail:"paddle",tailSize:1,joints:2,back:"#9fb3b8",flank:"#e8eef0",bellyC:"#ffffff",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#555",scale:.5,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.3,flash:"holo",flashA:.5,gloss:.8,ghost:.55,finColor:"#e8eef0",finA:.35,dorsal:1,gill:.4,gillColor:"#ff5a6a",eyeColor:"#f4f6f8",eyeSize:.6,tremble:.5,ballast:7,mat:"soft",seed:808},
  {name:"Chartreuse Shad 4",len:102,hr:.28,tp:.36,belly:.56,hump:.22,nose:.6,stalk:.21,wr:.44,tail:"boot",tailSize:1.05,joints:1,back:"#1c2a2e",flank:"#c8e04a",bellyC:"#f4f7d8",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.3,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.3,flash:"holo",flashA:.3,gloss:.7,ghost:0,finColor:"#ff3d1a",finA:.85,dorsal:1,gill:.85,gillColor:"#ff1e00",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.55,ballast:5,mat:"soft",seed:1312}
 ];
-const MAT={soft:["Soft plastic",1.12],resin:["Resin",1.15],print:["3D-print PETG",1.27],wood:["Wood (basswood)",.45]};
+const MAT={soft:["Soft plastic",1.12],hollow:["Hollow hard body",.85],resin:["Resin",1.15],print:["3D-print PETG",1.27],wood:["Wood (basswood)",.45]};
 const inch=v=>(v/25.4).toFixed(1)+" in";
 const UI=[
  ["Shape",[
@@ -355,7 +355,7 @@ function sizeAll(){const dpr=Math.min(2,devicePixelRatio||1);const w=tank.client
 const ro=new ResizeObserver(()=>sizeAll());ro.observe(tank);
 
 const MOTE=(()=>{const R=rng(5);return Array.from({length:40},()=>[R()*DW,R()*DH,.3+.7*R()])})();
-const S={ph:0,xs:0,ys:0,vz:0,U:0,tl:0,last:0,vort:[],ring:[],tipv:0,tipd:0,pull:1,amp:0,f:0};
+const S={yaw:0,yawT:0,dir:1,gt:0,lat:0,trail:[],tr:0,ph:0,xs:0,ys:0,vz:0,U:0,tl:0,last:0,vort:[],ring:[],tipv:0,tipd:0,pull:1,amp:0,f:0};
 function arrow(c,x,y,dx,dy){const a=Math.atan2(dy,dx);c.beginPath();c.moveTo(x,y);c.lineTo(x-7*Math.cos(a-.3),y-7*Math.sin(a-.3));c.lineTo(x-7*Math.cos(a+.3),y-7*Math.sin(a+.3));c.closePath();c.fill()}
 const de=(v,d=1)=>v.toFixed(d);
 function dims(g,K,P,oy){const c=tc,ink="#000000",yL=DH-26,p=g.at(D.tp),xh=g.x0-34,hm=(p.b-p.t)/K.ppm;c.save();c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=.8;
@@ -387,18 +387,27 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
  return{V,m,net,vs,hm,A}}
 let PH=null;
+function glideAngle(){return([28,62,42,32,26][D.joints])*(.55+.45*D.tremble)}
 function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
- S.tl+=dt;const cyc=S.tl%3.4;S.pull=D.style!=="stopgo"||cyc<2.1;const Ut=S.pull?D.speed:0;
- S.U+=(Ut-S.U)*(1-Math.exp(-dt/(Ut>S.U?.22:.5)));
+ S.tl+=dt;
+ if(D.style==="glide"){ // half-turn of the reel, then the bait glides out to the side; every turn flips the direction
+  S.gt+=dt;const per=.35+1.05;if(S.gt>=per){S.gt=0;S.dir*=-1}S.pull=S.gt<.35;
+  S.yawT=S.dir*glideAngle()*Math.PI/180;S.U+=((S.pull?D.speed*2.2:0)-S.U)*(1-Math.exp(-dt/(S.pull?.12:.6)));
+  S.yaw+=(S.yawT-S.yaw)*(1-Math.exp(-dt/(S.pull?.16:.35)));
+  if(S.pull)S.vz+=(-60-S.ys/.8-S.vz)*(1-Math.exp(-dt/.15));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.5));
+  S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
+ else{const cyc=S.tl%3.4;S.pull=D.style!=="stopgo"||cyc<2.1;const Ut=S.pull?D.speed:0;
+ S.U+=(Ut-S.U)*(1-Math.exp(-dt/(Ut>S.U?.22:.5)));S.yaw*=Math.exp(-dt/.3);
  if(S.pull)S.vz+=(-S.ys/.45-S.vz)*(1-Math.exp(-dt/.12));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.35));
- S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt));
+ S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
+ S.lat+=-S.U*1000*Math.sin(S.yaw)*dt;S.tr+=dt;if(S.tr>.05){S.tr=0;S.trail.push({xs:S.xs,lat:S.lat});if(S.trail.length>90)S.trail.shift()}
  const Ue=Math.hypot(S.U,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-.03)/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=S.U*1000*K.ppm*dt}
 function frame(now){
  if(!BK){requestAnimationFrame(frame);return}
  const real=Math.min(.05,S.last?(now-S.last)/1000:0);S.last=now;const sl=+D.slow||1,B=BK,g=B.g,s=tank.width/DW,K=kin(D,g);
  if(!PH)PH=phys(D,g);
  if(playing){const dt=real*sl,n=Math.ceil(dt/.004);for(let i=0;i<n;i++)step(dt/n,K)}
- const go=playing?S.amp:0,ph=S.ph,ys=S.ys*K.ppm,oy=Math.max(-28,Math.min(28,ys*.12));
+ const go=playing?S.amp*(D.style==="glide"?.35:1):0,ph=S.ph,ys=S.ys*K.ppm,oy=Math.max(-28,Math.min(28,ys*.12));
  tc.setTransform(s,0,0,s,0,0);tc.drawImage(BG,0,0,DW,DH);
  // Strömungslinien: Wasser relativ zum Köder (nach hinten, beim Absinken nach oben)
  const fx=S.U,fy=-S.vz/1000,fl=Math.hypot(fx,fy),ux=fl>1e-4?fx/fl:1,uy=fl>1e-4?fy/fl:0;tc.lineCap="round";
@@ -408,10 +417,10 @@ function frame(now){
  tc.save();tc.translate((g.x0+g.xMax)/2,DH-44);tc.scale(1,.1);const sh=Math.max(.06,.22-Math.abs(S.ys)/2000),sg=tc.createRadialGradient(0,0,0,0,0,(g.xMax-g.x0)*.48);sg.addColorStop(0,`rgba(0,0,0,${sh})`);sg.addColorStop(1,"rgba(0,0,0,0)");tc.fillStyle=sg;tc.beginPath();tc.arc(0,0,(g.xMax-g.x0)*.48,0,7);tc.fill();tc.restore();
  dims(g,K,{f:playing?S.f*(S.amp>0?1:0):K.fOf(D.speed)},oy);
  // Seitenansicht ohne Nicken: Rollen um die Längsachse, Gieren des Schwanzes
- const rl=go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
+ const rl=D.style==="glide"&&playing?S.yaw*180/Math.PI*.3:go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
  const xe=g.xe,th=go*Math.atan((K.lat(xe+4,ph)-K.lat(xe-10,ph))/14);
- tc.translate(0,dy);const ga=1-.6*D.ghost;tc.globalAlpha=ga;drawTail(tc,B,th,go);tc.drawImage(B.base,0,0,DW,DH);
- const rm=K.roll*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;tc.globalAlpha=ga*fm;tc.drawImage(B.flashed,0,0,DW,DH);tc.globalAlpha=1;
+ tc.translate(0,dy);if(Math.abs(S.yaw)>.005){const px=(g.x0+g.xMax)/2;tc.translate(px,0);tc.scale(Math.max(.35,Math.cos(S.yaw)),1);tc.translate(-px,0)}const ga=1-.6*D.ghost;tc.globalAlpha=ga;drawTail(tc,B,th,go);tc.drawImage(B.base,0,0,DW,DH);
+ const rm=Math.max(K.roll,D.style==="glide"?glideAngle()*.3:0)*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;tc.globalAlpha=ga*fm;tc.drawImage(B.flashed,0,0,DW,DH);tc.globalAlpha=1;
  if(Math.abs(rl)>.3){tc.save();bodyPath(tc,g);tc.clip();const q=Math.abs(rr)/rm,gr=tc.createLinearGradient(0,g.yTop,0,g.yBot);
   if(rl<0){gr.addColorStop(0,`rgba(0,0,0,${.3*q})`);gr.addColorStop(.45,"rgba(0,0,0,0)")}else{gr.addColorStop(.55,"rgba(255,255,255,0)");gr.addColorStop(1,`rgba(255,255,255,${.28*q})`)}
   tc.fillStyle=gr;tc.fillRect(g.x0,g.yTop,g.xe-g.x0,g.yBot-g.yTop);tc.restore()}
@@ -435,10 +444,13 @@ function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.7
   bend(1,1);bend(-1,1);c.lineWidth=2;bend(.35,.55)}
  c.restore()}
 function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph;c.setTransform(s,0,0,s,0,0);c.fillStyle="#ffffff";c.fillRect(0,0,TW,TH);
- const z=Math.min(1.35,TW/(g.xMax-g.x0+230)),cy=TH/2/z+4;
+ const ga2=D.style==="glide"?glideAngle()*Math.PI/180:0,z=Math.min(1.35,TW/(g.xMax-g.x0+230),ga2?TH*.92/((g.xMax-g.x0)*Math.sin(ga2)+g.Hp*.6):9),cy=TH/2/z+4;
  c.strokeStyle="rgba(0,0,0,.07)";c.lineWidth=1;for(let x=(S.xs*z)%40;x<TW;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,TH);c.stroke()}
  c.strokeStyle="rgba(0,0,0,.45)";c.setLineDash([22,5,3,5]);c.beginPath();c.moveTo(0,TH/2+4*z);c.lineTo(TW,TH/2+4*z);c.stroke();c.setLineDash([]);
- c.save();c.scale(z,z);c.translate(24/z-g.x0,0);
+ c.save();c.scale(z,z);c.translate(ga2?TW*.3/z-(g.x0+g.xMax)/2:24/z-g.x0,0);
+ if(S.trail.length>1&&(D.style==="glide"||Math.abs(S.yaw)>.02)){c.strokeStyle="rgba(0,0,0,.4)";c.lineWidth=1.4/z;c.setLineDash([6/z,5/z]);c.beginPath();let f=1;
+  for(const p of S.trail){const x=g.x0+(S.xs-p.xs),y=cy+(p.lat-S.lat)*K.ppm;if(x>g.x0+TW/z)continue;f?c.moveTo(x,y):c.lineTo(x,y);f=0}c.stroke();c.setLineDash([])}
+ {const xc=(g.x0+g.xMax)/2;c.translate(xc,cy);c.rotate(S.yaw);c.translate(-xc,-cy)}
  const lat=x=>go*K.lat(x,ph),L=[],Rr=[];
  // Wirbelstraße: an jedem Umkehrpunkt der Schwanzspitze löst sich ein Wirbel und treibt nach hinten
  const tipv=lat(g.xMax)-S.tipv;if(playing&&dt>0){if(S.tipd&&Math.sign(tipv)!==Math.sign(S.tipd)&&go>.3&&Math.abs(tipv)>1e-3){S.vort.push({x:g.xMax+4,y:cy+lat(g.xMax),s:Math.sign(S.tipd),age:0});if(S.tipd>0)S.ring.push({x:g.xMax,y:cy+lat(g.xMax),age:0})}S.tipd=tipv;S.tipv=lat(g.xMax);
@@ -457,11 +469,11 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.save();c.translate(ex,cy+ed);c.rotate(ang);c.fillStyle=mix(V.flank,V.finColor,.3);c.strokeStyle="rgba(0,0,0,.5)";c.beginPath();
  if(D.tail==="paddle"||D.tail==="boot"){const hw=g.Hp*.16*D.tailSize;c.rect(0,-1.5,g.xMax-ex-4,3);c.fill();c.beginPath();c.ellipse(g.xMax-ex-4,0,3.5,hw,0,0,7)}
  else c.ellipse((g.xMax-ex)*.5,0,(g.xMax-ex)*.5,2.5,0,0,7);c.fill();c.stroke();c.restore();c.globalAlpha=1;c.restore();
- c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(`Tail swing ±${(K.App/2/25.4).toFixed(1)} in`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Thump ${K.press<.6?"subtle":K.press<1.4?"medium":"strong"}`,16,TH-14)}
+ c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(D.style==="glide"?`Glide ±${Math.round(glideAngle())}°`:`Tail swing ±${(K.App/2/25.4).toFixed(1)} in`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Thump ${K.press<.6?"subtle":K.press<1.4?"medium":"strong"}`,16,TH-14)}
 
 function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
  const sink=Math.abs(P.vs)*39.37,it=[[inch(D.len),`${D.len} mm`],[(P.hm/25.4).toFixed(1)+"×"+(P.hm*D.wr/25.4).toFixed(1)+" in","depth × width"],
-  [(P.V*.061).toFixed(2)+" in³",`${de(P.V)} cm³`],[(P.m/28.35).toFixed(2)+" oz",`${Math.round(P.m)} g · ${MAT[D.mat][0].toLowerCase()} + ${D.ballast} g`],
+  [(P.V*.061).toFixed(2)+" in³",`${de(P.V)} cm³`],[(P.m/28.35).toFixed(2)+" oz",`${Math.round(P.m)} g incl. ${D.ballast} g hardware`],
   [Math.abs(P.net)<.05?"suspends":de(sink)+" in/s",P.net>0?"sinks on pause":P.net<0?"rises on pause":"neutral"],[de(K.fOf(D.speed))+" Hz",`tail beat at ${de(D.speed*3.281)} ft/s`]];
  $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K)}
 // ---------- Köder-Check: Faustregeln zu Lauf, Auftrieb und Farbwirkung ----------
@@ -491,6 +503,10 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  else add(1,D.tail==="fork"?"Fork tail":"Wedge tail","Little tail action of its own; the swim comes from joints and body. Classic for glide and hard swimbaits.");
  add(1,["One-piece body","Single joint","Two joints","Three joints","Four joints"][D.joints],["All action comes from the tail: a steady, calm body.","Classic glide bait: wide S-glides on rod sweeps and reel cranks, walks on a pause.","Smooth S-swim on a straight retrieve.","Tighter, more sinuous S; lifelike but loses the glide.","Very tight, snake-like swim; most lifelike on a straight retrieve, no glide."][D.joints]);
  add(1,`Thump ${K.press<.6?"subtle":K.press<1.4?"medium":"strong"}`,K.press<.6?"Little displacement: natural in clear water, hard to find in stained water.":K.press<1.4?"Readable by the lateral line at close range without being loud.":"Pushes a lot of water: bass find it in stained water and low light.");
+ if(D.style==="glide"){
+  add(D.joints===1,D.joints===1?"Built to glide":D.joints===0?"No joint to glide":"Too many joints to glide",D.joints===1?`Single joint: wide ±${Math.round(glideAngle())}° glides on half-turns of the reel; keep the rod tip still.`:D.joints===0?"A one-piece body only darts a little. Add one joint for a true glide.":"Multi-joint baits swim an S but lose the wide glide. Use one joint for glide-bait work.");
+  add(Math.abs(vs)<4||(vs>0&&vs<=8),vs<-4?"Rises while gliding":vs>8?"Sinks too fast to glide":"Glide depth holds",vs>8?"A glide bait should sink slowly or suspend; it drops out of the zone between glides. Use a hollow body or less weight.":vs<-4?"Glide baits tend to rise on the retrieve; add suspend strips or lead tape on the hooks.":"Slow sink or neutral keeps it in the zone; a long pause after a series of glides looks like a dying baitfish.");
+  add(1,"Cadence",D.view==="trueb"?"Dirtier water: work it slower so bass can track it.":"Cleaner water: work it faster so bass get less time to inspect it.")}
  // rigging
  if(D.rig==="single")add(1,"Top hook, weedless","Comes through grass and wood. Add a belly treble for short strikes in open water.");
  else if(D.rig==="treble")add(1,"Belly treble","Catches fish that swipe from below, but fouls in grass. Open water only.");
@@ -526,7 +542,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
  const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Reset")});
- document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
+ document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.gt=0;S.trail=[];S.lat=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
 function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(k==="slow"?+b.dataset.v===+D[k]:b.dataset.v===D[k])))})}
 const fmt={};UI.forEach(([,it])=>it.forEach(([k,,a,b,st,f])=>{if(typeof f==="function")fmt[k]=[f,a,b]}));RUN.forEach(([k,,,a,b,f])=>fmt[k]=[f,a,b]);
 function paintCtl(k){const el=$("i_"+k);if(!el)return;if(fmt[k]){const[f,a,b]=fmt[k];$("o_"+k).textContent=f(D[k]);el.style.setProperty("--p",((D[k]-a)/(b-a)*100)+"%")}}
