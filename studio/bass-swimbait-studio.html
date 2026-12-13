@@ -604,6 +604,8 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
   if(P.net>0)add(pt>-8&&pt<=28,Math.abs(pt)<8?"Falls level":pt>0?`Falls nose-down (${Math.round(pt)}°)`:`Falls tail-first (${Math.round(-pt)}°)`,Math.abs(pt)<8?"Sinks flat like a resting baitfish; great for long pauses in front of followers.":pt>28?"Stands almost vertical on the fall; looks unnatural. Move the weight back.":pt>0?"Slightly nose-heavy: it tips forward on the fall, a good trigger on pauses.":"Tail sinks first, which looks wrong. Move the weight forward.");
   if(sh>.3)add(1,"Heavy ballast","A large share of weight tempers the wobble into a tighter, calmer swim.");
   add(1,"Line tie and balance","On lipless jointed hard baits the line tie matters little; if it runs crooked, it's almost always balance. Keep the weight centered low in the belly.")}
+ if(D.ballast>1.8){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,st=[];for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h>.4)st.push([(g.xMax-g.X[i])/ppm,h*D.wr/2,h/2,-((g.T[i]+g.B[i])/2-g.cy)/ppm])}
+  const at=x=>st.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,st[0]),pk=pocket(st,at);add(pk.ok,pk.ok?"Weight pocket fits":"Weight pocket too big",pk.ok?`${pk.mb.toFixed(1)} g of lead fits as a capsule (${(2*pk.r/25.4).toFixed(2)} in) low in the belly. The export includes the pocket; pause the print above it and drop the lead in.`:`The body is too narrow at the weight position for ${pk.mb.toFixed(1)} g. Split the weight, use tungsten or move it toward the thicker mid-body.`)}
  // rigging
  if(D.rig!=="treble"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Hook: ${hs}`,`About a ${hs} swimbait hook suits ${(D.len/25.4).toFixed(1)} in (gap roughly ${(gap/25.4).toFixed(2)} in; sizes vary by brand). The point sits about a third of the way back.`+(ok?"":` Compressed on the bite the body is still about ${(w/25.4).toFixed(2)} in wide there, too thick for the gap; hookups suffer. Slim the body or go up a size.`));
@@ -659,6 +661,10 @@ function setD(n,rec=true){if(rec)push();n=hardify(Object.assign({},n));const kee
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function codeOut(){$("code").value="BSS1:"+enc(D);if(BK)$("scad").value=scadOut()}
+function jointsX(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,o=[];for(let j=0;j<D.joints;j++)o.push((g.xMax-g.at(.3+.52*(j+1)/(D.joints+1)).x)/ppm);return o}
+function pocket(SA,at){const mb=Math.max(0,D.ballast-1.5),V=mb/11.34*1000,r=+Math.cbrt(V/(10/3*Math.PI)).toFixed(2),x0=D.len*(1-(D.balpos??.42));let x=x0;for(const j of jointsX())if(Math.abs(x-j)<2*r+4)x=j+(x>=j?1:-1)*(2*r+4);x=+x.toFixed(2);const s=at(x),hw=s[1],hh=s[2];   // lead 11.34 g/cm³; about 1.5 g goes to hooks and split rings
+ if(mb<.3)return{ok:0,r:0,note:"no extra weight planned"};const z=+(s[3]-hh*.38).toFixed(2),fit=r<=hw*.6&&r<=hh*.4;
+ return{ok:fit,r,x,z,mb,note:fit?`weight pocket for ${mb.toFixed(1)} g of lead (capsule ${(2*r).toFixed(1)} x ${(4*r).toFixed(1)} mm): pause the print above it, drop the lead in, resume`:`${mb.toFixed(1)} g of lead won't fit there (capsule ${(2*r).toFixed(1)} mm); split it, use tungsten or move the weight position`}}
 function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st=[];
  for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h<.4)continue;st.push([f((g.xMax-g.X[i])/ppm),f(h*D.wr/2),f(h/2),f(-((g.T[i]+g.B[i])/2-g.cy)/ppm)])}
  const J=[];for(let j=0;j<D.joints;j++)J.push(f((g.xMax-g.at(.3+.52*(j+1)/(D.joints+1)).x)/ppm));J.sort((a,b)=>a-b);
@@ -668,7 +674,7 @@ function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st
   tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
  const SA=st.slice().sort((a,b)=>a[0]-b[0]),at=x=>SA.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,SA[0]);
  const JP=J.map(x=>{const s=at(x),R=f(Math.max(1.6,Math.min(s[1]*.7,s[2]*.42))),tz=f(Math.max(1.6,s[2]*.5)),pr=f(Math.max(.6,Math.min(1.2,s[2]*.12)));return[x,R,tz,s[3],pr,f(2*s[2])]});
- const nose=at(D.len),xb=f((g.xMax-g.at(.4).x)/ppm),bz=f(-((g.at(.4).b)-g.cy)/ppm);
+ const pk=pocket(SA,at),nose=at(D.len),xb=f((g.xMax-g.at(.4).x)/ppm),bz=f(-((g.at(.4).b)-g.cy)/ppm);
  return`// Bass Swimbait Studio – hard bait ${(D.name||"Design").replace(/[^\w .-]/g,"")}
 // Millimeters, nose toward +x, back toward +z. Length ${D.len} mm, ${D.joints} joint(s).
 // Joints: tongue on the head-side segment, fork on the tail-side segment, vertical pin (parts "pin_*", print lying down).
@@ -690,12 +696,14 @@ function lo(a,y,i) = i>0 ? a+gap/2+abs(y)*bv : a;
 function up(b,y,last) = last ? b : b-gap/2-abs(y)*bv;
 module slab(a,b,i,last) translate([0,0,-80]) linear_extrude(160) polygon([[lo(a,-W,i),-W],[lo(a,0,i),0],[lo(a,W,i),W],[up(b,W,last),W],[up(b,0,last),0],[up(b,-W,last),-W]]);
 module hole(j) translate([px(j),0,j[3]]) cylinder(r=j[4]+.15,h=j[5]+4,center=true,$fn=24);
+${pk.ok?`module pocket() translate([${pk.x},0,${pk.z}]) hull(){ translate([-${pk.r},0,0]) sphere(${pk.r},$fn=32); translate([${pk.r},0,0]) sphere(${pk.r},$fn=32); }   // ${pk.note}`:`module pocket() ;   // ${pk.note}`}
 C = concat([-60], [for(j=J) j[0]], [${D.len+10}]);
 for(i=[0:len(C)-2]) difference(){
   union(){
     intersection(){ whole(); slab(C[i],C[i+1],i,i==len(C)-2); }
     if(i>0) intersection(){ tongue(J[i-1]); hull() whole(); }
   }
+  pocket();
   if(i<len(C)-2){ slot(J[i]); hole(J[i]); }
   if(i>0) hole(J[i-1]);
 }

@@ -598,6 +598,8 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
   if(P.net>0)add(pt>-8&&pt<=28,Math.abs(pt)<8?"Sinkt waagerecht":pt>0?`Sinkt Kopf voraus (${Math.round(pt)}°)`:`Sinkt Schwanz voraus (${Math.round(-pt)}°)`,Math.abs(pt)<8?"Liegt beim Absinken ruhig wie ein stehender Fisch – gut für lange Pausen.":pt>28?"Steht beim Absinken fast senkrecht – wirkt unnatürlich. Blei weiter nach hinten.":pt>0?"Leicht kopflastig: taumelt beim Absinken nach vorn, lockt in Pausen und beim Faulenzen.":"Der Schwanz sinkt zuerst – unnatürlich. Blei weiter nach vorn setzen.");
   if(sh>.3)add(1,"Viel Blei","Ein großer Bleianteil dämpft das Wackeln: der Lauf wird enger und ruhiger.");
   add(1,"Öse und Balance","Bei gelenkigen Hardbaits ohne Tauchschaufel ist die Ösenlage zweitrangig. Läuft er schief, liegt es fast immer an der Balance: Blei mittig unten im Bauch setzen.")}
+ if(D.ballast>1.8){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,st=[];for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h>.4)st.push([(g.xMax-g.X[i])/ppm,h*D.wr/2,h/2,-((g.T[i]+g.B[i])/2-g.cy)/ppm])}
+  const at=x=>st.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,st[0]),pk=pocket(st,at);add(pk.ok,pk.ok?"Bleikammer passt":"Bleikammer zu groß",pk.ok?`${pk.mb.toFixed(1).replace(".",",")} g Blei passen als Kapsel (Ø ${(2*pk.r).toFixed(1).replace(".",",")} mm) tief in den Bauch. Der Export enthält die Kammer; beim Drucken darüber pausieren und das Blei einlegen.`:`Für ${pk.mb.toFixed(1).replace(".",",")} g ist der Körper an der Bleiposition zu schmal. Blei aufteilen, Wolfram verwenden oder die Position zur dickeren Körpermitte schieben.`)}
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -652,6 +654,10 @@ function setD(n,rec=true){if(rec)push();n=hardify(Object.assign({},n));const kee
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function codeOut(){$("code").value="SBS1:"+enc(D);if(BK)$("scad").value=scadOut()}
+function jointsX(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,o=[];for(let j=0;j<D.joints;j++)o.push((g.xMax-g.at(.3+.52*(j+1)/(D.joints+1)).x)/ppm);return o}
+function pocket(SA,at){const mb=Math.max(0,D.ballast-1.5),V=mb/11.34*1000,r=+Math.cbrt(V/(10/3*Math.PI)).toFixed(2),x0=D.len*(1-(D.balpos??.42));let x=x0;for(const j of jointsX())if(Math.abs(x-j)<2*r+4)x=j+(x>=j?1:-1)*(2*r+4);x=+x.toFixed(2);const s=at(x),hw=s[1],hh=s[2];   // Blei 11,34 g/cm³; etwa 1,5 g gehen an Haken und Sprengring
+ if(mb<.3)return{ok:0,r:0,note:"kein Zusatzblei eingeplant"};const z=+(s[3]-hh*.38).toFixed(2),fit=r<=hw*.6&&r<=hh*.4;
+ return{ok:fit,r,x,z,mb,note:fit?`Bleikammer für ${mb.toFixed(1)} g Blei (Kapsel Ø ${(2*r).toFixed(1)} × ${(4*r).toFixed(1)} mm): beim Drucken über der Kammer pausieren, Blei einlegen, weiterdrucken`:`${mb.toFixed(1)} g Blei passen dort nicht in den Körper (Kapsel Ø ${(2*r).toFixed(1)} mm) – Blei aufteilen, Wolfram nehmen oder Bleiposition ändern`}}
 function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st=[];
  for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h<.4)continue;st.push([f((g.xMax-g.X[i])/ppm),f(h*D.wr/2),f(h/2),f(-((g.T[i]+g.B[i])/2-g.cy)/ppm)])}
  const J=[];for(let j=0;j<D.joints;j++)J.push(f((g.xMax-g.at(.3+.52*(j+1)/(D.joints+1)).x)/ppm));J.sort((a,b)=>a-b);
@@ -661,7 +667,7 @@ function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st
   tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
  const SA=st.slice().sort((a,b)=>a[0]-b[0]),at=x=>SA.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,SA[0]);
  const JP=J.map(x=>{const s=at(x),R=f(Math.max(1.6,Math.min(s[1]*.7,s[2]*.42))),tz=f(Math.max(1.6,s[2]*.5)),pr=f(Math.max(.6,Math.min(1.2,s[2]*.12)));return[x,R,tz,s[3],pr,f(2*s[2])]});
- const nose=at(D.len),xb=f((g.xMax-g.at(.4).x)/ppm),bz=f(-((g.at(.4).b)-g.cy)/ppm);
+ const pk=pocket(SA,at),nose=at(D.len),xb=f((g.xMax-g.at(.4).x)/ppm),bz=f(-((g.at(.4).b)-g.cy)/ppm);
  return`// Swimbait Studio – Hardbait ${(D.name||"Entwurf").replace(/[^\wäöüÄÖÜß .-]/g,"")}
 // Maße in mm, Nase bei +x, Rücken bei +z. Länge ${D.len} mm, ${D.joints} Gelenk(e).
 // Gelenke: Zunge im Kopfteil, Gabel im Schwanzteil, senkrechter Stift (Teile "pin_*", liegend drucken, ${"Ø"}${JP.length?f(JP[0][4]*2):1.6} mm).
@@ -683,12 +689,14 @@ function lo(a,y,i) = i>0 ? a+gap/2+abs(y)*bv : a;
 function up(b,y,last) = last ? b : b-gap/2-abs(y)*bv;
 module slab(a,b,i,last) translate([0,0,-80]) linear_extrude(160) polygon([[lo(a,-W,i),-W],[lo(a,0,i),0],[lo(a,W,i),W],[up(b,W,last),W],[up(b,0,last),0],[up(b,-W,last),-W]]);
 module hole(j) translate([px(j),0,j[3]]) cylinder(r=j[4]+.15,h=j[5]+4,center=true,$fn=24);
+${pk.ok?`module pocket() translate([${pk.x},0,${pk.z}]) hull(){ translate([-${pk.r},0,0]) sphere(${pk.r},$fn=32); translate([${pk.r},0,0]) sphere(${pk.r},$fn=32); }   // ${pk.note}`:`module pocket() ;   // ${pk.note}`}
 C = concat([-60], [for(j=J) j[0]], [${D.len+10}]);
 for(i=[0:len(C)-2]) difference(){
   union(){
     intersection(){ whole(); slab(C[i],C[i+1],i,i==len(C)-2); }
     if(i>0) intersection(){ tongue(J[i-1]); hull() whole(); }
   }
+  pocket();
   if(i<len(C)-2){ slot(J[i]); hole(J[i]); }
   if(i>0) hole(J[i-1]);
 }
