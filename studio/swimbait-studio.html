@@ -153,7 +153,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </div>
   <div id="msg" role="status"></div>
 </section>
-<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet, plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
+<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet, plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
 </div>
 
 <script>
@@ -167,6 +167,7 @@ const PRE=[
  {name:"Ghost Shiner",len:130,hr:.26,tp:.36,belly:.55,hump:.12,nose:.6,stalk:.22,wr:.45,tail:"paddle",tailSize:1,joints:2,back:"#9fb3b8",flank:"#e8eef0",bellyC:"#ffffff",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#555",scale:.5,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.3,flash:"holo",flashA:.5,gloss:.8,ghost:.55,finColor:"#e8eef0",finA:.35,dorsal:1,gill:.4,gillColor:"#ff5a6a",eyeColor:"#d8e8f0",eyeSize:.55,tremble:.6,freq:8,mat:"soft",seed:808},
  {name:"Firetiger",len:150,hr:.3,tp:.36,belly:.56,hump:.3,nose:.65,stalk:.22,wr:.5,tail:"boot",tailSize:1,joints:2,back:"#2d7a1e",flank:"#d8e81a",bellyC:"#ff6a00",blend:.4,bars:6,barW:.7,barDark:.9,barColor:"#10220a",scale:.4,scaleA:.2,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:0,flash:"gold",flashA:.3,gloss:.7,ghost:0,finColor:"#ff3d00",finA:.85,dorsal:1,gill:.8,gillColor:"#ff1e00",eyeColor:"#ff2a00",eyeSize:.55,tremble:.7,freq:7,mat:"soft",seed:1312},
  {name:"Goldorfe Chrom",len:160,hr:.28,tp:.37,belly:.55,hump:.18,nose:.55,stalk:.21,wr:.44,tail:"fork",tailSize:1.1,joints:1,back:"#8a5a12",flank:"#f1b833",bellyC:"#fff0c8",blend:.55,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.35,flash:"gold",flashA:.7,gloss:.8,ghost:0,finColor:"#ff7a2a",finA:.75,dorsal:1,gill:.5,gillColor:"#e04a2a",eyeColor:"#1a1a1a",eyeSize:.5,tremble:.5,freq:8,mat:"resin",seed:5150},
+ {name:"Eisbarsch 70",len:70,hr:.26,tp:.34,belly:.56,hump:.22,nose:.6,stalk:.2,wr:.5,tail:"paddle",tailSize:1.05,joints:2,back:"#24301a",flank:"#b6c24a",bellyC:"#f6efdc",blend:.5,bars:6,barW:.6,barDark:.85,barColor:"#141c0c",scale:.3,scaleA:.3,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.4,flash:"holo",flashA:.25,gloss:.6,ghost:0,finColor:"#ff5a14",finA:.85,dorsal:1,gill:.8,gillColor:"#e0281e",eyeColor:"#f6f0d8",eyeSize:.75,tremble:.35,freq:7,ballast:.4,mat:"soft",seed:2612},
  {name:"Mitternacht",len:170,hr:.24,tp:.33,belly:.55,hump:.2,nose:.5,stalk:.25,wr:.5,tail:"paddle",tailSize:1.2,joints:4,back:"#141821",flank:"#3b2f5c",bellyC:"#8f7fb8",blend:.5,bars:5,barW:.4,barDark:.6,barColor:"#05060a",scale:.55,scaleA:.4,spots:20,spotSize:.25,spotColor:"#c9b8ff",band:0,bandColor:"#fff",latLine:.4,flash:"holo",flashA:.6,gloss:.7,ghost:0,finColor:"#7a3cff",finA:.7,dorsal:1,gill:.5,gillColor:"#ff2d6a",eyeColor:"#39ffb0",eyeSize:.6,tremble:.65,freq:6,mat:"soft",seed:77}
 ];
 const MAT={soft:["Softbait",1.12],resin:["Gießharz",1.15],print:["3D-Druck PETG",1.27],wood:["Holz (Abachi)",.42]};
@@ -353,7 +354,7 @@ function sizeAll(){const dpr=Math.min(2,devicePixelRatio||1);const w=tank.client
 const ro=new ResizeObserver(()=>sizeAll());ro.observe(tank);
 
 const MOTE=(()=>{const R=rng(5);return Array.from({length:40},()=>[R()*DW,R()*DH,.3+.7*R()])})();
-const S={ph:0,xs:0,ys:0,vz:0,U:0,tl:0,last:0,vort:[],tipv:0,tipd:0,pull:1,amp:0,f:0};
+const S={ph:0,xs:0,ys:0,vz:0,U:0,tl:0,last:0,vort:[],ring:[],tipv:0,tipd:0,pull:1,amp:0,f:0};
 function arrow(c,x,y,dx,dy){const a=Math.atan2(dy,dx);c.beginPath();c.moveTo(x,y);c.lineTo(x-7*Math.cos(a-.3),y-7*Math.sin(a-.3));c.lineTo(x-7*Math.cos(a+.3),y-7*Math.sin(a+.3));c.closePath();c.fill()}
 const de=(v,d=1)=>v.toFixed(d).replace(".",",");
 function dims(g,K,P,oy){const c=tc,ink="#000000",yL=DH-26,p=g.at(D.tp),xh=g.x0-34,hm=(p.b-p.t)/K.ppm;c.save();c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=.8;
@@ -376,7 +377,9 @@ function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz,
  const wave=(u,ph)=>a*L*ppm*(.14+.86*Math.pow(u,2.4))*Math.sin(ph-2*Math.PI*.75*u);
  const lat=(x,ph)=>{const u=Math.max(0,Math.min(1,(x-g.x0)/Lx));if(D.joints===0)return wave(u,ph);
   let k=0;while(k<nodes.length-2&&u>nodes[k+1])k++;const u0=nodes[k],u1=nodes[k+1],w=(u-u0)/(u1-u0);return wave(u0,ph)*(1-w)+wave(u1,ph)*w};
- return{a,App,ppm,lat,roll:4+10*D.tremble,fOf:U=>.28*U*1000/App}}
+ const Hm=g.Hp/ppm,Lm=g.Lp/ppm,ts=D.tailSize,A=D.tail==="paddle"?Math.PI/4*(.8*Hm*ts)*(.22*Hm*ts):D.tail==="boot"?.5*(.78*Hm*ts)*(.11*Lm*ts):D.tail==="fork"?.35*(.9*Hm*ts)*(.17*Lm*ts):.3*(.2*Hm*ts)*(.16*Lm*ts);
+ const press=Math.sqrt(A)*a*L/180;   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
+ return{a,App,ppm,lat,press,roll:4+10*D.tremble,fOf:U=>.28*U*1000/App}}
 function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm;hm=Math.max(hm,h);V+=Math.PI/4*h*w*dx;A+=w*dx}
  V=V*1.03/1000;const rho=MAT[D.mat][1],m=V*rho+D.ballast,net=m-V;   // g Übergewicht gegenüber Wasser
@@ -422,8 +425,9 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.save();c.scale(z,z);c.translate(24/z-g.x0,0);
  const lat=x=>go*K.lat(x,ph),L=[],Rr=[];
  // Wirbelstraße: an jedem Umkehrpunkt der Schwanzspitze löst sich ein Wirbel und treibt nach hinten
- const tipv=lat(g.xMax)-S.tipv;if(playing&&dt>0){if(S.tipd&&Math.sign(tipv)!==Math.sign(S.tipd)&&go>.3&&Math.abs(tipv)>1e-3)S.vort.push({x:g.xMax+4,y:cy+lat(g.xMax),s:Math.sign(S.tipd),age:0});S.tipd=tipv;S.tipv=lat(g.xMax);
-  for(const v of S.vort){v.age+=dt;v.x+=S.U*1000*K.ppm*dt*.8;v.y+=(v.y>cy?1:-1)*6*dt}S.vort=S.vort.filter(v=>v.age<1.8&&v.x<g.x0+TW/z)}
+ const tipv=lat(g.xMax)-S.tipv;if(playing&&dt>0){if(S.tipd&&Math.sign(tipv)!==Math.sign(S.tipd)&&go>.3&&Math.abs(tipv)>1e-3){S.vort.push({x:g.xMax+4,y:cy+lat(g.xMax),s:Math.sign(S.tipd),age:0});if(S.tipd>0)S.ring.push({x:g.xMax,y:cy+lat(g.xMax),age:0})}S.tipd=tipv;S.tipv=lat(g.xMax);
+  for(const v of S.vort){v.age+=dt;v.x+=S.U*1000*K.ppm*dt*.8;v.y+=(v.y>cy?1:-1)*6*dt}S.vort=S.vort.filter(v=>v.age<1.8&&v.x<g.x0+TW/z);for(const r of S.ring){r.age+=dt;r.x+=S.U*1000*K.ppm*dt}S.ring=S.ring.filter(r=>r.age<1.1)}
+ const Rm=(45+75*Math.min(2,K.press))*go;for(const r of S.ring){const q=r.age/1.1;c.strokeStyle=`rgba(0,0,0,${(.35*(1-q)).toFixed(2)})`;c.lineWidth=1/z;c.beginPath();c.arc(r.x,r.y,Rm*q+2,0,7);c.stroke()}
  for(const v of S.vort){const r=6+9*Math.min(1,v.age*1.5),al=.6*(1-v.age/1.8);c.strokeStyle=`rgba(0,0,0,${al.toFixed(2)})`;c.lineWidth=1.8/z;c.beginPath();
   for(let k=0;k<=24;k++){const a=v.s*k/24*Math.PI*3,rr=r*k/24;k?c.lineTo(v.x+Math.cos(a)*rr,v.y+Math.sin(a)*rr):c.moveTo(v.x,v.y)}c.stroke()}
  for(let i=0;i<=n;i++){const x=g.X[i],w=g.E[i]*g.Hp*D.wr*.5,d=lat(x);L.push([x,cy+d-w]);Rr.push([x,cy+d+w])}
@@ -437,7 +441,7 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.save();c.translate(ex,cy+ed);c.rotate(ang);c.fillStyle=mix(V.flank,V.finColor,.3);c.strokeStyle="rgba(0,0,0,.5)";c.beginPath();
  if(D.tail==="paddle"||D.tail==="boot"){const hw=g.Hp*.16*D.tailSize;c.rect(0,-1.5,g.xMax-ex-4,3);c.fill();c.beginPath();c.ellipse(g.xMax-ex-4,0,3.5,hw,0,0,7)}
  else c.ellipse((g.xMax-ex)*.5,0,(g.xMax-ex)*.5,2.5,0,0,7);c.fill();c.stroke();c.restore();c.globalAlpha=1;c.restore();
- c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(`Ausschlag ±${(K.App/2).toFixed(0)} mm`,TW-16,30);c.textAlign="left"}
+ c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(`Ausschlag ±${(K.App/2).toFixed(0)} mm`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,16,TH-14)}
 
 function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
  const sink=Math.abs(P.vs)*100,it=[[D.len+" mm",`${de(D.len/25.4)} Zoll`],[Math.round(P.hm)+"×"+Math.round(P.hm*D.wr)+" mm","Höhe × Breite"],
@@ -459,6 +463,10 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
   add(1,D.tailSize>=1.15?"Große Schaufel":D.tailSize<=.85?"Kleine Schaufel":"Mittlere Schaufel",D.tailSize>=1.15?"Viel Druckwelle – stark in trübem Wasser und bei Wind.":D.tailSize<=.85?"Dezenter Lauf – passt zu klarem, ruhigem Wasser und vorsichtigen Fischen.":"Ausgewogen zwischen Druck und Unauffälligkeit.")}
  else add(1,D.tail==="fork"?"Gabelschwanz":"Keilschwanz","Wenig eigene Schwanzaktion: der Lauf kommt aus Gelenken und Körperwelle. Gut für ruhige, natürliche Präsentation.");
  add(1,["Starrer Körper","Ein Gelenk","Zwei Gelenke","Drei Gelenke","Vier Gelenke"][D.joints],["Die Aktion kommt allein aus dem Schwanz – ruhiger Körper, gut für klares Wasser.","Klassischer Gleiter: weites, ausladendes S, besonders bei Zupfern.","Geschmeidige S-Welle auch bei gleichmäßigem Zug.","Feine, enge Welle – wirkt sehr lebendig, bleibt aber unauffällig.","Sehr enge, schlängelnde Aktion – fast wie ein echter Fisch, verliert aber den Gleiteffekt."][D.joints]);
+ if(D.len<=90)add(1,"Wintergröße",`${D.len} mm liegt im üblichen Winterbereich für Barsch (etwa 40–90 mm).`);
+ else if(D.len<=130)add(1,"Größer als üblich",`${D.len} mm spricht vor allem größere Barsche an; im tiefen Winter sind 40–90 mm üblich.`);
+ else add(0,"Sehr groß für Winterbarsch",`${D.len} mm – kleine Barsche können ihn kaum einsaugen. Für Winterbarsch auf 40–90 mm verkleinern, für Großbarsch passt es.`);
+ add(1,`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,K.press<.6?"Wenig Wasserverdrängung: unauffällig in klarem Wasser, im trüben schwer zu orten.":K.press<1.4?"Spürbar über die Seitenlinie auf kurze Distanz, ohne aufdringlich zu sein.":"Viel Druck: Barsche orten ihn auch in trübem Wasser und im Dunkeln über die Seitenlinie.");
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -468,6 +476,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  const lb=lumF(D.back),lf=lumF(D.flank),ll=lumF(D.bellyC),c1=cr(lb,ll);
  add(c1>=3,"Kontrast Rücken – Bauch",`Verhältnis ${de(c1)}:1 aus Barsch-Sicht. ${c1>=3?"Deutliche Gegenschattierung und Silhouette.":"Wenig Hell-Dunkel – in trübem Wasser und Dämmerung schwer zu erkennen. Rücken dunkler oder Bauch heller wählen."}`);
  if(D.bars>0){const al=.25+.75*D.barDark,cb=cr(lf*(1-al)+lumF(D.barColor)*al,lf);add(cb>=2,"Querbinden",cb>=2?`Binden heben sich ${de(cb)}:1 von der Flanke ab – gutes Barsch-Muster.`:"Binden verschwimmen mit der Flanke – dunkler oder kräftiger machen.")}
+ const ce=cr(lum(D.eyeColor),lum(D.flank));add(D.eyeSize>=.35&&ce>=2.5,"Auge als Zielpunkt",D.eyeSize>=.35&&ce>=2.5?`Großes, kontrastreiches Auge (${de(ce)}:1) lenkt den Biss auf den Kopf.`:"Auge klein oder kontrastarm. Größer machen oder hell auf dunkel setzen, damit Bisse gezielt kommen.");
  const sig=[D.finColor,D.gillColor,D.bellyC,D.flank,D.bandColor].map(hsv).filter(c=>c.s>.5&&c.v>.45&&((c.h<=45||c.h>=345)||(c.h>=55&&c.h<=110)));
  add(sig.length>0,"Signalfarbe",sig.length?"Rot-Orange oder Gelb-Grün vorhanden – die Farben, die Barsche am besten unterscheiden.":"Kein kräftiges Rot-Orange oder Gelb-Grün. Flossen oder Kiemen als Akzent einfärben.");
  const blue=[D.back,D.flank].map(hsv).filter(c=>c.h>=200&&c.h<=290&&c.s>.35);
@@ -494,7 +503,7 @@ function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dat
 const fmt={};UI.forEach(([,it])=>it.forEach(([k,,a,b,st,f])=>{if(typeof f==="function")fmt[k]=[f,a,b]}));RUN.forEach(([k,,,a,b,f])=>fmt[k]=[f,a,b]);
 function paintCtl(k){const el=$("i_"+k);if(!el)return;if(fmt[k]){const[f,a,b]=fmt[k];$("o_"+k).textContent=f(D[k]);el.style.setProperty("--p",((D[k]-a)/(b-a)*100)+"%")}}
 function syncUI(){for(const k in D){const el=$("i_"+k);if(el){el.value=D[k];paintCtl(k)}}syncSeg();$("nm").value=D.name||"";codeOut()}
-let rq=0;function rebake(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;BK=bake(D,kNow);S.vort=[];stats();codeOut()})}
+let rq=0;function rebake(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;BK=bake(D,kNow);S.vort=[];S.ring=[];stats();codeOut()})}
 const DRAFT="swimbait-studio-draft";
 function push(){const s=JSON.stringify(D);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;try{localStorage.setItem(DRAFT,s)}catch(e){}}
 function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nichts mehr rückgängig zu machen":"Nichts zum Wiederholen");return}hi=j;D=JSON.parse(hist[hi]);syncUI();rebake()}
