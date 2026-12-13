@@ -128,6 +128,8 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   <div class="check" id="checkbox">
     <div class="chead"><h3>Köder-Check</h3>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Wasser<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="1" max="22" step="1"></label>
+      <label class="mini" for="i_current" style="flex:0 1 170px">Strömung<output id="o_current"></output><input type="range" id="i_current" data-k="current" min="0" max=".6" step=".02"></label>
+      <div class="seg" data-k="flowdir" role="group" aria-label="Zugrichtung zur Strömung"><button data-v="quer">quer</button><button data-v="gegen">gegen</button><button data-v="mit">mit</button></div>
       <label class="mini" for="i_depth" style="flex:0 1 160px">Tiefe<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="10" step=".5"></label>
       <div class="seg" data-k="view" role="group" aria-label="Ansicht"><button data-v="human">Mensch</button><button data-v="klar">Barsch klar</button><button data-v="trueb">Barsch trüb</button><button data-v="nacht">Dämmerung</button></div></div>
     <ul id="clist"></ul>
@@ -163,14 +165,14 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div class="cbtn"><button id="copyscad">Kopieren</button></div>
   </div>
 </section>
-<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
+<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. In Strömung zählt für den Lauf die Anströmung durchs Wasser: gegen die Strömung Zug plus Strömung, mit ihr Zug minus Strömung, quer beides kombiniert. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
 </div>
 
 <script>
 {
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
- {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",view:"human",temp:4,depth:3,wall:1.2,infill:20,rig:"single",ballast:4,mat:"soft",seed:4711},
+ {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",view:"human",temp:4,depth:3,current:0,flowdir:"quer",wall:1.2,infill:20,rig:"single",ballast:4,mat:"soft",seed:4711},
  {name:"Rotauge",len:120,hr:.31,tp:.38,belly:.55,hump:.15,nose:.55,stalk:.2,wr:.42,tail:"fork",tailSize:1,joints:1,back:"#2c3e55",flank:"#b9c6cf",bellyC:"#f4f4f0",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.45,flash:"chrome",flashA:.55,gloss:.75,ghost:0,finColor:"#d9442f",finA:.7,dorsal:1,gill:.5,gillColor:"#c8202a",eyeColor:"#c8202a",eyeSize:.55,tremble:.5,freq:9,mat:"resin",seed:2201},
  {name:"Regenbogenforelle",len:180,hr:.22,tp:.32,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.5,tail:"paddle",tailSize:1.1,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:60,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.55,freq:6,mat:"soft",seed:913},
  {name:"Hecht junior",len:200,hr:.18,tp:.3,belly:.52,hump:0,nose:.3,stalk:.3,wr:.62,tail:"wedge",tailSize:1,joints:3,back:"#2f3b1a",flank:"#6f7d35",bellyC:"#efe8c4",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.25,spots:45,spotSize:.6,spotColor:"#e8e2a8",band:0,bandColor:"#fff",latLine:.35,flash:"none",flashA:0,gloss:.5,ghost:0,finColor:"#a4552b",finA:.75,dorsal:0,gill:.45,gillColor:"#b8452e",eyeColor:"#e0b030",eyeSize:.4,tremble:.45,freq:5,mat:"print",seed:3307},
@@ -201,7 +203,7 @@ const UI=[
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
-const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
+const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
 let D=JSON.parse(JSON.stringify(PRE[0])),BASE=JSON.parse(JSON.stringify(PRE[0])),hist=[],hi=-1,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=id=>document.getElementById(id);
 const rng=seed=>{let s=(Math.floor(seed)%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
@@ -380,8 +382,8 @@ function dims(g,K,P,oy){const c=tc,ink="#000000",yL=DH-26,p=g.at(D.tp),xh=g.x0-3
  c.beginPath();c.moveTo(bx,by+28);c.lineTo(bx+bw,by+28);c.moveTo(c2,by+28);c.lineTo(c2,by+bh);c.moveTo(c3,by+28);c.lineTo(c3,by+bh);c.stroke();
  c.textAlign="left";c.fillStyle=ink;c.font="700 15px 'JetBrains Mono',monospace";c.fillText((D.name||"Ohne Namen").slice(0,22),bx+8,by+19);
  c.textAlign="right";c.font="500 12px 'JetBrains Mono',monospace";c.fillText(D.style==="jig"?({lift:"Zug",drop:"Absinken",rest:"Grund"}[S.jp]||"Zug")+(S.lastDrop?` · ${de(S.lastDrop)} s`:""):D.style==="stopgo"?(S.pull?"Zug":"Pause"):"Zug",bx+bw-8,by+19);c.textAlign="left";
- c.fillStyle="#5c5c5c";c.fillText("Tempo",bx+8,by+44);c.fillText("Schlag",c2+8,by+44);c.fillText(D.style==="jig"?"über Grund":"zur Zugbahn",c3+8,by+44);
- c.fillStyle=ink;c.font="700 13px 'JetBrains Mono',monospace";c.fillText(de(S.U,2)+" m/s",bx+8,by+61);c.fillText(de(P.f)+" Hz",c2+8,by+61);c.fillText(D.style==="jig"?de(Math.max(0,-S.ys)/10)+" cm":(S.ys>=0?"+":"−")+de(Math.abs(S.ys)/10)+" cm",c3+8,by+61);
+ c.fillStyle="#5c5c5c";c.fillText(D.current>0?"Anströmung":"Tempo",bx+8,by+44);c.fillText("Schlag",c2+8,by+44);c.fillText(D.style==="jig"?"über Grund":"zur Zugbahn",c3+8,by+44);
+ c.fillStyle=ink;c.font="700 13px 'JetBrains Mono',monospace";c.fillText(de(D.current>0?(S.Uw??S.U):S.U,2)+" m/s",bx+8,by+61);c.fillText(de(P.f)+" Hz",c2+8,by+61);c.fillText(D.style==="jig"?de(Math.max(0,-S.ys)/10)+" cm":(S.ys>=0?"+":"−")+de(Math.abs(S.ys)/10)+" cm",c3+8,by+61);
  c.restore()}
 function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz, bei Gelenken abschnittsweise starr
  const L=D.len,a=.03+.09*D.tremble,App=2*a*L,ppm=(g.xMax-g.x0)/L;
@@ -414,7 +416,8 @@ function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
  S.U+=(Ut-S.U)*(1-Math.exp(-dt/(Ut>S.U?.22:.5)));
  if(S.pull)S.vz+=(-S.ys/.45-S.vz)*(1-Math.exp(-dt/.12));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.35));
  S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
- const Ue=Math.hypot(S.U,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-.03)/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=S.U*1000*K.ppm*dt}
+ const c=D.current||0,Uw=D.flowdir==="gegen"?S.U+c:D.flowdir==="mit"?Math.max(0,S.U-c):Math.hypot(S.U,c);S.Uw=Uw;   // Anströmung durchs Wasser
+ const Ue=Math.hypot(Uw,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-.03)/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=Uw*1000*K.ppm*dt}
 function frame(now){
  if(!BK){requestAnimationFrame(frame);return}
  const real=Math.min(.05,S.last?(now-S.last)/1000:0);S.last=now;const sl=+D.slow||1,B=BK,g=B.g,s=tank.width/DW,K=kin(D,g);
@@ -423,7 +426,7 @@ function frame(now){
  const go=playing?S.amp:0,ph=S.ph,ys=S.ys*K.ppm,oy=Math.max(-28,Math.min(28,ys*.12));
  tc.setTransform(s,0,0,s,0,0);tc.drawImage(BG,0,0,DW,DH);
  // Strömungslinien: Wasser relativ zum Köder (nach hinten, beim Absinken nach oben)
- const fx=S.U,fy=-S.vz/1000,fl=Math.hypot(fx,fy),ux=fl>1e-4?fx/fl:1,uy=fl>1e-4?fy/fl:0;tc.lineCap="round";
+ const fx=S.Uw??S.U,fy=-S.vz/1000,fl=Math.hypot(fx,fy),ux=fl>1e-4?fx/fl:1,uy=fl>1e-4?fy/fl:0;tc.lineCap="round";
  for(const[x,y,z]of MOTE){const par=.35+.65*z,L=6+100*z*Math.min(1,fl/.35),xx=((x+S.xs*par)%(DW+240)+DW+240)%(DW+240)-120,yy=((y-(ys-oy)*par)%DH+DH)%DH;
   tc.strokeStyle=`rgba(0,0,0,${(.08+.2*z).toFixed(2)})`;tc.lineWidth=.8+z;tc.beginPath();tc.moveTo(xx,yy);tc.lineTo(xx+ux*L,yy+uy*L);tc.stroke()}
  if(D.view==="trueb"){tc.fillStyle=`rgba(104,100,50,${(.34+.03*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,DH)}else if(D.view==="nacht"){tc.fillStyle="rgba(20,22,26,.5)";tc.fillRect(0,0,DW,DH)}else if(D.view==="klar"){tc.fillStyle=`rgba(70,150,160,${(.08+.04*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,DH)}
@@ -517,6 +520,11 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  if(D.mat==="print"){
   add(D.wall>=1.2,D.wall>=1.2?"Druck: Hülle dicht":"Druck: Wand zu dünn",D.wall>=1.2?`${String(D.wall).replace(".",",")} mm Wand (3–4 Perimeter bei 0,4-mm-Düse) hält dicht. Dazu mindestens 5 Deck- und Bodenschichten.`:"Unter etwa 3 Perimetern (1,2 mm) wird die Hülle oft undicht – der Köder läuft voll Wasser und sinkt.");
   const n=P.need;add(n>=0&&n<=100,"Druck: Infill für schwebend",n<0?"Selbst ohne Infill zu schwer: Wand dünner, weniger Blei oder Hohlraum vorsehen.":n>100?"Selbst massiv gedruckt zu leicht: mehr Blei einplanen.":`Etwa ${Math.round(n)} % Infill machen den Köder mit dieser Wand und ${String(D.ballast).replace(".",",")} g Blei schwebend. Im Eimer nachprüfen.`)}
+ if(D.current>0){const c=D.current,Uw=D.flowdir==="gegen"?D.speed+c:D.flowdir==="mit"?Math.max(0,D.speed-c):Math.hypot(D.speed,c);
+  add(1,"Strömung","Barsche meiden im Winter starke Strömung und stehen in Kehrwassern und strömungsberuhigten Zonen. Den Köder quer über die Strömungskante in das ruhige Wasser führen, langsam und grundnah.");
+  if(D.flowdir==="mit"&&Uw<.06)add(0,"Zu wenig Anströmung",`Mit der Strömung geführt kommt nur ${de(Uw,2)} m/s Wasser am Köder an – der Schwanz bleibt stehen. Quer oder gegen die Strömung führen.`);
+  else add(1,`Anströmung ${de(Uw,2)} m/s`,`So schnell strömt das Wasser am Köder vorbei; danach richten sich Schwanzschlag und Lauf (${de(K.fOf(Uw))} Hz).`);
+  if(c>=.25&&P.vs<.15)add(0,"Treibt ab","Bei dieser Strömung treibt ein so leichter Köder auf und ab. Etwas mehr Blei, damit er am Grund bleibt – aber nicht so viel, dass er im flachen Wasser hängt.")}
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -550,7 +558,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Haken und Blei bestimmen mit dem Material, ob der Köder in der Pause sinkt oder steigt. Bei „Stop &amp; Go“ siehst du das direkt: Strömungslinien kippen, der Schwanz flattert beim Absinken weiter.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
@@ -562,7 +570,7 @@ let rq=0;function rebake(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;BK=ba
 const DRAFT="swimbait-studio-draft";
 function push(){const s=JSON.stringify(D);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;try{localStorage.setItem(DRAFT,s)}catch(e){}}
 function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nichts mehr rückgängig zu machen":"Nichts zum Wiederholen");return}hi=j;D=JSON.parse(hist[hi]);syncUI();rebake()}
-function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
+function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth,current:D.current,flowdir:D.flowdir};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function codeOut(){$("code").value="SBS1:"+enc(D);if(BK)$("scad").value=scadOut()}
