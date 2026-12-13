@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-13 – Köder 072: Wirbelwedel
+- Winter-Barsch-Swimbait (17,0 g, ≈ 65 mm) mit selbstabgestimmtem Wirbel-Resonanzschwanz: Ein runder Gelenkkragen (Ø 8) löst Kármán-Wirbel ab, dahinter dreht sich eine kurze, hohe Fächerflosse frei auf einem Stift (nur Strömungs-Rückstellung).
+- Beide Frequenzen wachsen proportional zum Tempo → Verhältnis 1,00 rein geometrisch: ±10,5° bei 2,6–6,6 Hz über 0,1–0,25 m/s (erste Fassung mit langer Flosse: 1,58 → nur ±4,7°).
+- 10 gedruckte Teile ohne Stützen, rollstabil (+1,7 mm), Anschlag ±17°; Rechnung `wirbelwedel.py` mit Variantenrechnung.
+- Offen: Wirbelstärke am Flossenort geschätzt, Lock-in-Rückwirkung nicht modelliert, Wassertest.
+
 ## 2026-12-13 – Köder 071: Kurbler
 - Winter-Barsch-Swimbait (16,5 g, ≈ 70 mm) mit zwangsgeführtem Zitterschwanz: Nasenpropeller dreht eine gedruckte Welle, hinten treibt ein Kugelkopf-Exzenter (0,6 mm) über eine Kurbelschleife den gelenkigen Schwanz ±9°.
 - Zittert ab ≈ 0,05 m/s, 4,6 / 7,2 / 12,3 Hz bei 0,10 / 0,15 / 0,25 m/s; Körper waagerecht geteilt (PETG oben, Kupfer unten) → rollstabil (+1,8 mm), Gegenrollen nur 0,4–2°.
