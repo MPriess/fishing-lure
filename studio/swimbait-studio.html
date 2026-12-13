@@ -115,7 +115,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <canvas id="tank" aria-label="Seitenansicht des Köders auf dem Zeichenblatt"></canvas>
     <div class="runbar" id="runbar">
       <button id="play" title="Start/Pause (Leertaste)">Pause</button>
-      <div class="seg" data-k="style" role="group" aria-label="Einholstil"><button data-v="steady">Gleichmäßig</button><button data-v="stopgo">Stop &amp; Go</button></div>
+      <div class="seg" data-k="style" role="group" aria-label="Einholstil"><button data-v="steady">Gleichmäßig</button><button data-v="stopgo">Stop &amp; Go</button><button data-v="jig">Faulenzen</button></div>
       <label class="mini" for="i_speed">Tempo<output id="o_speed"></output><input type="range" id="i_speed" data-k="speed" min=".05" max=".6" step=".01"></label>
       <label class="mini" for="i_tremble">Aktion<output id="o_tremble"></output><input type="range" id="i_tremble" data-k="tremble" min="0" max="1" step=".01"></label>
       <div class="seg" data-k="slow" role="group" aria-label="Wiedergabe"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
@@ -154,7 +154,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </div>
   <div id="msg" role="status"></div>
 </section>
-<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet, plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
+<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet, plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
 </div>
 
 <script>
@@ -368,9 +368,9 @@ function dims(g,K,P,oy){const c=tc,ink="#000000",yL=DH-26,p=g.at(D.tp),xh=g.x0-3
  const bw=330,bx=DW-14-bw,by=14,bh=68,c3=bx+bw*2/3,c2=bx+bw/3;c.fillStyle="rgba(255,255,255,.94)";c.fillRect(bx,by,bw,bh);c.strokeStyle=ink;c.lineWidth=.8;c.strokeRect(bx,by,bw,bh);
  c.beginPath();c.moveTo(bx,by+28);c.lineTo(bx+bw,by+28);c.moveTo(c2,by+28);c.lineTo(c2,by+bh);c.moveTo(c3,by+28);c.lineTo(c3,by+bh);c.stroke();
  c.textAlign="left";c.fillStyle=ink;c.font="700 15px 'JetBrains Mono',monospace";c.fillText((D.name||"Ohne Namen").slice(0,22),bx+8,by+19);
- c.textAlign="right";c.font="500 12px 'JetBrains Mono',monospace";c.fillText(D.style==="stopgo"?(S.pull?"Zug":"Pause"):"Zug",bx+bw-8,by+19);c.textAlign="left";
- c.fillStyle="#5c5c5c";c.fillText("Tempo",bx+8,by+44);c.fillText("Schlag",c2+8,by+44);c.fillText("Tiefe",c3+8,by+44);
- c.fillStyle=ink;c.font="700 13px 'JetBrains Mono',monospace";c.fillText(de(S.U,2)+" m/s",bx+8,by+61);c.fillText(de(P.f)+" Hz",c2+8,by+61);c.fillText((S.ys>=0?"+":"−")+de(Math.abs(S.ys)/10)+" cm",c3+8,by+61);
+ c.textAlign="right";c.font="500 12px 'JetBrains Mono',monospace";c.fillText(D.style==="jig"?({lift:"Zug",drop:"Absinken",rest:"Grund"}[S.jp]||"Zug")+(S.lastDrop?` · ${de(S.lastDrop)} s`:""):D.style==="stopgo"?(S.pull?"Zug":"Pause"):"Zug",bx+bw-8,by+19);c.textAlign="left";
+ c.fillStyle="#5c5c5c";c.fillText("Tempo",bx+8,by+44);c.fillText("Schlag",c2+8,by+44);c.fillText(D.style==="jig"?"über Grund":"Tiefe",c3+8,by+44);
+ c.fillStyle=ink;c.font="700 13px 'JetBrains Mono',monospace";c.fillText(de(S.U,2)+" m/s",bx+8,by+61);c.fillText(de(P.f)+" Hz",c2+8,by+61);c.fillText(D.style==="jig"?de(Math.max(0,-S.ys)/10)+" cm":(S.ys>=0?"+":"−")+de(Math.abs(S.ys)/10)+" cm",c3+8,by+61);
  c.restore()}
 function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz, bei Gelenken abschnittsweise starr
  const L=D.len,a=.03+.09*D.tremble,App=2*a*L,ppm=(g.xMax-g.x0)/L;
@@ -388,10 +388,17 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  return{V,m,net,vs,hm,A}}
 let PH=null;
 function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
- S.tl+=dt;const cyc=S.tl%3.4;S.pull=D.style!=="stopgo"||cyc<2.1;const Ut=S.pull?D.speed:0;
+ S.tl+=dt;
+ if(D.style==="jig"){ // Faulenzen: zwei Kurbelumdrehungen heben den Köder etwa 40 cm vom Grund, dann sinkt er an gespannter Schnur zurück
+  S.jt=(S.jt||0)+dt;if(!S.jp)S.jp="lift";
+  if(S.jp==="lift"){S.pull=1;S.U+=(D.speed*1.5-S.U)*(1-Math.exp(-dt/.15));S.vz+=(-450-S.vz)*(1-Math.exp(-dt/.1));if(S.jt>.9){S.jp="drop";S.jt=0}}
+  else if(S.jp==="drop"){S.pull=0;S.U+=(0-S.U)*(1-Math.exp(-dt/.5));S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.25));if(S.ys>=0||S.jt>5){S.lastDrop=S.jt;S.jp="rest";S.jt=0}}
+  else{S.pull=0;S.U*=Math.exp(-dt/.1);S.vz=0;S.ys=0;if(S.jt>.45){S.jp="lift";S.jt=0}}
+  S.ys=Math.max(-900,Math.min(0,S.ys+S.vz*dt));if(S.ys>=0&&S.jp==="drop")S.vz=0}
+ else{const cyc=S.tl%3.4;S.pull=D.style!=="stopgo"||cyc<2.1;const Ut=S.pull?D.speed:0;
  S.U+=(Ut-S.U)*(1-Math.exp(-dt/(Ut>S.U?.22:.5)));
  if(S.pull)S.vz+=(-S.ys/.45-S.vz)*(1-Math.exp(-dt/.12));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.35));
- S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt));
+ S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
  const Ue=Math.hypot(S.U,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-.03)/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=S.U*1000*K.ppm*dt}
 function frame(now){
  if(!BK){requestAnimationFrame(frame);return}
@@ -406,6 +413,9 @@ function frame(now){
   tc.strokeStyle=`rgba(0,0,0,${(.08+.2*z).toFixed(2)})`;tc.lineWidth=.8+z;tc.beginPath();tc.moveTo(xx,yy);tc.lineTo(xx+ux*L,yy+uy*L);tc.stroke()}
  if(D.view==="trueb"){tc.fillStyle="rgba(104,112,70,.38)";tc.fillRect(0,0,DW,DH)}else if(D.view==="nacht"){tc.fillStyle="rgba(20,22,26,.5)";tc.fillRect(0,0,DW,DH)}else if(D.view==="klar"){tc.fillStyle="rgba(120,170,165,.1)";tc.fillRect(0,0,DW,DH)}
  tc.save();tc.translate((g.x0+g.xMax)/2,DH-44);tc.scale(1,.1);const sh=Math.max(.06,.22-Math.abs(S.ys)/2000),sg=tc.createRadialGradient(0,0,0,0,0,(g.xMax-g.x0)*.48);sg.addColorStop(0,`rgba(0,0,0,${sh})`);sg.addColorStop(1,"rgba(0,0,0,0)");tc.fillStyle=sg;tc.beginPath();tc.arc(0,0,(g.xMax-g.x0)*.48,0,7);tc.fill();tc.restore();
+ if(D.style==="jig"){const gy=g.yBot+oy-S.ys*K.ppm+2;if(gy<DH-12){tc.save();tc.fillStyle="#efefef";tc.fillRect(12,gy,DW-24,DH-12-gy);tc.strokeStyle="#000";tc.lineWidth=1.2;tc.beginPath();tc.moveTo(12,gy);tc.lineTo(DW-12,gy);tc.stroke();
+  tc.strokeStyle="rgba(0,0,0,.35)";tc.lineWidth=1;const o=(S.xs%14+14)%14;for(let x=12+o-14;x<DW-12;x+=14){tc.beginPath();tc.moveTo(x,gy+2);tc.lineTo(x-10,gy+12);tc.stroke()}
+  if(S.jp==="rest"&&S.jt<.35){tc.fillStyle=`rgba(0,0,0,${(.25*(1-S.jt/.35)).toFixed(2)})`;for(let i=0;i<7;i++){const a=i/6*Math.PI,r=20+60*S.jt;tc.beginPath();tc.arc(g.x0+.4*g.Lb+Math.cos(a)*r*1.8,gy-Math.sin(a)*r*.5,2.5,0,7);tc.fill()}}tc.restore()}}
  dims(g,K,{f:playing?S.f*(S.amp>0?1:0):K.fOf(D.speed)},oy);
  // Seitenansicht ohne Nicken: Rollen um die Längsachse, Gieren des Schwanzes
  const rl=go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
@@ -486,6 +496,9 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  if(D.rig==="single")add(1,"Einzelhaken oben","Hängerarm, läuft über Kraut und Holz. Bei vorsichtigen Bissen hilft ein Angstdrilling am Bauch.");
  else if(D.rig==="treble")add(1,"Bauchdrilling","Fasst auch zaghafte Bisse von unten, hängt aber leicht in Kraut. Für freies Wasser.");
  else add(1,"Einzelhaken mit Angstdrilling","Gute Bissverwertung bei kurz zupackenden Winterbarschen; nur über hindernisfreiem Grund fischen.");
+ if(D.style==="jig"){if(vs<=0)add(0,"Faulenzen geht so nicht","Der Köder steigt in der Pause auf und erreicht den Grund nicht. Haken und Blei deutlich erhöhen.");
+  else{const td=40/vs+.5,tgt=40/2,need=P.net*((tgt/vs)**2),dg=need-P.net;   // +0,5 s für Umkehr und Beschleunigung, wie in der Simulation
+   add(td>=1.8&&td<=3.5,`Absinkzeit ${de(td)} s`,td<1.8?`Für Barsch sind beim Faulenzen etwa 2–3 s pro 40-cm-Sprung üblich. Etwa ${de(-dg)} g Blei weniger probieren.`:td>3.5?`Sinkt sehr langsam ab – gut für zögerliche Fische, aber schwer am Grund zu führen. Etwa ${de(dg)} g mehr Blei probieren.`:"Liegt im üblichen Bereich von etwa 2–3 s pro Sprung für Barsch und Zander.")}}
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -520,7 +533,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
  const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
- document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
+ document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
 function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(k==="slow"?+b.dataset.v===+D[k]:b.dataset.v===D[k])))})}
 const fmt={};UI.forEach(([,it])=>it.forEach(([k,,a,b,st,f])=>{if(typeof f==="function")fmt[k]=[f,a,b]}));RUN.forEach(([k,,,a,b,f])=>fmt[k]=[f,a,b]);
 function paintCtl(k){const el=$("i_"+k);if(!el)return;if(fmt[k]){const[f,a,b]=fmt[k];$("o_"+k).textContent=f(D[k]);el.style.setProperty("--p",((D[k]-a)/(b-a)*100)+"%")}}
