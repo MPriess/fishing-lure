@@ -125,8 +125,9 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
       <div class="specs" id="specs"></div>
     </div>
   </div>
-  <div class="check">
+  <div class="check" id="checkbox">
     <div class="chead"><h3>Köder-Check</h3>
+      <label class="mini" for="i_temp" style="flex:0 1 190px">Wasser<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="1" max="22" step="1"></label>
       <div class="seg" data-k="view" role="group" aria-label="Ansicht"><button data-v="human">Mensch</button><button data-v="klar">Barsch klar</button><button data-v="trueb">Barsch trüb</button><button data-v="nacht">Dämmerung</button></div></div>
     <ul id="clist"></ul>
   </div>
@@ -160,7 +161,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 {
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
- {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",view:"human",ballast:4,mat:"soft",seed:4711},
+ {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",view:"human",temp:4,rig:"single",ballast:4,mat:"soft",seed:4711},
  {name:"Rotauge",len:120,hr:.31,tp:.38,belly:.55,hump:.15,nose:.55,stalk:.2,wr:.42,tail:"fork",tailSize:1,joints:1,back:"#2c3e55",flank:"#b9c6cf",bellyC:"#f4f4f0",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.45,flash:"chrome",flashA:.55,gloss:.75,ghost:0,finColor:"#d9442f",finA:.7,dorsal:1,gill:.5,gillColor:"#c8202a",eyeColor:"#c8202a",eyeSize:.55,tremble:.5,freq:9,mat:"resin",seed:2201},
  {name:"Regenbogenforelle",len:180,hr:.22,tp:.32,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.5,tail:"paddle",tailSize:1.1,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:60,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.55,freq:6,mat:"soft",seed:913},
  {name:"Hecht junior",len:200,hr:.18,tp:.3,belly:.52,hump:0,nose:.3,stalk:.3,wr:.62,tail:"wedge",tailSize:1,joints:3,back:"#2f3b1a",flank:"#6f7d35",bellyC:"#efe8c4",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.25,spots:45,spotSize:.6,spotColor:"#e8e2a8",band:0,bandColor:"#fff",latLine:.35,flash:"none",flashA:0,gloss:.5,ghost:0,finColor:"#a4552b",finA:.75,dorsal:0,gill:.45,gillColor:"#b8452e",eyeColor:"#e0b030",eyeSize:.4,tremble:.45,freq:5,mat:"print",seed:3307},
@@ -176,7 +177,7 @@ const UI=[
   ["len","Gesamtlänge",60,260,1,v=>v+" mm"],["hr","Hochrückigkeit",.14,.34,.005,v=>Math.round(v*100)+" %"],["tp","Lage der größten Höhe",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Rückenbuckel",0,.5,.01,pc],["belly","Bauchanteil",.42,.66,.01,pc],["nose","Kopf rund",0,1,.01,pc],["stalk","Schwanzwurzel",.12,.42,.01,pc],
   ["wr","Körperbreite",.3,.75,.01,v=>Math.round(v*100)+" % d. Höhe"],["joints","Gelenke",0,4,1,v=>v?v+"×":"keins"],
-  ["tail","Schwanztyp",{paddle:"Schaufel",boot:"Stiefel",fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["dorsal","Rückenflosse",{1:"ja",0:"nein"}]]],
+  ["tail","Schwanztyp",{paddle:"Schaufel",boot:"Stiefel",fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["dorsal","Rückenflosse",{1:"ja",0:"nein"}],["rig","Haken",{single:"Einzelhaken oben",treble:"Bauchdrilling",both:"Einzelhaken + Drilling"}]]],
  ["Farbe",[
   ["back","Rücken","c"],["flank","Flanke","c"],["bellyC","Bauch","c"],["blend","Farbverlauf weich",0,1,.01,pc],
   ["finColor","Flossen","c"],["finA","Flossen deckend",.2,1,.01,pc],["gillColor","Kiemenrot","c"],["gill","Kiemen kräftig",0,1,.01,pc],
@@ -191,7 +192,7 @@ const UI=[
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
-const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"]];
+const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"]];
 let D=JSON.parse(JSON.stringify(PRE[0])),BASE=JSON.parse(JSON.stringify(PRE[0])),hist=[],hi=-1,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=id=>document.getElementById(id);
 const rng=seed=>{let s=(Math.floor(seed)%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
@@ -414,10 +415,25 @@ function frame(now){
  if(Math.abs(rl)>.3){tc.save();bodyPath(tc,g);tc.clip();const q=Math.abs(rr)/rm,gr=tc.createLinearGradient(0,g.yTop,0,g.yBot);
   if(rl<0){gr.addColorStop(0,`rgba(0,0,0,${.3*q})`);gr.addColorStop(.45,"rgba(0,0,0,0)")}else{gr.addColorStop(.55,"rgba(255,255,255,0)");gr.addColorStop(1,`rgba(255,255,255,${.28*q})`)}
   tc.fillStyle=gr;tc.fillRect(g.x0,g.yTop,g.xe-g.x0,g.yBot-g.yTop);tc.restore()}
+ drawRig(tc,g,ph,go);
  tc.setTransform(s,0,0,s,0,0);
  if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Zeitlupe "+de(sl,2).replace(/0$/,"")+"×",26,34)}
  if(!playing){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("angehalten · Leertaste startet",26,sl<1?52:34)}
  drawTop(K,go,real*sl);requestAnimationFrame(frame)}
+function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
+ // Schnuröse an der Nase
+ const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
+ if(D.rig!=="treble"){const p=g.at(.34),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
+  c.strokeStyle=steel;c.lineWidth=3.8;c.beginPath();c.moveTo(x-h*.5,y+h*.35);c.quadraticCurveTo(x-h*.1,y-h*.15,x+h*.45,y-h*.95);c.stroke();
+  c.fillStyle=steel;c.beginPath();c.moveTo(x+h*.45,y-h*.95);c.lineTo(x+h*.2,y-h*.6);c.lineTo(x+h*.42,y-h*.62);c.closePath();c.fill();
+  c.strokeStyle=hi;c.lineWidth=1;c.beginPath();c.moveTo(x-h*.3,y+h*.1);c.quadraticCurveTo(x,y-h*.2,x+h*.35,y-h*.75);c.stroke()}
+ if(D.rig!=="single"){const q=g.at(.4),x=q.x,y=q.b+1,L=H*.22,sw=go*Math.sin(ph*.5)*.12;c.translate(x,y);c.rotate(sw);
+  c.strokeStyle=steel;c.lineWidth=2;c.beginPath();c.ellipse(0,5,4,5,0,0,7);c.stroke();
+  c.lineWidth=2.6;c.beginPath();c.moveTo(0,10);c.lineTo(0,10+L);c.stroke();
+  const bend=(dir,al)=>{c.globalAlpha=al;c.beginPath();c.moveTo(0,10+L*.55);c.quadraticCurveTo(0,10+L*1.15,dir*L*.32,10+L*.98);c.lineTo(dir*L*.36,10+L*.6);c.stroke();
+   c.beginPath();c.moveTo(dir*L*.36,10+L*.6);c.lineTo(dir*L*.25,10+L*.75);c.stroke();c.globalAlpha=1};
+  bend(1,1);bend(-1,1);c.lineWidth=2;bend(.35,.55)}
+ c.restore()}
 function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph;c.setTransform(s,0,0,s,0,0);c.fillStyle="#ffffff";c.fillRect(0,0,TW,TH);
  const z=Math.min(1.35,TW/(g.xMax-g.x0+230)),cy=TH/2/z+4;
  c.strokeStyle="rgba(0,0,0,.07)";c.lineWidth=1;for(let x=(S.xs*z)%40;x<TW;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,TH);c.stroke()}
@@ -467,11 +483,17 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  else if(D.len<=130)add(1,"Größer als üblich",`${D.len} mm spricht vor allem größere Barsche an; im tiefen Winter sind 40–90 mm üblich.`);
  else add(0,"Sehr groß für Winterbarsch",`${D.len} mm – kleine Barsche können ihn kaum einsaugen. Für Winterbarsch auf 40–90 mm verkleinern, für Großbarsch passt es.`);
  add(1,`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,K.press<.6?"Wenig Wasserverdrängung: unauffällig in klarem Wasser, im trüben schwer zu orten.":K.press<1.4?"Spürbar über die Seitenlinie auf kurze Distanz, ohne aufdringlich zu sein.":"Viel Druck: Barsche orten ihn auch in trübem Wasser und im Dunkeln über die Seitenlinie.");
+ if(D.rig==="single")add(1,"Einzelhaken oben","Hängerarm, läuft über Kraut und Holz. Bei vorsichtigen Bissen hilft ein Angstdrilling am Bauch.");
+ else if(D.rig==="treble")add(1,"Bauchdrilling","Fasst auch zaghafte Bisse von unten, hängt aber leicht in Kraut. Für freies Wasser.");
+ else add(1,"Einzelhaken mit Angstdrilling","Gute Bissverwertung bei kurz zupackenden Winterbarschen; nur über hindernisfreiem Grund fischen.");
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
  else add(-vs<=15,`Steigt ${de(-vs,0)} cm/s`,"Treibt in der Pause auf: gut über Kraut, für tiefe Stellen Haken und Blei erhöhen.");
- if(D.speed>.25)add(0,"Tempo hoch für Winter",`Bei kaltem Wasser lieber ${de(.1,2)}–${de(.2,2)} m/s; prüfe, ob der Schwanz dann noch schlägt.`);
+ {const Tc=D.temp,cruise=.12+.16*(Tc-1)/21,lo=cruise*.6,hi=cruise*1.2,fAt=K.fOf(lo);
+  if(D.speed>hi)add(0,`Zu schnell für ${Tc} °C`,`Barsche schwimmen bei ${Tc} °C gemütlich etwa ${de(cruise*100,0)} cm/s. Ein Köder deutlich darüber wirkt wie flüchtende Beute, der träge Fisch folgt nicht. Probiere ${de(lo,2)}–${de(cruise,2)} m/s.`);
+  else add(1,`Tempo passt zu ${Tc} °C`,`Bei ${Tc} °C schwimmt ein Barsch etwa ${de(cruise*100,0)} cm/s; ${de(D.speed,2)} m/s liegt im natürlichen Bereich.`);
+  if(lo<.1&&(D.tail==="paddle"||D.tail==="boot"))add(D.stalk<=.26&&D.tremble<=.75,"Lauf bei Minimaltempo",D.stalk<=.26&&D.tremble<=.75?`Auch bei ${de(lo,2)} m/s schlägt der Schwanz noch (etwa ${de(fAt)} Hz).`:"Bei sehr langsamem Zug springt die Schaufel schlecht an: Schwanzwurzel dünner oder Aktion enger wählen.")}
  // Farbe aus Barsch-Sicht
  const lb=lumF(D.back),lf=lumF(D.flank),ll=lumF(D.bellyC),c1=cr(lb,ll);
  add(c1>=3,"Kontrast Rücken – Bauch",`Verhältnis ${de(c1)}:1 aus Barsch-Sicht. ${c1>=3?"Deutliche Gegenschattierung und Silhouette.":"Wenig Hell-Dunkel – in trübem Wasser und Dämmerung schwer zu erkennen. Rücken dunkler oder Bauch heller wählen."}`);
@@ -495,8 +517,8 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Haken und Blei bestimmen mit dem Material, ob der Köder in der Pause sinkt oder steigt. Bei „Stop &amp; Go“ siehst du das direkt: Strömungslinien kippen, der Schwanz flattert beim Absinken weiter.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"){stats();codeOut()}else rebake()};
- for(const id of["panes","runbar"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"){stats();codeOut()}else rebake()};
+ for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
 function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(k==="slow"?+b.dataset.v===+D[k]:b.dataset.v===D[k])))})}
@@ -507,7 +529,7 @@ let rq=0;function rebake(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;BK=ba
 const DRAFT="swimbait-studio-draft";
 function push(){const s=JSON.stringify(D);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;try{localStorage.setItem(DRAFT,s)}catch(e){}}
 function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nichts mehr rückgängig zu machen":"Nichts zum Wiederholen");return}hi=j;D=JSON.parse(hist[hi]);syncUI();rebake()}
-function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
+function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function codeOut(){$("code").value="SBS1:"+enc(D)}
