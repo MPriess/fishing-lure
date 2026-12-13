@@ -134,6 +134,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
       <div class="specs" id="specs"></div>
     </div>
   </div>
+  <div class="check" id="box3d"><div class="chead"><h3>3D view</h3><span class="hint" id="v3dmsg" style="margin:0">Drag to rotate – the joints swing with the simulation.</span></div><canvas id="v3d" style="display:block;width:100%;height:320px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
   <div class="check" id="checkbox">
     <div class="chead"><h3>Bait check</h3><button id="suggest" title="Pick preset, retrieve and speed for the water temperature, clarity and light">Suggest for conditions</button>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Water<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="38" max="88" step="1"></label>
@@ -181,6 +182,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 <footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Hook sizes and gaps are rough guides; every brand sizes differently. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const DW=1000,DH=420,TW=1000,TH=260;
@@ -475,7 +477,7 @@ function frame(now){
   tc.font="500 12px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("surface",20,surfY-6)}
  if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Slow motion "+String(sl)+"×",26,34)}
  if(!playing){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("paused · press Space",26,sl<1?52:34)}
- drawTop(K,go,real*sl);requestAnimationFrame(frame)}
+ drawTop(K,go,real*sl);try{init3D();draw3D(K,go)}catch(e){if(T3)console.error(e);T3=false}requestAnimationFrame(frame)}
 function hookT(g){return Math.min(.6,((g.xMax-g.x0)/3)/g.Lb)}   // Hakenspitze bei etwa einem Drittel der Köderlänge
 const HOOKS=[["2",8],["1",9],["1/0",10],["2/0",11.5],["3/0",13],["4/0",14.5],["5/0",16],["6/0",18],["7/0",20],["8/0",22],["10/0",25]];   // Größe, ungefähre Bogenweite in mm (herstellerabhängig)
 function hookFor(len){const t=len<70?0:len<85?2:len<100?3:len<120?4:len<150?5:len<165?7:len<185?8:len<215?9:10;return HOOKS[t]}
@@ -508,6 +510,42 @@ function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.7
    c.beginPath();c.moveTo(dir*L*.36,10+L*.6);c.lineTo(dir*L*.25,10+L*.75);c.stroke();c.globalAlpha=1};
   bend(1,1);bend(-1,1);c.lineWidth=2;bend(.35,.55)}
  c.restore()}
+const L3={nolib:"3D view unavailable (library did not load)."};
+// ---------- 3D-Ansicht: Segmente als lackierte Körper, Gelenke schwingen mit der Simulation ----------
+let T3=null;
+function init3D(){if(T3!==null)return;const cv=$("v3d");if(!window.THREE){T3=false;$("v3dmsg").textContent=L3.nolib;return}
+ const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,2,1,5000);sc.add(new THREE.HemisphereLight(0xffffff,0x707070,.85));const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(200,400,300);sc.add(dl);
+ T3={r,sc,cam,root:null,key:"",rx:.32,ry:-.55,piv:[],w:0,h:0};let drag=null;
+ cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointerup",()=>drag=null);
+ cv.addEventListener("pointermove",e=>{if(!drag)return;T3.ry+=(e.clientX-drag[0])*.01;T3.rx=Math.max(-1.3,Math.min(1.3,T3.rx+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]})}
+function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D.len,D.hr,D.tp,D.belly,D.hump,D.nose,D.stalk,D.wr,D.joints,D.tail,D.tailSize,D.back,D.flank,D.bellyC,D.blend,D.finColor,D.eyeColor,D.eyeSize]);
+ if(T3.key===key&&T3.bk===BK)return;T3.key=key;T3.bk=BK;const tex=new THREE.CanvasTexture(BK.base);if(T3.root)T3.sc.remove(T3.root);
+ const st=[];for(let i=0;i<=g.N;i+=2){const h=(g.B[i]-g.T[i])/ppm;st.push([(g.xMax-g.X[i])/ppm,Math.max(.05,h*D.wr/2),Math.max(.05,h/2),-((g.T[i]+g.B[i])/2-g.cy)/ppm])}st.sort((a,b)=>a[0]-b[0]);
+ const J=[];for(let j=0;j<D.joints;j++)J.push((g.xMax-g.at(.3+.52*(j+1)/(D.joints+1)).x)/ppm);J.sort((a,b)=>b-a);   // vom Kopf nach hinten
+ const ip=x=>{let k=0;while(k<st.length-2&&st[k+1][0]<x)k++;const a=st[k],b=st[k+1],t=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0]||1)));return[x,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t]};
+ const C=[1e9,...J,-1e9],col=(t)=>{const b=D.blend;const c=t>.62+.1*(1-b)?D.back:t>.38?D.flank:D.bellyC,n=t>.62?D.flank:t>.38?D.bellyC:D.bellyC;return new THREE.Color(mix(c,n,0).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,r,gg,bb)=>"#"+[r,gg,bb].map(v=>(+v).toString(16).padStart(2,"0")).join("")))};
+ const lerpC=(t)=>{const s=[[0,D.bellyC],[.3,D.bellyC],[.5,D.flank],[.68,D.flank],[.85,D.back],[1,D.back]];let k=0;while(k<s.length-2&&t>s[k+1][0])k++;const u=(t-s[k][0])/(s[k+1][0]-s[k][0]||1);const a=new THREE.Color(s[k][1]),b=new THREE.Color(s[k+1][1]);return a.lerp(b,Math.max(0,Math.min(1,u)))};
+ const root=new THREE.Group();T3.piv=[];let parent=root,px=0;const M=28,mat=new THREE.MeshStandardMaterial({map:tex,vertexColors:true,roughness:.32,metalness:.12}),UV=(x,y)=>[(g.xMax-x*ppm)/DW,1-(g.cy-y*ppm)/DH];
+ for(let i=0;i<C.length-1;i++){const hi=C[i]-(i>0?.4:0),lo=C[i+1]+(i<C.length-2?.4:0),rings=[ip(Math.min(hi,st[st.length-1][0])),...st.filter(s=>s[0]<hi&&s[0]>lo).reverse(),ip(Math.max(lo,st[0][0]))];
+  const pos=[],cl=[],idx=[],uv=[];for(const r of rings)for(let k=0;k<M;k++){const a=k/M*Math.PI*2,sy=Math.sin(a),y=r[3]+r[2]*sy;pos.push(r[0],y,r[1]*Math.cos(a));cl.push(1,1,1);uv.push(...UV(r[0],y))}
+  for(let q=0;q<rings.length-1;q++)for(let k=0;k<M;k++){const a=q*M+k,b=q*M+(k+1)%M,c=(q+1)*M+k,d=(q+1)*M+(k+1)%M;idx.push(a,c,b,b,c,d)}
+  for(const [q,dir] of [[0,1],[rings.length-1,-1]]){const r=rings[q],ci=pos.length/3;pos.push(r[0],r[3],0);cl.push(.35,.35,.35);uv.push(...UV(r[0],r[3]));for(let k=0;k<M;k++){const a=q*M+k,b=q*M+(k+1)%M;dir>0?idx.push(ci,b,a):idx.push(ci,a,b)}}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));geo.setAttribute("color",new THREE.Float32BufferAttribute(cl,3));geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
+  const pv=new THREE.Group(),jx=i===0?0:C[i];pv.position.x=jx-px;px=jx;const mesh=new THREE.Mesh(geo,mat);mesh.position.x=-jx;pv.add(mesh);parent.add(pv);T3.piv.push({pv,jx,mesh});parent=pv}
+ // Schwanzflosse am letzten Segment
+ {const H=g.Hp/ppm,Lm=g.Lp/ppm,ts=D.tailSize,xr=(g.xMax-g.xe)/ppm,zt=-(g.cyT-g.cy)/ppm,ht=(g.Bt-g.Tt)/ppm/2;
+  const P=D.tail==="fork"?[[0,ht],[-.06*Lm*ts,.18*H*ts],[-.17*Lm*ts,.5*H*ts],[-.08*Lm*ts,0],[-.17*Lm*ts,-.5*H*ts],[-.06*Lm*ts,-.18*H*ts],[0,-ht]]:[[0,ht],[-.08*Lm*ts,.1*H*ts],[-.16*Lm*ts,.03*H],[-.16*Lm*ts,-.03*H],[-.08*Lm*ts,-.1*H*ts],[0,-ht]];
+  const sh=new THREE.Shape(P.map(p=>new THREE.Vector2(xr+p[0],zt+p[1])));const fg=new THREE.ExtrudeGeometry(sh,{depth:1.2,bevelEnabled:false});fg.translate(0,0,-.6);
+  const fin=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({color:D.finColor,roughness:.5,transparent:true,opacity:.35+.6*D.finA,side:THREE.DoubleSide}));const last=T3.piv[T3.piv.length-1];fin.position.x=-last.jx;last.pv.add(fin)}
+ // Augen
+ {const p=g.at(D.tp*.3),x=(g.xMax-p.x)/ppm,s=ip(x),y=-((p.t+(p.b-p.t)*.4)-g.cy)/ppm,r=g.Hp/ppm*(.055+.06*D.eyeSize);const em=new THREE.MeshStandardMaterial({color:D.eyeColor,roughness:.15,metalness:.1});
+  for(const z of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),em);e.position.set(x,y,z*s[1]*.82);T3.piv[0].pv.add(e)}}
+ root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;T3.sc.add(wrap)}
+function draw3D(K,go){if(!T3)return;const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.w||h!==T3.h){T3.w=w;T3.h=h;T3.r.setSize(w,h,false);T3.cam.aspect=w/h;T3.cam.updateProjectionMatrix()}
+ build3D();const g=BK.g,ppm=(g.xMax-g.x0)/D.len,lat=xm=>go*K.lat(g.xMax-xm*ppm,S.ph),ang=(a,b)=>Math.atan2(lat(a)-lat(b),(a-b)*ppm);let prev=0;
+ T3.piv.forEach((p,i)=>{const nxt=i+1<T3.piv.length?T3.piv[i+1].jx:0,th=ang(p.jx||D.len,nxt);if(i>0)p.pv.rotation.y=-(th-prev)*1.0;else p.pv.rotation.y=-th;prev=th});
+ const wr=T3.root;wr.rotation.set(T3.rx,T3.ry+(S.yaw||0),0);wr.rotation.order="YXZ";const d=D.len*1.55;T3.cam.position.set(0,0,d);T3.cam.lookAt(0,0,0);T3.r.render(T3.sc,T3.cam)}
 function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph;c.setTransform(s,0,0,s,0,0);c.fillStyle="#ffffff";c.fillRect(0,0,TW,TH);
  const ga2=D.style==="glide"?glideAngle()*Math.PI/180:0,z=Math.min(1.35,TW/(g.xMax-g.x0+230),ga2?TH*.92/((g.xMax-g.x0)*Math.sin(ga2)+g.Hp*.6):9),cy=TH/2/z+4;
  c.strokeStyle="rgba(0,0,0,.07)";c.lineWidth=1;for(let x=(S.xs*z)%40;x<TW;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,TH);c.stroke()}
