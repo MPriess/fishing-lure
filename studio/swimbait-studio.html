@@ -140,7 +140,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
       <label class="mini" for="i_current" style="flex:0 1 170px">Strömung<output id="o_current"></output><input type="range" id="i_current" data-k="current" min="0" max=".6" step=".02"></label>
       <div class="seg" data-k="flowdir" role="group" aria-label="Zugrichtung zur Strömung"><button data-v="quer">quer</button><button data-v="gegen">gegen</button><button data-v="mit">mit</button></div>
       <label class="mini" for="i_depth" style="flex:0 1 160px">Tiefe<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="10" step=".5"></label>
-      <div class="seg" data-k="view" role="group" aria-label="Ansicht"><button data-v="human">Mensch</button><button data-v="klar">Barsch klar</button><button data-v="trueb">Barsch trüb</button><button data-v="nacht">Dämmerung</button></div></div>
+      <div class="seg" data-k="view" role="group" aria-label="Ansicht"><button data-v="human">Mensch</button><button data-v="klar">Barsch klar</button><button data-v="trueb">Barsch trüb</button><button data-v="nacht">Dämmerung</button><button data-v="unten">Von unten</button></div></div>
     <div id="cverdict"></div>
     <ul id="clist"></ul>
   </div>
@@ -267,6 +267,7 @@ const MURK=[104,112,70];
 const ATT={klar:[.45,.07,.06],trueb:[.3,.42,.95]};   // Dämpfung je Meter für Rot, Grün, Blau: klarer See bzw. humin- und schwebstoffreiches Wasser (Näherung)
 function seeRGB(r,g,b,v){
  if(v==="nacht"){const y=Math.min(255,(.06*r+.33*g+.16*b)/.55*.8);return[y,y,y*1.04]}
+ if(v==="unten"){const y=(.2126*r+.7152*g+.0722*b)*.2;return[y,y,y*1.06]}   // von unten gegen die helle Oberfläche: nur der Umriss
  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}
  const w=h<=50||h>=330?1:h<=140?1:h<190?1-(h-140)/50:h<300?.08:.08+.92*(h-300)/30;   // Blau und Violett fallen weg
  const k=1-w,y=.2126*r+.7152*g+.0722*b;r=r+(y-r)*k;g=g+(y-g)*k;b=b+(y-b)*k;
@@ -449,7 +450,7 @@ function frame(now){
  const fx=S.Uw??S.U,fy=-S.vz/1000,fl=Math.hypot(fx,fy),ux=fl>1e-4?fx/fl:1,uy=fl>1e-4?fy/fl:0;tc.lineCap="round";
  for(const[x,y,z]of MOTE){const par=.35+.65*z,L=6+100*z*Math.min(1,fl/.35),xx=((x+S.xs*par)%(DW+240)+DW+240)%(DW+240)-120,yy=((y-(ys-oy)*par)%DH+DH)%DH;
   tc.strokeStyle=`rgba(0,0,0,${(.08+.2*z).toFixed(2)})`;tc.lineWidth=.8+z;tc.beginPath();tc.moveTo(xx,yy);tc.lineTo(xx+ux*L,yy+uy*L);tc.stroke()}
- if(D.view==="trueb"){tc.fillStyle=`rgba(104,100,50,${(.34+.03*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,DH)}else if(D.view==="nacht"){tc.fillStyle="rgba(20,22,26,.5)";tc.fillRect(0,0,DW,DH)}else if(D.view==="klar"){tc.fillStyle=`rgba(70,150,160,${(.08+.04*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,DH)}
+ if(D.view==="trueb"){tc.fillStyle=`rgba(104,100,50,${(.34+.03*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,DH)}else if(D.view==="unten"){const sk=tc.createLinearGradient(0,0,0,DH);sk.addColorStop(0,"rgba(250,252,255,.95)");sk.addColorStop(1,"rgba(215,228,236,.8)");tc.fillStyle=sk;tc.fillRect(0,0,DW,DH)}else if(D.view==="nacht"){tc.fillStyle="rgba(20,22,26,.5)";tc.fillRect(0,0,DW,DH)}else if(D.view==="klar"){tc.fillStyle=`rgba(70,150,160,${(.08+.04*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,DH)}
  tc.save();tc.translate((g.x0+g.xMax)/2,DH-44);tc.scale(1,.1);const sh=Math.max(.06,.22-Math.abs(S.ys)/2000),sg=tc.createRadialGradient(0,0,0,0,0,(g.xMax-g.x0)*.48);sg.addColorStop(0,`rgba(0,0,0,${sh})`);sg.addColorStop(1,"rgba(0,0,0,0)");tc.fillStyle=sg;tc.beginPath();tc.arc(0,0,(g.xMax-g.x0)*.48,0,7);tc.fill();tc.restore();
  if(D.style==="jig"){const gy=g.yBot+oy-S.ys*K.ppm+2;if(gy<DH-12){tc.save();tc.fillStyle="#efefef";tc.fillRect(12,gy,DW-24,DH-12-gy);tc.strokeStyle="#000";tc.lineWidth=1.2;tc.beginPath();tc.moveTo(12,gy);tc.lineTo(DW-12,gy);tc.stroke();
   tc.strokeStyle="rgba(0,0,0,.35)";tc.lineWidth=1;const o=(S.xs%14+14)%14;for(let x=12+o-14;x<DW-12;x+=14){tc.beginPath();tc.moveTo(x,gy+2);tc.lineTo(x-10,gy+12);tc.stroke()}
@@ -573,6 +574,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
   const dh=(a,b)=>Math.min(Math.abs(a-b),360-Math.abs(a-b))/180;
   const sc=FOR.map(([n,f,t])=>{const d=Math.abs(me.hr-f.hr)/.08+(me.bars!==f.bars)*1.2+(me.spots!==f.spots)*1+Math.abs(me.L-f.L)/.2+dh(me.H,f.H)*me.sat*2+Math.abs(me.sat-f.sat);return[n,d,t]}).sort((a,b)=>a[1]-b[1]);
   const pct=Math.round(100*Math.exp(-sc[0][1]/2.5));add(pct>=40,`Wirkt wie: ${sc[0][0]} (${pct} %)`,pct>=40?sc[0][2]:`Ähnelt keinem typischen Beutefisch deutlich – als Reizköder fischen oder Form und Farbe an ${sc[0][0]} anlehnen.`)}
+ if(D.view==="unten"){const hb=D.hr,gh=D.ghost;add(gh<.4,"Umriss von unten",gh>=.4?`Ghost lässt viel Licht durch – von unten wirkt der Köder blass und schwer zu orten. Für Barsche, die von unten anschauen, Ghost unter 40 % halten.`:`Von unten sehen Barsche einen dunklen Umriss vor der hellen Oberfläche${hb>=.26?"; der hochrückige Körper gibt eine große, gut sichtbare Silhouette":""}. Die Farbe spielt hier kaum eine Rolle.`)}
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
