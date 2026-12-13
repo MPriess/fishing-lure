@@ -173,7 +173,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div class="cbtn"><button id="copyscad">Kopieren</button></div>
   </div>
 </section>
-<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Die Härte verschiebt die geschätzte Anlaufgeschwindigkeit des Schwanzes; Messdaten dazu gibt es nicht. Der Beutefisch-Abgleich vergleicht Hochrückigkeit, Muster und Flankenfarbe mit typischen Barschbeutefischen. In Strömung zählt für den Lauf die Anströmung durchs Wasser: gegen die Strömung Zug plus Strömung, mit ihr Zug minus Strömung, quer beides kombiniert. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
+<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Hakengrößen und Bogenweiten sind Richtwerte; jeder Hersteller nummeriert etwas anders. Die Härte verschiebt die geschätzte Anlaufgeschwindigkeit des Schwanzes; Messdaten dazu gibt es nicht. Der Beutefisch-Abgleich vergleicht Hochrückigkeit, Muster und Flankenfarbe mit typischen Barschbeutefischen. In Strömung zählt für den Lauf die Anströmung durchs Wasser: gegen die Strömung Zug plus Strömung, mit ihr Zug minus Strömung, quer beides kombiniert. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
 </div>
 
 <script>
@@ -463,10 +463,13 @@ function frame(now){
  if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Zeitlupe "+de(sl,2).replace(/0$/,"")+"×",26,34)}
  if(!playing){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("angehalten · Leertaste startet",26,sl<1?52:34)}
  drawTop(K,go,real*sl);requestAnimationFrame(frame)}
+function hookT(g){return Math.min(.6,((g.xMax-g.x0)/3)/g.Lb)}   // Hakenspitze bei etwa einem Drittel der Köderlänge
+const HOOKS=[["2",8],["1",9],["1/0",10],["2/0",11.5],["3/0",13],["4/0",14.5],["5/0",16],["6/0",18],["7/0",20],["8/0",22],["10/0",25]];   // Größe, ungefähre Bogenweite in mm (herstellerabhängig)
+function hookFor(len){const t=len<70?0:len<85?2:len<100?3:len<120?4:len<150?5:len<165?7:len<185?8:len<215?9:10;return HOOKS[t]}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
- if(D.rig!=="treble"){const p=g.at(.34),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
+ if(D.rig!=="treble"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
   c.strokeStyle=steel;c.lineWidth=3.8;c.beginPath();c.moveTo(x-h*.5,y+h*.35);c.quadraticCurveTo(x-h*.1,y-h*.15,x+h*.45,y-h*.95);c.stroke();
   c.fillStyle=steel;c.beginPath();c.moveTo(x+h*.45,y-h*.95);c.lineTo(x+h*.2,y-h*.6);c.lineTo(x+h*.42,y-h*.62);c.closePath();c.fill();
   c.strokeStyle=hi;c.lineWidth=1;c.beginPath();c.moveTo(x-h*.3,y+h*.1);c.quadraticCurveTo(x,y-h*.2,x+h*.35,y-h*.75);c.stroke()}
@@ -538,6 +541,9 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  else if(D.len<=130)add(1,"Größer als üblich",`${D.len} mm spricht vor allem größere Barsche an; im tiefen Winter sind 40–90 mm üblich.`);
  else add(0,"Sehr groß für Winterbarsch",`${D.len} mm – kleine Barsche können ihn kaum einsaugen. Für Winterbarsch auf 40–90 mm verkleinern, für Großbarsch passt es.`);
  add(1,`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,K.press<.6?"Wenig Wasserverdrängung: unauffällig in klarem Wasser, im trüben schwer zu orten.":K.press<1.4?"Spürbar über die Seitenlinie auf kurze Distanz, ohne aufdringlich zu sein.":"Viel Druck: Barsche orten ihn auch in trübem Wasser und im Dunkeln über die Seitenlinie.");
+ {const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
+  add(ok,`Haken: Größe ${hs}`,`Für ${D.len} mm Länge ist etwa Größe ${hs} üblich (Bogenweite rund ${String(gap).replace(".",",")} mm, je nach Hersteller). Die Hakenspitze sitzt bei einem Drittel der Länge.`+(ok?"":` Der Körper ist dort zusammengedrückt noch etwa ${Math.round(w)} mm breit – zu dick für den Bogen, Bisse werden schlecht verwertet. Schlanker machen oder größeren Haken wählen.`));
+  if(D.len>=100&&D.rig==="single")add(0,"Angstdrilling empfohlen","Ab etwa 10 cm Köderlänge empfehlen Hersteller einen Zusatzdrilling, weil Barsche oft nur hinten zupacken.")}
  if(D.rig==="single")add(1,"Einzelhaken oben","Hängerarm, läuft über Kraut und Holz. Bei vorsichtigen Bissen hilft ein Angstdrilling am Bauch.");
  else if(D.rig==="treble")add(1,"Bauchdrilling","Fasst auch zaghafte Bisse von unten, hängt aber leicht in Kraut. Für freies Wasser.");
  else add(1,"Einzelhaken mit Angstdrilling","Gute Bissverwertung bei kurz zupackenden Winterbarschen; nur über hindernisfreiem Grund fischen.");

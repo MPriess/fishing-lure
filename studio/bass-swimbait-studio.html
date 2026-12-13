@@ -171,7 +171,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div class="cbtn"><button id="copyscad">Copy</button></div>
   </div>
 </section>
-<footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
+<footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Hook sizes and gaps are rough guides; every brand sizes differently. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
 </div>
 
 <script>
@@ -462,10 +462,13 @@ function frame(now){
  if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Slow motion "+String(sl)+"×",26,34)}
  if(!playing){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("paused · press Space",26,sl<1?52:34)}
  drawTop(K,go,real*sl);requestAnimationFrame(frame)}
+function hookT(g){return Math.min(.6,((g.xMax-g.x0)/3)/g.Lb)}   // Hakenspitze bei etwa einem Drittel der Köderlänge
+const HOOKS=[["2",8],["1",9],["1/0",10],["2/0",11.5],["3/0",13],["4/0",14.5],["5/0",16],["6/0",18],["7/0",20],["8/0",22],["10/0",25]];   // Größe, ungefähre Bogenweite in mm (herstellerabhängig)
+function hookFor(len){const t=len<70?0:len<85?2:len<100?3:len<120?4:len<150?5:len<165?7:len<185?8:len<215?9:10;return HOOKS[t]}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
- if(D.rig!=="treble"){const p=g.at(.34),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
+ if(D.rig!=="treble"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
   c.strokeStyle=steel;c.lineWidth=3.8;c.beginPath();c.moveTo(x-h*.5,y+h*.35);c.quadraticCurveTo(x-h*.1,y-h*.15,x+h*.45,y-h*.95);c.stroke();
   c.fillStyle=steel;c.beginPath();c.moveTo(x+h*.45,y-h*.95);c.lineTo(x+h*.2,y-h*.6);c.lineTo(x+h*.42,y-h*.62);c.closePath();c.fill();
   c.strokeStyle=hi;c.lineWidth=1;c.beginPath();c.moveTo(x-h*.3,y+h*.1);c.quadraticCurveTo(x,y-h*.2,x+h*.35,y-h*.75);c.stroke()}
@@ -565,6 +568,9 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
   const n=P.need,tgt=D.style==="wake"?"float":"suspend";add(n>=0&&n<=100,`Print: infill to ${tgt}`,n<0?"Too heavy even with 0 % infill: thinner wall, less weight or a hollow cavity.":n>100?"Too light even printed solid: add weight.":`About ${Math.round(n)} % infill makes it suspend with this wall and ${D.ballast} g of hardware${D.style==="wake"?"; go well below that so it floats and wakes":""}. Fine-tune in a bucket.`)}
  if((D.tail==="paddle"||D.tail==="boot")){const t=D.tilt||0;add(1,t<8?"Square paddle":t<25?"Slightly angled paddle":"Steeply angled paddle",t<8?"Face square to the retrieve: most resistance and thump, kicks at the slowest speeds.":t<25?"A little less thump, a bit more roll; still starts at slow speeds.":`About ${Math.round((1/Math.sqrt(K.tc)-1)*100)} % more speed before the tail starts, less thump, more body roll. Suits faster retrieves and clear water.`)}
  // rigging
+ {const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
+  add(ok,`Hook: ${hs}`,`About a ${hs} swimbait hook suits ${(D.len/25.4).toFixed(1)} in (gap roughly ${(gap/25.4).toFixed(2)} in; sizes vary by brand). The point sits about a third of the way back.`+(ok?"":` Compressed on the bite the body is still about ${(w/25.4).toFixed(2)} in wide there, too thick for the gap; hookups suffer. Slim the body or go up a size.`));
+  if(D.len>=150&&D.rig==="single")add(0,"Consider a belly treble","On 6-inch-plus baits a stinger treble catches the short strikes a single top hook misses; skip it in heavy cover.")}
  if(D.rig==="single")add(1,"Top hook, weedless","Comes through grass and wood. Add a belly treble for short strikes in open water.");
  else if(D.rig==="treble")add(1,"Belly treble","Catches fish that swipe from below, but fouls in grass. Open water only.");
  else add(1,"Top hook + belly treble","Best hookups on short-striking or schooling fish; keep it out of heavy cover.");
