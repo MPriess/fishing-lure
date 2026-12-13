@@ -84,6 +84,10 @@ footer{color:var(--mute);font-size:13px;padding-block:26px 34px;border-top:1px s
 #clist li b{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--ink);font-size:13px}
 #clist li.warn b{background:var(--ink);color:var(--inv)}
 #clist strong{display:block;font-size:13px}
+.cmpt{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+.cmpt th,.cmpt td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.cmpt th:first-child,.cmpt td:first-child{text-align:left;white-space:normal}
+.cmpt td.up{font-weight:700}
 .runbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
 .seg{display:inline-flex;border:1px solid var(--ink);flex:none}
 .seg button{border:0;border-radius:0;min-height:36px;padding:0 11px;background:var(--paper)}
@@ -131,6 +135,10 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
       <label class="mini" for="i_depth" style="flex:0 1 160px">Depth<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="30" step="1"></label>
       <div class="seg" data-k="view" role="group" aria-label="View"><button data-v="human">Human</button><button data-v="klar">Bass · clear</button><button data-v="trueb">Bass · stained</button><button data-v="nacht">Low light</button></div></div>
     <ul id="clist"></ul>
+  </div>
+  <div class="check" id="cmpbox">
+    <div class="chead"><h3>Compare A / B</h3><div class="tools"><button id="pinb">Pin current as B</button><button id="swapb">Swap</button><button id="clearb">Clear</button></div></div>
+    <div id="cmp"></div>
   </div>
  </div>
   <div class="bench">
@@ -448,6 +456,7 @@ function frame(now){
   tc.fillStyle=gr;tc.fillRect(g.x0,g.yTop,g.xe-g.x0,g.yBot-g.yTop);tc.restore()}
  drawRig(tc,g,ph,go);
  tc.setTransform(s,0,0,s,0,0);
+ drawCmp(g);
  if(surfY>12){const w=S.wake||0;tc.strokeStyle="#000";tc.lineWidth=1.3;tc.beginPath();for(let x=12;x<=DW-12;x+=4){const bow=w*10*Math.exp(-(((x-g.x0+10)/45)**2)),rip=w*3*Math.exp(-Math.max(0,x-g.x0)/350)*Math.sin((x+S.xs)*.08),y=surfY-bow+(x>g.x0?rip:0);x===12?tc.moveTo(x,y):tc.lineTo(x,y)}tc.stroke();
   tc.font="500 12px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("surface",20,surfY-6)}
  if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Slow motion "+String(sl)+"×",26,34)}
@@ -498,11 +507,24 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  else c.ellipse((g.xMax-ex)*.5,0,(g.xMax-ex)*.5,2.5,0,0,7);c.fill();c.stroke();c.restore();c.globalAlpha=1;c.restore();
  c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(D.style==="wake"?((S.wake||0)>.3?"V-wake 19.5°":"under the surface"):D.style==="glide"?`Glide ±${Math.round(glideAngle())}°`:`Tail swing ±${(K.App/2/25.4).toFixed(1)} in`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Thump ${K.press<.6?"subtle":K.press<1.4?"medium":"strong"}`,16,TH-14)}
 
+let CMP=null;
+function cmpRender(){const el=$("cmp");if(!CMP){el.innerHTML=`<div class="empty" style="margin:6px 0 12px">Pin a design as B, then change A: B shows as a dashed outline on the sheet and the table lists the differences.</div>`;return}
+ const gA=BK?BK.g:geom(D),gB=geom(CMP),PA=phys(D,gA),PB=phys(CMP,gB),KA=kin(D,gA),KB=kin(CMP,gB);
+ const row=(n,a,b,fm,u)=>{const d=a-b;return`<tr><td>${n}</td><td>${fm(a)}${u}</td><td>${fm(b)}${u}</td><td class="${Math.abs(d)>1e-9?"up":""}">${d>0?"+":d<0?"−":"±"}${fm(Math.abs(d))}${u}</td></tr>`};
+ const f1=v=>v.toFixed(1),f2=v=>v.toFixed(2);
+ el.innerHTML=`<div class="scroll"><table class="cmpt"><thead><tr><th></th><th>A ${esc(D.name||"")}</th><th>B ${esc(CMP.name||"")}</th><th>A − B</th></tr></thead><tbody>
+ ${row("Length",D.len/25.4,CMP.len/25.4,f1," in")}${row("Depth",PA.hm/25.4,PB.hm/25.4,f2," in")}${row("Weight",PA.m/28.35,PB.m/28.35,f2," oz")}
+ ${row("Sink rate (+ sinks)",PA.vs*39.37,PB.vs*39.37,f1," in/s")}${row("Tail beat at A speed",KA.fOf(D.speed),KB.fOf(D.speed),f1," Hz")}
+ ${row("Tail swing",KA.App/2/25.4,KB.App/2/25.4,f2," in")}${row("Thump index",KA.press,KB.press,f2,"")}${row("Joints",D.joints,CMP.joints,v=>String(v),"")}</tbody></table></div>`}
+function drawCmp(g){if(!CMP)return;const gB=geom(CMP),k=(g.xMax-g.x0)/(gB.xMax-gB.x0),same=Math.abs(CMP.len-D.len)<1;   // shape overlay at A's length; true sizes are in the table
+ tc.save();tc.translate(g.x0,g.cy);tc.scale(k,k);tc.translate(-gB.x0,-gB.cy);bodyPath(tc,gB);tc.restore();tc.save();tc.setLineDash([6,5]);tc.strokeStyle="rgba(0,0,0,.7)";tc.lineWidth=1.4;tc.stroke();
+ const xe=g.x0+(gB.xMax-gB.x0)*k;tc.setLineDash([2,4]);tc.beginPath();tc.moveTo(xe,g.cy-30);tc.lineTo(xe,g.cy+30);tc.stroke();
+ tc.setLineDash([]);tc.font="700 13px 'JetBrains Mono',monospace";tc.fillStyle="#000";tc.fillText(same?"B":`B shape (${(CMP.len/D.len).toFixed(2)}× A in size)`,Math.min(xe+6,DW-330),g.cy-34);tc.restore()}
 function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
  const sink=Math.abs(P.vs)*39.37,it=[[inch(D.len),`${D.len} mm`],[(P.hm/25.4).toFixed(1)+"×"+(P.hm*D.wr/25.4).toFixed(1)+" in","depth × width"],
   [(P.V*.061).toFixed(2)+" in³",`${de(P.V)} cm³`],[(P.m/28.35).toFixed(2)+" oz",`${Math.round(P.m)} g incl. ${D.ballast} g hardware`],
   [Math.abs(P.net)<.05?"suspends":de(sink)+" in/s",P.net>0?"sinks on pause":P.net<0?"rises on pause":"neutral"],[de(K.fOf(D.speed))+" Hz",`tail beat at ${de(D.speed*3.281)} ft/s`]];
- $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K)}
+ $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K);cmpRender()}
 // ---------- Köder-Check: Faustregeln zu Lauf, Auftrieb und Farbwirkung ----------
 const lin=c=>hx(c).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
 const lum=c=>{const[r,g,b]=lin(c);return .2126*r+.7152*g+.0722*b};
@@ -636,6 +658,9 @@ $("dice").onclick=()=>{const R=rng(Date.now()%99991),p=PAL[R()*PAL.length|0],pic
   bars:R()<.5?3+(R()*7|0):0,barW:r(.3,.8),barDark:r(.5,.9),barColor:mix(p[0],"#000000",.5).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,a,b,c)=>"#"+[a,b,c].map(v=>(+v).toString(16).padStart(2,"0")).join("")),
   spots:R()<.35?(R()*60|0):0,spotColor:pick(["#151515","#e8e2a8",p[3]]),scale:r(.2,.7),scaleA:r(.15,.5),band:R()<.25?r(.3,.7):0,bandColor:p[3],
   flash:pick(["holo","chrome","gold","pearl","none"]),flashA:r(.2,.7),gloss:r(.4,.9),ghost:R()<.2?r(.3,.6):0,gillColor:"#d8323a",gill:r(.3,.8),eyeColor:pick(["#f0c419","#c8202a","#1a1a1a","#d8e8f0","#39ffb0"]),eyeSize:r(.3,.7),seed:Math.round(R()*9999)})};
+$("pinb").onclick=()=>{CMP=JSON.parse(JSON.stringify(D));if(!CMP.name)CMP.name="B";cmpRender();msg("Pinned as B")};
+$("swapb").onclick=()=>{if(!CMP){msg("Pin a design as B first");return}const a=JSON.parse(JSON.stringify(D));setD(CMP);CMP=a;cmpRender();msg("Swapped A and B")};
+$("clearb").onclick=()=>{CMP=null;cmpRender()};
 $("undo").onclick=()=>goHist(-1);$("redo").onclick=()=>goHist(1);
 const togglePlay=()=>{playing=!playing;S.last=0;$("play").textContent=playing?"Pause":"Play"};
 $("play").onclick=togglePlay;$("play").textContent=playing?"Pause":"Play";
