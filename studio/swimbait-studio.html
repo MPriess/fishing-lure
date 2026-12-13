@@ -246,16 +246,16 @@ const UI=[
  ["Muster",[
   ["bars","Querbinden",0,12,1,v=>v||"keine"],["barColor","Bindenfarbe","c"],["barW","Bindenbreite",0,1,.01,pc],["barDark","Binden kräftig",0,1,.01,pc],
   ["spots","Tupfen",0,120,1,v=>v||"keine"],["spotColor","Tupfenfarbe","c"],["spotSize","Tupfengröße",0,1,.01,pc],
-  ["band","Seitenband",0,1,.01,pc],["bandColor","Bandfarbe","c"],["scale","Schuppengröße",0,1,.01,pc],["scaleA","Schuppen sichtbar",0,1,.01,pc],["latLine","Seitenlinie",0,1,.01,pc]]],
+  ["band","Seitenband",0,1,.01,pc],["bandColor","Bandfarbe","c"],["scaleStyle","Schuppenart",{round:"Schuppen rund",net:"Netz-Airbrush"}],["scale","Schuppengröße",0,1,.01,pc],["scaleA","Schuppen sichtbar",0,1,.01,pc],["latLine","Seitenlinie",0,1,.01,pc]]],
  ["Finish",[
   ["flash","Flash",{none:"ohne",holo:"Holo",chrome:"Chrom",gold:"Gold",pearl:"Perlmutt"}],["flashA","Flash-Stärke",0,1,.01,pc],["gloss","Glanz",0,1,.01,pc],
-  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],["rattle","Rassel",{none:"keine (leise)",one:"Einzelkugel (Klock)",multi:"mehrere Kugeln"}],["balpos","Bleiposition",.15,.75,.01,v=>Math.round(v*100)+" % ab Nase"],
+  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],["coat","Klarlack",{none:"keiner",epoxy:"2K-Epoxid",urethane:"Urethan (Tauchlack)"}],["rattle","Rassel",{none:"keine (leise)",one:"Einzelkugel (Klock)",multi:"mehrere Kugeln"}],["balpos","Bleiposition",.15,.75,.01,v=>Math.round(v*100)+" % ab Nase"],
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(o.balpos==null)o.balpos=.42;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
+function hardify(o){if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);o.mat="print";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -317,6 +317,7 @@ const seeHex=(c,v)=>{const o=seeRGB(...hx(c),v);return"#"+o.map(x=>Math.round(Ma
 function seeCanvas(cv,v){const x=cv.getContext("2d"),im=x.getImageData(0,0,cv.width,cv.height),a=im.data;
  for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const o=seeRGB(a[i],a[i+1],a[i+2],v);a[i]=o[0];a[i+1]=o[1];a[i+2]=o[2]}x.putImageData(im,0,0)}
 const CK=["back","flank","bellyC","finColor","barColor","spotColor","bandColor","gillColor","eyeColor"];
+function colsMask(W,H,k,g,fn){const m=mk(W,H),x=m.getContext("2d");x.scale(k,k);cols(x,g,fn);return m}   // Spalten-Maske in einem Durchgang, dann einmal destination-in
 function bake(D,k){
  const g=geom(D),W=DW*k,H=DH*k,R=rng(D.seed);
  const base=mk(W,H),c=base.getContext("2d");c.scale(k,k);
@@ -330,8 +331,11 @@ function bake(D,k){
  if(D.band>0)cols(c,g,(gr,i)=>{const a=D.band*Math.min(1,g.E[i]*3);gr.addColorStop(0,rgba(D.bandColor,0));gr.addColorStop(.34,rgba(D.bandColor,0));gr.addColorStop(.45,rgba(D.bandColor,a*.85));gr.addColorStop(.56,rgba(D.bandColor,0));gr.addColorStop(1,rgba(D.bandColor,0))});
  // scales
  if(D.scaleA>0){const sz=Math.max(4,Math.round((5+D.scale*16)*k)),p=mk(sz,sz),q=p.getContext("2d");q.lineWidth=Math.max(1,sz*.08);
-  for(const[x,y]of[[0,0],[sz,0],[0,sz],[sz,sz],[sz/2,sz/2]]){q.strokeStyle="rgba(0,0,0,.55)";q.beginPath();q.arc(x,y,sz*.58,-Math.PI/2,Math.PI/2);q.stroke();q.strokeStyle="rgba(255,255,255,.45)";q.beginPath();q.arc(x-sz*.1,y,sz*.5,-Math.PI/2.3,Math.PI/2.3);q.stroke()}
-  c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=D.scaleA*.8;c.globalCompositeOperation="overlay";c.fillStyle=c.createPattern(p,"repeat");c.fillRect(0,0,W,H);c.restore()}
+  if(D.scaleStyle==="net"){q.strokeStyle="rgba(0,0,0,.7)";q.lineWidth=Math.max(1,sz*.12);q.beginPath();q.moveTo(0,sz/2);q.lineTo(sz/2,0);q.lineTo(sz,sz/2);q.lineTo(sz/2,sz);q.closePath();q.stroke()}   // Rautennetz wie beim Airbrush durch Netzstoff
+  else for(const[x,y]of[[0,0],[sz,0],[0,sz],[sz,sz],[sz/2,sz/2]]){q.strokeStyle="rgba(0,0,0,.55)";q.beginPath();q.arc(x,y,sz*.58,-Math.PI/2,Math.PI/2);q.stroke();q.strokeStyle="rgba(255,255,255,.45)";q.beginPath();q.arc(x-sz*.1,y,sz*.5,-Math.PI/2.3,Math.PI/2.3);q.stroke()}
+  const tm=mk(W,H),tq=tm.getContext("2d");tq.fillStyle=tq.createPattern(p,"repeat");tq.fillRect(0,0,W,H);
+  if(D.scaleStyle==="net"){tq.globalCompositeOperation="destination-in";tq.drawImage(colsMask(W,H,k,g,gr=>{gr.addColorStop(0,"rgba(0,0,0,1)");gr.addColorStop(.45,"rgba(0,0,0,.7)");gr.addColorStop(.8,"rgba(0,0,0,.12)");gr.addColorStop(1,"rgba(0,0,0,0)")}),0,0)}   // kräftig am Rücken, zum Bauch auslaufend
+  c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=D.scaleA*(D.scaleStyle==="net"?.95:.8);c.globalCompositeOperation=D.scaleStyle==="net"?"multiply":"overlay";c.drawImage(tm,0,0);c.restore()}
  // bars
  if(D.bars>0){c.save();c.globalCompositeOperation="multiply";c.filter=`blur(${(1.5*k).toFixed(1)}px)`;c.fillStyle=rgba(D.barColor,.25+.75*D.barDark);
   for(let i=0;i<D.bars;i++){const tc=.27+.6*(i+.5)/D.bars+(R()-.5)*.02,p=g.at(tc),h=p.b-p.t,bw=g.Lb*(.01+.028*D.barW)*(.8+.4*R()),yb=p.t+h*(.5+.25*R());
@@ -381,7 +385,7 @@ function bake(D,k){
    gr.addColorStop(u,col)}
   q.fillStyle=gr;q.fillRect(0,0,DW,DH);
   if(D.flash==="holo"||D.flash==="chrome"){q.strokeStyle="rgba(255,255,255,.35)";q.lineWidth=1.2;for(let x=-200;x<DW;x+=7){q.beginPath();q.moveTo(x,0);q.lineTo(x+160,DH);q.stroke()}}
-  q.globalCompositeOperation="destination-in";cols(q,g,gr=>{gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.22,"rgba(0,0,0,.2)");gr.addColorStop(.46,"rgba(0,0,0,1)");gr.addColorStop(.66,"rgba(0,0,0,.55)");gr.addColorStop(.92,"rgba(0,0,0,0)")});q.restore()}
+  q.globalCompositeOperation="destination-in";q.drawImage(colsMask(W,H,k,g,gr=>{gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.22,"rgba(0,0,0,.2)");gr.addColorStop(.46,"rgba(0,0,0,1)");gr.addColorStop(.66,"rgba(0,0,0,.55)");gr.addColorStop(.92,"rgba(0,0,0,0)")}),0,0,DW,DH);q.restore()}
  const flashed=mk(W,H),f=flashed.getContext("2d");f.drawImage(base,0,0);f.globalCompositeOperation="screen";f.globalAlpha=D.flashA;f.drawImage(fl,0,0);
  const v=D.view||"human";let V=D;
  if(v!=="human"){seeCanvas(base,v);seeCanvas(flashed,v);V=Object.assign({},D);for(const c of CK)V[c]=seeHex(D[c],v)}
@@ -456,10 +460,11 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  const xc=Vx/V/D.len;V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
  if(D.mat==="print"){const r=1.27e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // gedruckt: Hülle massiv, innen Infill, Rest Luft
  else m=V*1e-3*MAT[D.mat][1]+D.ballast;
+ const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;   // Klarlack: Oberfläche × Schichtdicke × Dichte
  V/=1000;const net=m-V;   // g Übergewicht gegenüber Wasser
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
  const bp=D.balpos??.42,xcg=((m-D.ballast)*xc+D.ballast*bp)/m,pitch=Math.max(-55,Math.min(55,(xc-xcg)*600));   // Schwerpunkt vor dem Auftriebspunkt: Kopf sinkt voraus
- return{V,m,net,vs,hm,A,shell:shell/1000,need,xc,xcg,pitch}}
+ return{V,m,net,vs,hm,A,shell:shell/1000,need,xc,xcg,pitch,coatG}}
 let PH=null;
 function soft(){return D.mat==="soft"||D.mat==="tpe"}
 function startU(){   // Anströmung, ab der die Schaufel anspringt: dünne Wurzel und weiches Gummi springen früher an (Schätzung)
@@ -673,6 +678,8 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
   const at=x=>st.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,st[0]),pk=pocket(st,at);add(pk.ok,pk.ok?"Bleikammer passt":"Bleikammer zu groß",pk.ok?`${pk.mb.toFixed(1).replace(".",",")} g Blei passen als Kapsel (Ø ${(2*pk.r).toFixed(1).replace(".",",")} mm) tief in den Bauch. Der Export enthält die Kammer; beim Drucken darüber pausieren und das Blei einlegen.`:`Für ${pk.mb.toFixed(1).replace(".",",")} g ist der Körper an der Bleiposition zu schmal. Blei aufteilen, Wolfram verwenden oder die Position zur dickeren Körpermitte schieben.`)}
  if(D.rattle&&D.rattle!=="none"){const quiet=(D.view==="klar"||D.view==="human")&&D.temp<=8;add(!quiet,quiet?"Rassel im kalten, klaren Wasser":"Rassel",quiet?"Bei kaltem, klarem Wasser und vorsichtigen Fischen raten viele Profis zu leisen Ködern – Rasseln können verschrecken. Für trübes Wasser aufheben.":"Geräusch hilft Barschen, den Köder in trübem Wasser und bei wenig Licht zu finden.")}
  else if(D.view==="trueb"||D.view==="nacht")add(1,"Leiser Köder","In trübem Wasser oder Dämmerung kann eine Rassel helfen, den Köder zu finden; im klaren Winterwasser ist leise meist besser.");
+ if(D.coat==="none")add(0,"Ohne Klarlack","Der Klarlack ist bei Hardbaits der wichtigste Schritt: ohne ihn nimmt die Farbe Wasser und Bisse schnell Schaden. 2K-Epoxid oder Urethan auftragen.");
+ else add(1,D.coat==="epoxy"?"2K-Epoxid":"Urethan-Tauchlack",`Schützt die Lackierung und gibt Tiefenglanz; wiegt hier etwa ${(P.coatG||0).toFixed(1).replace(".",",")} g.`+(D.joints>0?" Gelenkköder segmentweise beschichten und die Gelenkspalte freihalten, sonst kleben sie zu.":"")+(D.coat==="epoxy"?" Auf einem Trockenrad drehen, bis es ausgehärtet ist.":""));
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -711,7 +718,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Haken und Blei bestimmen mit dem Material, ob der Köder in der Pause sinkt oder steigt. Bei „Stop &amp; Go“ siehst du das direkt: Strömungslinien kippen, der Schwanz flattert beim Absinken weiter.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"||k==="shore"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="coat"||k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"||k==="shore"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
