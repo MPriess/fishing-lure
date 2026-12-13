@@ -216,13 +216,13 @@ const UI=[
   ["band","Seitenband",0,1,.01,pc],["bandColor","Bandfarbe","c"],["scale","Schuppengröße",0,1,.01,pc],["scaleA","Schuppen sichtbar",0,1,.01,pc],["latLine","Seitenlinie",0,1,.01,pc]]],
  ["Finish",[
   ["flash","Flash",{none:"ohne",holo:"Holo",chrome:"Chrom",gold:"Gold",pearl:"Perlmutt"}],["flashA","Flash-Stärke",0,1,.01,pc],["gloss","Glanz",0,1,.01,pc],
-  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],["balpos","Bleiposition",.15,.75,.01,v=>Math.round(v*100)+" % ab Nase"],
+  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],["rattle","Rassel",{none:"keine (leise)",one:"Einzelkugel (Klock)",multi:"mehrere Kugeln"}],["balpos","Bleiposition",.15,.75,.01,v=>Math.round(v*100)+" % ab Nase"],
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(o.balpos==null)o.balpos=.42;if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
+function hardify(o){if(o.balpos==null)o.balpos=.42;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);o.mat="print";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -493,6 +493,8 @@ function drawSliced(B,K,ph,go,th,ga,fm){const g=B.g,img=B.base,fl=B.flashed,kk=i
  tc.globalAlpha=1}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
  if(D.ballast>.3){const bx=g.x0+(D.balpos??.42)*(g.xMax-g.x0),q=g.at(Math.min(.95,(bx-g.x0)/g.Lb)),r=Math.min(g.Hp*.12,4+Math.sqrt(D.ballast)*2.2);c.save();c.setLineDash([3,3]);c.strokeStyle="rgba(0,0,0,.75)";c.lineWidth=1.3;c.beginPath();c.ellipse(bx,q.t+(q.b-q.t)*.74,r*1.5,r*.8,0,0,7);c.stroke();c.restore()}
+ if(D.rattle&&D.rattle!=="none"){const q=g.at(Math.min(.9,(g.x0+(1-.74)*(g.xMax-g.x0)-g.x0)/g.Lb)),cyy=(q.t+q.b)/2,r=Math.min((q.b-q.t)*.16,9);c.save();c.setLineDash([2,3]);c.strokeStyle="rgba(0,0,0,.7)";c.lineWidth=1.2;c.beginPath();c.arc(q.x,cyy,r,0,7);c.stroke();c.setLineDash([]);c.fillStyle="rgba(0,0,0,.7)";
+  const n=D.rattle==="one"?1:3;for(let i=0;i<n;i++){const a=ph*1.7+i*2.1;c.beginPath();c.arc(q.x+Math.cos(a)*r*(n>1?.5:.35),cyy+Math.sin(a)*r*(n>1?.5:.35),n>1?r*.26:r*.4,0,7);c.fill()}c.restore()}
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
  if(D.rig!=="treble"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
@@ -600,6 +602,8 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
   add(1,"Öse und Balance","Bei gelenkigen Hardbaits ohne Tauchschaufel ist die Ösenlage zweitrangig. Läuft er schief, liegt es fast immer an der Balance: Blei mittig unten im Bauch setzen.")}
  if(D.ballast>1.8){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,st=[];for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h>.4)st.push([(g.xMax-g.X[i])/ppm,h*D.wr/2,h/2,-((g.T[i]+g.B[i])/2-g.cy)/ppm])}
   const at=x=>st.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,st[0]),pk=pocket(st,at);add(pk.ok,pk.ok?"Bleikammer passt":"Bleikammer zu groß",pk.ok?`${pk.mb.toFixed(1).replace(".",",")} g Blei passen als Kapsel (Ø ${(2*pk.r).toFixed(1).replace(".",",")} mm) tief in den Bauch. Der Export enthält die Kammer; beim Drucken darüber pausieren und das Blei einlegen.`:`Für ${pk.mb.toFixed(1).replace(".",",")} g ist der Körper an der Bleiposition zu schmal. Blei aufteilen, Wolfram verwenden oder die Position zur dickeren Körpermitte schieben.`)}
+ if(D.rattle&&D.rattle!=="none"){const quiet=(D.view==="klar"||D.view==="human")&&D.temp<=8;add(!quiet,quiet?"Rassel im kalten, klaren Wasser":"Rassel",quiet?"Bei kaltem, klarem Wasser und vorsichtigen Fischen raten viele Profis zu leisen Ködern – Rasseln können verschrecken. Für trübes Wasser aufheben.":"Geräusch hilft Barschen, den Köder in trübem Wasser und bei wenig Licht zu finden.")}
+ else if(D.view==="trueb"||D.view==="nacht")add(1,"Leiser Köder","In trübem Wasser oder Dämmerung kann eine Rassel helfen, den Köder zu finden; im klaren Winterwasser ist leise meist besser.");
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -667,7 +671,7 @@ function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st
   tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
  const SA=st.slice().sort((a,b)=>a[0]-b[0]),at=x=>SA.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,SA[0]);
  const JP=J.map(x=>{const s=at(x),R=f(Math.max(1.6,Math.min(s[1]*.7,s[2]*.42))),tz=f(Math.max(1.6,s[2]*.5)),pr=f(Math.max(.6,Math.min(1.2,s[2]*.12)));return[x,R,tz,s[3],pr,f(2*s[2])]});
- const pk=pocket(SA,at),nose=at(D.len),xb=f((g.xMax-g.at(.4).x)/ppm),bz=f(-((g.at(.4).b)-g.cy)/ppm);
+ const rt=D.rattle&&D.rattle!=="none"?(()=>{const x=+(D.len*.74).toFixed(2),s=at(x),r=+Math.max(2.5,Math.min(5,s[2]*.3,s[1]*.5)).toFixed(2);return{x,z:s[3],r}})():null,pk=pocket(SA,at),nose=at(D.len),xb=f((g.xMax-g.at(.4).x)/ppm),bz=f(-((g.at(.4).b)-g.cy)/ppm);
  return`// Swimbait Studio – Hardbait ${(D.name||"Entwurf").replace(/[^\wäöüÄÖÜß .-]/g,"")}
 // Maße in mm, Nase bei +x, Rücken bei +z. Länge ${D.len} mm, ${D.joints} Gelenk(e).
 // Gelenke: Zunge im Kopfteil, Gabel im Schwanzteil, senkrechter Stift (Teile "pin_*", liegend drucken, ${"Ø"}${JP.length?f(JP[0][4]*2):1.6} mm).
@@ -689,6 +693,7 @@ function lo(a,y,i) = i>0 ? a+gap/2+abs(y)*bv : a;
 function up(b,y,last) = last ? b : b-gap/2-abs(y)*bv;
 module slab(a,b,i,last) translate([0,0,-80]) linear_extrude(160) polygon([[lo(a,-W,i),-W],[lo(a,0,i),0],[lo(a,W,i),W],[up(b,W,last),W],[up(b,0,last),0],[up(b,-W,last),-W]]);
 module hole(j) translate([px(j),0,j[3]]) cylinder(r=j[4]+.15,h=j[5]+4,center=true,$fn=24);
+${rt?`module rattle() translate([${rt.x},0,${rt.z}]) sphere(${rt.r},$fn=40);   // Rasselkammer: beim Drucken pausieren, ${D.rattle==="one"?`eine Kugel Ø ${(rt.r*1.3).toFixed(1)} mm`:`drei Kugeln Ø ${(rt.r*.75).toFixed(1)} mm`} einlegen`:`module rattle() ;`}
 ${pk.ok?`module pocket() translate([${pk.x},0,${pk.z}]) hull(){ translate([-${pk.r},0,0]) sphere(${pk.r},$fn=32); translate([${pk.r},0,0]) sphere(${pk.r},$fn=32); }   // ${pk.note}`:`module pocket() ;   // ${pk.note}`}
 C = concat([-60], [for(j=J) j[0]], [${D.len+10}]);
 for(i=[0:len(C)-2]) difference(){
@@ -696,7 +701,7 @@ for(i=[0:len(C)-2]) difference(){
     intersection(){ whole(); slab(C[i],C[i+1],i,i==len(C)-2); }
     if(i>0) intersection(){ tongue(J[i-1]); hull() whole(); }
   }
-  pocket();
+  pocket(); rattle();
   if(i<len(C)-2){ slot(J[i]); hole(J[i]); }
   if(i>0) hole(J[i-1]);
 }

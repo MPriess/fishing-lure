@@ -212,13 +212,13 @@ const UI=[
   ["band","Lateral stripe",0,1,.01,pc],["bandColor","Stripe color","c"],["scale","Scale size",0,1,.01,pc],["scaleA","Scale visibility",0,1,.01,pc],["latLine","Lateral line",0,1,.01,pc]]],
  ["Finish",[
   ["flash","Flash",{none:"none",holo:"Holo",chrome:"Chrome",gold:"Gold",pearl:"Pearl"}],["flashA","Flash strength",0,1,.01,pc],["gloss","Gloss",0,1,.01,pc],
-  ["ghost","Ghost (translucent)",0,1,.01,pc],["ballast","Hooks & weight",0,60,.5,v=>`${(v/28.35).toFixed(2)} oz · ${v} g`],["balpos","Weight position",.15,.75,.01,v=>Math.round(v*100)+" % from nose"],
+  ["ghost","Ghost (translucent)",0,1,.01,pc],["ballast","Hooks & weight",0,60,.5,v=>`${(v/28.35).toFixed(2)} oz · ${v} g`],["rattle","Rattle",{none:"none (silent)",one:"single knocker",multi:"multi-ball"}],["balpos","Weight position",.15,.75,.01,v=>Math.round(v*100)+" % from nose"],
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Print: wall",.4,3,.1,v=>v.toFixed(1)+" mm"],["infill","Print: infill",0,100,1,v=>v+" %"],["seed","Pattern seed",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["tremble",0,0,0,1,v=>v<.34?"tight":v<.67?"medium":"wide"],["depth",0,0,0,30,v=>v+" ft"],["temp",0,0,38,88,v=>v+" °F"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(o.balpos==null)o.balpos=.42;if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
+function hardify(o){if(o.balpos==null)o.balpos=.42;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);if(o.mat==="resin")o.mat="hollow";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -493,6 +493,8 @@ function drawSliced(B,K,ph,go,th,ga,fm){const g=B.g,img=B.base,fl=B.flashed,kk=i
  tc.globalAlpha=1}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
  if(D.ballast>.3){const bx=g.x0+(D.balpos??.42)*(g.xMax-g.x0),q=g.at(Math.min(.95,(bx-g.x0)/g.Lb)),r=Math.min(g.Hp*.12,4+Math.sqrt(D.ballast)*2.2);c.save();c.setLineDash([3,3]);c.strokeStyle="rgba(0,0,0,.75)";c.lineWidth=1.3;c.beginPath();c.ellipse(bx,q.t+(q.b-q.t)*.74,r*1.5,r*.8,0,0,7);c.stroke();c.restore()}
+ if(D.rattle&&D.rattle!=="none"){const q=g.at(Math.min(.9,(g.x0+(1-.74)*(g.xMax-g.x0)-g.x0)/g.Lb)),cyy=(q.t+q.b)/2,r=Math.min((q.b-q.t)*.16,9);c.save();c.setLineDash([2,3]);c.strokeStyle="rgba(0,0,0,.7)";c.lineWidth=1.2;c.beginPath();c.arc(q.x,cyy,r,0,7);c.stroke();c.setLineDash([]);c.fillStyle="rgba(0,0,0,.7)";
+  const n=D.rattle==="one"?1:3;for(let i=0;i<n;i++){const a=ph*1.7+i*2.1;c.beginPath();c.arc(q.x+Math.cos(a)*r*(n>1?.5:.35),cyy+Math.sin(a)*r*(n>1?.5:.35),n>1?r*.26:r*.4,0,7);c.fill()}c.restore()}
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
  if(D.rig!=="treble"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
@@ -606,6 +608,8 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
   add(1,"Line tie and balance","On lipless jointed hard baits the line tie matters little; if it runs crooked, it's almost always balance. Keep the weight centered low in the belly.")}
  if(D.ballast>1.8){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,st=[];for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h>.4)st.push([(g.xMax-g.X[i])/ppm,h*D.wr/2,h/2,-((g.T[i]+g.B[i])/2-g.cy)/ppm])}
   const at=x=>st.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,st[0]),pk=pocket(st,at);add(pk.ok,pk.ok?"Weight pocket fits":"Weight pocket too big",pk.ok?`${pk.mb.toFixed(1)} g of lead fits as a capsule (${(2*pk.r/25.4).toFixed(2)} in) low in the belly. The export includes the pocket; pause the print above it and drop the lead in.`:`The body is too narrow at the weight position for ${pk.mb.toFixed(1)} g. Split the weight, use tungsten or move it toward the thicker mid-body.`)}
+ if(D.rattle&&D.rattle!=="none"){const quiet=(D.view==="klar"||D.view==="human")&&D.temp<50;add(!quiet,quiet?"Rattle in cold, clear water":"Rattle",quiet?"Pros lean silent for cold, clear water and pressured bass; rattles can spook them. Save it for dirty water.":"Sound helps bass find the bait in stained water, low light and cover; the dirtier the water, the more sound.")}
+ else if(D.view==="trueb"||D.view==="nacht")add(1,"Silent bait","In stained water or low light a rattle can help bass track it; in clear, pressured water silent is usually better.");
  // rigging
  if(D.rig!=="treble"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Hook: ${hs}`,`About a ${hs} swimbait hook suits ${(D.len/25.4).toFixed(1)} in (gap roughly ${(gap/25.4).toFixed(2)} in; sizes vary by brand). The point sits about a third of the way back.`+(ok?"":` Compressed on the bite the body is still about ${(w/25.4).toFixed(2)} in wide there, too thick for the gap; hookups suffer. Slim the body or go up a size.`));
@@ -674,7 +678,7 @@ function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st
   tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
  const SA=st.slice().sort((a,b)=>a[0]-b[0]),at=x=>SA.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,SA[0]);
  const JP=J.map(x=>{const s=at(x),R=f(Math.max(1.6,Math.min(s[1]*.7,s[2]*.42))),tz=f(Math.max(1.6,s[2]*.5)),pr=f(Math.max(.6,Math.min(1.2,s[2]*.12)));return[x,R,tz,s[3],pr,f(2*s[2])]});
- const pk=pocket(SA,at),nose=at(D.len),xb=f((g.xMax-g.at(.4).x)/ppm),bz=f(-((g.at(.4).b)-g.cy)/ppm);
+ const rt=D.rattle&&D.rattle!=="none"?(()=>{const x=+(D.len*.74).toFixed(2),s=at(x),r=+Math.max(2.5,Math.min(5,s[2]*.3,s[1]*.5)).toFixed(2);return{x,z:s[3],r}})():null,pk=pocket(SA,at),nose=at(D.len),xb=f((g.xMax-g.at(.4).x)/ppm),bz=f(-((g.at(.4).b)-g.cy)/ppm);
  return`// Bass Swimbait Studio – hard bait ${(D.name||"Design").replace(/[^\w .-]/g,"")}
 // Millimeters, nose toward +x, back toward +z. Length ${D.len} mm, ${D.joints} joint(s).
 // Joints: tongue on the head-side segment, fork on the tail-side segment, vertical pin (parts "pin_*", print lying down).
@@ -696,6 +700,7 @@ function lo(a,y,i) = i>0 ? a+gap/2+abs(y)*bv : a;
 function up(b,y,last) = last ? b : b-gap/2-abs(y)*bv;
 module slab(a,b,i,last) translate([0,0,-80]) linear_extrude(160) polygon([[lo(a,-W,i),-W],[lo(a,0,i),0],[lo(a,W,i),W],[up(b,W,last),W],[up(b,0,last),0],[up(b,-W,last),-W]]);
 module hole(j) translate([px(j),0,j[3]]) cylinder(r=j[4]+.15,h=j[5]+4,center=true,$fn=24);
+${rt?`module rattle() translate([${rt.x},0,${rt.z}]) sphere(${rt.r},$fn=40);   // rattle chamber: pause the print and drop in ${D.rattle==="one"?`one ball ${(rt.r*1.3).toFixed(1)} mm`:`three balls ${(rt.r*.75).toFixed(1)} mm`}`:`module rattle() ;`}
 ${pk.ok?`module pocket() translate([${pk.x},0,${pk.z}]) hull(){ translate([-${pk.r},0,0]) sphere(${pk.r},$fn=32); translate([${pk.r},0,0]) sphere(${pk.r},$fn=32); }   // ${pk.note}`:`module pocket() ;   // ${pk.note}`}
 C = concat([-60], [for(j=J) j[0]], [${D.len+10}]);
 for(i=[0:len(C)-2]) difference(){
@@ -703,7 +708,7 @@ for(i=[0:len(C)-2]) difference(){
     intersection(){ whole(); slab(C[i],C[i+1],i,i==len(C)-2); }
     if(i>0) intersection(){ tongue(J[i-1]); hull() whole(); }
   }
-  pocket();
+  pocket(); rattle();
   if(i<len(C)-2){ slot(J[i]); hole(J[i]); }
   if(i>0) hole(J[i-1]);
 }
