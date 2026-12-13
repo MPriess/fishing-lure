@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-13 – Köder 073: Flatterflosse
+- Winter-Barsch-Swimbait (16,8 g, ≈ 68 mm) mit federlosem Zwei-Glied-Flatterschwanz: Stiel (5,5 mm) und Fächerflosse an zwei Stiften; die Anströmung als Folgekraft macht die Kette flatterinstabil (Ziegler-Mechanismus).
+- Kupfersaum 5,2 mm hinter der Flossenachse (umgekehrter Massenausgleich) verstärkt die Anfachung ≈ 2,4-fach (+11,4 statt +4,8 1/s je m/s); Grenzzyklus an den Anschlägen: 3,7 / 5,2 / 6,5 Hz bei 0,15 / 0,20 / 0,25 m/s, Flossenspitze ±7 mm, Anschlag-Klick.
+- 13 gedruckte Teile ohne Stützen, kollisionsfrei bis zu den Anschlägen (Stiel ≈ ±30°, Flosse ≈ ±42°); Rechnung `flatterflosse.py` (Streifen aus STL-Schnitten, linear + nichtlinear).
+- Offen: quasistationäres Modell, Anschwingen bei 0,10 m/s, kleine Gelenke (Stift Ø 1,2), Wassertest.
+
 ## 2026-12-13 – Köder 072: Wirbelwedel
 - Winter-Barsch-Swimbait (17,0 g, ≈ 65 mm) mit selbstabgestimmtem Wirbel-Resonanzschwanz: Ein runder Gelenkkragen (Ø 8) löst Kármán-Wirbel ab, dahinter dreht sich eine kurze, hohe Fächerflosse frei auf einem Stift (nur Strömungs-Rückstellung).
 - Beide Frequenzen wachsen proportional zum Tempo → Verhältnis 1,00 rein geometrisch: ±10,5° bei 2,6–6,6 Hz über 0,1–0,25 m/s (erste Fassung mit langer Flosse: 1,58 → nur ±4,7°).
