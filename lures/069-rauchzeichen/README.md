@@ -33,8 +33,9 @@ Mit weicher Rutenspitze federt der Köder beim Auffangen einmal nach und lädt d
   - *Spuck-/Blasenköder* arbeiten an der Oberfläche beim Zug.
   - *Lockstoffkammern* geben Duft passiv und diffus ab.
   - *Rasseln* sind reine Geräuschquellen.
-  - Im Katalog: 022 Spurleger erzeugt einen Dauerstrahl im Schlepp (Schwingdüse), 034 Knallkrebs einen Einzelschuss über eine magnetisch gesperrte Schnappschere, 040 Schluckreflex hat ein Lockstoff-Ventil für das Ansaugen, 060 Grundpaddler wirbelt Schlamm auf. Keiner davon lädt durch lockere Schnur und formt gezielt Wirbelringe.
-  - Markt-Check ohne Online-Recherche (Nutzervorgabe), aus Fachwissen: Einen Köder, der Wirbelringe erzeugt, kenne ich nicht.
+  - Im Katalog: 022 Spurleger erzeugt einen Dauerstrahl im Schlepp (Schwingdüse), 034 Knallkrebs einen Einzelschuss über eine magnetisch gesperrte Schnappschere, 040 Schluckreflex hat ein Lockstoff-Ventil für das Ansaugen, 060 Grundpaddler wirbelt Schlamm auf.
+  - **Nächster Verwandter: 038 Wirbelringkanone.** Sie stößt ebenfalls einen Wirbelring aus einer Heckdüse (L/D ≈ 4). Angetrieben wird sie aber von einem Trägheitskolben (Kugel), der beim Ruck nach hinten läuft und über Neigung zurückkehrt. Rauchzeichen lädt dagegen über **lockere Schnur** (schwerer Kopf fällt voraus) und feuert beim **Auffangen**. Die Dichtung liegt an der Kiemenfuge, die zugleich Ladeanzeige ist, dazu kommt das Duftdepot. Gleiches Signal, anderes Aktionsprinzip und andere Führung (Faulenzen statt Twitchen).
+  - Markt-Check ohne Online-Recherche (Nutzervorgabe), aus Fachwissen: Einen käuflichen Köder, der Wirbelringe erzeugt, kenne ich nicht.
 
 ## Physik in Zahlen
 
