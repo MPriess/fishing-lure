@@ -155,14 +155,22 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </div>
   <div id="msg" role="status"></div>
 </section>
-<footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid, plus hook and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
+<section>
+  <h2>3D-print export</h2>
+  <p class="hint" style="margin:0 0 10px">Outer shape as an OpenSCAD file: millimeters, nose toward +x, segments split at the joints with a 0.8 mm gap. Add line ties, hinge pins and weight pockets in the model.</p>
+  <div class="code">
+    <textarea id="scad" aria-label="OpenSCAD code" spellcheck="false" style="min-height:140px"></textarea>
+    <div class="cbtn"><button id="copyscad">Copy</button></div>
+  </div>
+</section>
+<footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
 </div>
 
 <script>
 {
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
- {name:"Gizzard Shad 7",len:178,hr:.3,tp:.36,belly:.56,hump:.32,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1.1,joints:2,back:"#3a4a55",flank:"#c3cdd2",bellyC:"#f5f6f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#1b1f24",band:0,bandColor:"#fff",latLine:.4,flash:"chrome",flashA:.45,gloss:.75,ghost:0,finColor:"#b9a77a",finA:.55,dorsal:1,gill:.45,gillColor:"#d23a3a",eyeColor:"#f2e9c8",eyeSize:.6,tremble:.55,freq:7,speed:.3,slow:.5,style:"steady",view:"human",temp:62,depth:8,rig:"single",ballast:6,mat:"soft",seed:4711},
+ {name:"Gizzard Shad 7",len:178,hr:.3,tp:.36,belly:.56,hump:.32,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1.1,joints:2,back:"#3a4a55",flank:"#c3cdd2",bellyC:"#f5f6f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#1b1f24",band:0,bandColor:"#fff",latLine:.4,flash:"chrome",flashA:.45,gloss:.75,ghost:0,finColor:"#b9a77a",finA:.55,dorsal:1,gill:.45,gillColor:"#d23a3a",eyeColor:"#f2e9c8",eyeSize:.6,tremble:.55,freq:7,speed:.3,slow:.5,style:"steady",view:"human",temp:62,depth:8,wall:1.2,infill:20,rig:"single",ballast:6,mat:"soft",seed:4711},
  {name:"Threadfin 3.5",len:90,hr:.27,tp:.35,belly:.55,hump:.2,nose:.6,stalk:.2,wr:.42,tail:"paddle",tailSize:1,joints:0,back:"#4e5f73",flank:"#d4dbe0",bellyC:"#fafafa",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.35,spots:0,spotSize:.4,spotColor:"#22262b",band:0,bandColor:"#fff",latLine:.35,flash:"holo",flashA:.4,gloss:.7,ghost:.2,finColor:"#f0dc6a",finA:.7,dorsal:1,gill:.5,gillColor:"#e03a3a",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.4,ballast:4,mat:"soft",seed:315},
  {name:"Bluegill Glide",len:165,hr:.34,tp:.42,belly:.54,hump:.3,nose:.7,stalk:.26,wr:.36,tail:"fork",tailSize:.9,joints:1,back:"#3f4a24",flank:"#8a9a45",bellyC:"#e9a43c",blend:.55,bars:7,barW:.7,barDark:.6,barColor:"#2a3216",scale:.4,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.2,flash:"none",flashA:0,gloss:.7,ghost:0,finColor:"#6f7a3a",finA:.75,dorsal:1,gill:.3,gillColor:"#1d2030",eyeColor:"#1a1a1a",eyeSize:.55,tremble:.75,ballast:16,mat:"hollow",seed:808,rig:"both"},
  {name:"Rainbow Trout 9",len:229,hr:.22,tp:.33,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.48,tail:"paddle",tailSize:1.15,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:70,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.6,ballast:28,mat:"soft",seed:913,rig:"both"},
@@ -190,7 +198,7 @@ const UI=[
  ["Finish",[
   ["flash","Flash",{none:"none",holo:"Holo",chrome:"Chrome",gold:"Gold",pearl:"Pearl"}],["flashA","Flash strength",0,1,.01,pc],["gloss","Gloss",0,1,.01,pc],
   ["ghost","Ghost (translucent)",0,1,.01,pc],["ballast","Hooks & weight",0,60,.5,v=>`${(v/28.35).toFixed(2)} oz · ${v} g`],
-  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["seed","Pattern seed",1,9999,1,v=>"#"+v]]]
+  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Print: wall",.4,3,.1,v=>v.toFixed(1)+" mm"],["infill","Print: infill",0,100,1,v=>v+" %"],["seed","Pattern seed",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["tremble",0,0,0,1,v=>v<.34?"tight":v<.67?"medium":"wide"],["depth",0,0,0,30,v=>v+" ft"],["temp",0,0,38,88,v=>v+" °F"]];
@@ -385,10 +393,14 @@ function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz,
  const press=Math.sqrt(A)*a*L/180;   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
  return{a,App,ppm,lat,press,roll:4+10*D.tremble,fOf:U=>.28*U*1000/App}}
 function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
- for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm;hm=Math.max(hm,h);V+=Math.PI/4*h*w*dx;A+=w*dx}
- V=V*1.03/1000;const rho=MAT[D.mat][1],m=V*rho+D.ballast,net=m-V;   // g Übergewicht gegenüber Wasser
+ let Sf=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);V+=Math.PI/4*h*w*dx;A+=w*dx;
+  Sf+=Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))*dx}   // surface area (Ramanujan ellipse perimeter)
+ V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
+ if(D.mat==="print"){const r=1.27e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // printed: solid shell, infill inside, the rest is air
+ else m=V*1e-3*MAT[D.mat][1]+D.ballast;
+ V/=1000;const net=m-V;   // grams heavier than the displaced water
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
- return{V,m,net,vs,hm,A}}
+ return{V,m,net,vs,hm,A,shell:shell/1000,need}}
 let PH=null;
 function wakeMax(){return .22+.035*Math.sqrt(Math.max(0,-PH.net))}   // speed (m/s) above which the bait dives under
 function glideAngle(){return([28,62,42,32,26][D.joints])*(.55+.45*D.tremble)}
@@ -526,6 +538,9 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
   if(P.net>=0)add(0,"Can't wake","The bait sinks, so it can't ride the surface. Use a hollow or wood body, or less weight.");
   else{const um=wakeMax();add(D.speed<=um,D.speed<=um?"Wakes on top":"Too fast to wake",D.speed<=um?`Rides the surface and pushes a V-wake up to about ${de(um*3.281)} ft/s.`:`Above about ${de(um*3.281)} ft/s it dives under the surface. Slow down; reeling too fast is the classic wake-bait mistake.`)}
   add(1,"Wake conditions","Best on calm, flat water and for pressured fish: steady slow-to-medium retrieve, no stop-and-go, pause only next to cover.")}
+ if(D.mat==="print"){
+  add(D.wall>=1.2,D.wall>=1.2?"Print: watertight shell":"Print: wall too thin",D.wall>=1.2?`${D.wall} mm wall (3–4 perimeters with a 0.4 mm nozzle) seals. Add at least 5 top and bottom layers.`:"Below about 3 perimeters (1.2 mm) shells often leak; the bait floods and sinks.");
+  const n=P.need,tgt=D.style==="wake"?"float":"suspend";add(n>=0&&n<=100,`Print: infill to ${tgt}`,n<0?"Too heavy even with 0 % infill: thinner wall, less weight or a hollow cavity.":n>100?"Too light even printed solid: add weight.":`About ${Math.round(n)} % infill makes it suspend with this wall and ${D.ballast} g of hardware${D.style==="wake"?"; go well below that so it floats and wakes":""}. Fine-tune in a bucket.`)}
  // rigging
  if(D.rig==="single")add(1,"Top hook, weedless","Comes through grass and wood. Add a belly treble for short strikes in open water.");
  else if(D.rig==="treble")add(1,"Belly treble","Catches fish that swipe from below, but fouls in grass. Open water only.");
@@ -560,7 +575,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Hooks, weight and material decide whether the bait sinks or rises on a pause. In stop &amp; go you see it directly: the flow lines tilt and the tail keeps fluttering on the fall.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Reset")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.gt=0;S.trail=[];S.lat=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
@@ -575,7 +590,30 @@ function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nothing to undo
 function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
-function codeOut(){$("code").value="BSS1:"+enc(D)}
+function codeOut(){$("code").value="BSS1:"+enc(D);if(BK)$("scad").value=scadOut()}
+function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st=[];
+ for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h<.4)continue;st.push([f((g.xMax-g.X[i])/ppm),f(h*D.wr/2),f(h/2),f(-((g.T[i]+g.B[i])/2-g.cy)/ppm)])}
+ const J=[];for(let j=0;j<D.joints;j++)J.push(f((g.xMax-g.at(.3+.52*(j+1)/(D.joints+1)).x)/ppm));J.sort((a,b)=>a-b);
+ const H=g.Hp/ppm,L=g.Lp/ppm,ts=D.tailSize,xr=f((g.xMax-g.xe)/ppm),zt=f(-(g.cyT-g.cy)/ppm),ht=f((g.Bt-g.Tt)/ppm/2);let tail;
+ if(D.tail==="paddle")tail=`hull(){translate([${xr},0,${zt}]) scale([1,${f(ht*D.wr)},${ht}]) sphere(1,$fn=32); translate([${f(xr-H*.12*ts)},0,${zt}]) scale([${f(H*.03)},${f(H*.11*ts)},${f(H*.4*ts)}]) sphere(1,$fn=48);}`;
+ else{const P=D.tail==="fork"?[[0,ht],[-.06*L*ts,.18*H*ts],[-.17*L*ts,.5*H*ts],[-.08*L*ts,0],[-.17*L*ts,-.5*H*ts],[-.06*L*ts,-.18*H*ts],[0,-ht]]:D.tail==="boot"?[[0,ht],[-.05*L*ts,.06*H],[-.075*L*ts,.34*H*ts],[-.1*L*ts,.3*H*ts],[-.11*L*ts,-.1*H],[-.07*L*ts,-.44*H*ts],[0,-ht]]:[[0,ht],[-.08*L*ts,.1*H*ts],[-.16*L*ts,.03*H],[-.16*L*ts,-.03*H],[-.08*L*ts,-.1*H*ts],[0,-ht]];
+  tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
+ return`// Bass Swimbait Studio – ${(D.name||"Design").replace(/[^\w .-]/g,"")}
+// Outer shape in mm, nose toward +x, back toward +z. Length ${D.len} mm (${(D.len/25.4).toFixed(1)} in), ${D.joints} joint(s).
+// Print suggestion: PETG, ${D.wall} mm wall, ${D.infill} % infill, at least 5 top and bottom layers.
+gap = 0.8;   // joint gap
+S = ${JSON.stringify(st)};   // stations [x, half width, half depth, center z]
+J = ${JSON.stringify(J)};   // joint planes x
+module station(s) translate([s[0],0,s[3]]) scale([0.01,s[1],s[2]]) sphere(1,$fn=48);
+module body() for(i=[0:len(S)-2]) hull(){ station(S[i]); station(S[i+1]); }
+module tail() ${tail}
+module whole() union(){ body(); tail(); }
+C = concat([-60], J, [${D.len+10}]);
+for(i=[0:len(C)-2]) intersection(){
+  whole();
+  translate([C[i]+(i>0?gap/2:0),-80,-80]) cube([C[i+1]-C[i]-(i>0?gap/2:0)-(i<len(C)-2?gap/2:0),160,160]);
+}
+`}
 const msg=t=>{$("msg").textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$("msg").textContent="",3500)};
 
 function thumb(cv,d){const k=.32,b=bake(Object.assign({},d,{view:"human"}),k),x=cv.getContext("2d");cv.width=DW*k;cv.height=DH*k;
@@ -608,6 +646,7 @@ document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="TEXTA
 $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push();
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Saving is blocked in this browser; copy the design code instead.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Design")+(j>=0?" updated":" saved"))}catch(e){msg("Saving failed; copy the design code instead.")}saved()};
+$("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD code copied")}catch(e){$("scad").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design code copied")}catch(e){$("code").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
 $("load").onclick=()=>{try{const s=$("code").value.replace(/^BSS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code loaded")}catch(e){msg("That is not a valid design code.")}};
 
