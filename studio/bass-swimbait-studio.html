@@ -567,6 +567,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  if(D.rig==="single")add(1,"Top hook, weedless","Comes through grass and wood. Add a belly treble for short strikes in open water.");
  else if(D.rig==="treble")add(1,"Belly treble","Catches fish that swipe from below, but fouls in grass. Open water only.");
  else add(1,"Top hook + belly treble","Best hookups on short-striking or schooling fish; keep it out of heavy cover.");
+ if(vs>0&&D.depth>0){const t=D.depth/(vs/12);add(t>=2,`Count down ${Math.round(t)} s`,`At ${de(vs/12)} ft/s it takes about ${Math.round(t)} s to fall ${D.depth} ft (classic countdown baits fall about 1 ft/s).${D.style==="steady"?" It rises a foot or two once you start reeling; pause and count it back down.":""}`+(t<2?" That's fast; easy to snag bottom.":""))}
  // buoyancy
  if(Math.abs(vs)<2.5)add(1,"Near neutral",`Sinks ${de(Math.abs(vs))} in/s: hangs in the strike zone on pauses, ideal for cold fronts and following fish.`);
  else if(vs>0)add(vs<=10,`Sinks ${de(vs)} in/s`,vs>10?"Fast sink: for deep structure and bottom-contact slow rolls. Lighten it for suspended fish.":"Slow sink: counts down to depth and stays in the zone on pauses.");

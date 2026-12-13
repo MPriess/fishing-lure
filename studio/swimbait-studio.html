@@ -84,6 +84,10 @@ footer{color:var(--mute);font-size:13px;padding-block:26px 34px;border-top:1px s
 #clist li b{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--ink);font-size:13px}
 #clist li.warn b{background:var(--ink);color:var(--inv)}
 #clist strong{display:block;font-size:13px}
+.cmpt{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+.cmpt th,.cmpt td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.cmpt th:first-child,.cmpt td:first-child{text-align:left;white-space:normal}
+.cmpt td.up{font-weight:700}
 .runbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
 .seg{display:inline-flex;border:1px solid var(--ink);flex:none}
 .seg button{border:0;border-radius:0;min-height:36px;padding:0 11px;background:var(--paper)}
@@ -133,6 +137,10 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
       <label class="mini" for="i_depth" style="flex:0 1 160px">Tiefe<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="10" step=".5"></label>
       <div class="seg" data-k="view" role="group" aria-label="Ansicht"><button data-v="human">Mensch</button><button data-v="klar">Barsch klar</button><button data-v="trueb">Barsch trüb</button><button data-v="nacht">Dämmerung</button></div></div>
     <ul id="clist"></ul>
+  </div>
+  <div class="check" id="cmpbox">
+    <div class="chead"><h3>Vergleich A / B</h3><div class="tools"><button id="pinb">Als B merken</button><button id="swapb">Tauschen</button><button id="clearb">Leeren</button></div></div>
+    <div id="cmp"></div>
   </div>
  </div>
   <div class="bench">
@@ -448,6 +456,7 @@ function frame(now){
   tc.fillStyle=gr;tc.fillRect(g.x0,g.yTop,g.xe-g.x0,g.yBot-g.yTop);tc.restore()}
  drawRig(tc,g,ph,go);
  tc.setTransform(s,0,0,s,0,0);
+ drawCmp(g);
  if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Zeitlupe "+de(sl,2).replace(/0$/,"")+"×",26,34)}
  if(!playing){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("angehalten · Leertaste startet",26,sl<1?52:34)}
  drawTop(K,go,real*sl);requestAnimationFrame(frame)}
@@ -490,11 +499,23 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  else c.ellipse((g.xMax-ex)*.5,0,(g.xMax-ex)*.5,2.5,0,0,7);c.fill();c.stroke();c.restore();c.globalAlpha=1;c.restore();
  c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(`Ausschlag ±${(K.App/2).toFixed(0)} mm`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,16,TH-14)}
 
+let CMP=null;
+function cmpRender(){const el=$("cmp");if(!CMP){el.innerHTML=`<div class="empty" style="margin:6px 0 12px">Einen Entwurf als B merken und dann A verändern: B erscheint gestrichelt auf dem Zeichenblatt, die Tabelle zeigt die Unterschiede.</div>`;return}
+ const gA=BK?BK.g:geom(D),gB=geom(CMP),PA=phys(D,gA),PB=phys(CMP,gB),KA=kin(D,gA),KB=kin(CMP,gB);
+ const row=(n,a,b,fm,u)=>{const d=a-b;return`<tr><td>${n}</td><td>${fm(a)}${u}</td><td>${fm(b)}${u}</td><td class="${Math.abs(d)>1e-9?"up":""}">${d>0?"+":d<0?"−":"±"}${fm(Math.abs(d))}${u}</td></tr>`};
+ const f0=v=>Math.round(v).toString(),f1=v=>v.toFixed(1).replace(".",","),f2=v=>v.toFixed(2).replace(".",",");
+ el.innerHTML=`<div class="scroll"><table class="cmpt"><thead><tr><th></th><th>A ${esc(D.name||"")}</th><th>B ${esc(CMP.name||"")}</th><th>A − B</th></tr></thead><tbody>
+ ${row("Länge",D.len,CMP.len,f0," mm")}${row("Höhe",PA.hm,PB.hm,f0," mm")}${row("Gewicht",PA.m,PB.m,f1," g")}
+ ${row("Sinkrate (+ sinkt)",PA.vs*100,PB.vs*100,f0," cm/s")}${row("Schlag bei A-Tempo",KA.fOf(D.speed),KB.fOf(D.speed),f1," Hz")}
+ ${row("Ausschlag",KA.App/2,KB.App/2,f1," mm")}${row("Druckwelle",KA.press,KB.press,f2,"")}${row("Gelenke",D.joints,CMP.joints,f0,"")}</tbody></table></div>`}
+function drawCmp(g){if(!CMP)return;const gB=geom(CMP),k=(g.xMax-g.x0)/(gB.xMax-gB.x0),same=Math.abs(CMP.len-D.len)<1;   // Formvergleich auf A-Länge, echte Größen stehen in der Tabelle
+ tc.save();tc.translate(g.x0,g.cy);tc.scale(k,k);tc.translate(-gB.x0,-gB.cy);bodyPath(tc,gB);tc.restore();tc.save();tc.setLineDash([6,5]);tc.strokeStyle="rgba(0,0,0,.7)";tc.lineWidth=1.4;tc.stroke();
+ tc.setLineDash([]);tc.font="700 13px 'JetBrains Mono',monospace";tc.fillStyle="#000";tc.fillText(same?"B":`B-Form (${(CMP.len/D.len).toFixed(2).replace(".",",")}× so groß wie A)`,Math.min(g.x0+(gB.xMax-gB.x0)*k+6,DW-340),g.cy-34);tc.restore()}
 function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
  const sink=Math.abs(P.vs)*100,it=[[D.len+" mm",`${de(D.len/25.4)} Zoll`],[Math.round(P.hm)+"×"+Math.round(P.hm*D.wr)+" mm","Höhe × Breite"],
   [de(P.V)+" cm³","Volumen"],[(P.m<10?de(P.m):Math.round(P.m))+" g",`${MAT[D.mat][0]} + ${de(D.ballast).replace(",0","")} g`],
   [Math.abs(P.net)<.05?"schwebt":de(sink,0)+" cm/s",P.net>0?"sinkt (Pause)":P.net<0?"steigt (Pause)":"neutral"],[de(K.fOf(D.speed))+" Hz",`bei ${de(D.speed,2)} m/s`]];
- $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K)}
+ $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K);cmpRender()}
 // ---------- Köder-Check: Faustregeln zu Lauf, Auftrieb und Farbwirkung ----------
 const lin=c=>hx(c).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
 const lum=c=>{const[r,g,b]=lin(c);return .2126*r+.7152*g+.0722*b};
@@ -631,6 +652,9 @@ $("dice").onclick=()=>{const R=rng(Date.now()%99991),p=PAL[R()*PAL.length|0],pic
   bars:R()<.5?3+(R()*7|0):0,barW:r(.3,.8),barDark:r(.5,.9),barColor:mix(p[0],"#000000",.5).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,a,b,c)=>"#"+[a,b,c].map(v=>(+v).toString(16).padStart(2,"0")).join("")),
   spots:R()<.35?(R()*60|0):0,spotColor:pick(["#151515","#e8e2a8",p[3]]),scale:r(.2,.7),scaleA:r(.15,.5),band:R()<.25?r(.3,.7):0,bandColor:p[3],
   flash:pick(["holo","chrome","gold","pearl","none"]),flashA:r(.2,.7),gloss:r(.4,.9),ghost:R()<.2?r(.3,.6):0,gillColor:"#d8323a",gill:r(.3,.8),eyeColor:pick(["#f0c419","#c8202a","#1a1a1a","#d8e8f0","#39ffb0"]),eyeSize:r(.3,.7),seed:Math.round(R()*9999)})};
+$("pinb").onclick=()=>{CMP=JSON.parse(JSON.stringify(D));if(!CMP.name)CMP.name="B";cmpRender();msg("Als B gemerkt")};
+$("swapb").onclick=()=>{if(!CMP){msg("Zuerst einen Entwurf als B merken");return}const a=JSON.parse(JSON.stringify(D));setD(CMP);CMP=a;cmpRender();msg("A und B getauscht")};
+$("clearb").onclick=()=>{CMP=null;cmpRender()};
 $("undo").onclick=()=>goHist(-1);$("redo").onclick=()=>goHist(1);
 const togglePlay=()=>{playing=!playing;S.last=0;$("play").textContent=playing?"Pause":"Start"};
 $("play").onclick=togglePlay;$("play").textContent=playing?"Pause":"Start";
