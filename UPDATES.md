@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-13 – Köder 070: Falter
+- Winter-Barsch-Vertikalköder (16,3 g, 67 mm) mit Klappflanken: Zwei PETG-Rumpfflanken hängen an Rückenachsen (y = ±1,9 mm) an einer PETG-Rückenleiste; Kupferkopf und Kupfer-Bauchkiel fest am PETG-Rückgrat.
+- Absinken an lockerer Schnur → Anströmung auf die schrägen Bauchflossen öffnet die Flanken (≈ 30–34°, 0,3 s), die Glow-Innenseiten leuchten nach unten; Anheben → zu in 0,1 s (Klatschen); Ruhe → Schwerkraft schließt in 0,2 s (kein Totpunkt).
+- Erste Variante mit Bauchachsen verworfen (Schwerkraft-Totpunkt 9°, Anheben drückte weiter auf) – Rechnung `falter.py` (Panel-Druckmodell auf dem Flanken-Mesh), rollstabil offen und geschlossen.
+- 12 gedruckte Teile ohne Stützen, kollisionsfrei 0–33°; offen: Öffnungsschwelle real, Drall, Stifte Ø 1,3, Wassertest.
+
 ## 2026-12-13 – Köder 069: Rauchzeichen
 - Winter-Barsch-Vertikalköder (15,8 g, 68 mm), der Wirbelringe aus einer Heckdüse schießt: Kupfer-PLA-Kopf fest am PETG-Rückgrat (Schnur- und Hakenöse, Kolben 8 × 6 mm), leichter PETG-Rumpf gleitet 4,5 mm daran; Kiemenfuge als Gleitdichtung und Ladeanzeige.
 - Lockere Schnur → Kopf fällt voraus, Kammer lädt in ≈ 70 ms; Auffangen → 0,22 ml in 35–55 ms aus der Ø-4-Düse (L/D ≈ 4, Formationszahl) → Ring ≈ 0,3–0,5 m/s, mit weicher Spitze Doppelschlag; Lockstoff-Depot für Duftringe.
