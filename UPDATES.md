@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-13 – Köder 069: Rauchzeichen
+- Winter-Barsch-Vertikalköder (15,8 g, 68 mm), der Wirbelringe aus einer Heckdüse schießt: Kupfer-PLA-Kopf fest am PETG-Rückgrat (Schnur- und Hakenöse, Kolben 8 × 6 mm), leichter PETG-Rumpf gleitet 4,5 mm daran; Kiemenfuge als Gleitdichtung und Ladeanzeige.
+- Lockere Schnur → Kopf fällt voraus, Kammer lädt in ≈ 70 ms; Auffangen → 0,22 ml in 35–55 ms aus der Ø-4-Düse (L/D ≈ 4, Formationszahl) → Ring ≈ 0,3–0,5 m/s, mit weicher Spitze Doppelschlag; Lockstoff-Depot für Duftringe.
+- 10 gedruckte Teile ohne Stützen, kollisionsfrei in beiden Endlagen; Rechnung `rauchzeichen.py` (1D-Simulation mit Kanalträgheit, Düsen- und Leckverlust).
+- Offen: Spaltmaß/Leckage, Ringbildung hinter dem gekrümmten Kanal (Milchtest), Sand im Gleitspalt, Wassertest.
+
 ## 2026-12-13 – Köder 068: Nachbeben
 - Winter-Barsch-Vertikalköder (22,0 g, 64 mm) mit unsichtbarem Feder-Masse-Schwinger in einer abgedichteten Luftkammer: zwei 0,42-mm-PETG-Zungen (Parallelfeder, aus dem Rückgrat gedruckt) tragen einen 1,76-g-Kupfer-PLA-Block.
 - Ein Rutenruck ab ≈ 0,21 m/s lässt die Masse an die Anschläge (±1,2 mm) klicken; danach bebt der ganze Köder in der Pause mit ≈ 26 Hz (±0,08 mm, auf 10 % nach ≈ 1,3 s).
