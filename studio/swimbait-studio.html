@@ -252,7 +252,7 @@ const UI=[
   ["len","Gesamtlänge",60,260,1,v=>v+" mm"],["hr","Hochrückigkeit",.14,.34,.005,v=>Math.round(v*100)+" %"],["tp","Lage der größten Höhe",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Rückenbuckel",0,.5,.01,pc],["belly","Bauchanteil",.42,.66,.01,pc],["nose","Kopf rund",0,1,.01,pc],["stalk","Schwanzwurzel",.12,.42,.01,pc],
   ["wr","Körperbreite",.3,.75,.01,v=>Math.round(v*100)+" % d. Höhe"],["joints","Gelenke",0,4,1,v=>v?v+"×":"keins"],
-  ["tail","Schwanzflosse",{fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["dorsal","Rückenflosse",{1:"ja",0:"nein"}],["rig","Haken",{treble:"Bauchdrilling",both:"Einzelhaken + Drilling",single:"Einzelhaken oben"}]]],
+  ["tail","Schwanzflosse",{fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["finMat","Flossenmaterial",{hard:"hart (wie Körper)",tpu:"TPU flexibel"}],["dorsal","Rückenflosse",{1:"ja",0:"nein"}],["rig","Haken",{treble:"Bauchdrilling",both:"Einzelhaken + Drilling",single:"Einzelhaken oben"}]]],
  ["Farbe",[
   ["back","Rücken","c"],["flank","Flanke","c"],["bellyC","Bauch","c"],["blend","Farbverlauf weich",0,1,.01,pc],
   ["finColor","Flossen","c"],["finA","Flossen deckend",.2,1,.01,pc],["gillColor","Kiemenrot","c"],["gill","Kiemen kräftig",0,1,.01,pc],
@@ -269,7 +269,7 @@ const UI=[
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
+function hardify(o){if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);o.mat="print";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -415,7 +415,7 @@ function drawTail(c,B,th,amp){
   c.fillStyle=gr;c.beginPath();c.moveTo(xe-2,Tt+1);c.quadraticCurveTo(xe+rxm*.6,cy-ry*.25,xe+rxm*.9,cy+sh);c.quadraticCurveTo(xe+rxm*.6,cy+ry*.25,xe-2,Bt-1);c.closePath();c.fill();
   c.beginPath();c.ellipse(xe+rxm*1.1,cy+sh,rx,ry,0,0,7);c.fill();c.stroke();
   const hg=c.createLinearGradient(xe+rxm*1.1-rx,0,xe+rxm*1.1+rx,0);hg.addColorStop(0,"rgba(0,0,0,.35)");hg.addColorStop(.45,`rgba(255,255,255,${.25*D.gloss})`);hg.addColorStop(1,"rgba(0,0,0,.4)");c.fillStyle=hg;c.fill()}
- else{c.translate(xe,cy);c.scale(Math.cos(th),1);c.translate(-xe,-cy);c.beginPath();
+ else{c.translate(xe,cy);c.scale(Math.cos(th*(D.finMat==="tpu"?1.9:1)),1);c.translate(-xe,-cy);c.beginPath();
   if(D.tail==="boot"){c.moveTo(xe-2,Tt);c.bezierCurveTo(xe+.04*L,Tt,xe+.06*L*ts,cy-.05*H,xe+.075*L*ts,cy-.34*H*ts);c.lineTo(xe+.1*L*ts,cy-.3*H*ts);
    c.bezierCurveTo(xe+.112*L*ts,cy+.1*H,xe+.1*L*ts,cy+.36*H*ts,xe+.07*L*ts,cy+.44*H*ts);c.bezierCurveTo(xe+.05*L*ts,cy+.3*H,xe+.02*L,Bt,xe-2,Bt);c.fillStyle=gr}
   else if(D.tail==="fork"){c.moveTo(xe-2,Tt);c.quadraticCurveTo(xe+.06*L*ts,cy-.18*H*ts,xe+.17*L*ts,cy-.5*H*ts);c.quadraticCurveTo(xe+.12*L*ts,cy-.12*H*ts,xe+.08*L*ts,cy);
@@ -466,7 +466,7 @@ function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz,
  const lat=(x,ph)=>{const u=Math.max(0,Math.min(1,(x-g.x0)/Lx));if(D.joints===0)return wave(u,ph);
   let k=0;while(k<nodes.length-2&&u>nodes[k+1])k++;const u0=nodes[k],u1=nodes[k+1],w=(u-u0)/(u1-u0);return wave(u0,ph)*(1-w)+wave(u1,ph)*w};
  const Hm=g.Hp/ppm,Lm=g.Lp/ppm,ts=D.tailSize,A=D.tail==="paddle"?Math.PI/4*(.8*Hm*ts)*(.22*Hm*ts):D.tail==="boot"?.5*(.78*Hm*ts)*(.11*Lm*ts):D.tail==="fork"?.35*(.9*Hm*ts)*(.17*Lm*ts):.3*(.2*Hm*ts)*(.16*Lm*ts);
- const press=Math.sqrt(A)*a*L/180;   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
+ const press=Math.sqrt(A)*a*L/180*(D.finMat==="tpu"?1.15:1);   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
  return{a,App,ppm,lat,press,roll:4+10*D.tremble,fOf:U=>.28*U*1000/App}}
 function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  let Sf=0,Vx=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);{const dV=Math.PI/4*h*w*dx;V+=dV;Vx+=dV*(g.X[i]-g.x0)/ppm}A+=w*dx;
@@ -694,6 +694,9 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  else if(D.view==="trueb"||D.view==="nacht")add(1,"Leiser Köder","In trübem Wasser oder Dämmerung kann eine Rassel helfen, den Köder zu finden; im klaren Winterwasser ist leise meist besser.");
  if(D.coat==="none")add(0,"Ohne Klarlack","Der Klarlack ist bei Hardbaits der wichtigste Schritt: ohne ihn nimmt die Farbe Wasser und Bisse schnell Schaden. 2K-Epoxid oder Urethan auftragen.");
  else add(1,D.coat==="epoxy"?"2K-Epoxid":"Urethan-Tauchlack",`Schützt die Lackierung und gibt Tiefenglanz; wiegt hier etwa ${(P.coatG||0).toFixed(1).replace(".",",")} g.`+(D.joints>0?" Gelenkköder segmentweise beschichten und die Gelenkspalte freihalten, sonst kleben sie zu.":"")+(D.coat==="epoxy"?" Auf einem Trockenrad drehen, bis es ausgehärtet ist.":""));
+ if(D.finMat==="tpu")add(1,"TPU-Flosse","Die flexible Flosse bewegt sich schon bei minimalem Zug und gibt mehr Druck. Separat drucken (2 Wände, 100 % Infill), in den Schlitz stecken und mit zwei Filamentstücken sichern. TPU ist schwerer als Wasser (etwa 1,21).");
+ else add(1,"Harte Flosse","Robust und einteilig gedruckt; die Aktion kommt allein aus Gelenken und Körper. Für mehr Leben bei langsamem Zug eine TPU-Flosse wählen.");
+ add(1,"Hakenlast","Drillinge ziehen bei Drill und Hänger stark an den Ösen: Ösen kräftig ausführen und um die Öse massiv drucken (100 % Infill per Modifier).");
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -732,7 +735,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Haken und Blei bestimmen mit dem Material, ob der Köder in der Pause sinkt oder steigt. Bei „Stop &amp; Go“ siehst du das direkt: Strömungslinien kippen, der Schwanz flattert beim Absinken weiter.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="coat"||k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"||k==="shore"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="finMat"||k==="coat"||k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"||k==="shore"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
@@ -773,7 +776,7 @@ module station(s) translate([s[0],0,s[3]]) scale([0.01,s[1],s[2]]) sphere(1,$fn=
 module body() for(i=[0:len(S)-2]) hull(){ station(S[i]); station(S[i+1]); }
 module tail() ${tail}
 module eye(p) translate(p) rotate([90,0,0]) difference(){ cylinder(r=2.4,h=1.8,center=true,$fn=32); cylinder(r=1.2,h=3,center=true,$fn=24); }
-module whole() union(){ body(); tail(); eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); }
+module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); }
 function px(j) = j[0];   // Drehpunkt mitten im Spalt / pivot in the joint gap
 bv = 0.25;   // Abschrägung der Gelenkflächen, erlaubt etwa ±30° / face bevel, allows about ±30°
 W = ${f(Math.max(...st.map(s=>s[1]))+3)};
@@ -794,7 +797,13 @@ for(i=[0:len(C)-2]) difference(){
   pocket(); rattle();
   if(i<len(C)-2){ slot(J[i]); hole(J[i]); }
   if(i>0) hole(J[i-1]);
+  ${D.finMat==="tpu"?"if(i==0) finslot();":""}
 }
+${D.finMat==="tpu"?`// TPU-Flosse (Teil "fin", flach drucken): 2 Wände, 100 % Infill, 0,2 mm; in den Schlitz stecken, mit zwei Stücken 1,75-mm-PETG-Filament sichern
+module pins2() for(x=[${f(xr+1.8)},${f(xr+4.6)}]) translate([x,0,${zt}]) rotate([90,0,0]) cylinder(r=.95,h=40,center=true,$fn=16);
+module finslot(){ translate([${f(xr-1)},-.95,${f(zt-ht*.7-.15)}]) cube([7.5,1.9,${f(1.4*ht+.3)}]); pins2(); }
+module finpart() difference(){ union(){ tail(); translate([${f(xr-.5)},-.8,${f(zt-ht*.7)}]) cube([6.5,1.6,${f(1.4*ht)}]); } pins2(); }
+translate([0,-60,0]) rotate([-90,0,0]) finpart();   // fin`:""}
 for(k=[0:len(J)-1]) translate([-20-12*k,40,J[k][4]]) rotate([90,0,0]) cylinder(r=J[k][4],h=J[k][5]-.6,center=true,$fn=24);   // pin_k
 `}const msg=t=>{$("msg").textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$("msg").textContent="",3500)};
 

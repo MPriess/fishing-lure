@@ -248,7 +248,7 @@ const UI=[
   ["len","Length",60,305,1,v=>`${inch(v)} · ${v} mm`],["hr","Body depth",.14,.36,.005,v=>Math.round(v*100)+" %"],["tp","Deepest point",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Back hump",0,.5,.01,pc],["belly","Belly share",.42,.66,.01,pc],["nose","Round head",0,1,.01,pc],["stalk","Tail wrist",.12,.42,.01,pc],
   ["wr","Body width",.3,.75,.01,v=>Math.round(v*100)+" % of depth"],["joints","Joints",0,4,1,v=>v?v+"×":"none"],
-  ["tail","Tail fin",{fork:"Fork",wedge:"Wedge"}],["tailSize","Tail size",.6,1.5,.01,v=>v.toFixed(2)+"×"],["dorsal","Dorsal fin",{1:"yes",0:"no"}],["rig","Hooks",{treble:"Belly treble",both:"Top hook + belly treble",single:"Top hook (weedless)"}]]],
+  ["tail","Tail fin",{fork:"Fork",wedge:"Wedge"}],["tailSize","Tail size",.6,1.5,.01,v=>v.toFixed(2)+"×"],["finMat","Tail material",{hard:"hard (as body)",tpu:"flexible TPU"}],["dorsal","Dorsal fin",{1:"yes",0:"no"}],["rig","Hooks",{treble:"Belly treble",both:"Top hook + belly treble",single:"Top hook (weedless)"}]]],
  ["Color",[
   ["back","Back","c"],["flank","Flank","c"],["bellyC","Belly","c"],["blend","Soft blend",0,1,.01,pc],
   ["finColor","Fins","c"],["finA","Fin opacity",.2,1,.01,pc],["gillColor","Gill","c"],["gill","Gill strength",0,1,.01,pc],
@@ -265,7 +265,7 @@ const UI=[
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["tremble",0,0,0,1,v=>v<.34?"tight":v<.67?"medium":"wide"],["depth",0,0,0,30,v=>v+" ft"],["temp",0,0,38,88,v=>v+" °F"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
+function hardify(o){if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);if(o.mat==="resin")o.mat="hollow";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -411,7 +411,7 @@ function drawTail(c,B,th,amp){
   c.fillStyle=gr;c.beginPath();c.moveTo(xe-2,Tt+1);c.quadraticCurveTo(xe+rxm*.6,cy-ry*.25,xe+rxm*.9,cy+sh);c.quadraticCurveTo(xe+rxm*.6,cy+ry*.25,xe-2,Bt-1);c.closePath();c.fill();
   c.beginPath();c.ellipse(xe+rxm*1.1,cy+sh,rx,ry,-(D.tilt||0)*Math.PI/180*.6,0,7);c.fill();c.stroke();
   const hg=c.createLinearGradient(xe+rxm*1.1-rx,0,xe+rxm*1.1+rx,0);hg.addColorStop(0,"rgba(0,0,0,.35)");hg.addColorStop(.45,`rgba(255,255,255,${.25*D.gloss})`);hg.addColorStop(1,"rgba(0,0,0,.4)");c.fillStyle=hg;c.fill()}
- else{c.translate(xe,cy);c.scale(Math.cos(th),1);c.translate(-xe,-cy);c.beginPath();
+ else{c.translate(xe,cy);c.scale(Math.cos(th*(D.finMat==="tpu"?1.9:1)),1);c.translate(-xe,-cy);c.beginPath();
   if(D.tail==="boot"){c.moveTo(xe-2,Tt);c.bezierCurveTo(xe+.04*L,Tt,xe+.06*L*ts,cy-.05*H,xe+.075*L*ts,cy-.34*H*ts);c.lineTo(xe+.1*L*ts,cy-.3*H*ts);
    c.bezierCurveTo(xe+.112*L*ts,cy+.1*H,xe+.1*L*ts,cy+.36*H*ts,xe+.07*L*ts,cy+.44*H*ts);c.bezierCurveTo(xe+.05*L*ts,cy+.3*H,xe+.02*L,Bt,xe-2,Bt);c.fillStyle=gr}
   else if(D.tail==="fork"){c.moveTo(xe-2,Tt);c.quadraticCurveTo(xe+.06*L*ts,cy-.18*H*ts,xe+.17*L*ts,cy-.5*H*ts);c.quadraticCurveTo(xe+.12*L*ts,cy-.12*H*ts,xe+.08*L*ts,cy);
@@ -462,7 +462,7 @@ function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz,
  const lat=(x,ph)=>{const u=Math.max(0,Math.min(1,(x-g.x0)/Lx));if(D.joints===0)return wave(u,ph);
   let k=0;while(k<nodes.length-2&&u>nodes[k+1])k++;const u0=nodes[k],u1=nodes[k+1],w=(u-u0)/(u1-u0);return wave(u0,ph)*(1-w)+wave(u1,ph)*w};
  const Hm=g.Hp/ppm,Lm=g.Lp/ppm,ts=D.tailSize,A=D.tail==="paddle"?Math.PI/4*(.8*Hm*ts)*(.22*Hm*ts):D.tail==="boot"?.5*(.78*Hm*ts)*(.11*Lm*ts):D.tail==="fork"?.35*(.9*Hm*ts)*(.17*Lm*ts):.3*(.2*Hm*ts)*(.16*Lm*ts);
- const tc=Math.cos((D.tail==="paddle"||D.tail==="boot"?D.tilt||0:0)*Math.PI/180),press=Math.sqrt(A)*a*L/180*Math.pow(tc,.8);   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
+ const tc=Math.cos((D.tail==="paddle"||D.tail==="boot"?D.tilt||0:0)*Math.PI/180),press=Math.sqrt(A)*a*L/180*Math.pow(tc,.8)*(D.finMat==="tpu"?1.15:1);   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
  return{a,App,ppm,lat,press,tc,roll:4+10*D.tremble+8*Math.sqrt(1-tc*tc),fOf:U=>.28*U*1000/App}}
 function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  let Sf=0,Vx=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);{const dV=Math.PI/4*h*w*dx;V+=dV;Vx+=dV*(g.X[i]-g.x0)/ppm}A+=w*dx;
@@ -700,6 +700,9 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  else if(D.view==="trueb"||D.view==="nacht")add(1,"Silent bait","In stained water or low light a rattle can help bass track it; in clear, pressured water silent is usually better.");
  if(D.coat==="none")add(0,"No topcoat","The clear coat is the most important step on a hard bait; without it paint takes on water and tooth marks fast. Add epoxy or urethane.");
  else add(1,D.coat==="epoxy"?"2-part epoxy":"Urethane dip",`Protects the paint and adds depth; adds about ${(P.coatG||0).toFixed(1)} g here.`+(D.joints>0?" Coat jointed baits segment by segment and keep the joint gaps clear or they glue shut.":"")+(D.coat==="epoxy"?" Turn it on a drying wheel until cured.":""));
+ if(D.finMat==="tpu")add(1,"TPU tail","The flexible tail moves with minimal motion and pushes more water. Print it separately (2 walls, 100 % infill), push it into the slot and lock it with two filament pieces. TPU sinks (about 1.21).");
+ else add(1,"Hard tail","Tough and printed in one piece; the action comes only from joints and body. Choose a TPU tail for more life on a slow retrieve.");
+ add(1,"Hook load","Trebles pull hard on the hangers during fights and snags: make the eyes beefy and print solid around them (100 % infill modifier).");
  // rigging
  if(D.rig!=="treble"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Hook: ${hs}`,`About a ${hs} swimbait hook suits ${(D.len/25.4).toFixed(1)} in (gap roughly ${(gap/25.4).toFixed(2)} in; sizes vary by brand). The point sits about a third of the way back.`+(ok?"":` Compressed on the bite the body is still about ${(w/25.4).toFixed(2)} in wide there, too thick for the gap; hookups suffer. Slim the body or go up a size.`));
@@ -739,7 +742,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Hooks, weight and material decide whether the bait sinks or rises on a pause. In stop &amp; go you see it directly: the flow lines tilt and the tail keeps fluttering on the fall.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="coat"||k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="finMat"||k==="coat"||k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Reset")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="cover"){}if(k==="style"){S.tl=0;S.gt=0;S.trail=[];S.lat=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
@@ -780,7 +783,7 @@ module station(s) translate([s[0],0,s[3]]) scale([0.01,s[1],s[2]]) sphere(1,$fn=
 module body() for(i=[0:len(S)-2]) hull(){ station(S[i]); station(S[i+1]); }
 module tail() ${tail}
 module eye(p) translate(p) rotate([90,0,0]) difference(){ cylinder(r=2.4,h=1.8,center=true,$fn=32); cylinder(r=1.2,h=3,center=true,$fn=24); }
-module whole() union(){ body(); tail(); eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); }
+module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); }
 function px(j) = j[0];   // Drehpunkt mitten im Spalt / pivot in the joint gap
 bv = 0.25;   // Abschrägung der Gelenkflächen, erlaubt etwa ±30° / face bevel, allows about ±30°
 W = ${f(Math.max(...st.map(s=>s[1]))+3)};
@@ -801,7 +804,13 @@ for(i=[0:len(C)-2]) difference(){
   pocket(); rattle();
   if(i<len(C)-2){ slot(J[i]); hole(J[i]); }
   if(i>0) hole(J[i-1]);
+  ${D.finMat==="tpu"?"if(i==0) finslot();":""}
 }
+${D.finMat==="tpu"?`// TPU tail (part "fin", print flat): 2 walls, 100 % infill, 0.2 mm; push into the slot and lock with two pieces of 1.75 mm PETG filament
+module pins2() for(x=[${f(xr+1.8)},${f(xr+4.6)}]) translate([x,0,${zt}]) rotate([90,0,0]) cylinder(r=.95,h=40,center=true,$fn=16);
+module finslot(){ translate([${f(xr-1)},-.95,${f(zt-ht*.7-.15)}]) cube([7.5,1.9,${f(1.4*ht+.3)}]); pins2(); }
+module finpart() difference(){ union(){ tail(); translate([${f(xr-.5)},-.8,${f(zt-ht*.7)}]) cube([6.5,1.6,${f(1.4*ht)}]); } pins2(); }
+translate([0,-60,0]) rotate([-90,0,0]) finpart();   // fin`:""}
 for(k=[0:len(J)-1]) translate([-20-12*k,40,J[k][4]]) rotate([90,0,0]) cylinder(r=J[k][4],h=J[k][5]-.6,center=true,$fn=24);   // pin_k
 `}const msg=t=>{$("msg").textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$("msg").textContent="",3500)};
 
