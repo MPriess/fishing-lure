@@ -189,6 +189,8 @@ Claim (ein Satz), 3 USP-Stichpunkte, 3 Farbvarianten (Name + Druckfarben), Zielg
 
 ### Schritt 7 – Katalog aktualisieren
 Neue Zeile in `KATALOG.md` mit vollständigem Fingerabdruck (Abschnitt 3) und Link.
+Spalte **Bild** = verlinktes Vorschaubild, genau in dieser Form:
+`[<img src="lures/NNN-kurzname/preview.png" width="180">](lures/NNN-kurzname/)`
 
 ### Schritt 8 – Commit & Push
 ```
@@ -234,8 +236,8 @@ Kopf der Datei (beim ersten Lauf anlegen):
 ```markdown
 # Köder-Katalog
 
-| Nr | Name | Kategorie | Zielfisch | Aktionsprinzip | Körperform | Besonderheit | Verhalten | Link |
-|---|---|---|---|---|---|---|---|---|
+| Nr | Name | Bild | Kategorie | Zielfisch | Aktionsprinzip | Körperform | Besonderheit | Verhalten | Link |
+|---|---|---|---|---|---|---|---|---|---|
 ```
 
 Die Spalten **Kategorie, Zielfisch, Aktionsprinzip, Körperform, Besonderheit** bilden den
