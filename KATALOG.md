@@ -1,6 +1,6 @@
 # Köder-Katalog
 
-| Nr | Name | Bild | Kategorie | Zielfisch | Aktionsprinzip | Körperform | Besonderheit | Verhalten | Link |
+| Nr | Name | Bild&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Kategorie | Zielfisch | Aktionsprinzip | Körperform | Besonderheit | Verhalten | Link |
 |---|---|---|---|---|---|---|---|---|---|
 | 001 | Ahornflieger | [<img src="lures/001-ahornflieger/preview.png" width="180">](lures/001-ahornflieger/) | Vertikalköder/Jig-Hybrid | Barsch, Zander | Autorotation beim Absinken + einflügliger Unwucht-Propeller um Drahtachse | Bionisch (Ahornsamen) | Integrierter Wirbel (Körper dreht frei auf Draht), Gewicht in Samenkapsel | sinkend, ~1,5 g netto | [lures/001-ahornflieger](lures/001-ahornflieger/) |
 | 002 | Möbius-Rotor | [<img src="lures/002-moebius-rotor/preview.png" width="180">](lures/002-moebius-rotor/) | Spinner-Hybrid | Forelle, Barsch, Rapfen | Rotation durch Halbtwist-Topologie (gegensinnig angestellte Ringbögen) | Abstrakte Geometrie (Möbiusband) | Geschlossener einseitiger Ring als Rotor, Gewichtskern im Rotor, Durchströmung | sinkend, ~2,7 g netto | [lures/002-moebius-rotor](lures/002-moebius-rotor/) |

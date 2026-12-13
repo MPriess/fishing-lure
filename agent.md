@@ -191,6 +191,7 @@ Claim (ein Satz), 3 USP-Stichpunkte, 3 Farbvarianten (Name + Druckfarben), Zielg
 Neue Zeile in `KATALOG.md` mit vollständigem Fingerabdruck (Abschnitt 3) und Link.
 Spalte **Bild** = verlinktes Vorschaubild, genau in dieser Form:
 `[<img src="lures/NNN-kurzname/preview.png" width="180">](lures/NNN-kurzname/)`
+Die `&nbsp;` in der Kopfzelle „Bild“ nicht entfernen: Sie halten die Spalte breit, sonst staucht GitHub die Bilder auf ≈ 30 px.
 
 ### Schritt 8 – Commit & Push
 ```
@@ -236,7 +237,7 @@ Kopf der Datei (beim ersten Lauf anlegen):
 ```markdown
 # Köder-Katalog
 
-| Nr | Name | Bild | Kategorie | Zielfisch | Aktionsprinzip | Körperform | Besonderheit | Verhalten | Link |
+| Nr | Name | Bild&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Kategorie | Zielfisch | Aktionsprinzip | Körperform | Besonderheit | Verhalten | Link |
 |---|---|---|---|---|---|---|---|---|---|
 ```
 
