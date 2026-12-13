@@ -216,13 +216,13 @@ const UI=[
   ["band","Seitenband",0,1,.01,pc],["bandColor","Bandfarbe","c"],["scale","Schuppengröße",0,1,.01,pc],["scaleA","Schuppen sichtbar",0,1,.01,pc],["latLine","Seitenlinie",0,1,.01,pc]]],
  ["Finish",[
   ["flash","Flash",{none:"ohne",holo:"Holo",chrome:"Chrom",gold:"Gold",pearl:"Perlmutt"}],["flashA","Flash-Stärke",0,1,.01,pc],["gloss","Glanz",0,1,.01,pc],
-  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],
+  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],["balpos","Bleiposition",.15,.75,.01,v=>Math.round(v*100)+" % ab Nase"],
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
+function hardify(o){if(o.balpos==null)o.balpos=.42;if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);o.mat="print";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -418,19 +418,20 @@ function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz,
  const press=Math.sqrt(A)*a*L/180;   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
  return{a,App,ppm,lat,press,roll:4+10*D.tremble,fOf:U=>.28*U*1000/App}}
 function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
- let Sf=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);V+=Math.PI/4*h*w*dx;A+=w*dx;
+ let Sf=0,Vx=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);{const dV=Math.PI/4*h*w*dx;V+=dV;Vx+=dV*(g.X[i]-g.x0)/ppm}A+=w*dx;
   Sf+=Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))*dx}   // Oberfläche (Ellipsenumfang nach Ramanujan)
- V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
+ const xc=Vx/V/D.len;V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
  if(D.mat==="print"){const r=1.27e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // gedruckt: Hülle massiv, innen Infill, Rest Luft
  else m=V*1e-3*MAT[D.mat][1]+D.ballast;
  V/=1000;const net=m-V;   // g Übergewicht gegenüber Wasser
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
- return{V,m,net,vs,hm,A,shell:shell/1000,need}}
+ const bp=D.balpos??.42,xcg=((m-D.ballast)*xc+D.ballast*bp)/m,pitch=Math.max(-55,Math.min(55,(xc-xcg)*600));   // Schwerpunkt vor dem Auftriebspunkt: Kopf sinkt voraus
+ return{V,m,net,vs,hm,A,shell:shell/1000,need,xc,xcg,pitch}}
 let PH=null;
 function soft(){return D.mat==="soft"||D.mat==="tpe"}
 function startU(){   // Anströmung, ab der die Schaufel anspringt: dünne Wurzel und weiches Gummi springen früher an (Schätzung)
  const h=soft()?Math.max(.55,Math.min(1.4,D.shore/21)):1.15;return .03*h*Math.max(.7,Math.min(1.5,D.stalk/.24))}
-function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
+function step(dt,K){S.pitch=S.pitch||0;{const tg=S.pull||!PH?0:PH.pitch*Math.min(1,Math.abs(S.vz)/Math.max(30,Math.abs(PH.vs*1000)));S.pitch+=(tg-S.pitch)*(1-Math.exp(-dt/.45))} // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
  S.tl+=dt;
  if(D.style==="jig"){ // Faulenzen: zwei Kurbelumdrehungen heben den Köder etwa 40 cm vom Grund, dann sinkt er an gespannter Schnur zurück
   S.jt=(S.jt||0)+dt;if(!S.jp)S.jp="lift";
@@ -464,7 +465,7 @@ function frame(now){
  // Seitenansicht ohne Nicken: Rollen um die Längsachse, Gieren des Schwanzes
  const rl=go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
  const xe=g.xe,th=go*Math.atan((K.lat(xe+4,ph)-K.lat(xe-10,ph))/14);
- tc.translate(0,dy);const ga=1-.6*D.ghost;
+ tc.translate(0,dy);{const pv=(S.pitch||0)*Math.PI/180;if(Math.abs(pv)>.002){const px=(g.x0+g.xMax)/2;tc.translate(px,g.cy);tc.rotate(-pv);tc.translate(-px,-g.cy)}}const ga=1-.6*D.ghost;
  const rm=K.roll*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;drawSliced(B,K,ph,go,th,ga,fm);
  if(Math.abs(rl)>.3){tc.save();bodyPath(tc,g);tc.clip();const q=Math.abs(rr)/rm,gr=tc.createLinearGradient(0,g.yTop,0,g.yBot);
   if(rl<0){gr.addColorStop(0,`rgba(0,0,0,${.3*q})`);gr.addColorStop(.45,"rgba(0,0,0,0)")}else{gr.addColorStop(.55,"rgba(255,255,255,0)");gr.addColorStop(1,`rgba(255,255,255,${.28*q})`)}
@@ -491,6 +492,7 @@ function drawSliced(B,K,ph,go,th,ga,fm){const g=B.g,img=B.base,fl=B.flashed,kk=i
   const fk=Math.min(1,fm*(.55+1.4*Math.max(0,Math.sin(q.th)*Math.sign(D.joints?1:1))));tc.globalAlpha=ga*fk;tc.drawImage(fl,q.a*kk,0,sw*kk,fl.height,q.P,dy,sw*q.c+.7,dh)}
  tc.globalAlpha=1}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
+ if(D.ballast>.3){const bx=g.x0+(D.balpos??.42)*(g.xMax-g.x0),q=g.at(Math.min(.95,(bx-g.x0)/g.Lb)),r=Math.min(g.Hp*.12,4+Math.sqrt(D.ballast)*2.2);c.save();c.setLineDash([3,3]);c.strokeStyle="rgba(0,0,0,.75)";c.lineWidth=1.3;c.beginPath();c.ellipse(bx,q.t+(q.b-q.t)*.74,r*1.5,r*.8,0,0,7);c.stroke();c.restore()}
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
  if(D.rig!=="treble"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
@@ -592,6 +594,10 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
   const sc=FOR.map(([n,f,t])=>{const d=Math.abs(me.hr-f.hr)/.08+(me.bars!==f.bars)*1.2+(me.spots!==f.spots)*1+Math.abs(me.L-f.L)/.2+dh(me.H,f.H)*me.sat*2+Math.abs(me.sat-f.sat);return[n,d,t]}).sort((a,b)=>a[1]-b[1]);
   const pct=Math.round(100*Math.exp(-sc[0][1]/2.5));add(pct>=40,`Wirkt wie: ${sc[0][0]} (${pct} %)`,pct>=40?sc[0][2]:`Ähnelt keinem typischen Beutefisch deutlich – als Reizköder fischen oder Form und Farbe an ${sc[0][0]} anlehnen.`)}
  if(D.view==="unten"){const hb=D.hr,gh=D.ghost;add(gh<.4,"Umriss von unten",gh>=.4?`Ghost lässt viel Licht durch – von unten wirkt der Köder blass und schwer zu orten. Für Barsche, die von unten anschauen, Ghost unter 40 % halten.`:`Von unten sehen Barsche einen dunklen Umriss vor der hellen Oberfläche${hb>=.26?"; der hochrückige Körper gibt eine große, gut sichtbare Silhouette":""}. Die Farbe spielt hier kaum eine Rolle.`)}
+ {const pt=P.pitch,sh=D.ballast/P.m;
+  if(P.net>0)add(pt>-8&&pt<=28,Math.abs(pt)<8?"Sinkt waagerecht":pt>0?`Sinkt Kopf voraus (${Math.round(pt)}°)`:`Sinkt Schwanz voraus (${Math.round(-pt)}°)`,Math.abs(pt)<8?"Liegt beim Absinken ruhig wie ein stehender Fisch – gut für lange Pausen.":pt>28?"Steht beim Absinken fast senkrecht – wirkt unnatürlich. Blei weiter nach hinten.":pt>0?"Leicht kopflastig: taumelt beim Absinken nach vorn, lockt in Pausen und beim Faulenzen.":"Der Schwanz sinkt zuerst – unnatürlich. Blei weiter nach vorn setzen.");
+  if(sh>.3)add(1,"Viel Blei","Ein großer Bleianteil dämpft das Wackeln: der Lauf wird enger und ruhiger.");
+  add(1,"Öse und Balance","Bei gelenkigen Hardbaits ohne Tauchschaufel ist die Ösenlage zweitrangig. Läuft er schief, liegt es fast immer an der Balance: Blei mittig unten im Bauch setzen.")}
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -630,7 +636,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Haken und Blei bestimmen mit dem Material, ob der Köder in der Pause sinkt oder steigt. Bei „Stop &amp; Go“ siehst du das direkt: Strömungslinien kippen, der Schwanz flattert beim Absinken weiter.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"||k==="shore"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"||k==="shore"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
