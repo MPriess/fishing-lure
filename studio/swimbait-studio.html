@@ -108,7 +108,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 
 <div class="wrap">
 <header>
-  <div class="brand"><div><h1>Swimbait Studio</h1><p class="sub">Form, Lackierung und Lauf eines Köders entwerfen.</p></div></div>
+  <div class="brand"><div><h1>Swimbait Studio</h1><p class="sub">Form, Lackierung und Lauf eines Hardbait-Swimbaits entwerfen.</p></div></div>
   <div class="tools">
     <input id="nm" aria-label="Name des Entwurfs" maxlength="40">
     <button id="undo" title="Rückgängig (Strg+Z)">Zurück</button>
@@ -199,13 +199,13 @@ const PRE=[
  {name:"Laube",len:75,hr:.19,tp:.38,belly:.56,hump:.05,nose:.4,stalk:.2,wr:.42,tail:"paddle",tailSize:.9,joints:2,back:"#4d6474",flank:"#dfe6ea",bellyC:"#ffffff",blend:.4,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.35,flash:"chrome",flashA:.6,gloss:.8,ghost:.15,finColor:"#e6dccb",finA:.45,dorsal:1,gill:.35,gillColor:"#d04040",eyeColor:"#f2f0e8",eyeSize:.6,tremble:.3,ballast:.8,mat:"soft",seed:4040},
  {name:"Mitternacht",len:170,hr:.24,tp:.33,belly:.55,hump:.2,nose:.5,stalk:.25,wr:.5,tail:"paddle",tailSize:1.2,joints:4,back:"#141821",flank:"#3b2f5c",bellyC:"#8f7fb8",blend:.5,bars:5,barW:.4,barDark:.6,barColor:"#05060a",scale:.55,scaleA:.4,spots:20,spotSize:.25,spotColor:"#c9b8ff",band:0,bandColor:"#fff",latLine:.4,flash:"holo",flashA:.6,gloss:.7,ghost:0,finColor:"#7a3cff",finA:.7,dorsal:1,gill:.5,gillColor:"#ff2d6a",eyeColor:"#39ffb0",eyeSize:.6,tremble:.65,freq:6,mat:"soft",seed:77}
 ];
-const MAT={soft:["Softbait (PVC)",1.12],tpe:["TPE (treibt auf)",.95],resin:["Gießharz",1.15],print:["3D-Druck PETG",1.27],wood:["Holz (Abachi)",.42]};
+const MAT={print:["3D-Druck PETG",1.27],hollow:["Hohlkörper (hart)",.85],resin:["Gießharz",1.15],wood:["Holz (Abachi)",.42]};
 const UI=[
  ["Form",[
   ["len","Gesamtlänge",60,260,1,v=>v+" mm"],["hr","Hochrückigkeit",.14,.34,.005,v=>Math.round(v*100)+" %"],["tp","Lage der größten Höhe",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Rückenbuckel",0,.5,.01,pc],["belly","Bauchanteil",.42,.66,.01,pc],["nose","Kopf rund",0,1,.01,pc],["stalk","Schwanzwurzel",.12,.42,.01,pc],
   ["wr","Körperbreite",.3,.75,.01,v=>Math.round(v*100)+" % d. Höhe"],["joints","Gelenke",0,4,1,v=>v?v+"×":"keins"],
-  ["tail","Schwanztyp",{paddle:"Schaufel",boot:"Stiefel",fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["dorsal","Rückenflosse",{1:"ja",0:"nein"}],["rig","Haken",{single:"Einzelhaken oben",treble:"Bauchdrilling",both:"Einzelhaken + Drilling"}]]],
+  ["tail","Schwanzflosse",{fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["dorsal","Rückenflosse",{1:"ja",0:"nein"}],["rig","Haken",{treble:"Bauchdrilling",both:"Einzelhaken + Drilling",single:"Einzelhaken oben"}]]],
  ["Farbe",[
   ["back","Rücken","c"],["flank","Flanke","c"],["bellyC","Bauch","c"],["blend","Farbverlauf weich",0,1,.01,pc],
   ["finColor","Flossen","c"],["finA","Flossen deckend",.2,1,.01,pc],["gillColor","Kiemenrot","c"],["gill","Kiemen kräftig",0,1,.01,pc],
@@ -216,11 +216,16 @@ const UI=[
   ["band","Seitenband",0,1,.01,pc],["bandColor","Bandfarbe","c"],["scale","Schuppengröße",0,1,.01,pc],["scaleA","Schuppen sichtbar",0,1,.01,pc],["latLine","Seitenlinie",0,1,.01,pc]]],
  ["Finish",[
   ["flash","Flash",{none:"ohne",holo:"Holo",chrome:"Chrom",gold:"Gold",pearl:"Perlmutt"}],["flashA","Flash-Stärke",0,1,.01,pc],["gloss","Glanz",0,1,.01,pc],
-  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],["shore","Gummihärte (Shore)",6,30,1,v=>v+(v<=12?" weich":v>=22?" hart":"")],
+  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
+// Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
+function hardify(o){if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
+function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
+ else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
+PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);o.mat="print";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
 let D=JSON.parse(JSON.stringify(PRE[0])),BASE=JSON.parse(JSON.stringify(PRE[0])),hist=[],hi=-1,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=id=>document.getElementById(id);
 const rng=seed=>{let s=(Math.floor(seed)%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
@@ -459,8 +464,8 @@ function frame(now){
  // Seitenansicht ohne Nicken: Rollen um die Längsachse, Gieren des Schwanzes
  const rl=go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
  const xe=g.xe,th=go*Math.atan((K.lat(xe+4,ph)-K.lat(xe-10,ph))/14);
- tc.translate(0,dy);const ga=1-.6*D.ghost;tc.globalAlpha=ga;drawTail(tc,B,th,go);tc.drawImage(B.base,0,0,DW,DH);
- const rm=K.roll*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;tc.globalAlpha=ga*fm;tc.drawImage(B.flashed,0,0,DW,DH);tc.globalAlpha=1;
+ tc.translate(0,dy);const ga=1-.6*D.ghost;
+ const rm=K.roll*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;drawSliced(B,K,ph,go,th,ga,fm);
  if(Math.abs(rl)>.3){tc.save();bodyPath(tc,g);tc.clip();const q=Math.abs(rr)/rm,gr=tc.createLinearGradient(0,g.yTop,0,g.yBot);
   if(rl<0){gr.addColorStop(0,`rgba(0,0,0,${.3*q})`);gr.addColorStop(.45,"rgba(0,0,0,0)")}else{gr.addColorStop(.55,"rgba(255,255,255,0)");gr.addColorStop(1,`rgba(255,255,255,${.28*q})`)}
   tc.fillStyle=gr;tc.fillRect(g.x0,g.yTop,g.xe-g.x0,g.yBot-g.yTop);tc.restore()}
@@ -473,6 +478,18 @@ function frame(now){
 function hookT(g){return Math.min(.6,((g.xMax-g.x0)/3)/g.Lb)}   // Hakenspitze bei etwa einem Drittel der Köderlänge
 const HOOKS=[["2",8],["1",9],["1/0",10],["2/0",11.5],["3/0",13],["4/0",14.5],["5/0",16],["6/0",18],["7/0",20],["8/0",22],["10/0",25]];   // Größe, ungefähre Bogenweite in mm (herstellerabhängig)
 function hookFor(len){const t=len<70?0:len<85?2:len<100?3:len<120?4:len<150?5:len<165?7:len<185?8:len<215?9:10;return HOOKS[t]}
+// Seitenansicht in Segmenten: jedes Segment giert um seine Welle (verkürzt sich) und kommt perspektivisch näher oder rückt weg
+function drawSliced(B,K,ph,go,th,ga,fm){const g=B.g,img=B.base,fl=B.flashed,kk=img.width/DW,Z=1100,lat=x=>go*K.lat(x,ph);
+ const E=[0];if(D.joints>0)for(let j=0;j<D.joints;j++)E.push(g.at(.3+.52*(j+1)/(D.joints+1)).x);E.push(DW);
+ const sl=[];let P=0;
+ for(let k=0;k<E.length-1;k++){const a=E[k],b=E[k+1],ea=Math.max(a,g.x0),eb=Math.min(b,g.xe),th2=Math.atan((lat(eb)-lat(ea))/Math.max(20,eb-ea)),sp=1+lat((ea+eb)/2)/Z,c=Math.cos(th2)*sp;
+  if(k===0)P=g.x0-(g.x0-a)*c;sl.push({a,b,c,sp,th:th2,P});P+=(b-a)*c}
+ const L=sl[sl.length-1],tx=L.P+(g.xe-L.a)*L.c;
+ tc.save();tc.globalAlpha=ga;tc.translate(tx,g.cy);tc.scale(L.c,L.sp);tc.translate(-g.xe,-g.cy);drawTail(tc,B,th,go);tc.restore();
+ for(const q of sl){const sw=q.b-q.a,dh=DH*q.sp,dy=g.cy-g.cy*q.sp;
+  tc.globalAlpha=ga;tc.drawImage(img,q.a*kk,0,sw*kk,img.height,q.P,dy,sw*q.c+.7,dh);
+  const fk=Math.min(1,fm*(.55+1.4*Math.max(0,Math.sin(q.th)*Math.sign(D.joints?1:1))));tc.globalAlpha=ga*fk;tc.drawImage(fl,q.a*kk,0,sw*kk,fl.height,q.P,dy,sw*q.c+.7,dh)}
+ tc.globalAlpha=1}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
@@ -548,7 +565,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  else if(D.len<=130)add(1,"Größer als üblich",`${D.len} mm spricht vor allem größere Barsche an; im tiefen Winter sind 40–90 mm üblich.`);
  else add(0,"Sehr groß für Winterbarsch",`${D.len} mm – kleine Barsche können ihn kaum einsaugen. Für Winterbarsch auf 40–90 mm verkleinern, für Großbarsch passt es.`);
  add(1,`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,K.press<.6?"Wenig Wasserverdrängung: unauffällig in klarem Wasser, im trüben schwer zu orten.":K.press<1.4?"Spürbar über die Seitenlinie auf kurze Distanz, ohne aufdringlich zu sein.":"Viel Druck: Barsche orten ihn auch in trübem Wasser und im Dunkeln über die Seitenlinie.");
- {const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
+ if(D.rig!=="treble"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Haken: Größe ${hs}`,`Für ${D.len} mm Länge ist etwa Größe ${hs} üblich (Bogenweite rund ${String(gap).replace(".",",")} mm, je nach Hersteller). Die Hakenspitze sitzt bei einem Drittel der Länge.`+(ok?"":` Der Körper ist dort zusammengedrückt noch etwa ${Math.round(w)} mm breit – zu dick für den Bogen, Bisse werden schlecht verwertet. Schlanker machen oder größeren Haken wählen.`));
   if(D.len>=100&&D.rig==="single")add(0,"Angstdrilling empfohlen","Ab etwa 10 cm Köderlänge empfehlen Hersteller einen Zusatzdrilling, weil Barsche oft nur hinten zupacken.")}
  if(D.rig==="single")add(1,"Einzelhaken oben","Hängerarm, läuft über Kraut und Holz. Bei vorsichtigen Bissen hilft ein Angstdrilling am Bauch.");
@@ -625,7 +642,7 @@ let rq=0;function rebake(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;BK=ba
 const DRAFT="swimbait-studio-draft";
 function push(){const s=JSON.stringify(D);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;try{localStorage.setItem(DRAFT,s)}catch(e){}}
 function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nichts mehr rückgängig zu machen":"Nichts zum Wiederholen");return}hi=j;D=JSON.parse(hist[hi]);syncUI();rebake()}
-function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth,current:D.current,flowdir:D.flowdir};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
+function setD(n,rec=true){if(rec)push();n=hardify(Object.assign({},n));const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth,current:D.current,flowdir:D.flowdir};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function codeOut(){$("code").value="SBS1:"+enc(D);if(BK)$("scad").value=scadOut()}
@@ -691,7 +708,7 @@ $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad"
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design-Code kopiert")}catch(e){$("code").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
 $("load").onclick=()=>{try{const s=$("code").value.replace(/^SBS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code geladen")}catch(e){msg("Das ist kein gültiger Design-Code.")}};
 
-try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];D=Object.assign(D,d);BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 buildUI();syncUI();sizeAll();stats();push();presets();saved();
 window.claude?.hot?.snapshot?.(()=>({D}));
 requestAnimationFrame(frame);

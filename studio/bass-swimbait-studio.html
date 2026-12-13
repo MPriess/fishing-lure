@@ -108,7 +108,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 
 <div class="wrap">
 <header>
-  <div class="brand"><div><h1>Bass Swimbait Studio</h1><p class="sub">Design the shape, paint and swim of a black bass swimbait.</p></div></div>
+  <div class="brand"><div><h1>Bass Swimbait Studio</h1><p class="sub">Design the shape, paint and swim of a hard black bass swimbait.</p></div></div>
   <div class="tools">
     <input id="nm" aria-label="Design name" maxlength="40">
     <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
@@ -194,14 +194,14 @@ const PRE=[
  {name:"Ghost Shad 5",len:127,hr:.27,tp:.36,belly:.56,hump:.2,nose:.6,stalk:.22,wr:.44,tail:"paddle",tailSize:1,joints:2,back:"#9fb3b8",flank:"#e8eef0",bellyC:"#ffffff",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#555",scale:.5,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.3,flash:"holo",flashA:.5,gloss:.8,ghost:.55,finColor:"#e8eef0",finA:.35,dorsal:1,gill:.4,gillColor:"#ff5a6a",eyeColor:"#f4f6f8",eyeSize:.6,tremble:.5,ballast:7,mat:"soft",seed:808},
  {name:"Chartreuse Shad 4",len:102,hr:.28,tp:.36,belly:.56,hump:.22,nose:.6,stalk:.21,wr:.44,tail:"boot",tailSize:1.05,joints:1,back:"#1c2a2e",flank:"#c8e04a",bellyC:"#f4f7d8",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.3,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.3,flash:"holo",flashA:.3,gloss:.7,ghost:0,finColor:"#ff3d1a",finA:.85,dorsal:1,gill:.85,gillColor:"#ff1e00",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.55,ballast:5,mat:"soft",seed:1312}
 ];
-const MAT={soft:["Soft plastic",1.12],tpe:["TPE (floating plastic)",.95],hollow:["Hollow hard body",.85],resin:["Resin",1.15],print:["3D-print PETG",1.27],wood:["Wood (basswood)",.45]};
+const MAT={hollow:["Hollow hard body",.85],resin:["Resin",1.15],print:["3D-print PETG",1.27],wood:["Wood (basswood)",.45]};
 const inch=v=>(v/25.4).toFixed(1)+" in";
 const UI=[
  ["Shape",[
   ["len","Length",60,305,1,v=>`${inch(v)} · ${v} mm`],["hr","Body depth",.14,.36,.005,v=>Math.round(v*100)+" %"],["tp","Deepest point",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Back hump",0,.5,.01,pc],["belly","Belly share",.42,.66,.01,pc],["nose","Round head",0,1,.01,pc],["stalk","Tail wrist",.12,.42,.01,pc],
   ["wr","Body width",.3,.75,.01,v=>Math.round(v*100)+" % of depth"],["joints","Joints",0,4,1,v=>v?v+"×":"none"],
-  ["tail","Tail",{paddle:"Paddle",boot:"Boot",fork:"Fork",wedge:"Wedge"}],["tailSize","Tail size",.6,1.5,.01,v=>v.toFixed(2)+"×"],["tilt","Paddle angle",0,45,1,v=>v?v+"° tilted":"square"],["dorsal","Dorsal fin",{1:"yes",0:"no"}],["rig","Hooks",{single:"Top hook (weedless)",treble:"Belly treble",both:"Top hook + belly treble"}]]],
+  ["tail","Tail fin",{fork:"Fork",wedge:"Wedge"}],["tailSize","Tail size",.6,1.5,.01,v=>v.toFixed(2)+"×"],["dorsal","Dorsal fin",{1:"yes",0:"no"}],["rig","Hooks",{treble:"Belly treble",both:"Top hook + belly treble",single:"Top hook (weedless)"}]]],
  ["Color",[
   ["back","Back","c"],["flank","Flank","c"],["bellyC","Belly","c"],["blend","Soft blend",0,1,.01,pc],
   ["finColor","Fins","c"],["finA","Fin opacity",.2,1,.01,pc],["gillColor","Gill","c"],["gill","Gill strength",0,1,.01,pc],
@@ -217,6 +217,11 @@ const UI=[
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["tremble",0,0,0,1,v=>v<.34?"tight":v<.67?"medium":"wide"],["depth",0,0,0,30,v=>v+" ft"],["temp",0,0,38,88,v=>v+" °F"]];
+// Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
+function hardify(o){if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
+function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
+ else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
+PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);if(o.mat==="resin")o.mat="hollow";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
 let D=JSON.parse(JSON.stringify(PRE[0])),BASE=JSON.parse(JSON.stringify(PRE[0])),hist=[],hi=-1,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=id=>document.getElementById(id);
 const rng=seed=>{let s=(Math.floor(seed)%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
@@ -457,8 +462,8 @@ function frame(now){
  // Seitenansicht ohne Nicken: Rollen um die Längsachse, Gieren des Schwanzes
  const rl=D.style==="glide"&&playing?S.yaw*180/Math.PI*.3:go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
  const xe=g.xe,th=go*Math.atan((K.lat(xe+4,ph)-K.lat(xe-10,ph))/14);
- tc.translate(0,dy);if(Math.abs(S.yaw)>.005){const px=(g.x0+g.xMax)/2;tc.translate(px,0);tc.scale(Math.max(.35,Math.cos(S.yaw)),1);tc.translate(-px,0)}const ga=1-.6*D.ghost;tc.globalAlpha=ga;drawTail(tc,B,th,go);tc.drawImage(B.base,0,0,DW,DH);
- const rm=Math.max(K.roll,D.style==="glide"?glideAngle()*.3:0)*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;tc.globalAlpha=ga*fm;tc.drawImage(B.flashed,0,0,DW,DH);tc.globalAlpha=1;
+ tc.translate(0,dy);if(Math.abs(S.yaw)>.005){const px=(g.x0+g.xMax)/2;tc.translate(px,0);tc.scale(Math.max(.35,Math.cos(S.yaw)),1);tc.translate(-px,0)}const ga=1-.6*D.ghost;
+ const rm=Math.max(K.roll,D.style==="glide"?glideAngle()*.3:0)*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;drawSliced(B,K,ph,go,th,ga,fm);
  if(Math.abs(rl)>.3){tc.save();bodyPath(tc,g);tc.clip();const q=Math.abs(rr)/rm,gr=tc.createLinearGradient(0,g.yTop,0,g.yBot);
   if(rl<0){gr.addColorStop(0,`rgba(0,0,0,${.3*q})`);gr.addColorStop(.45,"rgba(0,0,0,0)")}else{gr.addColorStop(.55,"rgba(255,255,255,0)");gr.addColorStop(1,`rgba(255,255,255,${.28*q})`)}
   tc.fillStyle=gr;tc.fillRect(g.x0,g.yTop,g.xe-g.x0,g.yBot-g.yTop);tc.restore()}
@@ -473,6 +478,18 @@ function frame(now){
 function hookT(g){return Math.min(.6,((g.xMax-g.x0)/3)/g.Lb)}   // Hakenspitze bei etwa einem Drittel der Köderlänge
 const HOOKS=[["2",8],["1",9],["1/0",10],["2/0",11.5],["3/0",13],["4/0",14.5],["5/0",16],["6/0",18],["7/0",20],["8/0",22],["10/0",25]];   // Größe, ungefähre Bogenweite in mm (herstellerabhängig)
 function hookFor(len){const t=len<70?0:len<85?2:len<100?3:len<120?4:len<150?5:len<165?7:len<185?8:len<215?9:10;return HOOKS[t]}
+// Seitenansicht in Segmenten: jedes Segment giert um seine Welle (verkürzt sich) und kommt perspektivisch näher oder rückt weg
+function drawSliced(B,K,ph,go,th,ga,fm){const g=B.g,img=B.base,fl=B.flashed,kk=img.width/DW,Z=1100,lat=x=>go*K.lat(x,ph);
+ const E=[0];if(D.joints>0)for(let j=0;j<D.joints;j++)E.push(g.at(.3+.52*(j+1)/(D.joints+1)).x);E.push(DW);
+ const sl=[];let P=0;
+ for(let k=0;k<E.length-1;k++){const a=E[k],b=E[k+1],ea=Math.max(a,g.x0),eb=Math.min(b,g.xe),th2=Math.atan((lat(eb)-lat(ea))/Math.max(20,eb-ea)),sp=1+lat((ea+eb)/2)/Z,c=Math.cos(th2)*sp;
+  if(k===0)P=g.x0-(g.x0-a)*c;sl.push({a,b,c,sp,th:th2,P});P+=(b-a)*c}
+ const L=sl[sl.length-1],tx=L.P+(g.xe-L.a)*L.c;
+ tc.save();tc.globalAlpha=ga;tc.translate(tx,g.cy);tc.scale(L.c,L.sp);tc.translate(-g.xe,-g.cy);drawTail(tc,B,th,go);tc.restore();
+ for(const q of sl){const sw=q.b-q.a,dh=DH*q.sp,dy=g.cy-g.cy*q.sp;
+  tc.globalAlpha=ga;tc.drawImage(img,q.a*kk,0,sw*kk,img.height,q.P,dy,sw*q.c+.7,dh);
+  const fk=Math.min(1,fm*(.55+1.4*Math.max(0,Math.sin(q.th)*Math.sign(D.joints?1:1))));tc.globalAlpha=ga*fk;tc.drawImage(fl,q.a*kk,0,sw*kk,fl.height,q.P,dy,sw*q.c+.7,dh)}
+ tc.globalAlpha=1}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
@@ -582,7 +599,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
   else if(cv==="wood")add(D.rig==="single",D.rig==="single"?"Wood: weedless rig":"Trebles snag in wood",D.rig==="single"?"Bump the bait off laydowns and docks; the deflection triggers strikes.":"Trebles hang on every limb. Use the top hook only around wood.");
   else add(D.rig!=="treble"&&P.vs>0,"Rock",D.rig!=="treble"?(P.vs>0?"Slow-roll so the bait ticks the rocks; the upturned top hook rides over them.":"It floats: it won't reach the rocks. Add weight for bottom contact."):"A belly treble wedges between rocks. Use the top hook and keep it ticking the bottom.")}
  // rigging
- {const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
+ if(D.rig!=="treble"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Hook: ${hs}`,`About a ${hs} swimbait hook suits ${(D.len/25.4).toFixed(1)} in (gap roughly ${(gap/25.4).toFixed(2)} in; sizes vary by brand). The point sits about a third of the way back.`+(ok?"":` Compressed on the bite the body is still about ${(w/25.4).toFixed(2)} in wide there, too thick for the gap; hookups suffer. Slim the body or go up a size.`));
   if(D.len>=150&&D.rig==="single")add(0,"Consider a belly treble","On 6-inch-plus baits a stinger treble catches the short strikes a single top hook misses; skip it in heavy cover.")}
  if(D.rig==="single")add(1,"Top hook, weedless","Comes through grass and wood. Add a belly treble for short strikes in open water.");
@@ -632,7 +649,7 @@ let rq=0;function rebake(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;BK=ba
 const DRAFT="bass-swimbait-studio-draft";
 function push(){const s=JSON.stringify(D);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;try{localStorage.setItem(DRAFT,s)}catch(e){}}
 function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nothing to undo":"Nothing to redo");return}hi=j;D=JSON.parse(hist[hi]);syncUI();rebake()}
-function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth,cover:D.cover};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
+function setD(n,rec=true){if(rec)push();n=hardify(Object.assign({},n));const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth,cover:D.cover};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function codeOut(){$("code").value="BSS1:"+enc(D);if(BK)$("scad").value=scadOut()}
@@ -705,7 +722,7 @@ $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad"
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design code copied")}catch(e){$("code").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
 $("load").onclick=()=>{try{const s=$("code").value.replace(/^BSS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code loaded")}catch(e){msg("That is not a valid design code.")}};
 
-try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];D=Object.assign(D,d);BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 buildUI();syncUI();sizeAll();stats();push();presets();saved();
 window.claude?.hot?.snapshot?.(()=>({D}));
 requestAnimationFrame(frame);
