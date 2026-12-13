@@ -115,7 +115,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <canvas id="tank" aria-label="Side view of the swimbait on the drafting sheet"></canvas>
     <div class="runbar" id="runbar">
       <button id="play" title="Play/pause (Space)">Pause</button>
-      <div class="seg" data-k="style" role="group" aria-label="Retrieve"><button data-v="steady">Steady</button><button data-v="stopgo">Stop &amp; go</button><button data-v="glide">Glide</button></div>
+      <div class="seg" data-k="style" role="group" aria-label="Retrieve"><button data-v="steady">Steady</button><button data-v="stopgo">Stop &amp; go</button><button data-v="glide">Glide</button><button data-v="wake">Wake</button></div>
       <label class="mini" for="i_speed">Speed<output id="o_speed"></output><input type="range" id="i_speed" data-k="speed" min=".05" max=".9" step=".01"></label>
       <label class="mini" for="i_tremble">Action<output id="o_tremble"></output><input type="range" id="i_tremble" data-k="tremble" min="0" max="1" step=".01"></label>
       <div class="seg" data-k="slow" role="group" aria-label="Playback"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
@@ -128,6 +128,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   <div class="check" id="checkbox">
     <div class="chead"><h3>Bait check</h3>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Water<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="38" max="88" step="1"></label>
+      <label class="mini" for="i_depth" style="flex:0 1 160px">Depth<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="30" step="1"></label>
       <div class="seg" data-k="view" role="group" aria-label="View"><button data-v="human">Human</button><button data-v="klar">Bass · clear</button><button data-v="trueb">Bass · stained</button><button data-v="nacht">Low light</button></div></div>
     <ul id="clist"></ul>
   </div>
@@ -154,14 +155,14 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </div>
   <div id="msg" role="status"></div>
 </section>
-<footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid, plus hook and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
+<footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid, plus hook and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
 </div>
 
 <script>
 {
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
- {name:"Gizzard Shad 7",len:178,hr:.3,tp:.36,belly:.56,hump:.32,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1.1,joints:2,back:"#3a4a55",flank:"#c3cdd2",bellyC:"#f5f6f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#1b1f24",band:0,bandColor:"#fff",latLine:.4,flash:"chrome",flashA:.45,gloss:.75,ghost:0,finColor:"#b9a77a",finA:.55,dorsal:1,gill:.45,gillColor:"#d23a3a",eyeColor:"#f2e9c8",eyeSize:.6,tremble:.55,freq:7,speed:.3,slow:.5,style:"steady",view:"human",temp:62,rig:"single",ballast:6,mat:"soft",seed:4711},
+ {name:"Gizzard Shad 7",len:178,hr:.3,tp:.36,belly:.56,hump:.32,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1.1,joints:2,back:"#3a4a55",flank:"#c3cdd2",bellyC:"#f5f6f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#1b1f24",band:0,bandColor:"#fff",latLine:.4,flash:"chrome",flashA:.45,gloss:.75,ghost:0,finColor:"#b9a77a",finA:.55,dorsal:1,gill:.45,gillColor:"#d23a3a",eyeColor:"#f2e9c8",eyeSize:.6,tremble:.55,freq:7,speed:.3,slow:.5,style:"steady",view:"human",temp:62,depth:8,rig:"single",ballast:6,mat:"soft",seed:4711},
  {name:"Threadfin 3.5",len:90,hr:.27,tp:.35,belly:.55,hump:.2,nose:.6,stalk:.2,wr:.42,tail:"paddle",tailSize:1,joints:0,back:"#4e5f73",flank:"#d4dbe0",bellyC:"#fafafa",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.35,spots:0,spotSize:.4,spotColor:"#22262b",band:0,bandColor:"#fff",latLine:.35,flash:"holo",flashA:.4,gloss:.7,ghost:.2,finColor:"#f0dc6a",finA:.7,dorsal:1,gill:.5,gillColor:"#e03a3a",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.4,ballast:4,mat:"soft",seed:315},
  {name:"Bluegill Glide",len:165,hr:.34,tp:.42,belly:.54,hump:.3,nose:.7,stalk:.26,wr:.36,tail:"fork",tailSize:.9,joints:1,back:"#3f4a24",flank:"#8a9a45",bellyC:"#e9a43c",blend:.55,bars:7,barW:.7,barDark:.6,barColor:"#2a3216",scale:.4,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.2,flash:"none",flashA:0,gloss:.7,ghost:0,finColor:"#6f7a3a",finA:.75,dorsal:1,gill:.3,gillColor:"#1d2030",eyeColor:"#1a1a1a",eyeSize:.55,tremble:.75,ballast:16,mat:"hollow",seed:808,rig:"both"},
  {name:"Rainbow Trout 9",len:229,hr:.22,tp:.33,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.48,tail:"paddle",tailSize:1.15,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:70,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.6,ballast:28,mat:"soft",seed:913,rig:"both"},
@@ -192,7 +193,7 @@ const UI=[
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["seed","Pattern seed",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
-const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["tremble",0,0,0,1,v=>v<.34?"tight":v<.67?"medium":"wide"],["temp",0,0,38,88,v=>v+" °F"]];
+const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["tremble",0,0,0,1,v=>v<.34?"tight":v<.67?"medium":"wide"],["depth",0,0,0,30,v=>v+" ft"],["temp",0,0,38,88,v=>v+" °F"]];
 let D=JSON.parse(JSON.stringify(PRE[0])),BASE=JSON.parse(JSON.stringify(PRE[0])),hist=[],hi=-1,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=id=>document.getElementById(id);
 const rng=seed=>{let s=(Math.floor(seed)%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
@@ -236,12 +237,14 @@ function finAlong(g,t0,t1,side,h0,h1,lean,n=12){const base=[],tip=[];for(let i=0
 
 // ---------- Barsch-Sicht: Farben so umrechnen, wie ein Barsch sie ungefähr wahrnimmt ----------
 const MURK=[104,112,70];
+const ATT={klar:[.45,.07,.06],trueb:[.3,.42,.95]};   // attenuation per meter for red, green, blue: clear lake vs. stained, tannic water (approximation)
 function seeRGB(r,g,b,v){
  if(v==="nacht"){const y=Math.min(255,(.06*r+.33*g+.16*b)/.55*.8);return[y,y,y*1.04]}
  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}
  const w=h<=50||h>=330?1:h<=140?1:h<190?1-(h-140)/50:h<300?.08:.08+.92*(h-300)/30;   // Blau und Violett fallen weg
  const k=1-w,y=.2126*r+.7152*g+.0722*b;r=r+(y-r)*k;g=g+(y-g)*k;b=b+(y-b)*k;
- if(v==="klar"){r*=.86;b*=.97}                                                       // Rot wird im Wasser schwächer
+ const dp=(D.depth||0)*.3048,AK=v==="trueb"?ATT.trueb:ATT.klar,fa=AK.map(k=>Math.exp(-k*dp)),fm=Math.max(...fa),sc=.55+.45*fm;   // light fades per color with depth
+ r*=fa[0]/fm*sc;g*=fa[1]/fm*sc;b*=fa[2]/fm*sc;
  if(v==="trueb"){r=r*.45+MURK[0]*.55;g=g*.45+MURK[1]*.55;b=b*.45+MURK[2]*.55}         // Schwebstoffe nehmen Kontrast
  return[r,g,b]}
 const seeHex=(c,v)=>{const o=seeRGB(...hx(c),v);return"#"+o.map(x=>Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,"0")).join("")};
@@ -387,6 +390,7 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
  return{V,m,net,vs,hm,A}}
 let PH=null;
+function wakeMax(){return .22+.035*Math.sqrt(Math.max(0,-PH.net))}   // speed (m/s) above which the bait dives under
 function glideAngle(){return([28,62,42,32,26][D.joints])*(.55+.45*D.tremble)}
 function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
  S.tl+=dt;
@@ -396,6 +400,10 @@ function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
   S.yaw+=(S.yawT-S.yaw)*(1-Math.exp(-dt/(S.pull?.16:.35)));
   if(S.pull)S.vz+=(-60-S.ys/.8-S.vz)*(1-Math.exp(-dt/.15));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.5));
   S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
+ else if(D.style==="wake"){ // floating bait riding the surface; too much speed pulls it under
+  S.pull=1;S.U+=(D.speed-S.U)*(1-Math.exp(-dt/.25));S.yaw*=Math.exp(-dt/.3);
+  const tgt=PH.net<0?Math.max(0,S.U-wakeMax())*900:150;S.vz+=((tgt-S.ys)/.4-S.vz)*(1-Math.exp(-dt/.15));
+  S.ys=Math.max(0,Math.min(400,S.ys+S.vz*dt));S.wake=Math.max(0,Math.min(1,1-S.ys/20))*Math.min(1,S.U/.08)}
  else{const cyc=S.tl%3.4;S.pull=D.style!=="stopgo"||cyc<2.1;const Ut=S.pull?D.speed:0;
  S.U+=(Ut-S.U)*(1-Math.exp(-dt/(Ut>S.U?.22:.5)));S.yaw*=Math.exp(-dt/.3);
  if(S.pull)S.vz+=(-S.ys/.45-S.vz)*(1-Math.exp(-dt/.12));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.35));
@@ -413,8 +421,10 @@ function frame(now){
  const fx=S.U,fy=-S.vz/1000,fl=Math.hypot(fx,fy),ux=fl>1e-4?fx/fl:1,uy=fl>1e-4?fy/fl:0;tc.lineCap="round";
  for(const[x,y,z]of MOTE){const par=.35+.65*z,L=6+100*z*Math.min(1,fl/.35),xx=((x+S.xs*par)%(DW+240)+DW+240)%(DW+240)-120,yy=((y-(ys-oy)*par)%DH+DH)%DH;
   tc.strokeStyle=`rgba(0,0,0,${(.08+.2*z).toFixed(2)})`;tc.lineWidth=.8+z;tc.beginPath();tc.moveTo(xx,yy);tc.lineTo(xx+ux*L,yy+uy*L);tc.stroke()}
- if(D.view==="trueb"){tc.fillStyle="rgba(104,112,70,.38)";tc.fillRect(0,0,DW,DH)}else if(D.view==="nacht"){tc.fillStyle="rgba(20,22,26,.5)";tc.fillRect(0,0,DW,DH)}else if(D.view==="klar"){tc.fillStyle="rgba(120,170,165,.1)";tc.fillRect(0,0,DW,DH)}
+ if(D.view==="trueb"){tc.fillStyle=`rgba(104,100,50,${(.34+.01*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,DH)}else if(D.view==="nacht"){tc.fillStyle="rgba(20,22,26,.5)";tc.fillRect(0,0,DW,DH)}else if(D.view==="klar"){tc.fillStyle=`rgba(70,150,160,${(.08+.012*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,DH)}
  tc.save();tc.translate((g.x0+g.xMax)/2,DH-44);tc.scale(1,.1);const sh=Math.max(.06,.22-Math.abs(S.ys)/2000),sg=tc.createRadialGradient(0,0,0,0,0,(g.xMax-g.x0)*.48);sg.addColorStop(0,`rgba(0,0,0,${sh})`);sg.addColorStop(1,"rgba(0,0,0,0)");tc.fillStyle=sg;tc.beginPath();tc.arc(0,0,(g.xMax-g.x0)*.48,0,7);tc.fill();tc.restore();
+ const surfY=D.style==="wake"?g.yTop+.18*(g.yBot-g.yTop)+oy-S.ys*K.ppm:-1;
+ if(surfY>12){tc.fillStyle="rgba(255,255,255,.72)";tc.fillRect(12,12,DW-24,surfY-12)}
  dims(g,K,{f:playing?S.f*(S.amp>0?1:0):K.fOf(D.speed)},oy);
  // Seitenansicht ohne Nicken: Rollen um die Längsachse, Gieren des Schwanzes
  const rl=D.style==="glide"&&playing?S.yaw*180/Math.PI*.3:go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
@@ -426,6 +436,8 @@ function frame(now){
   tc.fillStyle=gr;tc.fillRect(g.x0,g.yTop,g.xe-g.x0,g.yBot-g.yTop);tc.restore()}
  drawRig(tc,g,ph,go);
  tc.setTransform(s,0,0,s,0,0);
+ if(surfY>12){const w=S.wake||0;tc.strokeStyle="#000";tc.lineWidth=1.3;tc.beginPath();for(let x=12;x<=DW-12;x+=4){const bow=w*10*Math.exp(-(((x-g.x0+10)/45)**2)),rip=w*3*Math.exp(-Math.max(0,x-g.x0)/350)*Math.sin((x+S.xs)*.08),y=surfY-bow+(x>g.x0?rip:0);x===12?tc.moveTo(x,y):tc.lineTo(x,y)}tc.stroke();
+  tc.font="500 12px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("surface",20,surfY-6)}
  if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Slow motion "+String(sl)+"×",26,34)}
  if(!playing){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("paused · press Space",26,sl<1?52:34)}
  drawTop(K,go,real*sl);requestAnimationFrame(frame)}
@@ -450,6 +462,9 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.save();c.scale(z,z);c.translate(ga2?TW*.3/z-(g.x0+g.xMax)/2:24/z-g.x0,0);
  if(S.trail.length>1&&(D.style==="glide"||Math.abs(S.yaw)>.02)){c.strokeStyle="rgba(0,0,0,.4)";c.lineWidth=1.4/z;c.setLineDash([6/z,5/z]);c.beginPath();let f=1;
   for(const p of S.trail){const x=g.x0+(S.xs-p.xs),y=cy+(p.lat-S.lat)*K.ppm;if(x>g.x0+TW/z)continue;f?c.moveTo(x,y):c.lineTo(x,y);f=0}c.stroke();c.setLineDash([])}
+ if(D.style==="wake"&&(S.wake||0)>.05){const a=19.47*Math.PI/180,Lw=TW/z;c.strokeStyle=`rgba(0,0,0,${(.5*S.wake).toFixed(2)})`;c.lineWidth=1.4/z;
+  for(const sg of[-1,1]){c.beginPath();for(let d=0;d<Lw;d+=6){const x=g.x0+d*Math.cos(a),y=cy+sg*(d*Math.sin(a)+Math.sin(d*.09-S.xs*.09)*2.5);d?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+  for(let d=30;d<Lw;d+=26){const x=g.x0+d*Math.cos(a),h=d*Math.sin(a)*.55;c.globalAlpha=.25*S.wake;c.beginPath();c.moveTo(x+10,cy-h);c.quadraticCurveTo(x-8,cy,x+10,cy+h);c.stroke();c.globalAlpha=1}}
  {const xc=(g.x0+g.xMax)/2;c.translate(xc,cy);c.rotate(S.yaw);c.translate(-xc,-cy)}
  const lat=x=>go*K.lat(x,ph),L=[],Rr=[];
  // Wirbelstraße: an jedem Umkehrpunkt der Schwanzspitze löst sich ein Wirbel und treibt nach hinten
@@ -469,7 +484,7 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.save();c.translate(ex,cy+ed);c.rotate(ang);c.fillStyle=mix(V.flank,V.finColor,.3);c.strokeStyle="rgba(0,0,0,.5)";c.beginPath();
  if(D.tail==="paddle"||D.tail==="boot"){const hw=g.Hp*.16*D.tailSize;c.rect(0,-1.5,g.xMax-ex-4,3);c.fill();c.beginPath();c.ellipse(g.xMax-ex-4,0,3.5,hw,0,0,7)}
  else c.ellipse((g.xMax-ex)*.5,0,(g.xMax-ex)*.5,2.5,0,0,7);c.fill();c.stroke();c.restore();c.globalAlpha=1;c.restore();
- c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(D.style==="glide"?`Glide ±${Math.round(glideAngle())}°`:`Tail swing ±${(K.App/2/25.4).toFixed(1)} in`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Thump ${K.press<.6?"subtle":K.press<1.4?"medium":"strong"}`,16,TH-14)}
+ c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(D.style==="wake"?((S.wake||0)>.3?"V-wake 19.5°":"under the surface"):D.style==="glide"?`Glide ±${Math.round(glideAngle())}°`:`Tail swing ±${(K.App/2/25.4).toFixed(1)} in`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Thump ${K.press<.6?"subtle":K.press<1.4?"medium":"strong"}`,16,TH-14)}
 
 function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
  const sink=Math.abs(P.vs)*39.37,it=[[inch(D.len),`${D.len} mm`],[(P.hm/25.4).toFixed(1)+"×"+(P.hm*D.wr/25.4).toFixed(1)+" in","depth × width"],
@@ -507,6 +522,10 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
   add(D.joints===1,D.joints===1?"Built to glide":D.joints===0?"No joint to glide":"Too many joints to glide",D.joints===1?`Single joint: wide ±${Math.round(glideAngle())}° glides on half-turns of the reel; keep the rod tip still.`:D.joints===0?"A one-piece body only darts a little. Add one joint for a true glide.":"Multi-joint baits swim an S but lose the wide glide. Use one joint for glide-bait work.");
   add(Math.abs(vs)<4||(vs>0&&vs<=8),vs<-4?"Rises while gliding":vs>8?"Sinks too fast to glide":"Glide depth holds",vs>8?"A glide bait should sink slowly or suspend; it drops out of the zone between glides. Use a hollow body or less weight.":vs<-4?"Glide baits tend to rise on the retrieve; add suspend strips or lead tape on the hooks.":"Slow sink or neutral keeps it in the zone; a long pause after a series of glides looks like a dying baitfish.");
   add(1,"Cadence",D.view==="trueb"?"Dirtier water: work it slower so bass can track it.":"Cleaner water: work it faster so bass get less time to inspect it.")}
+ if(D.style==="wake"){
+  if(P.net>=0)add(0,"Can't wake","The bait sinks, so it can't ride the surface. Use a hollow or wood body, or less weight.");
+  else{const um=wakeMax();add(D.speed<=um,D.speed<=um?"Wakes on top":"Too fast to wake",D.speed<=um?`Rides the surface and pushes a V-wake up to about ${de(um*3.281)} ft/s.`:`Above about ${de(um*3.281)} ft/s it dives under the surface. Slow down; reeling too fast is the classic wake-bait mistake.`)}
+  add(1,"Wake conditions","Best on calm, flat water and for pressured fish: steady slow-to-medium retrieve, no stop-and-go, pause only next to cover.")}
  // rigging
  if(D.rig==="single")add(1,"Top hook, weedless","Comes through grass and wood. Add a belly treble for short strikes in open water.");
  else if(D.rig==="treble")add(1,"Belly treble","Catches fish that swipe from below, but fouls in grass. Open water only.");
@@ -524,6 +543,8 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  if(D.view==="trueb")add(sig.length>0,"Stained-water color",sig.length?"Chartreuse, red or orange accents read well in stained water.":"In stained water, add chartreuse, red or orange, or go dark for silhouette.");
  else if(D.view==="nacht")add(c1>=4,"Low-light silhouette",c1>=4?"Strong dark-light contrast keeps the outline readable when color fades.":"Color disappears in low light; a darker back or solid dark bait gives a better silhouette.");
  else add(1,"Clear-water color",D.flash!=="none"||D.ghost>.3?"Natural tones with flash or translucency match baitfish in clear water.":"Natural tones fit clear water; a little flash or translucency adds realism.");
+ if(D.view==="klar"||D.view==="trueb"){const acc=[["Fins",D.finColor],["Gill",D.gillColor],["Belly",D.bellyC]].map(([n,c])=>[n,hsv(c),hsv(seeHex(c,D.view))]).filter(([n,a])=>a.s>.5&&(a.h<=45||a.h>=345));
+  if(acc.length){const lost=acc.filter(([n,a,b])=>b.s<a.s*.45);add(!lost.length,`Red at ${D.depth} ft`,lost.length?`${lost.map(x=>x[0]).join(", ")}: the red loses most of its color at this depth in ${D.view==="klar"?"clear":"stained"} water and reads dark. Contrast does the work there.`:D.view==="trueb"?"In tannic, stained water red-orange carries comparatively far; the accent stays visible.":"The red accent still shows at this depth.")}}
  const blue=[D.back,D.flank].map(hsv).filter(c=>c.h>=200&&c.h<=290&&c.s>.35);
  if(blue.length)add(0,"Blue and violet","Bass have red and green cones; blues and violets read as gray. Rely on brightness and contrast.");
  if(D.ghost>.4)add(1,"Ghost finish","Very natural in clear water; loses visibility quickly in stained water.");
@@ -542,7 +563,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
  const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Reset")});
- document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.gt=0;S.trail=[];S.lat=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
+ document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.gt=0;S.trail=[];S.lat=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
 function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(k==="slow"?+b.dataset.v===+D[k]:b.dataset.v===D[k])))})}
 const fmt={};UI.forEach(([,it])=>it.forEach(([k,,a,b,st,f])=>{if(typeof f==="function")fmt[k]=[f,a,b]}));RUN.forEach(([k,,,a,b,f])=>fmt[k]=[f,a,b]);
 function paintCtl(k){const el=$("i_"+k);if(!el)return;if(fmt[k]){const[f,a,b]=fmt[k];$("o_"+k).textContent=f(D[k]);el.style.setProperty("--p",((D[k]-a)/(b-a)*100)+"%")}}
@@ -551,7 +572,7 @@ let rq=0;function rebake(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;BK=ba
 const DRAFT="bass-swimbait-studio-draft";
 function push(){const s=JSON.stringify(D);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;try{localStorage.setItem(DRAFT,s)}catch(e){}}
 function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nothing to undo":"Nothing to redo");return}hi=j;D=JSON.parse(hist[hi]);syncUI();rebake()}
-function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
+function setD(n,rec=true){if(rec)push();const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 function codeOut(){$("code").value="BSS1:"+enc(D)}
