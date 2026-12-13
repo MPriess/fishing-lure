@@ -41,19 +41,22 @@ cm = 2 * zm * np.sqrt(k * 1e3 * mr * 1e-3)
 r = mi_eff / (mi_eff + Mb)                           # Körperanteil der Relativbewegung
 z_w = cb * r**2 / (2 * np.sqrt(k * 1e3 * mr * 1e-3)) * (Mb / (mi_eff + Mb))**-0  # grob
 print(f'Stokes-Schicht {dlt*1e3:.3f} mm | c_Körper {cb*1e3:.2f} mN·s/m | Körperanteil {r:.3f}')
-# ---- Simulation: Ruck (Körper geführt: 0,25 m/s aufwärts, 60 ms), dann frei an schlaffer/weicher Schnur ----
+# ---- Simulation: Ruck (Körper geführt: 0,25 m/s aufwärts, 60 ms), danach hängt der Körper an der Schnur ----
+# Schnur + Rutenspitze als weiche Feder k_l (Aufhängepunkt bleibt nach dem Ruck stehen), dazu lineare Wasserdämpfung
+# der Körperbewegung. So driftet der Körper nicht mehr frei weiter (Fehler der ersten Fassung).
+k_l = 8.0                                            # N/m (Rutenspitze + 6 m Mono, Schätzung)
 def sim(vj=0.25, tj=0.06, e=0.4, cbf=1.0, zmf=1.0, Tend=4.0, dt=2e-5):
-    m1, m2 = Mb * 1e-3, mi_eff * 1e-3; kk = k * 1e3; S = s * 1e-3; d0 = 0.0  # Ruhelage mittig (Vorbiegung)
-    xb = vb = xi = vi = 0.0; out = []; clicks = []; g = 0.0                  # Schwerkraft durch Vorbiegung kompensiert
+    m1, m2 = Mb * 1e-3, mi_eff * 1e-3; kk = k * 1e3; S = s * 1e-3
+    xb = vb = xi = vi = 0.0; out = []; clicks = []; xa = 0.0                # xa: Aufhängepunkt der Schnur
     n = int(Tend / dt)
     for j in range(n):
         t = j * dt; rel = xi - xb
         Fs = -kk * rel - cm * zmf * (vi - vb)
-        if t < tj: vb_new = vj; ab = 0.0                                     # Körper geführt (Ruck)
-        else: ab = (-Fs - cb * cbf * vb) / m1
         ai = Fs / m2
-        if t < tj: vb = vj; xb += vb * dt
-        else: vb += ab * dt; xb += vb * dt
+        if t < tj: vb = vj; xb += vb * dt; xa = xb                           # Körper geführt (Ruck)
+        else:
+            ab = (-Fs - cb * cbf * vb - k_l * (xb - xa) - 0.02 * vb) / m1    # 0,02 N·s/m: Widerstand der Grundbewegung
+            vb += ab * dt; xb += vb * dt
         vi += ai * dt; xi += vi * dt
         rel = xi - xb
         if abs(rel) > S:                                                     # Anschlag: Stoß mit Restitution e
@@ -64,7 +67,11 @@ def sim(vj=0.25, tj=0.06, e=0.4, cbf=1.0, zmf=1.0, Tend=4.0, dt=2e-5):
                 vb = (P - m2 * vr) / (m1 + m2); vi = vb + vr
             clicks.append(t)
         if j % 20 == 0: out.append((t, rel * 1e3, vb * 1e3))
-    return np.array(out), np.array(clicks)
+    o = np.array(out)
+    # Zittern = Schwingkomponente: gleitender Mittelwert über eine Periode 1/f0 abziehen (Hochpass)
+    nw = max(1, int(round(1 / f0 / (20 * dt))))
+    vm = np.convolve(o[:, 2], np.ones(nw) / nw, mode='same')
+    return np.column_stack([o, o[:, 2] - vm]), np.array(clicks)
 res = {}
 for lab, kw in [('Normal (0,25 m/s)', {}), ('Sanft (0,10 m/s)', dict(vj=0.10)), ('Wasserdämpfung ×3', dict(cbf=3.0)), ('PETG-Dämpfung ×2', dict(zmf=2.0))]:
     o, c = sim(**kw)
@@ -72,10 +79,11 @@ for lab, kw in [('Normal (0,25 m/s)', {}), ('Sanft (0,10 m/s)', dict(vj=0.10)), 
     pk = np.maximum.accumulate(env[::-1])[::-1]
     after = t > 0.08
     a0 = pk[after][0]; t10 = t[after][np.argmax(pk[after] < 0.1 * a0)] - 0.08
-    vbody = np.max(np.abs(o[(t > 0.5) & (t < 0.6), 2]))
+    vbody = np.max(np.abs(o[(t > 0.5) & (t < 0.6), 3]))                 # nur Schwingkomponente
     xbody = vbody / w0
+    v01 = np.max(np.abs(o[(t > 0.08) & (t < 0.18), 3]))
     res[lab] = (o, c)
-    print(f'{lab:22s}: Klicks {len(c):3d} (bis {c[-1] if len(c) else 0:.2f} s) | Start-Amplitude {a0:.2f} mm | auf 10 % nach {t10:.2f} s | Körper bei 0,5 s: {vbody:.1f} mm/s, ±{xbody:.3f} mm')
+    print(f'{lab:22s}: Klicks {len(c):3d} (bis {c[-1] if len(c) else 0:.2f} s) | Start-Amplitude {a0:.2f} mm | auf 10 % nach {t10:.2f} s | Zittern direkt danach {v01:.1f} mm/s (±{v01/w0:.3f} mm), bei 0,5 s {vbody:.1f} mm/s (±{xbody:.3f} mm)')
 # Schwelle: Mindestruck, damit die Masse anschlägt (Geschwindigkeitssprung Δv → Amplitude Δv/ω)
 print(f'Anschlag-Schwelle Δv ≈ {s*1e-3*w0*(mi_eff+Mb)/Mb:.3f} m/s')
 # ---- Plot ----
@@ -86,7 +94,7 @@ ax[0].axhline(s, c='k', ls=':', lw=0.8); ax[0].axhline(-s, c='k', ls=':', lw=0.8
 ax[0].set(xlabel='Zeit nach dem Ruck [s]', ylabel='Weg der Masse im Körper [mm]', title=f'Nachbeben: f₀ ≈ {f0:.0f} Hz, Anschläge ±{s} mm', xlim=(0, 3))
 ax[0].legend(fontsize=8, loc='upper right')
 o, c = res['Normal (0,25 m/s)']
-ax[1].plot(o[:, 0], o[:, 2], lw=0.6, c='#ff6a00'); ax[1].set(xlabel='Zeit [s]', ylabel='Körpergeschwindigkeit [mm/s]', title='Was der Barsch spürt: Körperzittern', xlim=(0, 3), ylim=(-40, 40))
+m_ = o[:, 0] > 0.065; ax[1].plot(o[m_, 0], o[m_, 3], lw=0.6, c='#ff6a00'); ax[1].set(xlabel='Zeit [s]', ylabel='Zittergeschwindigkeit Körper [mm/s]', title='Was der Barsch spürt: Körperzittern (ohne Grundbewegung)', xlim=(0, 3), ylim=(-20, 20))
 for t in c[:60]: ax[1].axvline(t, c='#5a3b26', lw=0.3, alpha=0.4)
 ax[1].text(0.98, 0.95, 'braune Striche = Anschlag-Klicks', transform=ax[1].transAxes, ha='right', va='top', fontsize=8)
 for a in ax: a.grid(alpha=0.3)

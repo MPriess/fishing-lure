@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-13 – Köder 068: Nachbeben
+- Winter-Barsch-Vertikalköder (22,0 g, 64 mm) mit unsichtbarem Feder-Masse-Schwinger in einer abgedichteten Luftkammer: zwei 0,42-mm-PETG-Zungen (Parallelfeder, aus dem Rückgrat gedruckt) tragen einen 1,76-g-Kupfer-PLA-Block.
+- Ein Rutenruck ab ≈ 0,21 m/s lässt die Masse an die Anschläge (±1,2 mm) klicken; danach bebt der ganze Köder in der Pause mit ≈ 26 Hz (±0,08 mm, auf 10 % nach ≈ 1,3 s).
+- 6 gedruckte Teile ohne Stützen, kollisionsfrei bei −1,2/0/+1,2 mm; Rechnung `nachbeben.py` (Schnurfeder + Hochpass für das Körperzittern korrigiert).
+- Offen: Ermüdung der Zungen (11,2 MPa am Anschlag), Druckstreuung der Zungendicke, Dichtigkeit der Kammer, Wassertest.
+
 ## 2026-12-12 – Köder 067: Totsteller
 - Winter-Barsch-Vertikalköder (12,2 g), absichtlich kopflastig: Kupfer-PLA-Rücken, PETG-Bauch mit geschlossenen Luftkammern, Schwerpunkt 1,35 mm über dem Auftriebspunkt.
 - An gespannter Schnur hält die Rückenöse ihn aufrecht; unter ≈ 0,09·W' Schnurzug kentert er in 0,25–0,4 s und taumelt bauchoben (sterbender Fisch), Zug rollt ihn in ≈ 0,1 s zurück (Kenterblitz).

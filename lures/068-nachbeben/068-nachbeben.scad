@@ -1,11 +1,11 @@
 // 068 – Nachbeben
 // Winter-Barsch-Vertikalköder mit eingebautem Feder-Masse-Schwinger in einer abgedichteten LUFTkammer.
 // Ein Ruck mit der Rute lädt den Schwinger auf: erst klickert die Masse gegen die Anschläge,
-// dann schwingt sie mit ≈ 20 Hz in Luft (kaum gedämpft) nach – der ganze Köder bebt in der Pause.
+// dann schwingt sie mit ≈ 26 Hz in Luft (kaum gedämpft) nach – der ganze Köder bebt in der Pause.
 // Feder = zwei PETG-Zungen (Parallelfeder), Teil des Rückgrats; Masse = Kupfer-PLA-Block. Nur gedruckte Teile (+ Haken). Lizenz: CC BY-SA 4.0
 // x = Längsachse (Nase +x), z oben, y quer; Teilungsebene y = 0.
 
-part = "all";    // all | body_right | body_left | spine | mass | a_body | a_spine | a_mass | a_spine_d
+part = "all";    // all | body_right | body_left | spine | mass | eye | a_body | a_spine | a_mass | a_spine_d
 d    = 0;        // Darstellung: Auslenkung der Zungenspitze relativ zur Ruhelage [mm] (Anschläge ±s)
 $fn  = 40;
 sp   = 0.8;      // halbe Rückgratdicke
@@ -16,12 +16,12 @@ xt   = xr+Lz;    // Zungenspitze = Rückseite Masseblock
 tz   = 0.42;     // Zungendicke (eine Extrusionsbahn)
 zt   = 1.6;      // Zungen bei z = zc ± zt (Parallelfeder)
 zc   = 0.8;      // Mitte des Schwingers
-sag  = 0.45;     // Durchhang unter Schwerkraft = gedruckte Vorbiegung nach oben
+sag  = 0.40;     // Durchhang unter Schwerkraft = gedruckte Vorbiegung nach oben
 bl   = 10;       // Blocklänge
 bh   = 4.2;      // halbe Blockhöhe
 bw   = 3.2;      // halbe Blockbreite
 s    = 1.2;      // Anschlagweg ±s
-xg   = 2.0;      // Schnuröse x (Wirkpunkt)
+xg   = 4.0;      // Schnuröse x (Wirkpunkt)
 ze   = 13.6;
 
 module outl() polygon([[28.5,1],[27,4.5],[22,8.4],[13,10.6],[2,10.8],[-10,9.4],[-18,6.2],[-24,3.6],[-24,-3.2],[-18,-5.4],[-8,-8.8],[4,-9.8],[15,-8.6],[23,-5.2],[27.5,-2]]);
@@ -59,6 +59,10 @@ module mass(dd=0) translate([0,0,dd]) difference(){
   translate([xt,-bw,zc-bh]) cube([bl,2*bw,2*bh]);
   translate([xt-1,-sp-0.1,zc-zt-0.7]) cube([4.1+1,2*sp+0.2,2*zt+1.4]);
 }
+// ---------- Auge (2×, PETG Kontrastfarbe), klemmt in der Augenmulde Ø 4,0 ----------
+er = 1.85;       // Augenradius (Mulde r = 2,0 → 0,15 mm Spiel für Kleber)
+module eye() union(){ cylinder(r=er, h=0.5, $fn=48); intersection(){ translate([0,0,0.5]) scale([1,1,0.4]) sphere(r=er, $fn=48); translate([-er,-er,0.5]) cube([2*er,2*er,er]); } }
+module eye_pl() translate([23.2,3.6,2.6]) rotate([-90,0,0]) eye();   // Einbaulage rechts: auf dem Muldenboden, Kuppel steht 3D vor
 // ---------- Körperhälften (Kupfer-PLA) mit Kammer ----------
 module body_r() difference(){
   intersection(){ pillow(); translate([-20.5,0,-50]) cube([100,50,100]); }
@@ -68,6 +72,7 @@ module body_r() difference(){
 }
 if      (part=="body_right") rotate([90,0,0]) body_r();
 else if (part=="body_left")  rotate([-90,0,0]) mirror([0,1,0]) body_r();
+else if (part=="eye")        eye();
 else if (part=="spine")      spine_flat(sag);                                  // gedruckt mit Vorbiegung
 else if (part=="mass")       translate([0,0,xt+bl]) rotate([0,90,0]) mass();  // Taschenöffnung oben
 else if (part=="a_spine_s")  spine(sag);
@@ -76,4 +81,4 @@ else if (part=="a_body")     body_r();
 else if (part=="a_spine")    spine(0);
 else if (part=="a_spine_d")  spine(d);
 else if (part=="a_mass")     mass(d);
-else { color("#5a3b26") { body_r(); mirror([0,1,0]) body_r(); } color("#ff6a00") spine(d); color("#b87333") mass(d); }
+else { color("#5a3b26") { body_r(); mirror([0,1,0]) body_r(); } color("#ff6a00") spine(d); color("#b87333") mass(d); color("#ff8a00") { eye_pl(); mirror([0,1,0]) eye_pl(); } }
