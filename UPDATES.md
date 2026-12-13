@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-13 – Köder 071: Kurbler
+- Winter-Barsch-Swimbait (16,5 g, ≈ 70 mm) mit zwangsgeführtem Zitterschwanz: Nasenpropeller dreht eine gedruckte Welle, hinten treibt ein Kugelkopf-Exzenter (0,6 mm) über eine Kurbelschleife den gelenkigen Schwanz ±9°.
+- Zittert ab ≈ 0,05 m/s, 4,6 / 7,2 / 12,3 Hz bei 0,10 / 0,15 / 0,25 m/s; Körper waagerecht geteilt (PETG oben, Kupfer unten) → rollstabil (+1,8 mm), Gegenrollen nur 0,4–2°.
+- 13 gedruckte Teile (Propeller mit Stützen), kollisionsfrei über eine volle Umdrehung; Rechnung `kurbler.py`. Innerer Unwucht-Läufer als Vorstufe verworfen (nur 20–40 µm Zittern).
+- Offen: Anlauf aus ungünstiger Kurbelstellung, Reibwerte, Schmutz im Lager, Wassertest.
+
 ## 2026-12-13 – Köder 070: Falter
 - Winter-Barsch-Vertikalköder (16,3 g, 67 mm) mit Klappflanken: Zwei PETG-Rumpfflanken hängen an Rückenachsen (y = ±1,9 mm) an einer PETG-Rückenleiste; Kupferkopf und Kupfer-Bauchkiel fest am PETG-Rückgrat.
 - Absinken an lockerer Schnur → Anströmung auf die schrägen Bauchflossen öffnet die Flanken (≈ 30–34°, 0,3 s), die Glow-Innenseiten leuchten nach unten; Anheben → zu in 0,1 s (Klatschen); Ruhe → Schwerkraft schließt in 0,2 s (kein Totpunkt).
