@@ -173,14 +173,14 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div class="cbtn"><button id="copyscad">Kopieren</button></div>
   </div>
 </section>
-<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Der Beutefisch-Abgleich vergleicht Hochrückigkeit, Muster und Flankenfarbe mit typischen Barschbeutefischen. In Strömung zählt für den Lauf die Anströmung durchs Wasser: gegen die Strömung Zug plus Strömung, mit ihr Zug minus Strömung, quer beides kombiniert. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
+<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Die Härte verschiebt die geschätzte Anlaufgeschwindigkeit des Schwanzes; Messdaten dazu gibt es nicht. Der Beutefisch-Abgleich vergleicht Hochrückigkeit, Muster und Flankenfarbe mit typischen Barschbeutefischen. In Strömung zählt für den Lauf die Anströmung durchs Wasser: gegen die Strömung Zug plus Strömung, mit ihr Zug minus Strömung, quer beides kombiniert. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
 </div>
 
 <script>
 {
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
- {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",view:"human",temp:4,depth:3,current:0,flowdir:"quer",wall:1.2,infill:20,rig:"single",ballast:4,mat:"soft",seed:4711},
+ {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",view:"human",temp:4,shore:21,depth:3,current:0,flowdir:"quer",wall:1.2,infill:20,rig:"single",ballast:4,mat:"soft",seed:4711},
  {name:"Rotauge",len:120,hr:.31,tp:.38,belly:.55,hump:.15,nose:.55,stalk:.2,wr:.42,tail:"fork",tailSize:1,joints:1,back:"#2c3e55",flank:"#b9c6cf",bellyC:"#f4f4f0",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.45,flash:"chrome",flashA:.55,gloss:.75,ghost:0,finColor:"#d9442f",finA:.7,dorsal:1,gill:.5,gillColor:"#c8202a",eyeColor:"#c8202a",eyeSize:.55,tremble:.5,freq:9,mat:"resin",seed:2201},
  {name:"Regenbogenforelle",len:180,hr:.22,tp:.32,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.5,tail:"paddle",tailSize:1.1,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:60,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.55,freq:6,mat:"soft",seed:913},
  {name:"Hecht junior",len:200,hr:.18,tp:.3,belly:.52,hump:0,nose:.3,stalk:.3,wr:.62,tail:"wedge",tailSize:1,joints:3,back:"#2f3b1a",flank:"#6f7d35",bellyC:"#efe8c4",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.25,spots:45,spotSize:.6,spotColor:"#e8e2a8",band:0,bandColor:"#fff",latLine:.35,flash:"none",flashA:0,gloss:.5,ghost:0,finColor:"#a4552b",finA:.75,dorsal:0,gill:.45,gillColor:"#b8452e",eyeColor:"#e0b030",eyeSize:.4,tremble:.45,freq:5,mat:"print",seed:3307},
@@ -193,7 +193,7 @@ const PRE=[
  {name:"Laube",len:75,hr:.19,tp:.38,belly:.56,hump:.05,nose:.4,stalk:.2,wr:.42,tail:"paddle",tailSize:.9,joints:2,back:"#4d6474",flank:"#dfe6ea",bellyC:"#ffffff",blend:.4,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.35,flash:"chrome",flashA:.6,gloss:.8,ghost:.15,finColor:"#e6dccb",finA:.45,dorsal:1,gill:.35,gillColor:"#d04040",eyeColor:"#f2f0e8",eyeSize:.6,tremble:.3,ballast:.8,mat:"soft",seed:4040},
  {name:"Mitternacht",len:170,hr:.24,tp:.33,belly:.55,hump:.2,nose:.5,stalk:.25,wr:.5,tail:"paddle",tailSize:1.2,joints:4,back:"#141821",flank:"#3b2f5c",bellyC:"#8f7fb8",blend:.5,bars:5,barW:.4,barDark:.6,barColor:"#05060a",scale:.55,scaleA:.4,spots:20,spotSize:.25,spotColor:"#c9b8ff",band:0,bandColor:"#fff",latLine:.4,flash:"holo",flashA:.6,gloss:.7,ghost:0,finColor:"#7a3cff",finA:.7,dorsal:1,gill:.5,gillColor:"#ff2d6a",eyeColor:"#39ffb0",eyeSize:.6,tremble:.65,freq:6,mat:"soft",seed:77}
 ];
-const MAT={soft:["Softbait",1.12],resin:["Gießharz",1.15],print:["3D-Druck PETG",1.27],wood:["Holz (Abachi)",.42]};
+const MAT={soft:["Softbait (PVC)",1.12],tpe:["TPE (treibt auf)",.95],resin:["Gießharz",1.15],print:["3D-Druck PETG",1.27],wood:["Holz (Abachi)",.42]};
 const UI=[
  ["Form",[
   ["len","Gesamtlänge",60,260,1,v=>v+" mm"],["hr","Hochrückigkeit",.14,.34,.005,v=>Math.round(v*100)+" %"],["tp","Lage der größten Höhe",.22,.5,.01,v=>Math.round(v*100)+" %"],
@@ -210,7 +210,7 @@ const UI=[
   ["band","Seitenband",0,1,.01,pc],["bandColor","Bandfarbe","c"],["scale","Schuppengröße",0,1,.01,pc],["scaleA","Schuppen sichtbar",0,1,.01,pc],["latLine","Seitenlinie",0,1,.01,pc]]],
  ["Finish",[
   ["flash","Flash",{none:"ohne",holo:"Holo",chrome:"Chrom",gold:"Gold",pearl:"Perlmutt"}],["flashA","Flash-Stärke",0,1,.01,pc],["gloss","Glanz",0,1,.01,pc],
-  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],
+  ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],["shore","Gummihärte (Shore)",6,30,1,v=>v+(v<=12?" weich":v>=22?" hart":"")],
   ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
@@ -415,6 +415,9 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
  return{V,m,net,vs,hm,A,shell:shell/1000,need}}
 let PH=null;
+function soft(){return D.mat==="soft"||D.mat==="tpe"}
+function startU(){   // Anströmung, ab der die Schaufel anspringt: dünne Wurzel und weiches Gummi springen früher an (Schätzung)
+ const h=soft()?Math.max(.55,Math.min(1.4,D.shore/21)):1.15;return .03*h*Math.max(.7,Math.min(1.5,D.stalk/.24))}
 function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
  S.tl+=dt;
  if(D.style==="jig"){ // Faulenzen: zwei Kurbelumdrehungen heben den Köder etwa 40 cm vom Grund, dann sinkt er an gespannter Schnur zurück
@@ -428,7 +431,7 @@ function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
  if(S.pull)S.vz+=(-S.ys/.45-S.vz)*(1-Math.exp(-dt/.12));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.35));
  S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
  const c=D.current||0,Uw=D.flowdir==="gegen"?S.U+c:D.flowdir==="mit"?Math.max(0,S.U-c):Math.hypot(S.U,c);S.Uw=Uw;   // Anströmung durchs Wasser
- const Ue=Math.hypot(Uw,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-.03)/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=Uw*1000*K.ppm*dt}
+ const Ue=Math.hypot(Uw,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-startU())/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=Uw*1000*K.ppm*dt}
 function frame(now){
  if(!BK){requestAnimationFrame(frame);return}
  const real=Math.min(.05,S.last?(now-S.last)/1000:0);S.last=now;const sl=+D.slow||1,B=BK,g=B.g,s=tank.width/DW,K=kin(D,g);
@@ -565,7 +568,11 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  {const Tc=D.temp,cruise=.12+.16*(Tc-1)/21,lo=cruise*.6,hi=cruise*1.2,fAt=K.fOf(lo);
   if(D.speed>hi)add(0,`Zu schnell für ${Tc} °C`,`Barsche schwimmen bei ${Tc} °C gemütlich etwa ${de(cruise*100,0)} cm/s. Ein Köder deutlich darüber wirkt wie flüchtende Beute, der träge Fisch folgt nicht. Probiere ${de(lo,2)}–${de(cruise,2)} m/s.`);
   else add(1,`Tempo passt zu ${Tc} °C`,`Bei ${Tc} °C schwimmt ein Barsch etwa ${de(cruise*100,0)} cm/s; ${de(D.speed,2)} m/s liegt im natürlichen Bereich.`);
-  if(lo<.1&&(D.tail==="paddle"||D.tail==="boot"))add(D.stalk<=.26&&D.tremble<=.75,"Lauf bei Minimaltempo",D.stalk<=.26&&D.tremble<=.75?`Auch bei ${de(lo,2)} m/s schlägt der Schwanz noch (etwa ${de(fAt)} Hz).`:"Bei sehr langsamem Zug springt die Schaufel schlecht an: Schwanzwurzel dünner oder Aktion enger wählen.")}
+  if(lo<.1&&(D.tail==="paddle"||D.tail==="boot")){const u0=startU(),ok=lo>=u0+.02;add(ok,"Lauf bei Minimaltempo",ok?`Auch bei ${de(lo,2)} m/s schlägt der Schwanz noch (etwa ${de(fAt)} Hz); er springt ab etwa ${de(u0,2)} m/s an.`:`Die Schaufel springt erst ab etwa ${de(u0,2)} m/s an – bei ${de(lo,2)} m/s läuft sie kaum. Schwanzwurzel dünner oder weicheres Gummi wählen.`)}}
+ if(soft()){if(D.shore<=12)add(1,"Sehr weiches Gummi",`Shore ${D.shore}: springt früh an und wirkt beim Biss natürlich, reißt aber schneller ein und hält schlechter auf dem Haken.`);
+  else if(D.shore>=24)add(0,"Hartes Gummi",`Shore ${D.shore}: robust, braucht aber mehr Anströmung, bis der Schwanz arbeitet. Für Winter weicher wählen.`);
+  else add(1,`Gummihärte Shore ${D.shore}`,"Üblicher Bereich für Gummifische (klassisches PVC liegt bei etwa 21–22).");
+  if(D.mat==="tpe")add(1,"TPE treibt auf","Der Schwanz stellt sich am Grund auf – gut zum Faulenzen und für Pausen am Boden. TPE nicht mit PVC-Ködern zusammen lagern.")}
  // Farbe aus Barsch-Sicht
  const lb=lumF(D.back),lf=lumF(D.flank),ll=lumF(D.bellyC),c1=cr(lb,ll);
  add(c1>=3,"Kontrast Rücken – Bauch",`Verhältnis ${de(c1)}:1 aus Barsch-Sicht. ${c1>=3?"Deutliche Gegenschattierung und Silhouette.":"Wenig Hell-Dunkel – in trübem Wasser und Dämmerung schwer zu erkennen. Rücken dunkler oder Bauch heller wählen."}`);
@@ -591,7 +598,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Haken und Blei bestimmen mit dem Material, ob der Köder in der Pause sinkt oder steigt. Bei „Stop &amp; Go“ siehst du das direkt: Strömungslinien kippen, der Schwanz flattert beim Absinken weiter.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"||k==="current"||k==="shore"){stats();codeOut()}else rebake()};
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}

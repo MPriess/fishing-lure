@@ -178,7 +178,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 {
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
- {name:"Gizzard Shad 7",len:178,hr:.3,tp:.36,belly:.56,hump:.32,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1.1,joints:2,back:"#3a4a55",flank:"#c3cdd2",bellyC:"#f5f6f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#1b1f24",band:0,bandColor:"#fff",latLine:.4,flash:"chrome",flashA:.45,gloss:.75,ghost:0,finColor:"#b9a77a",finA:.55,dorsal:1,gill:.45,gillColor:"#d23a3a",eyeColor:"#f2e9c8",eyeSize:.6,tremble:.55,freq:7,speed:.3,slow:.5,style:"steady",view:"human",temp:62,depth:8,wall:1.2,infill:20,rig:"single",ballast:6,mat:"soft",seed:4711},
+ {name:"Gizzard Shad 7",len:178,hr:.3,tp:.36,belly:.56,hump:.32,nose:.55,stalk:.22,wr:.42,tail:"paddle",tailSize:1.1,joints:2,back:"#3a4a55",flank:"#c3cdd2",bellyC:"#f5f6f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#1b1f24",band:0,bandColor:"#fff",latLine:.4,flash:"chrome",flashA:.45,gloss:.75,ghost:0,finColor:"#b9a77a",finA:.55,dorsal:1,gill:.45,gillColor:"#d23a3a",eyeColor:"#f2e9c8",eyeSize:.6,tremble:.55,freq:7,speed:.3,slow:.5,style:"steady",view:"human",temp:62,depth:8,tilt:0,wall:1.2,infill:20,rig:"single",ballast:6,mat:"soft",seed:4711},
  {name:"Threadfin 3.5",len:90,hr:.27,tp:.35,belly:.55,hump:.2,nose:.6,stalk:.2,wr:.42,tail:"paddle",tailSize:1,joints:0,back:"#4e5f73",flank:"#d4dbe0",bellyC:"#fafafa",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.35,spots:0,spotSize:.4,spotColor:"#22262b",band:0,bandColor:"#fff",latLine:.35,flash:"holo",flashA:.4,gloss:.7,ghost:.2,finColor:"#f0dc6a",finA:.7,dorsal:1,gill:.5,gillColor:"#e03a3a",eyeColor:"#f6f0d8",eyeSize:.6,tremble:.4,ballast:4,mat:"soft",seed:315},
  {name:"Bluegill Glide",len:165,hr:.34,tp:.42,belly:.54,hump:.3,nose:.7,stalk:.26,wr:.36,tail:"fork",tailSize:.9,joints:1,back:"#3f4a24",flank:"#8a9a45",bellyC:"#e9a43c",blend:.55,bars:7,barW:.7,barDark:.6,barColor:"#2a3216",scale:.4,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.2,flash:"none",flashA:0,gloss:.7,ghost:0,finColor:"#6f7a3a",finA:.75,dorsal:1,gill:.3,gillColor:"#1d2030",eyeColor:"#1a1a1a",eyeSize:.55,tremble:.75,ballast:16,mat:"hollow",seed:808,rig:"both"},
  {name:"Rainbow Trout 9",len:229,hr:.22,tp:.33,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.48,tail:"paddle",tailSize:1.15,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:70,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.6,ballast:28,mat:"soft",seed:913,rig:"both"},
@@ -194,7 +194,7 @@ const UI=[
   ["len","Length",60,305,1,v=>`${inch(v)} · ${v} mm`],["hr","Body depth",.14,.36,.005,v=>Math.round(v*100)+" %"],["tp","Deepest point",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Back hump",0,.5,.01,pc],["belly","Belly share",.42,.66,.01,pc],["nose","Round head",0,1,.01,pc],["stalk","Tail wrist",.12,.42,.01,pc],
   ["wr","Body width",.3,.75,.01,v=>Math.round(v*100)+" % of depth"],["joints","Joints",0,4,1,v=>v?v+"×":"none"],
-  ["tail","Tail",{paddle:"Paddle",boot:"Boot",fork:"Fork",wedge:"Wedge"}],["tailSize","Tail size",.6,1.5,.01,v=>v.toFixed(2)+"×"],["dorsal","Dorsal fin",{1:"yes",0:"no"}],["rig","Hooks",{single:"Top hook (weedless)",treble:"Belly treble",both:"Top hook + belly treble"}]]],
+  ["tail","Tail",{paddle:"Paddle",boot:"Boot",fork:"Fork",wedge:"Wedge"}],["tailSize","Tail size",.6,1.5,.01,v=>v.toFixed(2)+"×"],["tilt","Paddle angle",0,45,1,v=>v?v+"° tilted":"square"],["dorsal","Dorsal fin",{1:"yes",0:"no"}],["rig","Hooks",{single:"Top hook (weedless)",treble:"Belly treble",both:"Top hook + belly treble"}]]],
  ["Color",[
   ["back","Back","c"],["flank","Flank","c"],["bellyC","Belly","c"],["blend","Soft blend",0,1,.01,pc],
   ["finColor","Fins","c"],["finA","Fin opacity",.2,1,.01,pc],["gillColor","Gill","c"],["gill","Gill strength",0,1,.01,pc],
@@ -345,7 +345,7 @@ function drawTail(c,B,th,amp){
  c.save();c.lineWidth=1;c.strokeStyle="rgba(0,0,0,.45)";
  if(D.tail==="paddle"){const ry=H*.4*ts,rxm=H*.11*ts,rx=rxm*(.16+.84*Math.min(1,2.2*Math.abs(Math.sin(th)))),sh=0;
   c.fillStyle=gr;c.beginPath();c.moveTo(xe-2,Tt+1);c.quadraticCurveTo(xe+rxm*.6,cy-ry*.25,xe+rxm*.9,cy+sh);c.quadraticCurveTo(xe+rxm*.6,cy+ry*.25,xe-2,Bt-1);c.closePath();c.fill();
-  c.beginPath();c.ellipse(xe+rxm*1.1,cy+sh,rx,ry,0,0,7);c.fill();c.stroke();
+  c.beginPath();c.ellipse(xe+rxm*1.1,cy+sh,rx,ry,-(D.tilt||0)*Math.PI/180*.6,0,7);c.fill();c.stroke();
   const hg=c.createLinearGradient(xe+rxm*1.1-rx,0,xe+rxm*1.1+rx,0);hg.addColorStop(0,"rgba(0,0,0,.35)");hg.addColorStop(.45,`rgba(255,255,255,${.25*D.gloss})`);hg.addColorStop(1,"rgba(0,0,0,.4)");c.fillStyle=hg;c.fill()}
  else{c.translate(xe,cy);c.scale(Math.cos(th),1);c.translate(-xe,-cy);c.beginPath();
   if(D.tail==="boot"){c.moveTo(xe-2,Tt);c.bezierCurveTo(xe+.04*L,Tt,xe+.06*L*ts,cy-.05*H,xe+.075*L*ts,cy-.34*H*ts);c.lineTo(xe+.1*L*ts,cy-.3*H*ts);
@@ -398,8 +398,8 @@ function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz,
  const lat=(x,ph)=>{const u=Math.max(0,Math.min(1,(x-g.x0)/Lx));if(D.joints===0)return wave(u,ph);
   let k=0;while(k<nodes.length-2&&u>nodes[k+1])k++;const u0=nodes[k],u1=nodes[k+1],w=(u-u0)/(u1-u0);return wave(u0,ph)*(1-w)+wave(u1,ph)*w};
  const Hm=g.Hp/ppm,Lm=g.Lp/ppm,ts=D.tailSize,A=D.tail==="paddle"?Math.PI/4*(.8*Hm*ts)*(.22*Hm*ts):D.tail==="boot"?.5*(.78*Hm*ts)*(.11*Lm*ts):D.tail==="fork"?.35*(.9*Hm*ts)*(.17*Lm*ts):.3*(.2*Hm*ts)*(.16*Lm*ts);
- const press=Math.sqrt(A)*a*L/180;   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
- return{a,App,ppm,lat,press,roll:4+10*D.tremble,fOf:U=>.28*U*1000/App}}
+ const tc=Math.cos((D.tail==="paddle"||D.tail==="boot"?D.tilt||0:0)*Math.PI/180),press=Math.sqrt(A)*a*L/180*Math.pow(tc,.8);   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
+ return{a,App,ppm,lat,press,tc,roll:4+10*D.tremble+8*Math.sqrt(1-tc*tc),fOf:U=>.28*U*1000/App}}
 function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  let Sf=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);V+=Math.PI/4*h*w*dx;A+=w*dx;
   Sf+=Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))*dx}   // surface area (Ramanujan ellipse perimeter)
@@ -429,7 +429,7 @@ function step(dt,K){ // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
  if(S.pull)S.vz+=(-S.ys/.45-S.vz)*(1-Math.exp(-dt/.12));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.35));
  S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
  S.lat+=-S.U*1000*Math.sin(S.yaw)*dt;S.tr+=dt;if(S.tr>.05){S.tr=0;S.trail.push({xs:S.xs,lat:S.lat});if(S.trail.length>90)S.trail.shift()}
- const Ue=Math.hypot(S.U,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-.03)/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=S.U*1000*K.ppm*dt}
+ const Ue=Math.hypot(S.U,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-.03/Math.sqrt(K.tc))/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=S.U*1000*K.ppm*dt}
 function frame(now){
  if(!BK){requestAnimationFrame(frame);return}
  const real=Math.min(.05,S.last?(now-S.last)/1000:0);S.last=now;const sl=+D.slow||1,B=BK,g=B.g,s=tank.width/DW,K=kin(D,g);
@@ -563,6 +563,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  if(D.mat==="print"){
   add(D.wall>=1.2,D.wall>=1.2?"Print: watertight shell":"Print: wall too thin",D.wall>=1.2?`${D.wall} mm wall (3–4 perimeters with a 0.4 mm nozzle) seals. Add at least 5 top and bottom layers.`:"Below about 3 perimeters (1.2 mm) shells often leak; the bait floods and sinks.");
   const n=P.need,tgt=D.style==="wake"?"float":"suspend";add(n>=0&&n<=100,`Print: infill to ${tgt}`,n<0?"Too heavy even with 0 % infill: thinner wall, less weight or a hollow cavity.":n>100?"Too light even printed solid: add weight.":`About ${Math.round(n)} % infill makes it suspend with this wall and ${D.ballast} g of hardware${D.style==="wake"?"; go well below that so it floats and wakes":""}. Fine-tune in a bucket.`)}
+ if((D.tail==="paddle"||D.tail==="boot")){const t=D.tilt||0;add(1,t<8?"Square paddle":t<25?"Slightly angled paddle":"Steeply angled paddle",t<8?"Face square to the retrieve: most resistance and thump, kicks at the slowest speeds.":t<25?"A little less thump, a bit more roll; still starts at slow speeds.":`About ${Math.round((1/Math.sqrt(K.tc)-1)*100)} % more speed before the tail starts, less thump, more body roll. Suits faster retrieves and clear water.`)}
  // rigging
  if(D.rig==="single")add(1,"Top hook, weedless","Comes through grass and wood. Add a belly treble for short strikes in open water.");
  else if(D.rig==="treble")add(1,"Belly treble","Catches fish that swipe from below, but fouls in grass. Open water only.");
@@ -618,7 +619,7 @@ function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st
  for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h<.4)continue;st.push([f((g.xMax-g.X[i])/ppm),f(h*D.wr/2),f(h/2),f(-((g.T[i]+g.B[i])/2-g.cy)/ppm)])}
  const J=[];for(let j=0;j<D.joints;j++)J.push(f((g.xMax-g.at(.3+.52*(j+1)/(D.joints+1)).x)/ppm));J.sort((a,b)=>a-b);
  const H=g.Hp/ppm,L=g.Lp/ppm,ts=D.tailSize,xr=f((g.xMax-g.xe)/ppm),zt=f(-(g.cyT-g.cy)/ppm),ht=f((g.Bt-g.Tt)/ppm/2);let tail;
- if(D.tail==="paddle")tail=`hull(){translate([${xr},0,${zt}]) scale([1,${f(ht*D.wr)},${ht}]) sphere(1,$fn=32); translate([${f(xr-H*.12*ts)},0,${zt}]) scale([${f(H*.03)},${f(H*.11*ts)},${f(H*.4*ts)}]) sphere(1,$fn=48);}`;
+ if(D.tail==="paddle")tail=`hull(){translate([${xr},0,${zt}]) scale([1,${f(ht*D.wr)},${ht}]) sphere(1,$fn=32); translate([${f(xr-H*.12*ts)},0,${zt}]) rotate([0,${D.tilt||0},0]) scale([${f(H*.03)},${f(H*.11*ts)},${f(H*.4*ts)}]) sphere(1,$fn=48);}`;
  else{const P=D.tail==="fork"?[[0,ht],[-.06*L*ts,.18*H*ts],[-.17*L*ts,.5*H*ts],[-.08*L*ts,0],[-.17*L*ts,-.5*H*ts],[-.06*L*ts,-.18*H*ts],[0,-ht]]:D.tail==="boot"?[[0,ht],[-.05*L*ts,.06*H],[-.075*L*ts,.34*H*ts],[-.1*L*ts,.3*H*ts],[-.11*L*ts,-.1*H],[-.07*L*ts,-.44*H*ts],[0,-ht]]:[[0,ht],[-.08*L*ts,.1*H*ts],[-.16*L*ts,.03*H],[-.16*L*ts,-.03*H],[-.08*L*ts,-.1*H*ts],[0,-ht]];
   tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
  return`// Bass Swimbait Studio – ${(D.name||"Design").replace(/[^\w .-]/g,"")}
