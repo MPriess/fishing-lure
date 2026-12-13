@@ -104,7 +104,38 @@ footer{color:var(--mute);font-size:13px;padding-block:26px 34px;border-top:1px s
 #play{min-width:86px;background:var(--ink);color:var(--inv)}
 kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 .empty{grid-column:1/-1;color:var(--mute);font-size:14px;border:1px dashed var(--line);padding:18px}
-@media(max-width:600px){.code{grid-template-columns:1fr}.cbtn{grid-template-columns:1fr 1fr}#nm{width:100%}</style>
+@media(max-width:600px){.code{grid-template-columns:1fr}.cbtn{grid-template-columns:1fr 1fr}#nm{width:100%}}
+/* Desktop-App: Titelleiste, Bibliothek links, Arbeitsfläche mittig, Inspektor rechts, Statusleiste */
+.notes{font-size:12px;color:var(--mute);margin:6px 0 14px}.notes summary{cursor:pointer;color:var(--ink);font-weight:700}
+.status{font-size:12px;color:var(--mute)}
+#msg{color:var(--ink);font-weight:700}
+@media(min-width:1100px){
+ html,body{height:100%;overflow:hidden}
+ .wrap{max-width:none;height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr) 30px;grid-template-areas:"t t t" "s c i" "f f f";padding:0}
+ header{grid-area:t;margin:0;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--paper);gap:8px 16px}
+ h1{font-size:20px}.sub{font-size:12px;margin:0}
+ .tools button,.tools #nm{min-height:32px;font-size:13px}.tools #nm{width:13em;padding:2px}
+ .side{grid-area:s;overflow:auto;border-right:1px solid var(--line);padding:10px 12px}
+ .side section{padding:0 0 14px}
+ .side h2{font-size:13px;margin:4px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+ .side .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .side .card .t{font-size:11px;padding:3px 6px}
+ .side .code{grid-template-columns:1fr}.side textarea{min-height:70px;font-size:11px}.side .cbtn{grid-template-columns:1fr 1fr}
+ .side .hint{font-size:11px}
+ .center{grid-area:c;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+ .center>*{flex:none}
+ .insp{grid-area:i;overflow:auto;border-left:1px solid var(--line);background:var(--paper)}
+ .insp .bench{border:0;border-bottom:1px solid var(--line)}
+ .insp .tabs{position:sticky;top:0;background:var(--paper);z-index:2}
+ .insp .check{border:0;padding:12px 16px}
+ .status{grid-area:f;display:flex;gap:18px;align-items:center;height:30px;line-height:30px;padding:0 14px;border-top:1px solid var(--line);background:var(--paper);white-space:nowrap;overflow:hidden}
+ .sthint{margin-left:auto}
+ .status{margin:0;border-top:1px solid var(--line)}
+ .spec b{font-size:16px}
+ #v3d{height:260px!important}
+}
+@media(max-width:1099px){.status{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0 24px}.center,.insp,.side{display:block}.center>*,.insp>*{margin-bottom:18px}.side{order:9}}
+</style>
 
 <div class="wrap">
 <header>
@@ -117,9 +148,33 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <button id="save" class="pri">Save</button>
   </div>
 </header>
-
-<div class="main">
- <div class="leftcol">
+<aside class="side">
+<section>
+  <h2>Forage presets</h2>
+  <div class="strip" id="presets"></div>
+</section>
+<section>
+  <h2>Saved designs</h2>
+  <div class="strip" id="saved"></div>
+</section>
+<section>
+  <h2>Design code</h2>
+  <div class="code">
+    <textarea id="code" aria-label="Design code" spellcheck="false"></textarea>
+    <div class="cbtn"><button id="copy">Copy</button><button id="load">Load code</button></div>
+  </div>
+</section>
+<section>
+  <h2>3D-print export</h2>
+  <p class="hint" style="margin:0 0 10px">Print-ready OpenSCAD model: segments with tongue-and-fork hinges and beveled joint faces (about ±30° swing), printed hinge pins, a line tie at the nose and a belly hanger. Millimeters, nose toward +x. Add weight pockets in the model.</p>
+  <div class="code">
+    <textarea id="scad" aria-label="OpenSCAD code" spellcheck="false" style="min-height:140px"></textarea>
+    <div class="cbtn"><button id="copyscad">Copy</button></div>
+  </div>
+</section>
+<details class="notes"><summary>Notes on the math</summary><p>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Hook sizes and gaps are rough guides; every brand sizes differently. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</p></details>
+</aside>
+<main class="center">
   <div class="stage">
     <canvas id="tank" aria-label="Side view of the swimbait on the drafting sheet"></canvas>
     <div class="runbar" id="runbar">
@@ -135,6 +190,16 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     </div>
   </div>
   <div class="check" id="box3d"><div class="chead"><h3>3D view</h3><span class="hint" id="v3dmsg" style="margin:0">Drag to rotate – the joints swing with the simulation.</span></div><canvas id="v3d" style="display:block;width:100%;height:320px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
+  <div class="check" id="cmpbox">
+    <div class="chead"><h3>Compare A / B</h3><div class="tools"><button id="pinb">Pin current as B</button><button id="swapb">Swap</button><button id="clearb">Clear</button></div></div>
+    <div id="cmp"></div>
+  </div>
+</main>
+<aside class="insp">
+  <div class="bench">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panes"></div>
+  </div>
   <div class="check" id="checkbox">
     <div class="chead"><h3>Bait check</h3><button id="suggest" title="Pick preset, retrieve and speed for the water temperature, clarity and light">Suggest for conditions</button>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Water<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="38" max="88" step="1"></label>
@@ -144,42 +209,8 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div id="cverdict"></div>
     <ul id="clist"></ul>
   </div>
-  <div class="check" id="cmpbox">
-    <div class="chead"><h3>Compare A / B</h3><div class="tools"><button id="pinb">Pin current as B</button><button id="swapb">Swap</button><button id="clearb">Clear</button></div></div>
-    <div id="cmp"></div>
-  </div>
- </div>
-  <div class="bench">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div id="panes"></div>
-  </div>
-</div>
-
-<section>
-  <h2>Forage presets</h2>
-  <div class="strip" id="presets"></div>
-</section>
-<section>
-  <h2>Saved designs</h2>
-  <div class="strip" id="saved"></div>
-</section>
-<section>
-  <h2>Design code</h2>
-  <div class="code">
-    <textarea id="code" aria-label="Design code" spellcheck="false"></textarea>
-    <div class="cbtn"><button id="copy">Copy</button><button id="load">Load code</button></div>
-  </div>
-  <div id="msg" role="status"></div>
-</section>
-<section>
-  <h2>3D-print export</h2>
-  <p class="hint" style="margin:0 0 10px">Print-ready OpenSCAD model: segments with tongue-and-fork hinges and beveled joint faces (about ±30° swing), printed hinge pins, a line tie at the nose and a belly hanger. Millimeters, nose toward +x. Add weight pockets in the model.</p>
-  <div class="code">
-    <textarea id="scad" aria-label="OpenSCAD code" spellcheck="false" style="min-height:140px"></textarea>
-    <div class="cbtn"><button id="copyscad">Copy</button></div>
-  </div>
-</section>
-<footer>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Hook sizes and gaps are rough guides; every brand sizes differently. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</footer>
+</aside>
+<footer class="status"><span id="msg" role="status"></span><span class="sthint">Space play/pause · Ctrl+Z undo · double-click resets a slider</span></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

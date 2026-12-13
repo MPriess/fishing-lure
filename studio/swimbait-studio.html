@@ -104,7 +104,38 @@ footer{color:var(--mute);font-size:13px;padding-block:26px 34px;border-top:1px s
 #play{min-width:86px;background:var(--ink);color:var(--inv)}
 kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 .empty{grid-column:1/-1;color:var(--mute);font-size:14px;border:1px dashed var(--line);padding:18px}
-@media(max-width:600px){.code{grid-template-columns:1fr}.cbtn{grid-template-columns:1fr 1fr}#nm{width:100%}</style>
+@media(max-width:600px){.code{grid-template-columns:1fr}.cbtn{grid-template-columns:1fr 1fr}#nm{width:100%}}
+/* Desktop-App: Titelleiste, Bibliothek links, Arbeitsfläche mittig, Inspektor rechts, Statusleiste */
+.notes{font-size:12px;color:var(--mute);margin:6px 0 14px}.notes summary{cursor:pointer;color:var(--ink);font-weight:700}
+.status{font-size:12px;color:var(--mute)}
+#msg{color:var(--ink);font-weight:700}
+@media(min-width:1100px){
+ html,body{height:100%;overflow:hidden}
+ .wrap{max-width:none;height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr) 30px;grid-template-areas:"t t t" "s c i" "f f f";padding:0}
+ header{grid-area:t;margin:0;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--paper);gap:8px 16px}
+ h1{font-size:20px}.sub{font-size:12px;margin:0}
+ .tools button,.tools #nm{min-height:32px;font-size:13px}.tools #nm{width:13em;padding:2px}
+ .side{grid-area:s;overflow:auto;border-right:1px solid var(--line);padding:10px 12px}
+ .side section{padding:0 0 14px}
+ .side h2{font-size:13px;margin:4px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+ .side .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .side .card .t{font-size:11px;padding:3px 6px}
+ .side .code{grid-template-columns:1fr}.side textarea{min-height:70px;font-size:11px}.side .cbtn{grid-template-columns:1fr 1fr}
+ .side .hint{font-size:11px}
+ .center{grid-area:c;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+ .center>*{flex:none}
+ .insp{grid-area:i;overflow:auto;border-left:1px solid var(--line);background:var(--paper)}
+ .insp .bench{border:0;border-bottom:1px solid var(--line)}
+ .insp .tabs{position:sticky;top:0;background:var(--paper);z-index:2}
+ .insp .check{border:0;padding:12px 16px}
+ .status{grid-area:f;display:flex;gap:18px;align-items:center;height:30px;line-height:30px;padding:0 14px;border-top:1px solid var(--line);background:var(--paper);white-space:nowrap;overflow:hidden}
+ .sthint{margin-left:auto}
+ .status{margin:0;border-top:1px solid var(--line)}
+ .spec b{font-size:16px}
+ #v3d{height:260px!important}
+}
+@media(max-width:1099px){.status{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0 24px}.center,.insp,.side{display:block}.center>*,.insp>*{margin-bottom:18px}.side{order:9}}
+</style>
 
 <div class="wrap">
 <header>
@@ -117,9 +148,33 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <button id="save" class="pri">Merken</button>
   </div>
 </header>
-
-<div class="main">
- <div class="leftcol">
+<aside class="side">
+<section>
+  <h2>Vorlagen</h2>
+  <div class="strip" id="presets"></div>
+</section>
+<section>
+  <h2>Gemerkte Entwürfe</h2>
+  <div class="strip" id="saved"></div>
+</section>
+<section>
+  <h2>Design-Code</h2>
+  <div class="code">
+    <textarea id="code" aria-label="Design-Code" spellcheck="false"></textarea>
+    <div class="cbtn"><button id="copy">Kopieren</button><button id="load">Code laden</button></div>
+  </div>
+</section>
+<section>
+  <h2>3D-Druck-Export</h2>
+  <p class="hint" style="margin:0 0 10px">Druckfertiges OpenSCAD-Modell: Segmente mit Zungen-Gabel-Scharnier und angeschrägten Gelenkflächen (etwa ±30° Ausschlag), gedruckte Gelenkstifte, Schnuröse an der Nase und Hakenöse am Bauch. Maße in mm, Nase bei +x. Bleikammer ergänzt du im Modell.</p>
+  <div class="code">
+    <textarea id="scad" aria-label="OpenSCAD-Code" spellcheck="false" style="min-height:140px"></textarea>
+    <div class="cbtn"><button id="copyscad">Kopieren</button></div>
+  </div>
+</section>
+<details class="notes"><summary>Hinweise zur Rechnung</summary><p>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Hakengrößen und Bogenweiten sind Richtwerte; jeder Hersteller nummeriert etwas anders. Die Härte verschiebt die geschätzte Anlaufgeschwindigkeit des Schwanzes; Messdaten dazu gibt es nicht. Der Beutefisch-Abgleich vergleicht Hochrückigkeit, Muster und Flankenfarbe mit typischen Barschbeutefischen. In Strömung zählt für den Lauf die Anströmung durchs Wasser: gegen die Strömung Zug plus Strömung, mit ihr Zug minus Strömung, quer beides kombiniert. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</p></details>
+</aside>
+<main class="center">
   <div class="stage">
     <canvas id="tank" aria-label="Seitenansicht des Köders auf dem Zeichenblatt"></canvas>
     <div class="runbar" id="runbar">
@@ -135,6 +190,16 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     </div>
   </div>
   <div class="check" id="box3d"><div class="chead"><h3>3D-Ansicht</h3><span class="hint" id="v3dmsg" style="margin:0">Ziehen zum Drehen – die Gelenke schwingen mit der Simulation.</span></div><canvas id="v3d" style="display:block;width:100%;height:320px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
+  <div class="check" id="cmpbox">
+    <div class="chead"><h3>Vergleich A / B</h3><div class="tools"><button id="pinb">Als B merken</button><button id="swapb">Tauschen</button><button id="clearb">Leeren</button></div></div>
+    <div id="cmp"></div>
+  </div>
+</main>
+<aside class="insp">
+  <div class="bench">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panes"></div>
+  </div>
   <div class="check" id="checkbox">
     <div class="chead"><h3>Köder-Check</h3>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Wasser<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="1" max="22" step="1"></label>
@@ -145,42 +210,8 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div id="cverdict"></div>
     <ul id="clist"></ul>
   </div>
-  <div class="check" id="cmpbox">
-    <div class="chead"><h3>Vergleich A / B</h3><div class="tools"><button id="pinb">Als B merken</button><button id="swapb">Tauschen</button><button id="clearb">Leeren</button></div></div>
-    <div id="cmp"></div>
-  </div>
- </div>
-  <div class="bench">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div id="panes"></div>
-  </div>
-</div>
-
-<section>
-  <h2>Vorlagen</h2>
-  <div class="strip" id="presets"></div>
-</section>
-<section>
-  <h2>Gemerkte Entwürfe</h2>
-  <div class="strip" id="saved"></div>
-</section>
-<section>
-  <h2>Design-Code</h2>
-  <div class="code">
-    <textarea id="code" aria-label="Design-Code" spellcheck="false"></textarea>
-    <div class="cbtn"><button id="copy">Kopieren</button><button id="load">Code laden</button></div>
-  </div>
-  <div id="msg" role="status"></div>
-</section>
-<section>
-  <h2>3D-Druck-Export</h2>
-  <p class="hint" style="margin:0 0 10px">Druckfertiges OpenSCAD-Modell: Segmente mit Zungen-Gabel-Scharnier und angeschrägten Gelenkflächen (etwa ±30° Ausschlag), gedruckte Gelenkstifte, Schnuröse an der Nase und Hakenöse am Bauch. Maße in mm, Nase bei +x. Bleikammer ergänzt du im Modell.</p>
-  <div class="code">
-    <textarea id="scad" aria-label="OpenSCAD-Code" spellcheck="false" style="min-height:140px"></textarea>
-    <div class="cbtn"><button id="copyscad">Kopieren</button></div>
-  </div>
-</section>
-<footer>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Hakengrößen und Bogenweiten sind Richtwerte; jeder Hersteller nummeriert etwas anders. Die Härte verschiebt die geschätzte Anlaufgeschwindigkeit des Schwanzes; Messdaten dazu gibt es nicht. Der Beutefisch-Abgleich vergleicht Hochrückigkeit, Muster und Flankenfarbe mit typischen Barschbeutefischen. In Strömung zählt für den Lauf die Anströmung durchs Wasser: gegen die Strömung Zug plus Strömung, mit ihr Zug minus Strömung, quer beides kombiniert. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</footer>
+</aside>
+<footer class="status"><span id="msg" role="status"></span><span class="sthint">Leertaste Start/Pause · Strg+Z Rückgängig · Doppelklick setzt Regler zurück</span></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
