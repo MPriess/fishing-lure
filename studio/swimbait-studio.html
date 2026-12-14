@@ -261,7 +261,7 @@ const UI=[
  ["Form",[
   ["len","Gesamtlänge",60,260,1,v=>v+" mm"],["hr","Hochrückigkeit",.14,.34,.005,v=>Math.round(v*100)+" %"],["tp","Lage der größten Höhe",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Rückenbuckel",0,.5,.01,pc],["belly","Bauchanteil",.42,.66,.01,pc],["nose","Kopf rund",0,1,.01,pc],["stalk","Schwanzwurzel",.12,.42,.01,pc],
-  ["wr","Körperbreite",.3,.75,.01,v=>Math.round(v*100)+" % d. Höhe"],["joints","Gelenke",0,4,1,v=>v?v+"×":"keins"],["jspread","Gelenkverteilung",.6,1.8,.05,v=>v<.9?"zum Kopf":v>1.1?"zum Schwanz":"gleichmäßig"],
+  ["wr","Körperbreite",.3,.75,.01,v=>Math.round(v*100)+" % d. Höhe"],["joints","Gelenke",0,4,1,v=>v?v+"×":"keins"],["jspread","Gelenkverteilung",.6,1.8,.05,v=>v<.9?"zum Kopf":v>1.1?"zum Schwanz":"gleichmäßig"],["jstop","Gelenkanschlag",15,45,1,v=>"±"+v+"°"],
   ["tail","Schwanzflosse",{fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["finMat","Flossenmaterial",{hard:"hart (wie Körper)",tpu:"TPU flexibel"}],["dorsal","Rückenflosse",{1:"ja",0:"nein"}],["rig","Haken",{two:"Zwei Bauchdrillinge",treble:"Bauchdrilling",both:"Einzelhaken + Drilling",single:"Einzelhaken oben"}]]],
  ["Farbe",[
   ["back","Rücken","c"],["flank","Flanke","c"],["bellyC","Bauch","c"],["blend","Farbverlauf weich",0,1,.01,pc],
@@ -279,7 +279,7 @@ const UI=[
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
+function hardify(o){if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);o.mat="print";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -675,6 +675,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  if(D.mat==="print"){const E=eyeDim(),kg=2*(E[0]-E[1])*E[2]*20/9.81,sn=D.len<110?.25:D.len<170?.30:.35,ok=kg>=sn*sn/.0625*4.5*1.3;   // zwei Stege × ~20 MPa quer zu den Druckschichten (PETG, vorsichtig); Schnur: Fluorocarbon, Tragkraft grob ∝ Durchmesser²
   add(ok,ok?`Gedruckte Ösen ≈ ${Math.round(kg)} kg`:"Gedruckte Ösen zu schwach",`Jeder Ring misst ${de(E[0]*2)} mm bei ${de(E[2])} mm Stärke, Loch ${de(E[1]*2)} mm für den Sprengring. Quer zu den Schichten hält das etwa ${Math.round(kg)} kg; ${de(sn,2)}er Fluorocarbon reißt bei rund ${Math.round(sn*sn/.0625*4.5)} kg.${ok?" Um die Ösen mit 100 % Füllung drucken, Ringachse in der Schichtebene.":" In PETG mit 100 % Füllung um die Ösen drucken oder kräftigere Ringe nehmen."}`)}
  {const t=D.tieH||0;add(Math.abs(t)<=.6,Math.abs(t)<.1?"Öse mittig":t>0?"Öse hoch":"Öse tief",(Math.abs(t)<.1?"Eine Öse auf der Mittellinie gibt den stabilsten, geraden Lauf.":t>0?"Eine hohe Öse zieht die Nase nach unten: der Köder läuft beim Einholen etwas tiefer und kopflastig.":"Eine tiefe Öse hält die Nase oben: der Köder läuft flacher.")+(Math.abs(t)>.6?" So weit außermittig rollt er auch stärker; zur Mitte rücken, wenn das nicht gewollt ist.":"")+" Bei lippenlosen Gelenkködern ist der Effekt klein; läuft er schief, liegt es fast immer an der Balance.")}
+ if(D.joints>0){const a=D.jstop||30;add(1,a<22?`Enger Gelenkanschlag ±${a}°`:a>35?`Weiter Gelenkanschlag ±${a}°`:`Gelenkanschlag ±${a}°`,a<22?"Die Segmente schlagen bei jedem Ausschlag aneinander: hörbares Klacken und ein engerer, schnellerer Lauf. Ob das Klacken Bisse bringt, ist Anglererfahrung, nicht belegt.":a>35?"Größter Ausschlag; die Gelenkflächen werden am Rand dünn, also dort massiv drucken.":"Freier Lauf beim Einholen; die Flächen berühren sich nur in scharfen Kurven. Guter Allround-Wert.")}
  {const n=P.net,cm=g=>de(g/.089),pt=P.pitch;   // 1-mm-Bleidraht ≈ 0,089 g pro cm
   if(n<-.3)add(0,`Tunen: ${de(-n)} g bis schwebend`,`Etwa ${cm(-n)} cm Bleidraht 1 mm um die Hakenschenkel wickeln oder Bleiband am Bauch knapp vor der Bauchöse. Gewicht vor die Mitte: leicht kopflastig sinken wirkt natürlich, ein schwanzlastiger Köder ist der klassische Tuningfehler.`);
   else add(1,"Feintuning",`Plattgeklopftes Blei oder 1-mm-Bleidraht (${de(.089*10)} g pro 10 cm) außen aufkleben und im durchsichtigen Wasserbehälter prüfen, bevor etwas eingeklebt wird.`);
@@ -834,7 +835,7 @@ module tail() ${tail}
 module eye(p) translate(p) rotate([90,0,0]) difference(){ cylinder(r=${E[0]},h=${E[2]},center=true,$fn=32); cylinder(r=${E[1]},h=${+(E[2]+1.2).toFixed(1)},center=true,$fn=24); }
 module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+E[1]+.1-Math.abs(D.tieH||0)*SA[SA.length-1][2]*.4)},0,${f(SA[SA.length-1][3]+(D.tieH||0)*SA[SA.length-1][2]*.7)}]); eye([${xb},0,${f(bz-E[1]-.4)}]); ${D.rig==="two"?`eye([${xb2},0,${f(bz2-E[1]-.4)}]);`:""} }
 function px(j) = j[0];   // Drehpunkt mitten im Spalt / pivot in the joint gap
-bv = 0.25;   // Abschrägung der Gelenkflächen, erlaubt etwa ±30° / face bevel, allows about ±30°
+bv = ${f((D.jstop||30)*Math.PI/360)};   // Abschrägung der Gelenkflächen, Anschlag bei etwa ±${D.jstop||30}° / face bevel, segments stop at about ±${D.jstop||30}°
 W = ${f(Math.max(...st.map(s=>s[1]))+3)};
 module tongue(j) hull(){ translate([px(j),0,j[3]]) cylinder(r=j[1],h=j[2],center=true,$fn=40); translate([j[0],-j[1]*.8,j[3]-j[2]/2]) cube([gap/2+j[1],j[1]*1.6,j[2]]); }
 module slot(j) translate([px(j),0,j[3]]) cylinder(r=j[1]+cl,h=j[2]+2*cl,center=true,$fn=40);
