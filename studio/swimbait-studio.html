@@ -148,6 +148,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 .menubar .dd kbd{border:0;color:inherit;opacity:.6;padding:0}
 .menubar .dd hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 @media(max-width:1099px){.menubar{display:none}}
+.paint{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:0}.paint li{counter-increment:p;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:13px;line-height:1.5}.paint li::before{content:counter(p,decimal-leading-zero);font-weight:700;grid-row:span 2}.paint b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.paint i{width:14px;height:14px;border:1px solid var(--ink);display:inline-block}.paint code{font:inherit;opacity:.7}
 .schemes{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--hair)}
 .schemes .hint{grid-column:1/-1}
 .sch{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px;font-size:12px;text-align:left}
@@ -181,6 +182,11 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <textarea id="code" aria-label="Design-Code" spellcheck="false"></textarea>
     <div class="cbtn"><button id="copy">Kopieren</button><button id="load">Code laden</button></div>
   </div>
+</section>
+<section>
+  <h2>Lackierplan</h2>
+  <p class="hint" style="margin:0 0 10px">Reihenfolge fürs Airbrush, vom rohen Körper bis zum Klarlack. Die Farbfelder sind die Studiofarben; nächstliegende Farbe mischen oder wählen.</p>
+  <ol id="paint" class="paint"></ol><div class="cbtn" style="margin-top:10px"><button id="copypaint">Kopieren</button></div>
 </section>
 <section>
   <h2>3D-Druck-Export</h2>
@@ -770,7 +776,28 @@ function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nichts mehr rü
 function setD(n,rec=true){if(rec)push();n=hardify(Object.assign({},n));const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth,current:D.current,flowdir:D.flowdir};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
-function codeOut(){$("code").value="SBS1:"+enc(D);if(BK)$("scad").value=scadOut()}
+const PL={"T": {"prep": "Vorbereitung", "base": "Weiß grundieren", "ghost": "Ghost-Grund", "foil": "Flash-Schicht", "belly": "Bauch", "flank": "Flanken", "scale": "Schuppenmuster", "back": "Rücken", "band": "Seitenstreifen", "bars": "Querbinden", "spots": "Tupfen", "lat": "Seitenlinie", "gill": "Kiemendeckel", "fins": "Flossen", "eyes": "Augen", "coat": "Klarlack", "rig": "Montage"}, "prep": {"print": "Druck mit 220 → 400 schleifen, Füllgrundierung sprühen, nachschleifen. Gelenkstifte draußen lassen, Stiftlöcher abkleben.", "hollow": "Hohlkörper mit 400 anschleifen, Nähte mit dünnem Epoxid versiegeln, dann grundieren.", "resin": "Abguss mit Alkohol entfetten, mit 600 anrauen, Haftgrund.", "wood": "Holz mit dünnem Epoxid oder Sekundenkleber versiegeln, 400 schleifen; jede offene Stelle saugt Wasser."}, "ghost": "Kein Weißgrund: nur ein dünner Weißhauch am Bauch, damit der Ghost-Anteil von {g} % durchscheint.", "base": "Deckend weiß über den ganzen Körper, damit alle Farben darüber leuchten.", "foil": {"holo": "Holo-Folie auf die Flanken, Ränder andrücken; sie blitzt durch die Farbe.", "chrome": "Chromfolie oder Spiegelchrom auf die Flanken.", "gold": "Goldfolie auf die Flanken.", "pearl": "Perlmutt-Weiß (Mica) über den Weißgrund."}, "belly": "Vom Bauch bis etwa ein Drittel der Körperhöhe auslaufen lassen.", "flank": "Lasierend, damit die {f} durchscheint; {b} % in den Bauch verlaufen.", "flank0": "Gleichmäßig über die Flanken, {b} % in den Bauch verlaufen.", "net": "Rückenfarbe dünn durch straff gespannten Netzstoff (Tüll) sprühen, am Rücken am kräftigsten.", "round": "Schuppenschablone, dünn in Rückenfarbe; Schuppengröße {s} %.", "back": "Von der Rückenlinie bis zur Seitenlinie auslaufen lassen, weiche Kante.", "band": "Schmaler Streifen auf der Mittellinie, frei oder mit Abdeckband.", "bars": "{n} Querbinden, {w} % breit; Schablone oder frei im Fächer.", "spots": "{n} Tupfen: mit der Zahnbürste spritzen oder Punktschablone.", "lat": "Feine dunkle Striche entlang der Seitenlinie mit 0,2-mm-Nadel.", "gill": "Weicher Hauch auf den Kiemendeckeln hinter dem Kopf; rote Kiemen sind der Zielpunkt für den Biss.", "fins": "Flossen tönen; {a} % deckend.", "eyes": "3D-Augen {d} mm bündig mit einem Tropfen Kleber setzen, vor dem Klarlack, damit er sie versiegelt.", "coat": {"epoxy": "2 dünne Schichten 2K-Epoxid, je 2 h auf dem Drehmotor; bringt etwa {g} g.", "urethane": "3× in Urethan tauchen, 24 h zwischen den Schichten; bringt etwa {g} g.", "none": "Ohne Klarlack platzt die Farbe an den ersten Steinen ab. Mindestens Urethan tauchen."}, "matte": "Mit mattem Klarlack abschließen; wenig Glanz blendet in klarem Wasser weniger.", "joint": " Jedes Segment einzeln lackieren, Gelenkspalte freihalten.", "rig": "Haken und Sprengringe zuletzt: {r}. Sinkrate im Eimer nachprüfen; die Farbe bringt Gewicht.", "rigs": {"single": "Einzelhaken oben", "treble": "ein Bauchdrilling", "two": "zwei Bauchdrillinge", "both": "Einzelhaken oben und Bauchdrilling"}};
+function paintPlan(){const P=phys(D,BK.g),st=[],add=(k,t,c=[])=>st.push([PL.T[k],t,c]),pc=v=>Math.round(v*100),gh=D.ghost||0;
+ add("prep",PL.prep[D.mat]||PL.prep.print);
+ if(gh>=.3)add("ghost",PL.ghost.replace("{g}",pc(gh)),["#ffffff"]);else add("base",PL.base,["#ffffff"]);
+ if(D.flash&&D.flash!=="none")add("foil",PL.foil[D.flash],[]);
+ add("belly",PL.belly,[D.bellyC]);
+ add("flank",(D.flash&&D.flash!=="none"&&D.flash!=="pearl"?PL.flank.replace("{f}","Folie"):PL.flank0).replace("{b}",pc(D.blend)),[D.flank]);
+ if(D.scaleA>0)add("scale",D.scaleStyle==="net"?PL.net:PL.round.replace("{s}",pc(D.scale)),[D.back]);
+ add("back",PL.back,[D.back]);
+ if(D.band>0)add("band",PL.band,[D.bandColor]);
+ if(D.bars>0)add("bars",PL.bars.replace("{n}",D.bars).replace("{w}",pc(D.barW)),[D.barColor]);
+ if(D.spots>0)add("spots",PL.spots.replace("{n}",D.spots),[D.spotColor]);
+ if(D.latLine>0)add("lat",PL.lat,[D.barColor||D.back]);
+ if(D.gill>0)add("gill",PL.gill,[D.gillColor]);
+ add("fins",PL.fins.replace("{a}",pc(D.finA)),[D.finColor]);
+ {const d=2*D.len*D.hr*(.055+.06*D.eyeSize),E=[3,4,5,6,7,8,9,10,12,14,16,18,20],e=E.reduce((a,b)=>Math.abs(b-d)<Math.abs(a-d)?b:a);add("eyes",PL.eyes.replace("{d}",e),[D.eyeColor])}
+ add("coat",(PL.coat[D.coat]||PL.coat.none).replace("{g}",(P.coatG||0).toFixed(1))+(D.gloss<.3&&D.coat!=="none"?" "+PL.matte:"")+(D.joints>0&&D.coat!=="none"?PL.joint:""));
+ add("rig",PL.rig.replace("{r}",PL.rigs[D.rig]||D.rig));
+ return st}
+function paintOut(){const el=$("paint");if(!el||!BK)return;el.replaceChildren(...paintPlan().map(([h,t,c])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=h;c.forEach(x=>{const i=document.createElement("i");i.style.background=x;const k=document.createElement("code");k.textContent=x;b.append(i,k)});const p=document.createElement("span");p.textContent=t;li.append(b,p);return li}))}
+function paintText(){return (D.name||"")+"\n"+paintPlan().map(([h,t,c],i)=>`${String(i+1).padStart(2,"0")} ${h}${c.length?" ("+c.join(", ")+")":""}: ${t}`).join("\n")}
+function codeOut(){$("code").value="SBS1:"+enc(D);if(BK)$("scad").value=scadOut();paintOut()}
 function jointsX(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,o=[];for(let j=0;j<D.joints;j++)o.push((g.xMax-g.at(jointT(j,D)).x)/ppm);return o}
 function pocket(SA,at){const mb=Math.max(0,D.ballast-1.5),V=mb/11.34*1000,r=+Math.cbrt(V/(10/3*Math.PI)).toFixed(2),x0=D.len*(1-(D.balpos??.42));let x=x0;for(const j of jointsX())if(Math.abs(x-j)<2*r+4)x=j+(x>=j?1:-1)*(2*r+4);x=+x.toFixed(2);const s=at(x),hw=s[1],hh=s[2];   // Blei 11,34 g/cm³; etwa 1,5 g gehen an Haken und Sprengring
  if(mb<.3)return{ok:0,r:0,note:"kein Zusatzblei eingeplant"};const z=+(s[3]-hh*.38).toFixed(2),fit=r<=hw*.6&&r<=hh*.4;
@@ -862,6 +889,7 @@ document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="TEXTA
 $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push();
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Speichern ist in diesem Browser gesperrt – bitte den Design-Code kopieren.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Entwurf")+(j>=0?" aktualisiert":" gemerkt"))}catch(e){msg("Speichern fehlgeschlagen – bitte den Design-Code kopieren.")}saved()};
+$("copypaint").onclick=async()=>{try{await navigator.clipboard.writeText(paintText());msg("Lackierplan kopiert")}catch(e){const r=document.createRange();r.selectNodeContents($("paint"));getSelection().removeAllRanges();getSelection().addRange(r);msg("Kopieren nicht erlaubt – Plan ist markiert, Strg+C drücken.")}};
 $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD-Code kopiert")}catch(e){$("scad").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design-Code kopiert")}catch(e){$("code").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
 $("load").onclick=()=>{try{const s=$("code").value.replace(/^SBS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code geladen")}catch(e){msg("Das ist kein gültiger Design-Code.")}};
@@ -869,7 +897,7 @@ $("load").onclick=()=>{try{const s=$("code").value.replace(/^SBS1:/,"");const o=
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
-{const MENU=[["Datei",[["Neu aus Vorlage",()=>$("presets").querySelector(".card").click()],["Merken",()=>$("save").click(),"Strg+S"],["-"],["Design-Code kopieren",()=>$("copy").click()],["Design-Code laden",()=>$("load").click()],["OpenSCAD-Modell kopieren",()=>$("copyscad").click(),"Strg+E"]]],
+{const MENU=[["Datei",[["Neu aus Vorlage",()=>$("presets").querySelector(".card").click()],["Merken",()=>$("save").click(),"Strg+S"],["-"],["Design-Code kopieren",()=>$("copy").click()],["Design-Code laden",()=>$("load").click()],["OpenSCAD-Modell kopieren",()=>$("copyscad").click(),"Strg+E"],["Lackierplan kopieren",()=>$("copypaint").click()]]],
  ["Bearbeiten",[["Rückgängig",()=>goHist(-1),"Strg+Z"],["Wiederholen",()=>goHist(1),"Strg+Y"],["-"],["Zufälliger Entwurf",()=>$("dice").click(),"R"],["Als B merken",()=>$("pinb").click(),"B"]]],
  ["Ansicht",[["Start / Pause",togglePlay,"Leertaste"],["Echtzeit",()=>segClick("slow","1"),"1"],["Halbe Geschwindigkeit",()=>segClick("slow","0.5"),"2"],["Zeitlupe ¼",()=>segClick("slow","0.25"),"3"],["-"],["Mensch",()=>segClick("view","human")],["Barsch klar",()=>segClick("view","klar")],["Barsch trüb",()=>segClick("view","trueb")],["Dämmerung",()=>segClick("view","nacht")],["Von unten",()=>segClick("view","unten")]]],
  ["Hilfe",[["Hinweise zur Rechnung",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Tastenkürzel",()=>msg("Leertaste Start/Pause · Strg+Z/Y · Strg+S Merken · Strg+E OpenSCAD · R Würfeln · B als B merken · 1–3 Tempo")]]]];const bar=$("menubar");let openI=-1;

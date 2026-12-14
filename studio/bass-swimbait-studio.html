@@ -148,6 +148,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 .menubar .dd kbd{border:0;color:inherit;opacity:.6;padding:0}
 .menubar .dd hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 @media(max-width:1099px){.menubar{display:none}}
+.paint{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:0}.paint li{counter-increment:p;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:13px;line-height:1.5}.paint li::before{content:counter(p,decimal-leading-zero);font-weight:700;grid-row:span 2}.paint b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.paint i{width:14px;height:14px;border:1px solid var(--ink);display:inline-block}.paint code{font:inherit;opacity:.7}
 .schemes{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--hair)}
 .schemes .hint{grid-column:1/-1}
 .sch{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px;font-size:12px;text-align:left}
@@ -181,6 +182,11 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <textarea id="code" aria-label="Design code" spellcheck="false"></textarea>
     <div class="cbtn"><button id="copy">Copy</button><button id="load">Load code</button></div>
   </div>
+</section>
+<section>
+  <h2>Paint schedule</h2>
+  <p class="hint" style="margin:0 0 10px">Airbrush order for this design, from bare body to topcoat. Swatches are the studio colors; mix or pick the closest paint.</p>
+  <ol id="paint" class="paint"></ol><div class="cbtn" style="margin-top:10px"><button id="copypaint">Copy</button></div>
 </section>
 <section>
   <h2>3D-print export</h2>
@@ -777,7 +783,28 @@ function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nothing to undo
 function setD(n,rec=true){if(rec)push();n=hardify(Object.assign({},n));const keep={speed:D.speed,slow:D.slow,style:D.style,view:D.view,temp:D.temp,depth:D.depth,cover:D.cover};D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),n,keep);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();if(rec)push()}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
-function codeOut(){$("code").value="BSS1:"+enc(D);if(BK)$("scad").value=scadOut()}
+const PL={"T": {"prep": "Prep", "base": "White base", "ghost": "Ghost base", "foil": "Flash layer", "belly": "Belly", "flank": "Flanks", "scale": "Scale pattern", "back": "Back", "band": "Lateral stripe", "bars": "Bars", "spots": "Spots", "lat": "Lateral line", "gill": "Gill plates", "fins": "Fins", "eyes": "Eyes", "coat": "Topcoat", "rig": "Rigging"}, "prep": {"print": "Sand the print 220 → 400 grit, spray filler primer, sand again. Keep hinge pins out; tape the pin holes.", "hollow": "Sand the hollow shell 400 grit and seal the seams with thin epoxy before priming.", "resin": "Degrease the cast with alcohol, scuff with 600 grit, adhesion primer.", "wood": "Seal the wood with thin epoxy or CA, sand 400 grit; any bare spot will soak up water."}, "ghost": "No white base: only a thin white mist on the belly so the {g} % ghost stays translucent.", "base": "Opaque white over the whole body so every color on top stays bright.", "foil": {"holo": "Holographic foil tape on the flanks, edges burnished; this is what flashes through the paint.", "chrome": "Chrome foil or mirror chrome on the flanks.", "gold": "Gold foil on the flanks.", "pearl": "Pearl white mica over the white base."}, "belly": "Fade from the belly up to about one third of the body height.", "flank": "Transparent coats so the {f} shows through; blend {b} % into the belly.", "flank0": "Even coat over the flanks, blend {b} % into the belly.", "net": "Spray the back color lightly through netting (tulle) laid tight over the flanks, strongest at the back.", "round": "Scale stencil, light coat in the back color; scale size {s} %.", "back": "Fade down from the dorsal line to the lateral line; keep the edge soft.", "band": "Thin stripe along the midline, freehand or with masking tape.", "bars": "{n} vertical bars, {w} % wide; stencil or freehand with a fan pattern.", "spots": "{n} spots: toothbrush spatter or a dot stencil.", "lat": "Fine dark dashes along the lateral line with a 0.2 mm needle.", "gill": "Soft blush on the gill plates behind the head; a red gill is the strike point bass aim for.", "fins": "Tint the fins; {a} % opaque.", "eyes": "{d} mm 3D eyes, set flush with a drop of glue before the topcoat so it seals them.", "coat": {"epoxy": "2 thin coats of 2-part epoxy, turned on a drying wheel for 2 h each; adds about {g} g.", "urethane": "Dip 3 times in urethane, 24 h between dips; adds about {g} g.", "none": "No topcoat: the paint will chip on the first rocks. Use at least a urethane dip."}, "matte": "Finish with a matte clear; low gloss gives less glare in clear water.", "joint": " Coat each segment on its own and keep the hinge gaps clear.", "rig": "Hooks and split rings last: {r}. Re-check the sink rate in a bucket; the paint adds weight.", "rigs": {"single": "top hook", "treble": "one belly treble", "two": "two belly trebles", "both": "top hook and belly treble"}};
+function paintPlan(){const P=phys(D,BK.g),st=[],add=(k,t,c=[])=>st.push([PL.T[k],t,c]),pc=v=>Math.round(v*100),gh=D.ghost||0;
+ add("prep",PL.prep[D.mat]||PL.prep.print);
+ if(gh>=.3)add("ghost",PL.ghost.replace("{g}",pc(gh)),["#ffffff"]);else add("base",PL.base,["#ffffff"]);
+ if(D.flash&&D.flash!=="none")add("foil",PL.foil[D.flash],[]);
+ add("belly",PL.belly,[D.bellyC]);
+ add("flank",(D.flash&&D.flash!=="none"&&D.flash!=="pearl"?PL.flank.replace("{f}","foil"):PL.flank0).replace("{b}",pc(D.blend)),[D.flank]);
+ if(D.scaleA>0)add("scale",D.scaleStyle==="net"?PL.net:PL.round.replace("{s}",pc(D.scale)),[D.back]);
+ add("back",PL.back,[D.back]);
+ if(D.band>0)add("band",PL.band,[D.bandColor]);
+ if(D.bars>0)add("bars",PL.bars.replace("{n}",D.bars).replace("{w}",pc(D.barW)),[D.barColor]);
+ if(D.spots>0)add("spots",PL.spots.replace("{n}",D.spots),[D.spotColor]);
+ if(D.latLine>0)add("lat",PL.lat,[D.barColor||D.back]);
+ if(D.gill>0)add("gill",PL.gill,[D.gillColor]);
+ add("fins",PL.fins.replace("{a}",pc(D.finA)),[D.finColor]);
+ {const d=2*D.len*D.hr*(.055+.06*D.eyeSize),E=[3,4,5,6,7,8,9,10,12,14,16,18,20],e=E.reduce((a,b)=>Math.abs(b-d)<Math.abs(a-d)?b:a);add("eyes",PL.eyes.replace("{d}",e),[D.eyeColor])}
+ add("coat",(PL.coat[D.coat]||PL.coat.none).replace("{g}",(P.coatG||0).toFixed(1))+(D.gloss<.3&&D.coat!=="none"?" "+PL.matte:"")+(D.joints>0&&D.coat!=="none"?PL.joint:""));
+ add("rig",PL.rig.replace("{r}",PL.rigs[D.rig]||D.rig));
+ return st}
+function paintOut(){const el=$("paint");if(!el||!BK)return;el.replaceChildren(...paintPlan().map(([h,t,c])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=h;c.forEach(x=>{const i=document.createElement("i");i.style.background=x;const k=document.createElement("code");k.textContent=x;b.append(i,k)});const p=document.createElement("span");p.textContent=t;li.append(b,p);return li}))}
+function paintText(){return (D.name||"")+"\n"+paintPlan().map(([h,t,c],i)=>`${String(i+1).padStart(2,"0")} ${h}${c.length?" ("+c.join(", ")+")":""}: ${t}`).join("\n")}
+function codeOut(){$("code").value="BSS1:"+enc(D);if(BK)$("scad").value=scadOut();paintOut()}
 function jointsX(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,o=[];for(let j=0;j<D.joints;j++)o.push((g.xMax-g.at(jointT(j,D)).x)/ppm);return o}
 function pocket(SA,at){const mb=Math.max(0,D.ballast-1.5),V=mb/11.34*1000,r=+Math.cbrt(V/(10/3*Math.PI)).toFixed(2),x0=D.len*(1-(D.balpos??.42));let x=x0;for(const j of jointsX())if(Math.abs(x-j)<2*r+4)x=j+(x>=j?1:-1)*(2*r+4);x=+x.toFixed(2);const s=at(x),hw=s[1],hh=s[2];   // lead 11.34 g/cm³; about 1.5 g goes to hooks and split rings
  if(mb<.3)return{ok:0,r:0,note:"no extra weight planned"};const z=+(s[3]-hh*.38).toFixed(2),fit=r<=hw*.6&&r<=hh*.4;
@@ -876,6 +903,7 @@ document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="TEXTA
 $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push();
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Saving is blocked in this browser; copy the design code instead.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Design")+(j>=0?" updated":" saved"))}catch(e){msg("Saving failed; copy the design code instead.")}saved()};
+$("copypaint").onclick=async()=>{try{await navigator.clipboard.writeText(paintText());msg("Paint schedule copied")}catch(e){const r=document.createRange();r.selectNodeContents($("paint"));getSelection().removeAllRanges();getSelection().addRange(r);msg("Copy blocked; the schedule is selected, press Ctrl+C.")}};
 $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD code copied")}catch(e){$("scad").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design code copied")}catch(e){$("code").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
 $("load").onclick=()=>{try{const s=$("code").value.replace(/^BSS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code loaded")}catch(e){msg("That is not a valid design code.")}};
@@ -883,7 +911,7 @@ $("load").onclick=()=>{try{const s=$("code").value.replace(/^BSS1:/,"");const o=
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
-{const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"]]],
+{const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()]]],
  ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Pin as B",()=>$("pinb").click(),"B"],["Suggest for conditions",()=>$("suggest").click()]]],
  ["View",[["Play / pause",togglePlay,"Space"],["Real time",()=>segClick("slow","1"),"1"],["Half speed",()=>segClick("slow","0.5"),"2"],["Slow motion ¼",()=>segClick("slow","0.25"),"3"],["-"],["Human",()=>segClick("view","human")],["Bass · clear",()=>segClick("view","klar")],["Bass · stained",()=>segClick("view","trueb")],["Low light",()=>segClick("view","nacht")],["From below",()=>segClick("view","unten")]]],
  ["Help",[["Notes on the math",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Keyboard shortcuts",()=>msg("Space play/pause · Ctrl+Z/Y · Ctrl+S save · Ctrl+E OpenSCAD · R random · B pin as B · 1–3 speed")]]]];const bar=$("menubar");let openI=-1;
