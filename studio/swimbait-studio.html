@@ -672,6 +672,8 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  if(D.rig==="single"||D.rig==="both"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Haken: Größe ${hs}`,`Für ${D.len} mm Länge ist etwa Größe ${hs} üblich (Bogenweite rund ${String(gap).replace(".",",")} mm, je nach Hersteller). Die Hakenspitze sitzt bei einem Drittel der Länge.`+(ok?"":` Der Körper ist dort zusammengedrückt noch etwa ${Math.round(w)} mm breit – zu dick für den Bogen, Bisse werden schlecht verwertet. Schlanker machen oder größeren Haken wählen.`));
   if(D.len>=100&&D.rig==="single")add(0,"Angstdrilling empfohlen","Ab etwa 10 cm Köderlänge empfehlen Hersteller einen Zusatzdrilling, weil Barsche oft nur hinten zupacken.")}
+ if(D.mat==="print"){const E=eyeDim(),kg=2*(E[0]-E[1])*E[2]*20/9.81,sn=D.len<110?.25:D.len<170?.30:.35,ok=kg>=sn*sn/.0625*4.5*1.3;   // zwei Stege × ~20 MPa quer zu den Druckschichten (PETG, vorsichtig); Schnur: Fluorocarbon, Tragkraft grob ∝ Durchmesser²
+  add(ok,ok?`Gedruckte Ösen ≈ ${Math.round(kg)} kg`:"Gedruckte Ösen zu schwach",`Jeder Ring misst ${de(E[0]*2)} mm bei ${de(E[2])} mm Stärke, Loch ${de(E[1]*2)} mm für den Sprengring. Quer zu den Schichten hält das etwa ${Math.round(kg)} kg; ${de(sn,2)}er Fluorocarbon reißt bei rund ${Math.round(sn*sn/.0625*4.5)} kg.${ok?" Um die Ösen mit 100 % Füllung drucken, Ringachse in der Schichtebene.":" In PETG mit 100 % Füllung um die Ösen drucken oder kräftigere Ringe nehmen."}`)}
  {const n=P.net,cm=g=>de(g/.089),pt=P.pitch;   // 1-mm-Bleidraht ≈ 0,089 g pro cm
   if(n<-.3)add(0,`Tunen: ${de(-n)} g bis schwebend`,`Etwa ${cm(-n)} cm Bleidraht 1 mm um die Hakenschenkel wickeln oder Bleiband am Bauch knapp vor der Bauchöse. Gewicht vor die Mitte: leicht kopflastig sinken wirkt natürlich, ein schwanzlastiger Köder ist der klassische Tuningfehler.`);
   else add(1,"Feintuning",`Plattgeklopftes Blei oder 1-mm-Bleidraht (${de(.089*10)} g pro 10 cm) außen aufkleben und im durchsichtigen Wasserbehälter prüfen, bevor etwas eingeklebt wird.`);
@@ -806,7 +808,8 @@ function jointsX(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,o=[];for(let j=0;j<D.
 function pocket(SA,at){const mb=Math.max(0,D.ballast-1.5),V=mb/11.34*1000,r=+Math.cbrt(V/(10/3*Math.PI)).toFixed(2),x0=D.len*(1-(D.balpos??.42));let x=x0;for(const j of jointsX())if(Math.abs(x-j)<2*r+4)x=j+(x>=j?1:-1)*(2*r+4);x=+x.toFixed(2);const s=at(x),hw=s[1],hh=s[2];   // Blei 11,34 g/cm³; etwa 1,5 g gehen an Haken und Sprengring
  if(mb<.3)return{ok:0,r:0,note:"kein Zusatzblei eingeplant"};const z=+(s[3]-hh*.38).toFixed(2),fit=r<=hw*.6&&r<=hh*.4;
  return{ok:fit,r,x,z,mb,note:fit?`Bleikammer für ${mb.toFixed(1)} g Blei (Kapsel Ø ${(2*r).toFixed(1)} × ${(4*r).toFixed(1)} mm): beim Drucken über der Kammer pausieren, Blei einlegen, weiterdrucken`:`${mb.toFixed(1)} g Blei passen dort nicht in den Körper (Kapsel Ø ${(2*r).toFixed(1)} mm) – Blei aufteilen, Wolfram nehmen oder Bleiposition ändern`}}
-function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st=[];
+function eyeDim(){const L=D.len;return L<110?[2.4,1.2,1.8]:L<170?[2.8,1.3,2.2]:[3.2,1.3,2.6]}   // Ösenring: Außenradius, Lochradius, Dicke (mm), mit der Ködergröße
+function scadOut(){const E=eyeDim();const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st=[];
  for(let i=0;i<=g.N;i+=3){const h=(g.B[i]-g.T[i])/ppm;if(h<.4)continue;st.push([f((g.xMax-g.X[i])/ppm),f(h*D.wr/2),f(h/2),f(-((g.T[i]+g.B[i])/2-g.cy)/ppm)])}
  const J=[];for(let j=0;j<D.joints;j++)J.push(f((g.xMax-g.at(jointT(j,D)).x)/ppm));J.sort((a,b)=>a-b);
  const H=g.Hp/ppm,L=g.Lp/ppm,ts=D.tailSize,xr=f((g.xMax-g.xe)/ppm),zt=f(-(g.cyT-g.cy)/ppm),ht=f((g.Bt-g.Tt)/ppm/2);let tail;
@@ -827,8 +830,8 @@ J = ${JSON.stringify(JP)};   // [x, Zungenradius, Zungendicke, z, Stiftradius, H
 module station(s) translate([s[0],0,s[3]]) scale([0.01,s[1],s[2]]) sphere(1,$fn=48);
 module body() for(i=[0:len(S)-2]) hull(){ station(S[i]); station(S[i+1]); }
 module tail() ${tail}
-module eye(p) translate(p) rotate([90,0,0]) difference(){ cylinder(r=2.4,h=1.8,center=true,$fn=32); cylinder(r=1.2,h=3,center=true,$fn=24); }
-module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); ${D.rig==="two"?`eye([${xb2},0,${f(bz2-1.6)}]);`:""} }
+module eye(p) translate(p) rotate([90,0,0]) difference(){ cylinder(r=${E[0]},h=${E[2]},center=true,$fn=32); cylinder(r=${E[1]},h=${+(E[2]+1.2).toFixed(1)},center=true,$fn=24); }
+module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+E[1]+.1)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-E[1]-.4)}]); ${D.rig==="two"?`eye([${xb2},0,${f(bz2-E[1]-.4)}]);`:""} }
 function px(j) = j[0];   // Drehpunkt mitten im Spalt / pivot in the joint gap
 bv = 0.25;   // Abschrägung der Gelenkflächen, erlaubt etwa ±30° / face bevel, allows about ±30°
 W = ${f(Math.max(...st.map(s=>s[1]))+3)};
@@ -841,7 +844,7 @@ module hole(j) translate([px(j),0,j[3]]) cylinder(r=j[4]+.15,h=j[5]+4,center=tru
 ${rt?`module rattle() translate([${rt.x},0,${rt.z}]) sphere(${rt.r},$fn=40);   // Rasselkammer: beim Drucken pausieren, ${D.rattle==="one"?`eine Kugel Ø ${(rt.r*1.3).toFixed(1)} mm`:`drei Kugeln Ø ${(rt.r*.75).toFixed(1)} mm`} einlegen`:`module rattle() ;`}
 ${pk.ok?`module pocket() translate([${pk.x},0,${pk.z}]) hull(){ translate([-${pk.r},0,0]) sphere(${pk.r},$fn=32); translate([${pk.r},0,0]) sphere(${pk.r},$fn=32); }   // ${pk.note}`:`module pocket() ;   // ${pk.note}`}
 C = concat([-60], [for(j=J) j[0]], [${D.len+10}]);
-zb = ${f(Math.min(...st.map(s=>s[3]-s[2]),bz-4.4)-.2)};   // tiefster Punkt / lowest point
+zb = ${f(Math.min(...st.map(s=>s[3]-s[2]),bz-E[0]-E[1]-.8)-.2)};   // tiefster Punkt / lowest point
 for(i=[0:len(C)-2]) translate(layout=="print"?[i*14,0,-zb]:[0,0,0]) difference(){
   union(){
     intersection(){ whole(); slab(C[i],C[i+1],i,i==len(C)-2); }
