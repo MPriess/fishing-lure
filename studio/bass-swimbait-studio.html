@@ -38,6 +38,7 @@ button.pri{background:var(--ink);border-color:var(--ink);color:var(--inv)}
 .topbox{border-right:1px solid var(--line);position:relative}
 .views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line)}   /* Draufsicht und 3D nebeneinander */
 .views .topbox{display:flex;align-items:center}
+#v3d{background:light-dark(#f4f4f2,#141414);background:radial-gradient(ellipse 75% 70% at 50% 40%,light-dark(#ffffff,#2e2e2e) 0%,light-dark(#f6f6f4,#1b1b1b) 50%,light-dark(#e6e6e3,#0b0b0b) 100%)}   /* Studiohintergrund mit Lichtkegel, nur auf dem Bildschirm */
 .v3{padding:6px 10px 0;min-width:0;position:relative}.v3 .chead{flex-wrap:wrap;gap:4px 8px;margin:0}#box3d h3{margin:0;font-size:12px;font-weight:400;color:#5c5c5c}.v3 .seg button{min-height:28px;padding:0 8px;font-size:12px}.v3 #v3dmsg{font-size:11px;flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .specsbox{background:var(--paper);border:1px solid var(--line)}.specsbox .specs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 @media(max-width:760px){.views{grid-template-columns:minmax(0,1fr)}.views .topbox{border-right:0;border-bottom:1px solid var(--line)}}
@@ -675,7 +676,7 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
    const pu=new THREE.Mesh(new THREE.SphereGeometry(r*.48,16,12),pm);pu.scale.set(1,1.15,.35);pu.position.set(-r*.05,0,z*r*.12);eg.add(pu);
    const hl=new THREE.Mesh(new THREE.SphereGeometry(r*.12,10,8),hm);hl.position.set(r*.2,r*.28,z*r*.3);eg.add(hl)}}
  // Beschläge: Schnuröse, Bauchösen, Drillinge, Einzelhaken / hardware: line tie, hangers, trebles, top hook
- {const steel=new THREE.MeshStandardMaterial({color:"#2b2d30",roughness:.28,metalness:.85}),segOf=x=>{for(let i=0;i<C.length-1;i++)if(x<=C[i]&&x>=C[i+1])return T3.piv[i];return T3.piv[0]};
+ {const steel=new THREE.MeshStandardMaterial({color:"#55595f",roughness:.24,metalness:.9}),segOf=x=>{for(let i=0;i<C.length-1;i++)if(x<=C[i]&&x>=C[i+1])return T3.piv[i];return T3.piv[0]};
   const add=(o,x)=>{const sg=segOf(x);o.position.x+=x-sg.jx;sg.pv.add(o)};
   const ring=(r,t)=>new THREE.Mesh(new THREE.TorusGeometry(r,t,8,24),steel);
   {const s0=ip(D.len-.5),tr0=Math.max(.9,Math.min(1.8,D.len*.009)),tie=ring(tr0,tr0*.22);tie.position.set(0,s0[3]+(D.tieH||0)*s0[2]*.7,0);add(tie,D.len+1.4)}
