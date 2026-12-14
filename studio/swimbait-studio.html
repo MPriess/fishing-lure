@@ -975,6 +975,10 @@ function stencilSVG(){const b=bake(Object.assign({},D,{view:"human"}),1),g=b.g,p
  W=D.len+2*M,H0=24,H=H0+2*Hm+16+22,esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const side=(oy,mir)=>{const Y=y=>(oy+(y-top)/ppm).toFixed(2),XX=x=>mir?(W-((x-g.x0)/ppm+M)).toFixed(2):X(x);let o="";
   let d=`M${XX(g.X[0])},${Y(g.T[0])}`;for(let i=1;i<=g.N;i++)d+=`L${XX(g.X[i])},${Y(g.T[i])}`;for(let i=g.N;i>=0;i--)d+=`L${XX(g.X[i])},${Y(g.B[i])}`;o+=`<path d="${d}Z" fill="none" stroke="#000" stroke-width=".3"/>`;
+  {const ts=D.tailSize,H=g.Hp,L=g.Lp,xe=g.xe,cy=g.cyT,Tt=g.Tt,Bt=g.Bt,P=(x,y)=>XX(x)+","+Y(y);let t;   // Schwanzflosse wie in drawTail / tail fin as drawn
+   if(D.tail==="fork")t=`M${P(xe,Tt)}Q${P(xe+.06*L*ts,cy-.18*H*ts)} ${P(xe+.17*L*ts,cy-.5*H*ts)}Q${P(xe+.12*L*ts,cy-.12*H*ts)} ${P(xe+.08*L*ts,cy)}Q${P(xe+.12*L*ts,cy+.12*H*ts)} ${P(xe+.17*L*ts,cy+.5*H*ts)}Q${P(xe+.06*L*ts,cy+.18*H*ts)} ${P(xe,Bt)}Z`;
+   else t=`M${P(xe,Tt)}Q${P(xe+.08*L*ts,cy-.12*H*ts)} ${P(xe+.16*L*ts,cy-.03*H)}L${P(xe+.16*L*ts,cy+.03*H)}Q${P(xe+.08*L*ts,cy+.12*H*ts)} ${P(xe,Bt)}Z`;
+   o+=`<path d="${t}" fill="none" stroke="#000" stroke-width=".3" stroke-dasharray="2 .8"/>`}
   for(const bp of b.bars){const P=(a,i)=>`${XX(a[i])},${Y(a[i+1])}`;o+=`<path d="M${P(bp[0],0)}C${P(bp[1],0)} ${P(bp[1],2)} ${P(bp[1],4)}Q${P(bp[2],0)} ${P(bp[2],2)}C${P(bp[3],0)} ${P(bp[3],2)} ${P(bp[3],4)}Z" fill="#bbb" stroke="#000" stroke-width=".25"/>`}
   {const p=g.at(D.tp*.3),h=p.b-p.t,r=g.Hp*(.055+.06*D.eyeSize)/ppm;o+=`<circle cx="${XX(p.x)}" cy="${Y(p.t+h*.4)}" r="${r.toFixed(2)}" fill="none" stroke="#000" stroke-width=".25" stroke-dasharray="1 .8"/><text x="${XX(p.x)}" y="${(+Y(p.t+h*.4)+r+3.2).toFixed(2)}" font-size="2.4" text-anchor="middle" font-family="monospace">${ST.eye} ${(2*r).toFixed(1)} mm</text>`}
   {const p=g.at(D.tp*.78);o+=`<path d="M${XX(p.x)},${Y(p.t+(p.b-p.t)*.08)}Q${XX(p.x-(p.b-p.t)*.18)},${Y((p.t+p.b)/2)} ${XX(p.x)},${Y(p.b-(p.b-p.t)*.08)}" fill="none" stroke="#000" stroke-width=".25" stroke-dasharray="1.5 1"/>`}
