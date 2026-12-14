@@ -599,7 +599,8 @@ function init3D(){if(T3!==null)return;const cv=$("v3d");if(!window.THREE){T3=fal
  {const c=document.createElement("canvas");c.width=c.height=128;const q=c.getContext("2d"),gr=q.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(0,0,0,.55)");gr.addColorStop(.6,"rgba(0,0,0,.18)");gr.addColorStop(1,"rgba(0,0,0,0)");q.fillStyle=gr;q.fillRect(0,0,128,128);   // weicher Bodenschatten
   const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sc.add(sh);var SHD=sh}
  T3={r,sc,cam,root:null,key:"",rx:.32,ry:-.55,piv:[],w:0,h:0,zoom:1,shadow:SHD};cv.addEventListener("wheel",e=>{e.preventDefault();T3.zoom=Math.max(.45,Math.min(2.2,T3.zoom*Math.exp(e.deltaY*.0012)))},{passive:false});let drag=null;
- cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointerup",()=>drag=null);
+ cv.style.touchAction="pan-y";const PT=new Map();let pd=0;cv.addEventListener("pointerdown",e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const[a,b]=[...PT.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});cv.addEventListener("pointermove",e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const[a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)T3.zoom=Math.max(.45,Math.min(2.2,T3.zoom*pd/d));pd=d;drag=null}});const pu=e=>{PT.delete(e.pointerId);pd=0};cv.addEventListener("pointerup",pu);cv.addEventListener("pointercancel",pu);   // Zwei-Finger-Zoom
+ cv.addEventListener("pointerdown",e=>{if(PT.size>1)return;drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointerup",()=>drag=null);
  cv.addEventListener("pointermove",e=>{if(!drag)return;T3.ry+=(e.clientX-drag[0])*.01;T3.rx=Math.max(-1.3,Math.min(1.3,T3.rx+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]})}
 function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D.len,D.hr,D.tp,D.belly,D.hump,D.nose,D.stalk,D.wr,D.joints,D.jspread,D.tail,D.tailSize,D.back,D.flank,D.bellyC,D.blend,D.finColor,D.eyeColor,D.eyeSize,D.rig,D.tieH,D.gloss,D.coat,D.dorsal,D.finA]);
  if(T3.key===key&&T3.bk===BK)return;T3.key=key;T3.bk=BK;const tex=new THREE.CanvasTexture(BK.base);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;if(T3.root)T3.sc.remove(T3.root);
@@ -619,7 +620,9 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
  {const H=g.Hp/ppm,Lm=g.Lp/ppm,ts=D.tailSize,xr=(g.xMax-g.xe)/ppm,zt=-(g.cyT-g.cy)/ppm,ht=(g.Bt-g.Tt)/ppm/2;
   const P=D.tail==="fork"?[[0,ht],[-.06*Lm*ts,.18*H*ts],[-.17*Lm*ts,.5*H*ts],[-.08*Lm*ts,0],[-.17*Lm*ts,-.5*H*ts],[-.06*Lm*ts,-.18*H*ts],[0,-ht]]:[[0,ht],[-.08*Lm*ts,.1*H*ts],[-.16*Lm*ts,.03*H],[-.16*Lm*ts,-.03*H],[-.08*Lm*ts,-.1*H*ts],[0,-ht]];
   const sh=new THREE.Shape(P.map(p=>new THREE.Vector2(xr+p[0],zt+p[1])));const fg=new THREE.ExtrudeGeometry(sh,{depth:1.2,bevelEnabled:false});fg.translate(0,0,-.6);
-  const fin=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({color:D.finColor,roughness:.5,transparent:true,opacity:.35+.6*D.finA,side:THREE.DoubleSide}));const last=T3.piv[T3.piv.length-1];fin.position.x=-last.jx;last.pv.add(fin)}
+  const tc2=document.createElement("canvas");tc2.width=tc2.height=128;{const q=tc2.getContext("2d");q.fillStyle="#fff";q.fillRect(0,0,128,128);q.strokeStyle="rgba(0,0,0,.3)";q.lineWidth=2;for(let i=0;i<15;i++){const a=Math.PI+(i/14-.5)*1.5;q.beginPath();q.moveTo(128,64);q.lineTo(128+Math.cos(a)*190,64+Math.sin(a)*190);q.stroke()}}   // Strahlen fächern von der Schwanzwurzel aus
+  const xs=P.map(p=>xr+p[0]),ys=P.map(p=>zt+p[1]),bx0=Math.min(...xs),bx1=Math.max(...xs),by0=Math.min(...ys),by1=Math.max(...ys),tt=new THREE.CanvasTexture(tc2);tt.encoding=THREE.sRGBEncoding;tt.repeat.set(1/(bx1-bx0),1/(by1-by0));tt.offset.set(-bx0/(bx1-bx0),-by0/(by1-by0));
+  const fin=new THREE.Mesh(fg,new THREE.MeshPhysicalMaterial({color:D.finColor,map:tt,roughness:.45,clearcoat:.6,transparent:true,opacity:.35+.6*D.finA,side:THREE.DoubleSide}));const last=T3.piv[T3.piv.length-1];fin.position.x=-last.jx;last.pv.add(fin)}
  // Augen
  {const p=g.at(D.tp*.3),x=(g.xMax-p.x)/ppm,s=ip(x),y=-((p.t+(p.b-p.t)*.4)-g.cy)/ppm,r=g.Hp/ppm*(.055+.06*D.eyeSize);const em=new THREE.MeshStandardMaterial({color:D.eyeColor,roughness:.15,metalness:.1});
   const pm=new THREE.MeshPhysicalMaterial({color:0x050505,roughness:.1,clearcoat:1,clearcoatRoughness:.02}),hm=new THREE.MeshBasicMaterial({color:0xffffff});
@@ -651,7 +654,7 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
   if(+D.dorsal){mk(...finAlong(g,.4,.63,-1,.26,.08,.55,14));mk(...finAlong(g,.66,.82,-1,.11,.06,.35,10))}
   mk(...finAlong(g,.42,.5,1,.17,.06,.7,8));mk(...finAlong(g,.68,.81,1,.13,.05,.5,10));
   {const p=g.at(D.tp*.86),h=p.b-p.t,ox=p.x+6,oy=p.t+h*.62,L=g.Hp*.24,b=[],t=[];for(let i=0;i<9;i++){const u=i/8;b.push([ox,oy+u*h*.08]);const a=-.15+u*.75,l=L*(.75+.25*Math.sin(Math.PI*u));t.push([ox+Math.cos(a)*l,oy+Math.sin(a)*l])}
-   const s0=ip((g.xMax-ox)/ppm);for(const z of[-1,1])mk(b,t,z*(s0[1]+.6),z*.5)}}
+   const s0=ip((g.xMax-ox)/ppm);for(const z of[-1,1])mk(b,t,z*(s0[1]+.6),-z*.5)}}
  root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;T3.sc.add(wrap)}
 let V3VIS=true;try{new IntersectionObserver(es=>{for(const e of es)V3VIS=e.isIntersecting}).observe($("v3d"))}catch(e){}   // 3D nur rendern, solange sichtbar / render 3D only while on screen
 function draw3D(K,go){if(!T3||!V3VIS)return;const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.w||h!==T3.h){T3.w=w;T3.h=h;T3.r.setSize(w,h,false);T3.cam.aspect=w/h;T3.cam.updateProjectionMatrix()}
