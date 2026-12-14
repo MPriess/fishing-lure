@@ -635,7 +635,8 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
    const pt=new THREE.Mesh(new THREE.ConeGeometry(.6,L*.22,8),steel);pt.position.set(-L+L*.11,L*.36,0);pt.rotation.z=-Math.PI/2;hk.add(pt);
    hk.position.y=yt+.6;add(hk,x)}}
  root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;T3.sc.add(wrap)}
-function draw3D(K,go){if(!T3)return;const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.w||h!==T3.h){T3.w=w;T3.h=h;T3.r.setSize(w,h,false);T3.cam.aspect=w/h;T3.cam.updateProjectionMatrix()}
+let V3VIS=true;try{new IntersectionObserver(es=>{for(const e of es)V3VIS=e.isIntersecting}).observe($("v3d"))}catch(e){}   // 3D nur rendern, solange sichtbar / render 3D only while on screen
+function draw3D(K,go){if(!T3||!V3VIS)return;const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.w||h!==T3.h){T3.w=w;T3.h=h;T3.r.setSize(w,h,false);T3.cam.aspect=w/h;T3.cam.updateProjectionMatrix()}
  build3D();const g=BK.g,ppm=(g.xMax-g.x0)/D.len,lat=xm=>go*K.lat(g.xMax-xm*ppm,S.ph),ang=(a,b)=>Math.atan2(lat(a)-lat(b),(a-b)*ppm);let prev=0;
  T3.piv.forEach((p,i)=>{const nxt=i+1<T3.piv.length?T3.piv[i+1].jx:0,th=ang(p.jx||D.len,nxt);if(i>0)p.pv.rotation.y=-(th-prev)*1.0;else p.pv.rotation.y=-th;prev=th});
  const wr=T3.root;wr.rotation.set(T3.rx,T3.ry+(S.yaw||0),0);wr.rotation.order="YXZ";const d=D.len*1.55;T3.cam.position.set(0,0,d);T3.cam.lookAt(0,0,0);T3.r.render(T3.sc,T3.cam)}
