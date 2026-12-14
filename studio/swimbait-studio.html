@@ -666,7 +666,7 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
      const pt=new THREE.Mesh(new THREE.ConeGeometry(.36,L,8),steel);pt.rotation.z=an;pt.position.set(ex+Math.sin(-an)*L/2,ey+Math.cos(an)*L/2,0);arm.add(pt);
      const bb=new THREE.Mesh(new THREE.ConeGeometry(.22,L*.45,6),steel);bb.rotation.z=an+2.6;bb.position.set(ex+Math.sin(-an)*L*.45+.35,ey+Math.cos(an)*L*.45-.2,0);arm.add(bb)}arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
   if(D.rig!=="single"){for(const t of trebleT()){const p=g.at(t),x=(g.xMax-p.x)/ppm,yb=-(p.b-g.cy)/ppm,tr=treble();tr.position.y=yb-1;add(tr,x)}}
-  if(D.rig==="single"||D.rig==="both"){const p=g.at(.33),x=(g.xMax-p.x)/ppm,yt=-(p.t-g.cy)/ppm,hk=new THREE.Group(),L=D.len*.16,h=L*.32;   // Top-Hook: Schaft im Körper, Bogen tritt am Rücken aus, Spitze zeigt zum Kopf
+  if(D.rig==="single"||D.rig==="both"){const p=g.at(hookT(g)),x=(g.xMax-p.x)/ppm,yt=-(p.t-g.cy)/ppm,hk=new THREE.Group(),L=D.len*.16,h=L*.32;   // Top-Hook: Schaft im Körper, Bogen tritt am Rücken aus, Spitze zeigt zum Kopf
    const V=(a,b)=>new THREE.Vector3(a,b,0),cv=new THREE.CatmullRomCurve3([V(-L*.35,-4),V(-L*.12,-1),V(-L*.04,h*.55),V(0,h*.95),V(L*.1,h*1.05),V(L*.22,h*.78),V(L*.32,h*.5)]);
    hk.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.45,8,false),steel));
    const e=cv.getPoint(1),tg=cv.getTangent(1),an=-Math.atan2(tg.x,tg.y),pl=L*.1,pt=new THREE.Mesh(new THREE.ConeGeometry(.5,pl,8),steel);pt.rotation.z=an;pt.position.set(e.x+tg.x*pl/2,e.y+tg.y*pl/2,0);hk.add(pt);
