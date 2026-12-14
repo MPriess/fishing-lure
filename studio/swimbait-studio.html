@@ -233,7 +233,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div id="panes"></div>
   </div>
   <div class="check" id="checkbox">
-    <div class="chead"><h3>Köder-Check</h3><button id="trim" title="Füllgrad (Druck) oder Blei so setzen, dass der Köder zum gewählten Einholstil treibt, schwebt oder sinkt">Austrimmen</button>
+    <div class="chead"><h3>Köder-Check</h3><button id="suggest" title="Vorlage, Einholstil und Tempo passend zu Wassertemperatur, Sichtigkeit, Licht und Strömung wählen">Vorschlag für die Bedingungen</button><button id="trim" title="Füllgrad (Druck) oder Blei so setzen, dass der Köder zum gewählten Einholstil treibt, schwebt oder sinkt">Austrimmen</button>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Wasser<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="1" max="22" step="1"></label>
       <label class="mini" for="i_current" style="flex:0 1 170px">Strömung<output id="o_current"></output><input type="range" id="i_current" data-k="current" min="0" max=".6" step=".02"></label>
       <div class="seg" data-k="flowdir" role="group" aria-label="Zugrichtung zur Strömung"><button data-v="quer">quer</button><button data-v="gegen">gegen</button><button data-v="mit">mit</button></div>
@@ -1038,6 +1038,16 @@ $("trim").onclick=()=>{const g=BK?BK.g:geom(D),tv={wake:-.06,glide:.09,stopgo:.0
  let lo=lo0,hi=hi0;for(let i=0;i<40;i++){const mid=(lo+hi)/2;D[k]=mid;if(vs()>tv)hi=mid;else lo=mid}   // mehr Füllung/Blei = schneller sinken
  {const st=pr?1:.5,x=(lo+hi)/2,c=[Math.floor(x/st)*st,Math.ceil(x/st)*st].map(v=>Math.max(lo0,Math.min(hi0,v)));let best=c[0],bd=1e9;for(const v of c){D[k]=v;const d=Math.abs(vs()-tv);if(d<bd){bd=d;best=v}}D[k]=best}const at=D[k]<=lo0+.01||D[k]>=hi0-.01;
  push();syncUI();rebake(false);stats();const v=vs();msg(`${TR.tg[D.style]||TR.tg.steady}: ${pr?TR.via_i+" "+D[k]+" %":TR.via_b+" "+D[k]+" g"} · ${Math.abs(v*100).toFixed(0)} cm/s ${v<0?"auf":"ab"}${at?" · "+TR.lim:""}${D.style==="steady"||D.style==="stopgo"?" · Feinabstimmung mit Bleiband im Eimer":""}`)};
+$("suggest").onclick=()=>{const T=D.temp,v=D.view,c=D.current||0,tr=v==="trueb",pick=n=>PRE.find(p=>p.name===n);let L,st,sp;   // Faustregeln: kalt = klein, langsam, grundnah; trüb = Kontrast und Flash; Strömung = Grundköder
+ if(c>=.2){L=["Schwarzmundgrundel","Kaulbarsch","Regenbogenforelle","Goldorfe Chrom"];st="jig";sp=.12}
+ else if(v==="nacht"){L=["Mitternacht","Kaulbarsch","Eisbarsch 70","Winterbarsch"];st="steady";sp=.1}
+ else if(T<6){L=tr?["Firetiger","Goldorfe Chrom","Hecht junior"]:["Eisbarsch 70","Kaulbarsch","Winterbarsch"];st=D.cover==="rock"?"jig":"stopgo";sp=.1}
+ else if(T<12){L=tr?["Firetiger","Goldorfe Chrom","Hecht junior"]:["Winterbarsch","Eisbarsch 70","Regenbogenforelle"];st="stopgo";sp=.14}
+ else if(T<18){L=tr?["Goldorfe Chrom","Firetiger"]:["Glide-Rotauge","Eisbarsch 70"];st=tr?"steady":"glide";sp=.2}
+ else{L=tr?["Firetiger","Goldorfe Chrom"]:["Rotauge","Laube","Regenbogenforelle"];st="steady";sp=.3}
+ const keep={speed:sp,slow:D.slow,style:st,view:D.view,temp:D.temp,depth:D.depth,current:D.current,flowdir:D.flowdir,cover:D.cover||"open"},D0=D;let best=null,bw=1e9;
+ for(const n of L){const p=pick(n);if(!p)continue;D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),hardify(Object.assign({},p)),keep);const g=geom(D);try{check(phys(D,g),kin(D,g))}catch(e){}const w=document.querySelectorAll("#clist li.warn").length;if(w<bw){bw=w;best=n}}   // jede Kandidatin kurz prüfen, die mit den wenigsten Warnungen nehmen
+ D=D0;setD(Object.assign({},pick(best)));D.style=st;D.speed=sp;S.tl=0;S.gt=0;S.trail=[];S.lat=0;syncUI();stats();push();msg(`${best} · ${{steady:"gleichmäßig",stopgo:"Stop & Go",jig:"Faulenzen",glide:"Glide"}[st]} · ${String(sp).replace(".",",")} m/s bei ${T} °C`)};
 $("undo").onclick=()=>goHist(-1);$("redo").onclick=()=>goHist(1);
 const togglePlay=()=>{playing=!playing;S.last=0;$("play").textContent=playing?"Pause":"Start"};
 $("play").onclick=togglePlay;$("play").textContent=playing?"Pause":"Start";
