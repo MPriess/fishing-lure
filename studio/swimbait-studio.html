@@ -697,12 +697,15 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
   const xs=P.map(p=>xr+p[0]),ys=P.map(p=>zt+p[1]),bx0=Math.min(...xs),bx1=Math.max(...xs),by0=Math.min(...ys),by1=Math.max(...ys),tt=new THREE.CanvasTexture(tc2);tt.encoding=THREE.sRGBEncoding;tt.repeat.set(1/(bx1-bx0),1/(by1-by0));tt.offset.set(-bx0/(bx1-bx0),-by0/(by1-by0));
   const fin=new THREE.Mesh(fg,new THREE.MeshPhysicalMaterial({color:D.finColor,map:tt,roughness:.6,clearcoat:.15,envMapIntensity:.35,transparent:true,opacity:.35+.6*D.finA,side:THREE.DoubleSide}));const last=T3.piv[T3.piv.length-1];fin.position.x=-last.jx;last.pv.add(fin)}
  // Augen
- {const p=g.at(D.tp*.3),x=(g.xMax-p.x)/ppm,s=ip(x),y=-((p.t+(p.b-p.t)*.4)-g.cy)/ppm,r=g.Hp/ppm*(.055+.06*D.eyeSize);const em=new THREE.MeshStandardMaterial({color:D.eyeColor,roughness:.15,metalness:.1});
-  const pm=new THREE.MeshPhysicalMaterial({color:0x050505,roughness:.1,clearcoat:1,clearcoatRoughness:.02}),hm=new THREE.MeshBasicMaterial({color:0xffffff});
+ {const p=g.at(D.tp*.3),x=(g.xMax-p.x)/ppm,s=ip(x),y=-((p.t+(p.b-p.t)*.4)-g.cy)/ppm,r=g.Hp/ppm*(.055+.06*D.eyeSize);const ec=document.createElement("canvas");ec.width=ec.height=256;{const q=ec.getContext("2d"),C=128;let gr=q.createRadialGradient(C*.85,C*.8,4,C,C,C);gr.addColorStop(0,mix(D.eyeColor,"#ffffff",.45));gr.addColorStop(.55,D.eyeColor);gr.addColorStop(.92,mix(D.eyeColor,"#000000",.45));gr.addColorStop(1,"#0a0a0a");q.fillStyle=gr;q.fillRect(0,0,256,256);   // Folienauge: Iris mit feinen Strahlen, dunkler Rand, Pupille
+   for(let k=0;k<90;k++){const a=k/90*Math.PI*2;q.strokeStyle=k%2?"rgba(255,255,255,.22)":"rgba(0,0,0,.16)";q.lineWidth=1.6;q.beginPath();q.moveTo(C+Math.cos(a)*C*.5,C+Math.sin(a)*C*.5);q.lineTo(C+Math.cos(a)*C*.93,C+Math.sin(a)*C*.93);q.stroke()}
+   q.fillStyle="#050505";q.beginPath();q.ellipse(C,C,C*.44,C*.5,0,0,7);q.fill();q.strokeStyle="rgba(255,255,255,.25)";q.lineWidth=3;q.beginPath();q.ellipse(C,C,C*.47,C*.53,0,0,7);q.stroke()}
+  const et=new THREE.CanvasTexture(ec);et.encoding=THREE.sRGBEncoding;et.anisotropy=4;const em=new THREE.MeshStandardMaterial({map:et,roughness:.3,metalness:.35,envMapIntensity:.9}),dm=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.16,roughness:.03,metalness:0,clearcoat:1,clearcoatRoughness:.01,envMapIntensity:1.6,depthWrite:false});
   const u=Math.max(-.9,Math.min(.9,(y-s[3])/s[2])),zs=s[1]*Math.sqrt(1-u*u),tl=Math.atan2(u/s[2],Math.sqrt(1-u*u)/s[1]);   // Auge sitzt auf der Körperoberfläche und folgt ihrer Wölbung
-  for(const z of[-1,1]){const eg=new THREE.Group();eg.position.set(x,y,z*zs);eg.rotation.x=-z*tl;T3.piv[0].pv.add(eg);const e=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),em);e.scale.set(1,1,.5);e.position.set(0,0,-z*r*.3);eg.add(e);   // flaches 3D-Auge: Iris, Pupille, Glanzpunkt
-   const pu=new THREE.Mesh(new THREE.SphereGeometry(r*.48,16,12),pm);pu.scale.set(1,1.15,.35);pu.position.set(-r*.05,0,z*r*.12);eg.add(pu);
-   const hl=new THREE.Mesh(new THREE.SphereGeometry(r*.12,10,8),hm);hl.position.set(r*.2,r*.28,z*r*.3);eg.add(hl)}}
+  for(const z of[-1,1]){const eg=new THREE.Group();eg.position.set(x,y,z*zs);eg.rotation.x=-z*tl;T3.piv[0].pv.add(eg);   // Iris unter klarer Epoxid-Kuppel
+   const ir=new THREE.Mesh(new THREE.CircleGeometry(r,40),em);if(z<0)ir.rotation.y=Math.PI;ir.position.z=z*r*.2;eg.add(ir);
+   const rim=new THREE.Mesh(new THREE.TorusGeometry(r*1.01,r*.06,6,40),em);rim.position.z=z*r*.18;eg.add(rim);
+   const dome=new THREE.Mesh(new THREE.SphereGeometry(r*1.04,28,12,0,Math.PI*2,0,Math.PI/2),dm);dome.rotation.x=z*Math.PI/2;dome.scale.y=.4;dome.position.z=z*r*.2;eg.add(dome)}}
  // Beschläge: Schnuröse, Bauchösen, Drillinge, Einzelhaken / hardware: line tie, hangers, trebles, top hook
  {const steel=new THREE.MeshStandardMaterial({color:"#55595f",roughness:.24,metalness:.9}),segOf=x=>{for(let i=0;i<C.length-1;i++)if(x<=C[i]&&x>=C[i+1])return T3.piv[i];return T3.piv[0]};
   const add=(o,x)=>{const sg=segOf(x);o.position.x+=x-sg.jx;sg.pv.add(o)};
