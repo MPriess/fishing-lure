@@ -233,7 +233,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div id="panes"></div>
   </div>
   <div class="check" id="checkbox">
-    <div class="chead"><h3>Köder-Check</h3>
+    <div class="chead"><h3>Köder-Check</h3><button id="trim" title="Füllgrad (Druck) oder Blei so setzen, dass der Köder zum gewählten Einholstil treibt, schwebt oder sinkt">Austrimmen</button>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Wasser<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="1" max="22" step="1"></label>
       <label class="mini" for="i_current" style="flex:0 1 170px">Strömung<output id="o_current"></output><input type="range" id="i_current" data-k="current" min="0" max=".6" step=".02"></label>
       <div class="seg" data-k="flowdir" role="group" aria-label="Zugrichtung zur Strömung"><button data-v="quer">quer</button><button data-v="gegen">gegen</button><button data-v="mit">mit</button></div>
@@ -1033,6 +1033,11 @@ $("dice").onclick=()=>{const R=rng(Date.now()%99991),p=PAL[R()*PAL.length|0],pic
 $("pinb").onclick=()=>{CMP=JSON.parse(JSON.stringify(D));if(!CMP.name)CMP.name="B";cmpRender();msg("Als B gemerkt")};
 $("swapb").onclick=()=>{if(!CMP){msg("Zuerst einen Entwurf als B merken");return}const a=JSON.parse(JSON.stringify(D));setD(CMP);CMP=a;cmpRender();msg("A und B getauscht")};
 $("clearb").onclick=()=>{CMP=null;cmpRender()};
+const TR={"btn": "Austrimmen", "title": "Füllgrad (Druck) oder Blei so setzen, dass der Köder zum gewählten Einholstil treibt, schwebt oder sinkt", "tg": {"wake": "treibt auf", "glide": "sinkt langsam", "stopgo": "sinkt sehr langsam", "steady": "schwebt", "jig": "sinkt zum Faulenzen"}, "via_i": "Füllgrad", "via_b": "Blei", "lim": "Grenze erreicht"};
+$("trim").onclick=()=>{const g=BK?BK.g:geom(D),tv={wake:-.06,glide:.09,stopgo:.05,steady:.01,jig:.25}[D.style]??.01,vs=()=>phys(D,g).vs,pr=D.mat==="print",k=pr?"infill":"ballast",lo0=pr?0:.5,hi0=pr?100:60;
+ let lo=lo0,hi=hi0;for(let i=0;i<40;i++){const mid=(lo+hi)/2;D[k]=mid;if(vs()>tv)hi=mid;else lo=mid}   // mehr Füllung/Blei = schneller sinken
+ {const st=pr?1:.5,x=(lo+hi)/2,c=[Math.floor(x/st)*st,Math.ceil(x/st)*st].map(v=>Math.max(lo0,Math.min(hi0,v)));let best=c[0],bd=1e9;for(const v of c){D[k]=v;const d=Math.abs(vs()-tv);if(d<bd){bd=d;best=v}}D[k]=best}const at=D[k]<=lo0+.01||D[k]>=hi0-.01;
+ push();syncUI();rebake(false);stats();const v=vs();msg(`${TR.tg[D.style]||TR.tg.steady}: ${pr?TR.via_i+" "+D[k]+" %":TR.via_b+" "+D[k]+" g"} · ${Math.abs(v*100).toFixed(0)} cm/s ${v<0?"auf":"ab"}${at?" · "+TR.lim:""}${D.style==="steady"||D.style==="stopgo"?" · Feinabstimmung mit Bleiband im Eimer":""}`)};
 $("undo").onclick=()=>goHist(-1);$("redo").onclick=()=>goHist(1);
 const togglePlay=()=>{playing=!playing;S.last=0;$("play").textContent=playing?"Pause":"Start"};
 $("play").onclick=togglePlay;$("play").textContent=playing?"Pause":"Start";

@@ -233,7 +233,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div id="panes"></div>
   </div>
   <div class="check" id="checkbox">
-    <div class="chead"><h3>Bait check</h3><button id="suggest" title="Pick preset, retrieve and speed for the water temperature, clarity and light">Suggest for conditions</button>
+    <div class="chead"><h3>Bait check</h3><button id="trim" title="Set infill (print) or ballast so the bait floats, suspends or sinks as the chosen retrieve wants">Auto-trim</button><button id="suggest" title="Pick preset, retrieve and speed for the water temperature, clarity and light">Suggest for conditions</button>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Water<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="38" max="88" step="1"></label>
       <label class="mini" for="i_depth" style="flex:0 1 160px">Depth<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="30" step="1"></label>
       <div class="seg" data-k="cover" role="group" aria-label="Cover"><button data-v="open">Open</button><button data-v="grass">Grass</button><button data-v="wood">Wood</button><button data-v="rock">Rock</button></div>
@@ -1043,6 +1043,11 @@ $("suggest").onclick=()=>{const T=D.temp,v=D.view,pick=n=>PRE.find(p=>p.name===n
  else if(v==="nacht"){n="Hitch 8";st="wake";sp=.25;extra={mat:"wood",ballast:2}}
  else{n=v==="trueb"?"Gizzard Shad 7":"Rainbow Trout 9";st="steady";sp=.35}
  setD(Object.assign({},pick(n),extra));D.style=st;D.speed=sp;S.tl=0;S.gt=0;S.trail=[];syncUI();stats();push();msg(`${n} · ${st} · ${(sp*3.281).toFixed(1)} ft/s for ${T} °F`)};
+const TR={"btn": "Auto-trim", "title": "Set infill (print) or ballast so the bait floats, suspends or sinks as the chosen retrieve wants", "tg": {"wake": "floats", "glide": "slow sink", "stopgo": "very slow sink", "steady": "suspends", "jig": "sinks for hopping"}, "via_i": "infill", "via_b": "ballast", "lim": "limit reached"};
+$("trim").onclick=()=>{const g=BK?BK.g:geom(D),tv={wake:-.06,glide:.09,stopgo:.05,steady:.01,jig:.25}[D.style]??.01,vs=()=>phys(D,g).vs,pr=D.mat==="print",k=pr?"infill":"ballast",lo0=pr?0:.5,hi0=pr?100:60;
+ let lo=lo0,hi=hi0;for(let i=0;i<40;i++){const mid=(lo+hi)/2;D[k]=mid;if(vs()>tv)hi=mid;else lo=mid}   // mehr Füllung/Blei = schneller sinken
+ {const st=pr?1:.5,x=(lo+hi)/2,c=[Math.floor(x/st)*st,Math.ceil(x/st)*st].map(v=>Math.max(lo0,Math.min(hi0,v)));let best=c[0],bd=1e9;for(const v of c){D[k]=v;const d=Math.abs(vs()-tv);if(d<bd){bd=d;best=v}}D[k]=best}const at=D[k]<=lo0+.01||D[k]>=hi0-.01;
+ push();syncUI();rebake(false);stats();const v=vs();msg(`${TR.tg[D.style]||TR.tg.steady}: ${pr?TR.via_i+" "+D[k]+" %":TR.via_b+" "+D[k]+" g"} · ${Math.abs(v*39.37).toFixed(1)} in/s ${v<0?"up":"down"}${at?" · "+TR.lim:""}${D.style==="steady"||D.style==="stopgo"?" · fine-tune with lead tape in a bucket":""}`)};
 $("undo").onclick=()=>goHist(-1);$("redo").onclick=()=>goHist(1);
 const togglePlay=()=>{playing=!playing;S.last=0;$("play").textContent=playing?"Pause":"Play"};
 $("play").onclick=togglePlay;$("play").textContent=playing?"Pause":"Play";
