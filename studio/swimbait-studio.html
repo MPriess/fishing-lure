@@ -441,8 +441,8 @@ function bake(D,k){
   c.lineWidth=1.1;c.strokeStyle="rgba(255,255,255,.28)";c.beginPath();c.moveTo(p.x,p.t-2);c.quadraticCurveTo(p.x+11,my,p.x,p.b+2);c.stroke()}
  c.restore();
  c.lineWidth=1;c.strokeStyle="rgba(0,0,0,.4)";bodyPath(c,g);c.stroke();
- // pectoral fin over flank
- {const p=g.at(D.tp*.86),h=p.b-p.t,ox=p.x+6,oy=p.t+h*.62,L=g.Hp*.24,b=[],t=[];for(let i=0;i<9;i++){const u=i/8;b.push([ox,oy+u*h*.08]);const a=-.15+u*.75,l=L*(.75+.25*Math.sin(Math.PI*u));t.push([ox+Math.cos(a)*l,oy+Math.sin(a)*l])}fin(c,b,t,fc,fa*.85,8)}
+ // pectoral fin over flank – eigene Ebene: in 2D aufgemalt, in 3D als echte Flosse
+ const PEC=mk(W,H);{const p=g.at(D.tp*.86),h=p.b-p.t,ox=p.x+6,oy=p.t+h*.62,L=g.Hp*.24,b=[],t=[];for(let i=0;i<9;i++){const u=i/8;b.push([ox,oy+u*h*.08]);const a=-.15+u*.75,l=L*(.75+.25*Math.sin(Math.PI*u));t.push([ox+Math.cos(a)*l,oy+Math.sin(a)*l])}{const pq=PEC.getContext("2d");pq.scale(k,k);fin(pq,b,t,fc,fa*.85,8)}}
  // eye
  {const te=D.tp*.3,p=g.at(te),h=p.b-p.t,ex=p.x,ey=p.t+h*.4,r=g.Hp*(.055+.06*D.eyeSize);
   c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.arc(ex+1,ey+1.5,r*1.18,0,7);c.fill();
@@ -466,7 +466,8 @@ function bake(D,k){
  if(v!=="human"){seeCanvas(base,v);seeCanvas(flashed,v);V=Object.assign({},D);for(const c of CK)V[c]=seeHex(D[c],v)}
  let decL=null,decR=null,mb=null,mf=null;
  if(hasMarks(D)){const dl=(mir)=>{const d=mk(W,H),q=d.getContext("2d");q.scale(k,k);bodyPath(q,g);q.clip();drawMarks(q,D,g,mir);return d};decL=dl(false);decR=dl(true);if(v!=="human"){seeCanvas(decL,v);seeCanvas(decR,v)}
-  const cp=s=>{const d=mk(W,H),q=d.getContext("2d");q.drawImage(s,0,0);q.drawImage(decL,0,0);return d};mb=cp(base);mf=cp(flashed)}
+}
+ if(v!=="human")seeCanvas(PEC,v);{const cp=s=>{const d=mk(W,H),q=d.getContext("2d");q.drawImage(s,0,0);q.drawImage(PEC,0,0);if(decL)q.drawImage(decL,0,0);return d};mb=cp(base);mf=cp(flashed)}
  return{g,base:mb||base,flashed:mf||flashed,base0:base,flashed0:flashed,decL,decR,D:V,bars:BARS};
 }
 
@@ -741,9 +742,12 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
     q.strokeStyle="rgba(0,0,0,.32)";q.lineWidth=2.4;q.lineCap="round";for(let k=0;k<B.length;k++){const [u0,v0]=U(B[k]),[u1,v1]=U(Tp[k]);q.beginPath();q.moveTo(u0,v0);q.lineTo(u0+(u1-u0)*.96,v0+(v1-v0)*.96);q.stroke()}
     const mb=B.reduce((a,p)=>[a[0]+p.x/B.length,a[1]+p.y/B.length],[0,0]),mt=Tp.reduce((a,p)=>[a[0]+p.x/Tp.length,a[1]+p.y/Tp.length],[0,0]),[gu0,gv0]=U({x:mb[0],y:mb[1]}),[gu1,gv1]=U({x:mt[0],y:mt[1]}),gr=q.createLinearGradient(gu0,gv0,gu1,gv1);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.55,"rgba(0,0,0,.1)");gr.addColorStop(1,"rgba(0,0,0,.55)");q.globalCompositeOperation="destination-out";q.fillStyle=gr;q.fillRect(0,0,W,W);
     const ft=new THREE.CanvasTexture(cv);ft.encoding=THREE.sRGBEncoding;ft.repeat.set(1/(x1-x0||1),1/(y1-y0||1));ft.offset.set(-x0/(x1-x0||1),-y0/(y1-y0||1));mm=fm.clone();mm.map=ft}catch(e){}
-   const m=new THREE.Mesh(geo,mm);m.position.set(-sg.jx,0,z||0);if(rx)m.rotation.x=rx;sg.pv.add(m)};
+   const m=new THREE.Mesh(geo,mm);m.position.set(-sg.jx,0,z||0);if(rx)m.rotation.x=rx;sg.pv.add(m);return m};
   if(+D.dorsal){mk(...finAlong(g,.4,.63,-1,.26,.08,.55,14));mk(...finAlong(g,.66,.82,-1,.11,.06,.35,10))}
-  mk(...finAlong(g,.42,.5,1,.17,.06,.7,8));mk(...finAlong(g,.68,.81,1,.13,.05,.5,10));}
+  mk(...finAlong(g,.42,.5,1,.17,.06,.7,8));mk(...finAlong(g,.68,.81,1,.13,.05,.5,10));
+  {const p=g.at(D.tp*.86),h=p.b-p.t,ox=p.x+6,oy=p.t+h*.62,L=g.Hp*.24,b=[],t=[];for(let i=0;i<9;i++){const u=i/8;b.push([ox,oy+u*h*.08]);const a=-.15+u*.75,l=L*(.75+.25*Math.sin(Math.PI*u));t.push([ox+Math.cos(a)*l,oy+Math.sin(a)*l])}   // Brustflossen: am Körper angesetzt, nach hinten-außen abgespreizt
+   for(const z of[-1,1]){const m=mk(b,t),pv=m.parent,sg=T3.piv.find(q=>q.pv===pv)||T3.piv[0];pv.remove(m);const B=P(ox,oy+h*.04),s0=ip(B.x),u=Math.max(-.9,Math.min(.9,(B.y-s0[3])/s0[2])),zs=s0[1]*Math.sqrt(1-u*u)*.97,pg=new THREE.Group();
+    pg.position.set(B.x-sg.jx,B.y,z*zs);m.position.set(-B.x,-B.y,0);m.scale.z=.6;pg.add(m);pg.rotation.order="YXZ";pg.rotation.y=z*.62;pg.rotation.x=z*.12;sg.pv.add(pg)}}}
  root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;try{T3.bb=new THREE.Box3().setFromObject(wrap)}catch(e){T3.bb=null}T3.sc.add(wrap)}
 let V3VIS=true;try{new IntersectionObserver(es=>{for(const e of es)V3VIS=e.isIntersecting}).observe($("v3d"))}catch(e){}   // 3D nur rendern, solange sichtbar / render 3D only while on screen
 function cam3D(shY){const bb=T3.bb,top=bb&&isFinite(bb.max.y)?bb.max.y:D.len*D.hr*.6,wd=bb&&isFinite(bb.max.x)?bb.max.x-bb.min.x:D.len*1.25,tn=Math.tan(15*Math.PI/180),asp=T3.cam.aspect||1.5,yc=(top+shY)/2,d=Math.max((top-shY+6)/2/tn*1.16,wd/2/(tn*asp)*1.08)*(T3.zoom||1);T3.cam.position.set(0,yc,d);T3.cam.lookAt(0,yc,0)}   // Bildausschnitt: Köder, Haken und Schatten passen in jede Fenstergröße
