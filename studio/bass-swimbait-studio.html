@@ -761,16 +761,16 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   (ti==3?`<p class="hint">Hooks, weight and material decide whether the bait sinks or rises on a pause. In stop &amp; go you see it directly: the flow lines tilt and the tail keeps fluttering on the fall.</p>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".pane").forEach((p,i)=>p.hidden=i!=b.dataset.t)};
- const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="finMat"||k==="coat"||k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"){stats();codeOut()}else rebake()};
+ const onIn=e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;D[k]=e.target.type==="range"?+v:(k==="dorsal"?+v:v);paintCtl(k);if(k==="finMat"||k==="coat"||k==="balpos"||k==="speed"||k==="tremble"||k==="ballast"||k==="mat"||k==="temp"||k==="wall"||k==="infill"){stats();codeOut()}else rebake(e.type==="input"&&e.target.type==="range")};
  $("panes").addEventListener("click",e=>{const b=e.target.closest("[data-sch]");if(!b)return;const x=SCH[+b.dataset.sch];push();Object.assign(D,x[2]);syncUI();rebake();push();msg(x[0]+" ✓")});
- for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>push())}
+ for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>{push();if(BK&&BK.fast)rebake(false)})}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Reset")});
  document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="cover"){}if(k==="style"){S.tl=0;S.gt=0;S.trail=[];S.lat=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
 function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(k==="slow"?+b.dataset.v===+D[k]:b.dataset.v===D[k])))})}
 const fmt={};UI.forEach(([,it])=>it.forEach(([k,,a,b,st,f])=>{if(typeof f==="function")fmt[k]=[f,a,b]}));RUN.forEach(([k,,,a,b,f])=>fmt[k]=[f,a,b]);
 function paintCtl(k){const el=$("i_"+k);if(!el)return;if(fmt[k]){const[f,a,b]=fmt[k];$("o_"+k).textContent=f(D[k]);el.style.setProperty("--p",((D[k]-a)/(b-a)*100)+"%")}}
 function syncUI(){for(const k in D){const el=$("i_"+k);if(el){el.value=D[k];paintCtl(k)}}syncSeg();$("nm").value=D.name||"";codeOut()}
-let rq=0;function rebake(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;BK=bake(D,kNow);S.vort=[];S.ring=[];stats();codeOut()})}
+let rq=0,rqFast=true;function rebake(fast){rqFast=rqFast&&!!fast;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const fa=rqFast;rqFast=true;BK=bake(D,fa?kNow*.5:kNow);BK.fast=fa;S.vort=[];S.ring=[];stats();if(!fa)codeOut()})}   // beim Ziehen halbe Auflösung, beim Loslassen scharf
 const DRAFT="bass-swimbait-studio-draft";
 function push(){const s=JSON.stringify(D);if(hist[hi]===s)return;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;try{localStorage.setItem(DRAFT,s)}catch(e){}}
 function goHist(d){const j=hi+d;if(j<0||j>=hist.length){msg(d<0?"Nothing to undo":"Nothing to redo");return}hi=j;D=JSON.parse(hist[hi]);syncUI();rebake()}
