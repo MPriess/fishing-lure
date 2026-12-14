@@ -1008,7 +1008,7 @@ $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad"
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design code copied")}catch(e){$("code").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
 $("load").onclick=()=>{try{const s=$("code").value.replace(/^BSS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code loaded")}catch(e){msg("That is not a valid design code.")}};
 
-try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];d.slow=1;D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
 {const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()]]],
