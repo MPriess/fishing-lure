@@ -648,7 +648,7 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
    const pt=new THREE.Mesh(new THREE.ConeGeometry(.6,L*.22,8),steel);pt.position.set(-L+L*.11,L*.36,0);pt.rotation.z=-Math.PI/2;hk.add(pt);
    hk.position.y=yt+.6;add(hk,x)}}
  // dunkler Gelenkkern in den Spalten / dark hinge core in the joint gaps
- {const hm=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.6});for(let i=1;i<C.length-1;i++){const s0=ip(C[i]),c=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1.6,28),hm);c.rotation.z=Math.PI/2;c.scale.set(s0[2]*.9,1,s0[1]*.9);c.position.set(C[i]-T3.piv[i-1].jx,s0[3],0);T3.piv[i-1].pv.add(c)}}
+ {const hm=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.6});for(let i=1;i<C.length-1;i++){const s0=ip(C[i]),c=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1.6,28),hm);c.rotation.z=Math.PI/2;c.scale.set(s0[2]*.985,1,s0[1]*.985);c.position.set(C[i]-T3.piv[i-1].jx,s0[3],0);T3.piv[i-1].pv.add(c)}}
  // Flossen wie in der 2D-Zeichnung: Rücken-, Bauch-, After- und Brustflossen / fins as in the 2D drawing
  {const rc=document.createElement("canvas");rc.width=rc.height=64;{const q=rc.getContext("2d");q.fillStyle="#fff";q.fillRect(0,0,64,64);q.strokeStyle="rgba(0,0,0,.35)";q.lineWidth=3;for(let x=8;x<64;x+=16){q.beginPath();q.moveTo(x,0);q.lineTo(x,64);q.stroke()}}   // Flossenstrahlen
   const rt=new THREE.CanvasTexture(rc);rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.repeat.set(.08,.08);rt.encoding=THREE.sRGBEncoding;
@@ -657,9 +657,7 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
   const mk=(b,t,z,rx)=>{const pts=[...b.map(p=>P(...p)),...t.slice().reverse().map(p=>P(...p))],xs=pts.map(p=>p.x),cx=(Math.min(...xs)+Math.max(...xs))/2,sg=seg(cx);
    const geo=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:.7,bevelEnabled:false});geo.translate(0,0,-.35);const m=new THREE.Mesh(geo,fm);m.position.set(-sg.jx,0,z||0);if(rx)m.rotation.x=rx;sg.pv.add(m)};
   if(+D.dorsal){mk(...finAlong(g,.4,.63,-1,.26,.08,.55,14));mk(...finAlong(g,.66,.82,-1,.11,.06,.35,10))}
-  mk(...finAlong(g,.42,.5,1,.17,.06,.7,8));mk(...finAlong(g,.68,.81,1,.13,.05,.5,10));
-  {const p=g.at(D.tp*.86),h=p.b-p.t,ox=p.x+6,oy=p.t+h*.62,L=g.Hp*.24,b=[],t=[];for(let i=0;i<9;i++){const u=i/8;b.push([ox,oy+u*h*.08]);const a=-.15+u*.75,l=L*(.75+.25*Math.sin(Math.PI*u));t.push([ox+Math.cos(a)*l,oy+Math.sin(a)*l])}
-   const s0=ip((g.xMax-ox)/ppm);for(const z of[-1,1])mk(b,t,z*(s0[1]+.6),-z*1.05)}}
+  mk(...finAlong(g,.42,.5,1,.17,.06,.7,8));mk(...finAlong(g,.68,.81,1,.13,.05,.5,10));}
  root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;T3.sc.add(wrap)}
 let V3VIS=true;try{new IntersectionObserver(es=>{for(const e of es)V3VIS=e.isIntersecting}).observe($("v3d"))}catch(e){}   // 3D nur rendern, solange sichtbar / render 3D only while on screen
 function draw3D(K,go){if(!T3||!V3VIS)return;T3.n=(T3.n||0)+1;if(T3.n%(T3.every||1))return;   // langsame Geräte: 3D nur jedes 2./3. Bild
