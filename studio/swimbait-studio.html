@@ -689,7 +689,13 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
   const fm=new THREE.MeshPhysicalMaterial({color:D.finColor,map:rt,roughness:.6,clearcoat:.15,envMapIntensity:.35,transparent:true,opacity:.35+.6*D.finA,side:THREE.DoubleSide,depthWrite:false}),P=(px,py)=>new THREE.Vector2((g.xMax-px)/ppm,-(py-g.cy)/ppm);
   const seg=x=>{for(let i=0;i<C.length-1;i++)if(x<=C[i]&&x>=C[i+1])return T3.piv[i];return T3.piv[0]};
   const mk=(b,t,z,rx)=>{const pts=[...b.map(p=>P(...p)),...t.slice().reverse().map(p=>P(...p))],xs=pts.map(p=>p.x),cx=(Math.min(...xs)+Math.max(...xs))/2,sg=seg(cx);
-   const geo=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:.7,bevelEnabled:false});geo.translate(0,0,-.35);const m=new THREE.Mesh(geo,fm);m.position.set(-sg.jx,0,z||0);if(rx)m.rotation.x=rx;sg.pv.add(m)};
+   const geo=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:.7,bevelEnabled:false});geo.translate(0,0,-.35);let mm=fm;
+   try{const ys=pts.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),W=256,cv=document.createElement("canvas");cv.width=cv.height=W;const q=cv.getContext("2d"),U=p=>[(p.x-x0)/(x1-x0||1)*W,(1-(p.y-y0)/(y1-y0||1))*W],B=b.map(p=>P(...p)),Tp=t.map(p=>P(...p));   // Flossenhaut mit Strahlen von der Ansatzlinie zur Spitze, Saum zum Rand hin durchscheinend
+    q.fillStyle="#fff";q.beginPath();pts.forEach((p,k)=>{const [u,v]=U(p);k?q.lineTo(u,v):q.moveTo(u,v)});q.closePath();q.fill();
+    q.strokeStyle="rgba(0,0,0,.32)";q.lineWidth=2.4;q.lineCap="round";for(let k=0;k<B.length;k++){const [u0,v0]=U(B[k]),[u1,v1]=U(Tp[k]);q.beginPath();q.moveTo(u0,v0);q.lineTo(u0+(u1-u0)*.96,v0+(v1-v0)*.96);q.stroke()}
+    const mb=B.reduce((a,p)=>[a[0]+p.x/B.length,a[1]+p.y/B.length],[0,0]),mt=Tp.reduce((a,p)=>[a[0]+p.x/Tp.length,a[1]+p.y/Tp.length],[0,0]),[gu0,gv0]=U({x:mb[0],y:mb[1]}),[gu1,gv1]=U({x:mt[0],y:mt[1]}),gr=q.createLinearGradient(gu0,gv0,gu1,gv1);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.55,"rgba(0,0,0,.1)");gr.addColorStop(1,"rgba(0,0,0,.55)");q.globalCompositeOperation="destination-out";q.fillStyle=gr;q.fillRect(0,0,W,W);
+    const ft=new THREE.CanvasTexture(cv);ft.encoding=THREE.sRGBEncoding;ft.repeat.set(1/(x1-x0||1),1/(y1-y0||1));ft.offset.set(-x0/(x1-x0||1),-y0/(y1-y0||1));mm=fm.clone();mm.map=ft}catch(e){}
+   const m=new THREE.Mesh(geo,mm);m.position.set(-sg.jx,0,z||0);if(rx)m.rotation.x=rx;sg.pv.add(m)};
   if(+D.dorsal){mk(...finAlong(g,.4,.63,-1,.26,.08,.55,14));mk(...finAlong(g,.66,.82,-1,.11,.06,.35,10))}
   mk(...finAlong(g,.42,.5,1,.17,.06,.7,8));mk(...finAlong(g,.68,.81,1,.13,.05,.5,10));}
  root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;T3.sc.add(wrap)}
