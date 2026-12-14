@@ -673,6 +673,7 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(`Ausschlag ±${(K.App/2).toFixed(0)} mm`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,16,TH-14)}
 
 let CMP=null;
+const glideOf=o=>([28,62,42,32,26][o.joints]||26)*(.55+.45*o.tremble)*(o.joints?Math.min(1,(o.jstop||30)/30):1),filG=(o,P)=>o.mat==="print"?(P.shell+(P.V-P.shell)*o.infill/100)*1.05*(FIL[o.fil]||FIL.petg)[1]:0;   // wie Köder-Check und Druckabschätzung
 function cmpRender(){const el=$("cmp");if(!CMP){el.innerHTML=`<div class="empty" style="margin:6px 0 12px">Einen Entwurf als B merken und dann A verändern: B erscheint gestrichelt auf dem Zeichenblatt, die Tabelle zeigt die Unterschiede.</div>`;return}
  const gA=BK?BK.g:geom(D),gB=geom(CMP),PA=phys(D,gA),PB=phys(CMP,gB),KA=kin(D,gA),KB=kin(CMP,gB);
  const row=(n,a,b,fm,u)=>{const d=a-b;return`<tr><td>${n}</td><td>${fm(a)}${u}</td><td>${fm(b)}${u}</td><td class="${Math.abs(d)>1e-9?"up":""}">${d>0?"+":d<0?"−":"±"}${fm(Math.abs(d))}${u}</td></tr>`};
@@ -680,7 +681,7 @@ function cmpRender(){const el=$("cmp");if(!CMP){el.innerHTML=`<div class="empty"
  el.innerHTML=`<div class="scroll"><table class="cmpt"><thead><tr><th></th><th>A ${esc(D.name||"")}</th><th>B ${esc(CMP.name||"")}</th><th>A − B</th></tr></thead><tbody>
  ${row("Länge",D.len,CMP.len,f0," mm")}${row("Höhe",PA.hm,PB.hm,f0," mm")}${row("Gewicht",PA.m,PB.m,f1," g")}
  ${row("Sinkrate (+ sinkt)",PA.vs*100,PB.vs*100,f0," cm/s")}${row("Schlag bei A-Tempo",KA.fOf(D.speed),KB.fOf(D.speed),f1," Hz")}
- ${row("Ausschlag",KA.App/2,KB.App/2,f1," mm")}${row("Druckwelle",KA.press,KB.press,f2,"")}${row("Gelenke",D.joints,CMP.joints,f0,"")}</tbody></table></div>`}
+ ${row("Ausschlag",KA.App/2,KB.App/2,f1," mm")}${row("Druckwelle",KA.press,KB.press,f2,"")}${row("Gelenke",D.joints,CMP.joints,f0,"")}${row("Gleitwinkel",glideOf(D),glideOf(CMP),f0,"°")}${row("Filament",filG(D,PA),filG(CMP,PB),f0," g")}</tbody></table></div>`}
 function drawCmp(g){if(!CMP)return;const gB=geom(CMP),k=(g.xMax-g.x0)/(gB.xMax-gB.x0),same=Math.abs(CMP.len-D.len)<1;   // Formvergleich auf A-Länge, echte Größen stehen in der Tabelle
  tc.save();tc.translate(g.x0,g.cy);tc.scale(k,k);tc.translate(-gB.x0,-gB.cy);bodyPath(tc,gB);tc.restore();tc.save();tc.setLineDash([6,5]);tc.strokeStyle="rgba(0,0,0,.7)";tc.lineWidth=1.4;tc.stroke();
  tc.setLineDash([]);tc.font="700 13px 'JetBrains Mono',monospace";tc.fillStyle="#000";tc.fillText(same?"B":`B-Form (${(CMP.len/D.len).toFixed(2).replace(".",",")}× so groß wie A)`,Math.min(g.x0+(gB.xMax-gB.x0)*k+6,DW-340),g.cy-34);tc.restore()}
