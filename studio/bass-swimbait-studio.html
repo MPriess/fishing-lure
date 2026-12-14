@@ -671,6 +671,7 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(D.style==="wake"?((S.wake||0)>.3?"V-wake 19.5°":"under the surface"):D.style==="glide"?`Glide ±${Math.round(glideAngle())}°`:`Tail swing ±${(K.App/2/25.4).toFixed(1)} in`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Thump ${K.press<.6?"subtle":K.press<1.4?"medium":"strong"}`,16,TH-14)}
 
 let CMP=null;
+const bassFrom=o=>o.len/(o.hr>=.3?.34:o.hr>=.24?.4:.45)/25.4,glideOf=o=>([28,62,42,32,26][o.joints]||26)*(.55+.45*o.tremble)*(o.joints?Math.min(1,(o.jstop||30)/30):1);   // wie im Köder-Check / same as the bait check
 function cmpRender(){const el=$("cmp");if(!CMP){el.innerHTML=`<div class="empty" style="margin:6px 0 12px">Pin a design as B, then change A: B shows as a dashed outline on the sheet and the table lists the differences.</div>`;return}
  const gA=BK?BK.g:geom(D),gB=geom(CMP),PA=phys(D,gA),PB=phys(CMP,gB),KA=kin(D,gA),KB=kin(CMP,gB);
  const row=(n,a,b,fm,u)=>{const d=a-b;return`<tr><td>${n}</td><td>${fm(a)}${u}</td><td>${fm(b)}${u}</td><td class="${Math.abs(d)>1e-9?"up":""}">${d>0?"+":d<0?"−":"±"}${fm(Math.abs(d))}${u}</td></tr>`};
@@ -678,7 +679,7 @@ function cmpRender(){const el=$("cmp");if(!CMP){el.innerHTML=`<div class="empty"
  el.innerHTML=`<div class="scroll"><table class="cmpt"><thead><tr><th></th><th>A ${esc(D.name||"")}</th><th>B ${esc(CMP.name||"")}</th><th>A − B</th></tr></thead><tbody>
  ${row("Length",D.len/25.4,CMP.len/25.4,f1," in")}${row("Depth",PA.hm/25.4,PB.hm/25.4,f2," in")}${row("Weight",PA.m/28.35,PB.m/28.35,f2," oz")}
  ${row("Sink rate (+ sinks)",PA.vs*39.37,PB.vs*39.37,f1," in/s")}${row("Tail beat at A speed",KA.fOf(D.speed),KB.fOf(D.speed),f1," Hz")}
- ${row("Tail swing",KA.App/2/25.4,KB.App/2/25.4,f2," in")}${row("Thump index",KA.press,KB.press,f2,"")}${row("Joints",D.joints,CMP.joints,v=>String(v),"")}</tbody></table></div>`}
+ ${row("Tail swing",KA.App/2/25.4,KB.App/2/25.4,f2," in")}${row("Thump index",KA.press,KB.press,f2,"")}${row("Joints",D.joints,CMP.joints,v=>String(v),"")}${row("Bass from (gape)",bassFrom(D),bassFrom(CMP),v=>Math.round(v)+""," in")}${row("Glide angle",glideOf(D),glideOf(CMP),v=>Math.round(v)+"","°")}</tbody></table></div>`}
 function drawCmp(g){if(!CMP)return;const gB=geom(CMP),k=(g.xMax-g.x0)/(gB.xMax-gB.x0),same=Math.abs(CMP.len-D.len)<1;   // shape overlay at A's length; true sizes are in the table
  tc.save();tc.translate(g.x0,g.cy);tc.scale(k,k);tc.translate(-gB.x0,-gB.cy);bodyPath(tc,gB);tc.restore();tc.save();tc.setLineDash([6,5]);tc.strokeStyle="rgba(0,0,0,.7)";tc.lineWidth=1.4;tc.stroke();
  const xe=g.x0+(gB.xMax-gB.x0)*k;tc.setLineDash([2,4]);tc.beginPath();tc.moveTo(xe,g.cy-30);tc.lineTo(xe,g.cy+30);tc.stroke();
