@@ -470,8 +470,12 @@ function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz,
  const L=D.len,a=.03+.09*D.tremble,App=2*a*L,ppm=(g.xMax-g.x0)/L;
  const Lx=g.xMax-g.x0,nodes=[0];for(let j=0;j<D.joints;j++)nodes.push((g.at(jointT(j,D)).x-g.x0)/Lx);nodes.push(1);
  const wave=(u,ph)=>a*L*ppm*(.14+.86*Math.pow(u,2.4))*Math.sin(ph-2*Math.PI*.75*u);
- const lat=(x,ph)=>{const u=Math.max(0,Math.min(1,(x-g.x0)/Lx));if(D.joints===0)return wave(u,ph);
-  let k=0;while(k<nodes.length-2&&u>nodes[k+1])k++;const u0=nodes[k],u1=nodes[k+1],w=(u-u0)/(u1-u0);return wave(u0,ph)*(1-w)+wave(u1,ph)*w};
+const stop=(D.jstop||30)*Math.PI/180;let cph=null,cY=null;
+ const nodeY=ph=>{if(ph===cph)return cY;const Y=nodes.map(u=>wave(u,ph));let tp=null;   // Gelenkanschlag: Knickwinkel zwischen Nachbarsegmenten begrenzen / joint stop limits the bend between neighbours
+  for(let k=0;k<Y.length-1;k++){const dx=(nodes[k+1]-nodes[k])*Lx;let t=Math.atan2(Y[k+1]-Y[k],dx);if(tp!==null)t=Math.max(tp-stop,Math.min(tp+stop,t));Y[k+1]=Y[k]+Math.tan(t)*dx;tp=t}
+  cph=ph;cY=Y;return Y};
+  const lat=(x,ph)=>{const u=Math.max(0,Math.min(1,(x-g.x0)/Lx));if(D.joints===0)return wave(u,ph);
+  const Y=nodeY(ph);let k=0;while(k<nodes.length-2&&u>nodes[k+1])k++;const u0=nodes[k],u1=nodes[k+1],w=(u-u0)/(u1-u0);return Y[k]*(1-w)+Y[k+1]*w};
  const Hm=g.Hp/ppm,Lm=g.Lp/ppm,ts=D.tailSize,A=D.tail==="paddle"?Math.PI/4*(.8*Hm*ts)*(.22*Hm*ts):D.tail==="boot"?.5*(.78*Hm*ts)*(.11*Lm*ts):D.tail==="fork"?.35*(.9*Hm*ts)*(.17*Lm*ts):.3*(.2*Hm*ts)*(.16*Lm*ts);
  const tc=Math.cos((D.tail==="paddle"||D.tail==="boot"?D.tilt||0:0)*Math.PI/180),press=Math.sqrt(A)*a*L/180*Math.pow(tc,.8)*(D.finMat==="tpu"?1.15:1);   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
  return{a,App,ppm,lat,press,tc,roll:4+10*D.tremble+8*Math.sqrt(1-tc*tc)+6*Math.abs(D.tieH||0),fOf:U=>.28*U*1000/App}}
