@@ -191,6 +191,11 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   <ol id="paint" class="paint"></ol><div class="cbtn" style="margin-top:10px"><button id="copypaint">Kopieren</button></div>
 </section>
 <section>
+  <h2>Produkttext</h2>
+  <p class="hint" style="margin:0 0 10px">Ein Beschreibungstext für Shop oder Verpackung, gebaut aus den Kennwerten und dem Köder-Check. Er läuft beim Entwerfen mit.</p>
+  <div class="code"><textarea id="prod" aria-label="Produkttext" spellcheck="false" style="min-height:220px"></textarea><div class="cbtn"><button id="copyprod">Kopieren</button></div></div>
+</section>
+<section>
   <h2>3D-Druck-Export</h2>
   <p class="hint" style="margin:0 0 10px">Druckfertiges OpenSCAD-Modell: Segmente mit Zungen-Gabel-Scharnier und angeschrägten Gelenkflächen (etwa ±30° Ausschlag), gedruckte Gelenkstifte, Schnuröse an der Nase und Hakenöse am Bauch. Maße in mm, Nase bei +x. Mit <code>layout = "print"</code> liegen die Teile auseinandergezogen für den Slicer.</p>
   <div class="code">
@@ -666,7 +671,7 @@ function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
  const sink=Math.abs(P.vs)*100,it=[[D.len+" mm",`${de(D.len/25.4)} Zoll`],[Math.round(P.hm)+"×"+Math.round(P.hm*D.wr)+" mm","Höhe × Breite"],
   [de(P.V)+" cm³","Volumen"],[(P.m<10?de(P.m):Math.round(P.m))+" g",`${MAT[D.mat][0]} + ${de(D.ballast).replace(",0","")} g`],
   [Math.abs(P.net)<.05?"schwebt":de(sink,0)+" cm/s",P.net>0?"sinkt (Pause)":P.net<0?"steigt (Pause)":"neutral"],[de(K.fOf(D.speed))+" Hz",`bei ${de(D.speed,2)} m/s`]];
- $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K);cmpRender()}
+ $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K);cmpRender();prodOut()}
 // ---------- Köder-Check: Faustregeln zu Lauf, Auftrieb und Farbwirkung ----------
 const lin=c=>hx(c).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
 const lum=c=>{const[r,g,b]=lin(c);return .2126*r+.7152*g+.0722*b};
@@ -836,6 +841,17 @@ function paintPlan(){const P=phys(D,BK.g),st=[],add=(k,t,c=[])=>st.push([PL.T[k]
  add("coat",(PL.coat[D.coat]||PL.coat.none).replace("{g}",(P.coatG||0).toFixed(1))+(D.gloss<.3&&D.coat!=="none"?" "+PL.matte:"")+(D.joints>0&&D.coat!=="none"?PL.joint:""));
  add("rig",PL.rig.replace("{r}",PL.rigs[D.rig]||D.rig));
  return st}
+const PT={"adj":["Einteiliger", "Zweiteiliger", "Dreiteiliger", "Vierteiliger", "Fünfteiliger"],"h": "Produkttext", "hint": "Ein Beschreibungstext für Shop oder Verpackung, gebaut aus den Kennwerten und dem Köder-Check. Er läuft beim Entwerfen mit.", "copy": "Kopieren", "copied": "Produkttext kopiert", "kind": "Hardbait-Swimbait", "size": "Größe", "weight": "Gewicht", "fall": "Absinken", "hooks": "Haken", "body": "Körper", "best": "Empfehlung", "match": "nach Vorbild", "reads": "^Wirkt wie: (.*) \\(\\d+ %\\)$", "sized": "^$^", "gear": "^Gerät: (.*)$", "joint": "^(Starrer Körper|Ein Gelenk|Zwei Gelenke|Drei Gelenke|Vier Gelenke)$", "coat": "Klarlack", "menu": "Produkttext kopieren"};
+function prodText(){const sp=[...document.querySelectorAll("#specs .spec")].map(e=>[e.querySelector("b").textContent,e.querySelector("span").textContent]);
+ const li=[...document.querySelectorAll("#clist li")].map(l=>{const t=l.querySelector("strong").textContent,b=l.querySelector("b");return{t,d:l.textContent.replace(b?b.textContent:"","").replace(t,"").trim()}});
+ const pick=re=>{re=new RegExp(re);const x=li.find(x=>re.test(x.t));return x?{m:x.t.match(re),d:x.d}:null};
+ const opt=k=>{const e=document.getElementById("i_"+k);return e&&e.selectedOptions&&e.selectedOptions[0]?e.selectedOptions[0].textContent:""};
+ const rd=pick(PT.reads),sz=pick(PT.sized),gr=pick(PT.gear),jt=pick(PT.joint);if(sp.length<5)return"";
+ const L=[(D.name||"Swimbait").toUpperCase(),`${sp[0][0]} · ${sp[3][0]} · ${sp[4][0]}`,"",`${PT.adj[D.joints]||""} ${PT.kind}${rd?" "+PT.match+" "+rd.m[1]:""}. ${jt?jt.d:""}`.trim(),""];
+ L.push(`• ${PT.size}: ${sp[0][0]} (${sp[0][1]}), ${sp[1][0]}`,`• ${PT.weight}: ${sp[3][0]} (${sp[3][1]})`,`• ${PT.fall}: ${sp[4][0]}, ${sp[4][1]}`,`• ${PT.hooks}: ${opt("rig")}`,`• ${PT.body}: ${opt("mat")}${opt("coat")?", "+PT.coat+" "+opt("coat"):""}`);
+ const best=[sz&&sz.m[1],gr&&gr.m[1]].filter(Boolean);if(best.length)L.push(`• ${PT.best}: ${best.join(" · ")}`);
+ if(rd)L.push("",rd.d);return L.join("\n")}
+function prodOut(){const el=$("prod");if(el&&document.activeElement!==el)el.value=prodText()}
 function paintOut(){const el=$("paint");if(!el||!BK)return;el.replaceChildren(...paintPlan().map(([h,t,c])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=h;c.forEach(x=>{const i=document.createElement("i");i.style.background=x;const k=document.createElement("code");k.textContent=x;b.append(i,k)});const p=document.createElement("span");p.textContent=t;li.append(b,p);return li}))}
 function paintText(){return (D.name||"")+"\n"+paintPlan().map(([h,t,c],i)=>`${String(i+1).padStart(2,"0")} ${h}${c.length?" ("+c.join(", ")+")":""}: ${t}`).join("\n")}
 function codeOut(){$("code").value="SBS1:"+enc(D);if(BK)$("scad").value=scadOut();paintOut()}
@@ -1006,6 +1022,7 @@ $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push()
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Speichern ist in diesem Browser gesperrt – bitte den Design-Code kopieren.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Entwurf")+(j>=0?" aktualisiert":" gemerkt"))}catch(e){msg("Speichern fehlgeschlagen – bitte den Design-Code kopieren.")}saved()};
 $("card").onclick=exportCard;$("lineup").onclick=exportLineup;$("stencil").onclick=exportStencil;
+$("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
 $("copypaint").onclick=async()=>{try{await navigator.clipboard.writeText(paintText());msg("Lackierplan kopiert")}catch(e){const r=document.createRange();r.selectNodeContents($("paint"));getSelection().removeAllRanges();getSelection().addRange(r);msg("Kopieren nicht erlaubt – Plan ist markiert, Strg+C drücken.")}};
 $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD-Code kopiert")}catch(e){$("scad").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design-Code kopiert")}catch(e){$("code").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
@@ -1014,7 +1031,7 @@ $("load").onclick=()=>{try{const s=$("code").value.replace(/^SBS1:/,"");const o=
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];d.slow=1;D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
-{const MENU=[["Datei",[["Neu aus Vorlage",()=>$("presets").querySelector(".card").click()],["Merken",()=>$("save").click(),"Strg+S"],["-"],["Design-Code kopieren",()=>$("copy").click()],["Design-Code laden",()=>$("load").click()],["OpenSCAD-Modell kopieren",()=>$("copyscad").click(),"Strg+E"],["Lackierplan kopieren",()=>$("copypaint").click()],["Datenblatt exportieren (PNG)",()=>exportCard()],["Farbreihe exportieren (PNG)",()=>exportLineup()],["Lackierschablone exportieren (SVG, 1:1)",()=>exportStencil()]]],
+{const MENU=[["Datei",[["Neu aus Vorlage",()=>$("presets").querySelector(".card").click()],["Merken",()=>$("save").click(),"Strg+S"],["-"],["Design-Code kopieren",()=>$("copy").click()],["Design-Code laden",()=>$("load").click()],["OpenSCAD-Modell kopieren",()=>$("copyscad").click(),"Strg+E"],["Lackierplan kopieren",()=>$("copypaint").click()],["Produkttext kopieren",()=>$("copyprod").click()],["Datenblatt exportieren (PNG)",()=>exportCard()],["Farbreihe exportieren (PNG)",()=>exportLineup()],["Lackierschablone exportieren (SVG, 1:1)",()=>exportStencil()]]],
  ["Bearbeiten",[["Rückgängig",()=>goHist(-1),"Strg+Z"],["Wiederholen",()=>goHist(1),"Strg+Y"],["-"],["Zufälliger Entwurf",()=>$("dice").click(),"R"],["Als B merken",()=>$("pinb").click(),"B"]]],
  ["Ansicht",[["Start / Pause",togglePlay,"Leertaste"],["Echtzeit",()=>segClick("slow","1"),"1"],["Halbe Geschwindigkeit",()=>segClick("slow","0.5"),"2"],["Zeitlupe ¼",()=>segClick("slow","0.25"),"3"],["-"],["Mensch",()=>segClick("view","human")],["Barsch klar",()=>segClick("view","klar")],["Barsch trüb",()=>segClick("view","trueb")],["Dämmerung",()=>segClick("view","nacht")],["Von unten",()=>segClick("view","unten")]]],
  ["Hilfe",[["Hinweise zur Rechnung",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Tastenkürzel",()=>msg("Leertaste Start/Pause · Strg+Z/Y · Strg+S Merken · Strg+E OpenSCAD · R Würfeln · B als B merken · 1–3 Tempo")]]]];const bar=$("menubar");let openI=-1;

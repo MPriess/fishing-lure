@@ -191,6 +191,11 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   <ol id="paint" class="paint"></ol><div class="cbtn" style="margin-top:10px"><button id="copypaint">Copy</button></div>
 </section>
 <section>
+  <h2>Product copy</h2>
+  <p class="hint" style="margin:0 0 10px">A ready-to-edit shop description built from the specs and the bait check. It updates as you design.</p>
+  <div class="code"><textarea id="prod" aria-label="Product copy" spellcheck="false" style="min-height:220px"></textarea><div class="cbtn"><button id="copyprod">Copy</button></div></div>
+</section>
+<section>
   <h2>3D-print export</h2>
   <p class="hint" style="margin:0 0 10px">Print-ready OpenSCAD model: segments with tongue-and-fork hinges and beveled joint faces (about ±30° swing), printed hinge pins, a line tie at the nose and a belly hanger. Millimeters, nose toward +x. Set <code>layout = "print"</code> to spread the parts apart for the slicer.</p>
   <div class="code">
@@ -665,7 +670,7 @@ function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
  const sink=Math.abs(P.vs)*39.37,it=[[inch(D.len),`${D.len} mm`],[(P.hm/25.4).toFixed(1)+"×"+(P.hm*D.wr/25.4).toFixed(1)+" in","depth × width"],
   [(P.V*.061).toFixed(2)+" in³",`${de(P.V)} cm³`],[(P.m/28.35).toFixed(2)+" oz",`${Math.round(P.m)} g incl. ${D.ballast} g hardware`],
   [Math.abs(P.net)<.05?"suspends":de(sink)+" in/s",P.net>0?"sinks · ROF "+Math.round(sink):P.net<0?"rises on pause":"neutral"],[de(K.fOf(D.speed))+" Hz",`tail beat at ${de(D.speed*3.281)} ft/s`]];
- $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K);cmpRender()}
+ $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K);cmpRender();prodOut()}
 // ---------- Köder-Check: Faustregeln zu Lauf, Auftrieb und Farbwirkung ----------
 const lin=c=>hx(c).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
 const lum=c=>{const[r,g,b]=lin(c);return .2126*r+.7152*g+.0722*b};
@@ -839,6 +844,17 @@ function paintPlan(){const P=phys(D,BK.g),st=[],add=(k,t,c=[])=>st.push([PL.T[k]
  add("coat",(PL.coat[D.coat]||PL.coat.none).replace("{g}",(P.coatG||0).toFixed(1))+(D.gloss<.3&&D.coat!=="none"?" "+PL.matte:"")+(D.joints>0&&D.coat!=="none"?PL.joint:""));
  add("rig",PL.rig.replace("{r}",PL.rigs[D.rig]||D.rig));
  return st}
+const PT={"adj":["One-piece", "Single-jointed", "Two-jointed", "Three-jointed", "Four-jointed"],"h": "Product copy", "hint": "A ready-to-edit shop description built from the specs and the bait check. It updates as you design.", "copy": "Copy", "copied": "Product copy copied", "kind": "hard swimbait", "size": "Size", "weight": "Weight", "fall": "Fall", "hooks": "Hooks", "body": "Body", "best": "Best for", "match": "matched to", "reads": "^Reads as (.*) \\(\\d+ %\\)$", "sized": "^Sized for (.*)$", "gear": "^Gear: (.*)$", "joint": "^(One-piece body|Single joint|Two joints|Three joints|Four joints)$", "coat": "topcoat", "menu": "Copy product copy"};
+function prodText(){const sp=[...document.querySelectorAll("#specs .spec")].map(e=>[e.querySelector("b").textContent,e.querySelector("span").textContent]);
+ const li=[...document.querySelectorAll("#clist li")].map(l=>{const t=l.querySelector("strong").textContent,b=l.querySelector("b");return{t,d:l.textContent.replace(b?b.textContent:"","").replace(t,"").trim()}});
+ const pick=re=>{re=new RegExp(re);const x=li.find(x=>re.test(x.t));return x?{m:x.t.match(re),d:x.d}:null};
+ const opt=k=>{const e=document.getElementById("i_"+k);return e&&e.selectedOptions&&e.selectedOptions[0]?e.selectedOptions[0].textContent:""};
+ const rd=pick(PT.reads),sz=pick(PT.sized),gr=pick(PT.gear),jt=pick(PT.joint);if(sp.length<5)return"";
+ const L=[(D.name||"Swimbait").toUpperCase(),`${sp[0][0]} · ${sp[3][0]} · ${sp[4][0]}`,"",`${PT.adj[D.joints]||""} ${PT.kind}${rd?", "+PT.match+" "+rd.m[1]:""}. ${jt?jt.d:""}`.trim(),""];
+ L.push(`• ${PT.size}: ${sp[0][0]} (${sp[0][1]}), ${sp[1][0]}`,`• ${PT.weight}: ${sp[3][0]} (${sp[3][1]})`,`• ${PT.fall}: ${sp[4][0]}, ${sp[4][1]}`,`• ${PT.hooks}: ${opt("rig")}`,`• ${PT.body}: ${opt("mat")}${opt("coat")?", "+PT.coat+" "+opt("coat"):""}`);
+ const best=[sz&&sz.m[1],gr&&gr.m[1]].filter(Boolean);if(best.length)L.push(`• ${PT.best}: ${best.join(" · ")}`);
+ if(rd)L.push("",rd.d);return L.join("\n")}
+function prodOut(){const el=$("prod");if(el&&document.activeElement!==el)el.value=prodText()}
 function paintOut(){const el=$("paint");if(!el||!BK)return;el.replaceChildren(...paintPlan().map(([h,t,c])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=h;c.forEach(x=>{const i=document.createElement("i");i.style.background=x;const k=document.createElement("code");k.textContent=x;b.append(i,k)});const p=document.createElement("span");p.textContent=t;li.append(b,p);return li}))}
 function paintText(){return (D.name||"")+"\n"+paintPlan().map(([h,t,c],i)=>`${String(i+1).padStart(2,"0")} ${h}${c.length?" ("+c.join(", ")+")":""}: ${t}`).join("\n")}
 function codeOut(){$("code").value="BSS1:"+enc(D);if(BK)$("scad").value=scadOut();paintOut()}
@@ -1016,6 +1032,7 @@ $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push()
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Saving is blocked in this browser; copy the design code instead.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Design")+(j>=0?" updated":" saved"))}catch(e){msg("Saving failed; copy the design code instead.")}saved()};
 $("card").onclick=exportCard;$("lineup").onclick=exportLineup;$("stencil").onclick=exportStencil;
+$("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
 $("copypaint").onclick=async()=>{try{await navigator.clipboard.writeText(paintText());msg("Paint schedule copied")}catch(e){const r=document.createRange();r.selectNodeContents($("paint"));getSelection().removeAllRanges();getSelection().addRange(r);msg("Copy blocked; the schedule is selected, press Ctrl+C.")}};
 $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD code copied")}catch(e){$("scad").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design code copied")}catch(e){$("code").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
@@ -1024,7 +1041,7 @@ $("load").onclick=()=>{try{const s=$("code").value.replace(/^BSS1:/,"");const o=
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];d.slow=1;D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
-{const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()]]],
+{const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()]]],
  ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Pin as B",()=>$("pinb").click(),"B"],["Suggest for conditions",()=>$("suggest").click()]]],
  ["View",[["Play / pause",togglePlay,"Space"],["Real time",()=>segClick("slow","1"),"1"],["Half speed",()=>segClick("slow","0.5"),"2"],["Slow motion ¼",()=>segClick("slow","0.25"),"3"],["-"],["Human",()=>segClick("view","human")],["Bass · clear",()=>segClick("view","klar")],["Bass · stained",()=>segClick("view","trueb")],["Low light",()=>segClick("view","nacht")],["From below",()=>segClick("view","unten")]]],
  ["Help",[["Notes on the math",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Keyboard shortcuts",()=>msg("Space play/pause · Ctrl+Z/Y · Ctrl+S save · Ctrl+E OpenSCAD · R random · B pin as B · 1–3 speed")]]]];const bar=$("menubar");let openI=-1;
