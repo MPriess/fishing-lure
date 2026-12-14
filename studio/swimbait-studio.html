@@ -894,7 +894,8 @@ async function specCard(){try{await document.fonts.load('700 20px "JetBrains Mon
  q.font=F(800,76);q.fillText((D.name||"Swimbait").slice(0,34),80,200);
  q.font=F(400,26);q.fillStyle=mid;q.fillText(`${CL.sub} · ${CL.joints[D.joints]||""} · ${(MAT[D.mat]||[""])[0]}`,80,246);
  // bait image, scaled to a fixed box and a matching ruler
- const bw=x1-x0+1,bh=y1-y0+1,s=Math.min((W-200)/bw,440/bh),dw=bw*s,dh=bh*s,ix=(W-dw)/2,iy=290+(440-dh)/2;
+ {const tg=[...document.querySelectorAll("#clist li strong")].map(e=>e.textContent).filter(t=>/^(Sized for|Gear:|Gerät:)/.test(t)).map(t=>t.replace(/^Gear: |^Gerät: /,"")).sort((a,b)=>/^Sized/.test(b)-/^Sized/.test(a));if(tg.length){q.font=F(700,22);q.fillStyle=ink;let t=tg.join("  ·  ");while(q.measureText(t).width>W-160&&t.length>8)t=t.slice(0,-2);q.fillText(t,80,288)}}
+ const bw=x1-x0+1,bh=y1-y0+1,s=Math.min((W-200)/bw,420/bh),dw=bw*s,dh=bh*s,ix=(W-dw)/2,iy=310+(420-dh)/2;
  q.drawImage(o,x0,y0,bw,bh,ix,iy,dw,dh);
  {const g=b.g,lx0=ix+(g.x0*k-x0)*s,lx1=ix+(g.xMax*k-x0)*s,ry=760;q.strokeStyle=ink;q.lineWidth=2;q.beginPath();q.moveTo(lx0,ry);q.lineTo(lx1,ry);q.stroke();
   const unit=CL.unit==="in"?25.4:10,n=Math.floor(D.len/unit);for(let i=0;i<=n;i++){const t=lx0+(lx1-lx0)*i*unit/D.len;q.beginPath();q.moveTo(t,ry);q.lineTo(t,ry-(i%5===0||CL.unit==="in"?16:9));q.stroke()}
