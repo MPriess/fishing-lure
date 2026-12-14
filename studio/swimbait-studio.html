@@ -629,10 +629,10 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
   const add=(o,x)=>{const sg=segOf(x);o.position.x+=x-sg.jx;sg.pv.add(o)};
   const ring=(r,t)=>new THREE.Mesh(new THREE.TorusGeometry(r,t,8,24),steel);
   {const s0=ip(D.len-.5),tie=ring(1.6,.35);tie.position.set(0,s0[3]+(D.tieH||0)*s0[2]*.7,0);add(tie,D.len+1.4)}
-  const hs=D.len*.085;
+  const TLm=D.len<90?15:D.len<120?18:D.len<150?22:D.len<190?27:D.len<230?30:34,hs=TLm*.62;   // Drillingslänge in mm zur empfohlenen Größe #8…1/0 (Richtwerte) / treble length for the recommended size
   const treble=()=>{const gq=new THREE.Group(),sr=ring(2,.35);sr.rotation.y=Math.PI/2;gq.add(sr);const ey=ring(1,.3);ey.position.y=-2.6;gq.add(ey);
    const sh=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,hs,8),steel);sh.position.y=-3.4-hs/2;gq.add(sh);
-   for(let k=0;k<3;k++){const bend=new THREE.Mesh(new THREE.TorusGeometry(hs*.24,.33,6,14,Math.PI*1.15),steel),arm=new THREE.Group();bend.rotation.z=Math.PI;bend.position.set(hs*.24,0,0);arm.add(bend);arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
+   for(let k=0;k<3;k++){const bend=new THREE.Mesh(new THREE.TorusGeometry(TLm*.19,.33,6,14,Math.PI*1.15),steel),arm=new THREE.Group();bend.rotation.z=Math.PI;bend.position.set(TLm*.19,0,0);arm.add(bend);arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
   if(D.rig!=="single"){for(const t of trebleT()){const p=g.at(t),x=(g.xMax-p.x)/ppm,yb=-(p.b-g.cy)/ppm,tr=treble();tr.position.y=yb-1;add(tr,x)}}
   if(D.rig==="single"||D.rig==="both"){const p=g.at(.42),x=(g.xMax-p.x)/ppm,yt=-(p.t-g.cy)/ppm,hk=new THREE.Group(),L=D.len*.16;
    const sh=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,L,8),steel);sh.rotation.z=Math.PI/2;sh.position.x=-L/2;hk.add(sh);
