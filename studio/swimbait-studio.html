@@ -730,11 +730,13 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
    ["Rotauge",{hr:.3,bars:0,spots:0,L:.55,H:205,sat:.15},"Rotaugen gehören im Winter zu den häufigsten Weißfischen in Barschrevieren."],
    ["Laube",{hr:.19,bars:0,spots:0,L:.62,H:205,sat:.1},"Schlanke, silbrige Kleinfische im Freiwasser – passt zu pelagisch jagenden Barschtrupps."],
    ["Kaulbarsch",{hr:.25,bars:0,spots:1,L:.3,H:50,sat:.35},"Bodennah aktiv, auch im Winter – passt zum Faulenzen und langsamen Grundführen."],
+   ["Forelle",{hr:.21,bars:0,spots:1,L:.58,H:60,sat:.15},"In Forellenseen und unterhalb von Besatzstellen fressen große Barsche kleine Forellen; silbrig mit Punkten und rosa Seitenband."],
+   ["Junghecht",{hr:.17,bars:0,spots:1,L:.2,H:72,sat:.5},"Junge Hechte stehen im Winter an Krautresten und Schilfkanten; große Barsche nehmen sie. Schlank, grünlich, mit hellen Flecken."],
    ["Grundel",{hr:.22,bars:0,spots:1,L:.22,H:45,sat:.3},"In vielen Flüssen massenhaft am Grund – dunkel, gefleckt, großer Kopf. Bodennah und langsam führen."]];
   const fl=hsv(D.flank),me={hr:D.hr,bars:D.bars>0?1:0,spots:D.spots>15?1:0,L:lum(D.flank),H:fl.h,sat:fl.s};
   const dh=(a,b)=>Math.min(Math.abs(a-b),360-Math.abs(a-b))/180;
   const sc=FOR.map(([n,f,t])=>{const d=Math.abs(me.hr-f.hr)/.08+(me.bars!==f.bars)*1.2+(me.spots!==f.spots)*1+Math.abs(me.L-f.L)/.2+dh(me.H,f.H)*me.sat*2+Math.abs(me.sat-f.sat);return[n,d,t]}).sort((a,b)=>a[1]-b[1]);
-  const pct=Math.round(100*Math.exp(-sc[0][1]/2.5));add(pct>=40,`Wirkt wie: ${sc[0][0]} (${pct} %)`,pct>=40?sc[0][2]:`Ähnelt keinem typischen Beutefisch deutlich – als Reizköder fischen oder Form und Farbe an ${sc[0][0]} anlehnen.`)}
+  const pct=Math.round(100*Math.exp(-sc[0][1]/2.5));add(1,pct>=40?`Wirkt wie: ${sc[0][0]} (${pct} %)`:"Reizmuster",pct>=40?sc[0][2]:`Ähnelt keinem typischen Beutefisch deutlich (am nächsten: ${sc[0][0]}). Als Reizköder in trübem Wasser oder bei Wind fischen, oder Form und Farbe an ${sc[0][0]} anlehnen.`)}
  if(D.view==="unten"){const hb=D.hr,gh=D.ghost;add(gh<.4,"Umriss von unten",gh>=.4?`Ghost lässt viel Licht durch – von unten wirkt der Köder blass und schwer zu orten. Für Barsche, die von unten anschauen, Ghost unter 40 % halten.`:`Von unten sehen Barsche einen dunklen Umriss vor der hellen Oberfläche${hb>=.26?"; der hochrückige Körper gibt eine große, gut sichtbare Silhouette":""}. Die Farbe spielt hier kaum eine Rolle.`)}
  {const pt=P.pitch,sh=D.ballast/P.m;
   if(P.net>0)add(pt>-8&&pt<=28,Math.abs(pt)<8?"Sinkt waagerecht":pt>0?`Sinkt Kopf voraus (${Math.round(pt)}°)`:`Sinkt Schwanz voraus (${Math.round(-pt)}°)`,Math.abs(pt)<8?"Liegt beim Absinken ruhig wie ein stehender Fisch – gut für lange Pausen.":pt>28?"Steht beim Absinken fast senkrecht – wirkt unnatürlich. Blei weiter nach hinten.":pt>0?"Leicht kopflastig: taumelt beim Absinken nach vorn, lockt in Pausen und beim Faulenzen.":"Der Schwanz sinkt zuerst – unnatürlich. Blei weiter nach vorn setzen.");
