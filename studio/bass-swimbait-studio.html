@@ -1099,8 +1099,10 @@ $("impsaved").onclick=()=>$("impfile").click();
 $("impfile").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{const o=JSON.parse(await fl.text()),arr=Array.isArray(o)?o:o&&o.designs;if(!Array.isArray(arr))throw 0;
  const L=getSaved()||[];let n=0;for(const d of arr){if(!d||typeof d!=="object"||!(d.len>0))continue;const c={};for(const k in d)if(k in PRE[0])c[k]=d[k];const nm=(c.name||"").trim(),j=nm?L.findIndex(x=>(x.name||"").trim()===nm):-1;if(j>=0)L[j]=c;else L.unshift(c);n++}
  if(!n)throw 0;const cut=L.length>24;if(cut)L.length=24;localStorage.setItem(KEY,JSON.stringify(L));saved();msg(n+" "+BKL.added+(cut?" · "+BKL.cut:""))}catch(_){msg(BKL.bad)}};
-$("v3dshot").onclick=()=>{if(!T3||!T3.root){msg(CL.fail);return}const W=2400,H=1350,r=T3.r,c=r.domElement,ow=T3.w,oh=T3.h,pr=r.getPixelRatio();   // freigestelltes Produktbild
- r.setPixelRatio(1);r.setSize(W,H,false);T3.cam.aspect=W/H;T3.cam.updateProjectionMatrix();r.setClearColor(0x000000,0);r.render(T3.sc,T3.cam);
+$("v3dshot").onclick=()=>{if(!T3||!T3.root){msg(CL.fail);return}msg("Rendering 3D image…");setTimeout(shot3D,40)};
+function shot3D(){const W=2400,H=1350,r=T3.r,c=r.domElement,ow=T3.w,oh=T3.h,pr=r.getPixelRatio();   // freigestelltes Produktbild
+ const bm=T3.piv[0]&&T3.piv[0].mesh.material,om=bm&&bm.map;let hx=null;try{if(bm){const hb=bake(Object.assign({},D,{view:"human"}),3);hx=new THREE.CanvasTexture(hb.flashed||hb.base);hx.encoding=THREE.sRGBEncoding;hx.anisotropy=8;bm.map=hx;bm.needsUpdate=true}}catch(e){}   // Lackierung in 3-facher Auflösung und Menschensicht
+ r.setPixelRatio(1);r.setSize(W,H,false);T3.cam.aspect=W/H;T3.cam.updateProjectionMatrix();r.setClearColor(0x000000,0);r.render(T3.sc,T3.cam);if(bm&&hx){bm.map=om;bm.needsUpdate=true;hx.dispose()}
  c.toBlob(async bl=>{r.setPixelRatio(pr);r.setSize(ow,oh,false);T3.cam.aspect=ow/oh;T3.cam.updateProjectionMatrix();if(!bl){msg(CL.fail);return}const fn=(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()+"-3d.png";
   if(DLS){try{await DLS.save({filename:fn,data:bl});msg("3D image saved")}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}
   const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg("3D image saved")},"image/png")};
