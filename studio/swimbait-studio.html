@@ -666,11 +666,12 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
      const pt=new THREE.Mesh(new THREE.ConeGeometry(.36,L,8),steel);pt.rotation.z=an;pt.position.set(ex+Math.sin(-an)*L/2,ey+Math.cos(an)*L/2,0);arm.add(pt);
      const bb=new THREE.Mesh(new THREE.ConeGeometry(.22,L*.45,6),steel);bb.rotation.z=an+2.6;bb.position.set(ex+Math.sin(-an)*L*.45+.35,ey+Math.cos(an)*L*.45-.2,0);arm.add(bb)}arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
   if(D.rig!=="single"){for(const t of trebleT()){const p=g.at(t),x=(g.xMax-p.x)/ppm,yb=-(p.b-g.cy)/ppm,tr=treble();tr.position.y=yb-1;add(tr,x)}}
-  if(D.rig==="single"||D.rig==="both"){const p=g.at(.42),x=(g.xMax-p.x)/ppm,yt=-(p.t-g.cy)/ppm,hk=new THREE.Group(),L=D.len*.16;
-   const sh=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,L,8),steel);sh.rotation.z=Math.PI/2;sh.position.x=-L/2;hk.add(sh);
-   const bd=new THREE.Mesh(new THREE.TorusGeometry(L*.18,.45,6,16,Math.PI),steel);bd.position.set(-L,L*.18,0);bd.rotation.z=Math.PI/2;hk.add(bd);
-   const pt=new THREE.Mesh(new THREE.ConeGeometry(.6,L*.22,8),steel);pt.position.set(-L+L*.11,L*.36,0);pt.rotation.z=-Math.PI/2;hk.add(pt);
-   hk.position.y=yt+.6;add(hk,x)}}
+  if(D.rig==="single"||D.rig==="both"){const p=g.at(.33),x=(g.xMax-p.x)/ppm,yt=-(p.t-g.cy)/ppm,hk=new THREE.Group(),L=D.len*.16,h=L*.32;   // Top-Hook: Schaft im Körper, Bogen tritt am Rücken aus, Spitze zeigt zum Kopf
+   const V=(a,b)=>new THREE.Vector3(a,b,0),cv=new THREE.CatmullRomCurve3([V(-L*.35,-4),V(-L*.12,-1),V(-L*.04,h*.55),V(0,h*.95),V(L*.1,h*1.05),V(L*.22,h*.78),V(L*.32,h*.5)]);
+   hk.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.45,8,false),steel));
+   const e=cv.getPoint(1),tg=cv.getTangent(1),an=-Math.atan2(tg.x,tg.y),pl=L*.1,pt=new THREE.Mesh(new THREE.ConeGeometry(.5,pl,8),steel);pt.rotation.z=an;pt.position.set(e.x+tg.x*pl/2,e.y+tg.y*pl/2,0);hk.add(pt);
+   const bb=new THREE.Mesh(new THREE.ConeGeometry(.28,pl*.45,6),steel);bb.rotation.z=an+2.6;bb.position.set(e.x+tg.x*pl*.4+tg.y*.45,e.y+tg.y*pl*.4-tg.x*.45,0);hk.add(bb);
+   hk.position.y=yt;add(hk,x)}}
  // dunkler Gelenkkern in den Spalten / dark hinge core in the joint gaps
  {const hm=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.6});for(let i=1;i<C.length-1;i++){const s0=ip(C[i]),c=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1.6,28),hm);c.rotation.z=Math.PI/2;c.scale.set(s0[2]*.985,1,s0[1]*.985);c.position.set(C[i]-T3.piv[i-1].jx,s0[3],0);T3.piv[i-1].pv.add(c)}}
  // Flossen wie in der 2D-Zeichnung: Rücken-, Bauch-, After- und Brustflossen / fins as in the 2D drawing
