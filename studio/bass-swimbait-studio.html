@@ -193,7 +193,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 <section>
   <h2>Product copy</h2>
   <p class="hint" style="margin:0 0 10px">A ready-to-edit shop description built from the specs and the bait check. It updates as you design.</p>
-  <div class="code"><textarea id="prod" aria-label="Product copy" spellcheck="false" style="min-height:220px"></textarea><div class="cbtn"><button id="copyprod">Copy</button></div></div>
+  <div class="code"><textarea id="prod" aria-label="Product copy" spellcheck="false" style="min-height:220px"></textarea><div class="cbtn"><button id="regenprod" title="Edited by hand: it no longer follows the design. Press Regenerate to rebuild it.">Regenerate</button><button id="copyprod">Copy</button></div></div>
 </section>
 <section>
   <h2>3D-print export</h2>
@@ -854,7 +854,7 @@ function prodText(){const sp=[...document.querySelectorAll("#specs .spec")].map(
  L.push(`• ${PT.size}: ${sp[0][0]} (${sp[0][1]}), ${sp[1][0]}`,`• ${PT.weight}: ${sp[3][0]} (${sp[3][1]})`,`• ${PT.fall}: ${sp[4][0]}, ${sp[4][1]}`,`• ${PT.hooks}: ${opt("rig")}`,`• ${PT.body}: ${opt("mat")}${opt("coat")?", "+PT.coat+" "+opt("coat"):""}`);
  const best=[sz&&sz.m[1],gr&&gr.m[1]].filter(Boolean);if(best.length)L.push(`• ${PT.best}: ${best.join(" · ")}`);
  if(rd)L.push("",rd.d);return L.join("\n")}
-function prodOut(){const el=$("prod");if(el&&document.activeElement!==el)el.value=prodText()}
+let prodEdited=false;function prodOut(force){const el=$("prod");if(!el)return;if(force)prodEdited=false;if(prodEdited||document.activeElement===el)return;el.value=prodText()}
 function paintOut(){const el=$("paint");if(!el||!BK)return;el.replaceChildren(...paintPlan().map(([h,t,c])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=h;c.forEach(x=>{const i=document.createElement("i");i.style.background=x;const k=document.createElement("code");k.textContent=x;b.append(i,k)});const p=document.createElement("span");p.textContent=t;li.append(b,p);return li}))}
 function paintText(){return (D.name||"")+"\n"+paintPlan().map(([h,t,c],i)=>`${String(i+1).padStart(2,"0")} ${h}${c.length?" ("+c.join(", ")+")":""}: ${t}`).join("\n")}
 function codeOut(){$("code").value="BSS1:"+enc(D);if(BK)$("scad").value=scadOut();paintOut()}
@@ -1032,6 +1032,7 @@ $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push()
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Saving is blocked in this browser; copy the design code instead.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Design")+(j>=0?" updated":" saved"))}catch(e){msg("Saving failed; copy the design code instead.")}saved()};
 $("card").onclick=exportCard;$("lineup").onclick=exportLineup;$("stencil").onclick=exportStencil;
+$("prod").addEventListener("input",()=>{if(!prodEdited){prodEdited=true;msg("Edited by hand: it no longer follows the design. Press Regenerate to rebuild it.")}});$("regenprod").onclick=()=>prodOut(true);
 $("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
 $("copypaint").onclick=async()=>{try{await navigator.clipboard.writeText(paintText());msg("Paint schedule copied")}catch(e){const r=document.createRange();r.selectNodeContents($("paint"));getSelection().removeAllRanges();getSelection().addRange(r);msg("Copy blocked; the schedule is selected, press Ctrl+C.")}};
 $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD code copied")}catch(e){$("scad").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
