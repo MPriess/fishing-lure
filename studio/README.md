@@ -19,7 +19,7 @@ Beide teilen denselben Kern; Unterschiede stehen unten.
 ## Simulation
 
 - Seitenansicht mit Unterwasserlicht, Draufsicht mit Laufspur, 3D-Modell mit Haken und Ösen; Echtzeit, ½× und ¼×.
-- Einholstile: gleichmäßig, Stop & Go, Glide; dazu Faulenzen (Barsch) bzw. Wake (Bass). Barsch-Studio zusätzlich mit Strömung.
+- Einholstil: nur gleichmäßiger Einzug (Tempo per Regler). Barsch-Studio zusätzlich mit Strömung.
 - Fischsicht: klares und trübes Wasser, Dämmerung, von unten (Farbumrechnung je Pixel, Rotverlust mit der Tiefe).
 
 ## Rechenmodell (Näherungen)
@@ -27,7 +27,7 @@ Beide teilen denselben Kern; Unterschiede stehen unten.
 - Volumen und Oberfläche aus Ellipsen-Stationen, Masse je Material, Klarlack als Schicht auf der Oberfläche.
 - Sinkrate aus Netto-Gewicht und Draufsicht-Fläche (cw 1,1); Lage beim Absinken aus Schwer- und Auftriebspunkt.
 - Schwanzschlag über die Strouhal-Zahl 0,28; Laufwelle je Gelenk abschnittsweise starr, Knick auf den Gelenkanschlag begrenzt.
-- Füllgrad bis schwebend inklusive Klarlack; „Austrimmen“ setzt Füllgrad oder Blei je Einholstil.
+- Füllgrad bis schwebend inklusive Klarlack; „Austrimmen“ setzt Füllgrad oder Blei so, dass der Köder schwebt.
 - Ösenfestigkeit: zwei Stege × etwa 20 MPa quer zu den Druckschichten (vorsichtige Annahme für PETG).
 - Druckabschätzung: etwa 8 mm³/s effektiv bei 0,2 mm Schicht, +30 % Wege.
 - Bass-Studio: größte Beute etwa 34–45 % der Basslänge (Rachenweiten-Modelle), Gewicht über die Standard-Längen-Gewichts-Formel.

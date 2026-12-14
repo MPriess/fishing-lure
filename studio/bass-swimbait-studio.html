@@ -169,7 +169,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <button id="stencil" title="Save a 1:1 paint stencil of the side (body outline, bars, eye, gill, joints) as SVG">Stencil</button><button id="lineup" title="Save this body in all six paint schemes as one PNG">Lineup</button><button id="card" title="Save a spec card of this bait as PNG">Spec card</button><button id="save" class="pri">Save</button>
   </div>
 </header>
-<aside class="side">
+<aside class="side" aria-label="Presets and exports">
 <section>
   <h2>Forage presets</h2>
   <div class="strip" id="presets"></div>
@@ -204,14 +204,14 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div class="cbtn"><button id="copyscad">Copy</button></div>
   </div>
 </section>
-<details class="notes"><summary>Notes on the math</summary><p>Glide mode: each half-turn of the reel flips the bait into a glide; the glide angle is an estimate from joints and action. Hook sizes and gaps are rough guides; every brand sizes differently. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</p></details>
+<details class="notes"><summary>Notes on the math</summary><p>Hook sizes and gaps are rough guides; every brand sizes differently. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</p></details>
 </aside>
 <main class="center">
   <div class="stage">
     <canvas id="tank" aria-label="Side view of the swimbait on the drafting sheet"></canvas>
     <div class="runbar" id="runbar">
       <button id="play" title="Play/pause (Space)">Pause</button>
-      <div class="seg" data-k="style" role="group" aria-label="Retrieve"><button data-v="steady">Steady</button><button data-v="stopgo">Stop &amp; go</button><button data-v="glide">Glide</button><button data-v="wake">Wake</button></div>
+      <span class="mini" style="flex:0 0 auto"><b>Steady retrieve</b></span>
       <label class="mini" for="i_speed">Speed<output id="o_speed"></output><input type="range" id="i_speed" data-k="speed" min=".05" max=".9" step=".01"></label>
       <label class="mini" for="i_tremble">Action<output id="o_tremble"></output><input type="range" id="i_tremble" data-k="tremble" min="0" max="1" step=".01"></label>
       <div class="seg" data-k="slow" role="group" aria-label="Playback"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
@@ -227,7 +227,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div id="cmp"></div>
   </div>
 </main>
-<aside class="insp">
+<aside class="insp" aria-label="Design controls">
   <div class="bench">
     <div class="tabs" role="tablist" id="tabs"></div>
     <div id="panes"></div>
@@ -246,7 +246,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+<script>document.documentElement.lang="en";
 {
 const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
@@ -287,7 +287,8 @@ const UI=[
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["tremble",0,0,0,1,v=>v<.34?"tight":v<.67?"medium":"wide"],["depth",0,0,0,30,v=>v+" ft"],["temp",0,0,38,88,v=>v+" °F"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(!o.fil)o.fil="petg";if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
+function hardify(o){o.style="steady";   // Simulation nur gleichmäßig / steady retrieve only
+if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(!o.fil)o.fil="petg";if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);if(o.mat==="resin")o.mat="hollow";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -1044,7 +1045,7 @@ $("suggest").onclick=()=>{const T=D.temp,v=D.view,tr=v==="trueb",pick=n=>PRE.fin
  else if(T<70){if(v==="klar"||v==="human"){L=["Bluegill Glide","Crappie Glide 7"];st="glide"}else{L=["Gizzard Shad 7","Golden Shiner 6","Baby Bass 6"];st="steady"}sp=.2}
  else if(v==="nacht"){L=["Hitch 8"];st="wake";sp=.25;extra={mat:"wood",ballast:2}}
  else{L=tr?["Gizzard Shad 7","Golden Shiner 6"]:["Rainbow Trout 9","Gizzard Shad 7","Hitch 8"];st="steady";sp=.35}
- const keep={speed:sp,slow:D.slow,style:st,view:D.view,temp:D.temp,depth:D.depth,cover:D.cover},D0=D;let best=null,bw=1e9;
+ st="steady";const keep={speed:sp,slow:D.slow,style:st,view:D.view,temp:D.temp,depth:D.depth,cover:D.cover},D0=D;let best=null,bw=1e9;
  for(const n of L){const p=pick(n);if(!p)continue;D=Object.assign(JSON.parse(JSON.stringify(PRE[0])),hardify(Object.assign({},p,extra)),keep);const g=geom(D);try{check(phys(D,g),kin(D,g))}catch(e){}const w=document.querySelectorAll("#clist li.warn").length;if(w<bw){bw=w;best=n}}
  D=D0;setD(Object.assign({},pick(best),extra));D.style=st;D.speed=sp;S.tl=0;S.gt=0;S.trail=[];syncUI();stats();push();$("trim").onclick();msg(`${best} · ${st} · ${(sp*3.281).toFixed(1)} ft/s for ${T} °F · trimmed`)};
 const TR={"btn": "Auto-trim", "title": "Set infill (print) or ballast so the bait floats, suspends or sinks as the chosen retrieve wants", "tg": {"wake": "floats", "glide": "slow sink", "stopgo": "very slow sink", "steady": "suspends", "jig": "sinks for hopping"}, "via_i": "infill", "via_b": "ballast", "lim": "limit reached"};
@@ -1078,7 +1079,7 @@ $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad"
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design code copied")}catch(e){$("code").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
 $("load").onclick=()=>{try{const s=$("code").value.replace(/^BSS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code loaded")}catch(e){msg("That is not a valid design code.")}};
 
-try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];d.slow=1;D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];d.slow=1;d.style="steady";D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
 {const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()]]],
