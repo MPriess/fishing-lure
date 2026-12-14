@@ -262,7 +262,8 @@ const PRE=[
  {name:"Crappie Glide 7",len:178,hr:.36,tp:.44,belly:.54,hump:.34,nose:.72,stalk:.26,wr:.28,tail:"fork",tailSize:.9,joints:1,back:"#3a4a3c",flank:"#d9dfd6",bellyC:"#f7f8f2",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.3,spots:70,spotSize:.55,spotColor:"#1c2420",band:0,bandColor:"#fff",latLine:.15,flash:"pearl",flashA:.35,gloss:.8,ghost:0,finColor:"#c8d0c4",finA:.7,dorsal:1,gill:.3,gillColor:"#c94a4a",eyeColor:"#1a1a1a",eyeSize:.6,tremble:.75,ballast:18,mat:"hollow",seed:1707,rig:"two"},
  {name:"Baby Bass 6",len:152,hr:.26,tp:.38,belly:.56,hump:.22,nose:.55,stalk:.24,wr:.44,tail:"fork",tailSize:1,joints:2,back:"#33461c",flank:"#9bb05a",bellyC:"#f1f0dc",blend:.55,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.4,scaleA:.4,spots:0,spotSize:.4,spotColor:"#111",band:.75,bandColor:"#1f2e10",latLine:.2,flash:"none",flashA:0,gloss:.65,ghost:0,finColor:"#7f9440",finA:.75,dorsal:1,gill:.3,gillColor:"#b8423a",eyeColor:"#151515",eyeSize:.75,tremble:.6,ballast:12,mat:"resin",seed:1808,rig:"two"}
 ];
-const MAT={hollow:["Hollow hard body",.85],resin:["Resin",1.15],print:["3D-print PETG",1.27],wood:["Wood (basswood)",.45]};
+const MAT={hollow:["Hollow hard body",.85],resin:["Resin",1.15],print:["3D print",1.27],wood:["Wood (basswood)",.45]};const FIL={petg:["PETG",1.27],pla:["PLA",1.24],asa:["ASA",1.07]},fil=()=>FIL[D.fil]||FIL.petg,matLabel=()=>D.mat==="print"?MAT.print[0]+" "+fil()[0]:(MAT[D.mat]||[""])[0];   // Filamentdichte g/cm³
+
 const inch=v=>(v/25.4).toFixed(1)+" in";
 const UI=[
  ["Shape",[
@@ -281,12 +282,12 @@ const UI=[
  ["Finish",[
   ["flash","Flash",{none:"none",holo:"Holo",chrome:"Chrome",gold:"Gold",pearl:"Pearl"}],["flashA","Flash strength",0,1,.01,pc],["gloss","Gloss",0,1,.01,pc],
   ["ghost","Ghost (translucent)",0,1,.01,pc],["ballast","Hooks & weight",0,60,.5,v=>`${(v/28.35).toFixed(2)} oz · ${v} g`],["coat","Topcoat",{none:"none",epoxy:"2-part epoxy",urethane:"urethane (dip)"}],["rattle","Rattle",{none:"none (silent)",one:"single knocker",multi:"multi-ball"}],["tieH","Line tie height",-1,1,.05,v=>v>.02?"high "+Math.round(v*100)+" %":v<-.02?"low "+Math.round(-v*100)+" %":"center"],["balpos","Weight position",.15,.75,.01,v=>Math.round(v*100)+" % from nose"],
-  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Print: wall",.4,3,.1,v=>v.toFixed(1)+" mm"],["infill","Print: infill",0,100,1,v=>v+" %"],["seed","Pattern seed",1,9999,1,v=>"#"+v]]]
+  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["fil","Filament",{petg:"PETG",pla:"PLA",asa:"ASA"}],["wall","Print: wall",.4,3,.1,v=>v.toFixed(1)+" mm"],["infill","Print: infill",0,100,1,v=>v+" %"],["seed","Pattern seed",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["tremble",0,0,0,1,v=>v<.34?"tight":v<.67?"medium":"wide"],["depth",0,0,0,30,v=>v+" ft"],["temp",0,0,38,88,v=>v+" °F"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
+function hardify(o){if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(!o.fil)o.fil="petg";if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);if(o.mat==="resin")o.mat="hollow";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -494,9 +495,9 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  let Sf=0,Vx=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);{const dV=Math.PI/4*h*w*dx;V+=dV;Vx+=dV*(g.X[i]-g.x0)/ppm}A+=w*dx;
   Sf+=Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))*dx}   // surface area (Ramanujan ellipse perimeter)
  const xc=Vx/V/D.len;V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
- if(D.mat==="print"){const r=1.27e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // printed: solid shell, infill inside, the rest is air
+ if(D.mat==="print"){const r=(FIL[D.fil]||FIL.petg)[1]*1e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // printed: solid shell, infill inside, the rest is air
  else m=V*1e-3*MAT[D.mat][1]+D.ballast;
- const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;if(need!=null)need-=coatG/1.27e-3/(V-shell)*100;   // Klarlack-Gewicht mit einrechnen / include topcoat weight   // Klarlack: Oberfläche × Schichtdicke × Dichte
+ const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;if(need!=null)need-=coatG/((FIL[D.fil]||FIL.petg)[1]*1e-3)/(V-shell)*100;   // Klarlack-Gewicht mit einrechnen / include topcoat weight   // Klarlack: Oberfläche × Schichtdicke × Dichte
  V/=1000;const net=m-V;   // grams heavier than the displaced water
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
  const bp=D.balpos??.42,xcg=((m-D.ballast)*xc+D.ballast*bp)/m,pitch=Math.max(-55,Math.min(55,(xc-xcg)*600));   // Schwerpunkt vor dem Auftriebspunkt: Kopf sinkt voraus
@@ -759,8 +760,8 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  if(D.joints>0){const a=D.jstop||30;add(1,a<22?`Tight joint stops ±${a}°`:a>35?`Wide joint stops ±${a}°`:`Joint stops ±${a}°`,a<22?"The segments knock together on every swing: an audible clack and a tighter, quicker action"+(D.style==="glide"?", but a narrower glide.":".")+" Whether the clack draws strikes is anglers' experience, not proven.":a>35?"Maximum swing and the widest glide; the joint faces get thin at the edges, so print them solid.":"Free swing on the retrieve; the faces only touch on hard turns. A good all-round setting.")}
  {const oz=P.m/28.35,G=oz<.75?["Medium-heavy casting rod","1/4–1 oz","12–17 lb fluorocarbon"]:oz<1.5?["Heavy casting rod","1/2–2 oz","15–20 lb fluorocarbon"]:oz<3?["XH swimbait rod","1–4 oz","20–25 lb fluorocarbon, or 50–65 lb braid with a fluoro leader"]:oz<5?["XH swimbait rod","2–6 oz","20–25 lb fluorocarbon, or 50–65 lb braid with a fluoro leader"]:["XXH swimbait rod","3–8 oz","25–30 lb fluorocarbon, or 65–80 lb braid with a fluoro leader"];
   add(1,`Gear: ${G[0]}, ${G[1]}`,`At ${de(oz,2)} oz pick a rod rated about ${G[1]} so the bait sits near the middle of the rating, with ${G[2]}. Printed ratings vary by brand; trust a few test casts.`)}
- if(D.mat==="print"){const vol=(P.shell+(P.V-P.shell)*D.infill/100)*1.05,g=vol*1.27,m=g/3.05,h=vol*1000/8/3600*1.3;   // +5 % brim/pins; ~8 mm³/s effective at 0.2 mm; 1.75 mm PETG ≈ 3.05 g/m
-  add(1,`Print: about ${Math.round(g)} g, ${h<1?Math.round(h*60)+" min":de(h)+" h"}`,`About ${Math.round(g)} g (${de(m)} m) of 1.75 mm PETG, roughly ${h<1?Math.round(h*60)+" minutes":de(h)+" hours"} at 0.2 mm layers, and about $${de(g*.025,2)} in filament at $25 per kg. Paint, eyes, hooks and rings come on top.`)}
+ if(D.mat==="print"){const vol=(P.shell+(P.V-P.shell)*D.infill/100)*1.05,g=vol*fil()[1],m=g/(fil()[1]*2.405),h=vol*1000/8/3600*1.3;   // +5 % brim/pins; ~8 mm³/s effective at 0.2 mm; 1.75 mm PETG ≈ 3.05 g/m
+  add(1,`Print: about ${Math.round(g)} g, ${h<1?Math.round(h*60)+" min":de(h)+" h"}`,`About ${Math.round(g)} g (${de(m)} m) of 1.75 mm ${fil()[0]}, roughly ${h<1?Math.round(h*60)+" minutes":de(h)+" hours"} at 0.2 mm layers, and about $${de(g*.025,2)} in filament at $25 per kg. Paint, eyes, hooks and rings come on top.`)}
  {const r=D.hr>=.3?.34:D.hr>=.24?.4:.45,tl=D.len/r,lb=Math.pow(10,-5.528+3.273*Math.log10(tl))/453.6;   // gape models: max prey ~34 % of bass length (deep-bodied) to ~45 % (slender); standard weight Ws, Henson 1991
   add(1,`Sized for ${lb<1?"bass from "+Math.round(tl/25.4)+" in":"bass from "+Math.round(tl/25.4)+" in (~"+de(lb)+" lb)"}`,`Gape studies put the largest prey bass swallow at about ${Math.round(r*100)} % of their own length for a ${D.hr>=.3?"deep":D.hr>=.24?"medium":"slender"} body like this, so fish from about ${Math.round(tl/25.4)} in take it cleanly. Smaller bass still hit it but tend to swipe and short-strike${D.len>=150?"; that filtering is why big baits catch fewer but bigger fish.":"."}`)}
  if(P.net>0){const r=Math.round(Math.abs(P.vs)*39.37);add(1,`ROF ${r}: ${r<=3?"super slow sink":r<=6?"slow sink":r<=10?"medium sink":"fast sink"}`,`Rate of fall about ${r} in/s, the way swimbait makers label it. ${r<=3?"Hangs in front of following fish on a pause; great for clear water and pressured bass.":r<=6?"The common glide-bait range (a slow-sink glide is often sold at about 0.4 ft/s, 5 in/s): stays in the zone between twitches.":r<=10?"Gets down to mid-depth fast; good for counting down to suspended fish, less time in front of followers.":"Drops quickly; best for deep water or a yo-yo retrieve near the bottom."} Brands measure this differently, so check yours in a bucket.`)}
@@ -777,6 +778,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
   const dh=(a,b)=>Math.min(Math.abs(a-b),360-Math.abs(a-b))/180;
   const sc=FOR.map(([n,f,t])=>{const d=Math.abs(me.hr-f.hr)/.08+(me.bars!==f.bars)*1.2+(me.spots!==f.spots)*1+Math.abs(me.L-f.L)/.2+dh(me.H,f.H)*me.sat*2+Math.abs(me.sat-f.sat);return[n,d,t]}).sort((a,b)=>a[1]-b[1]);
   const pct=Math.round(100*Math.exp(-sc[0][1]/2.5));add(1,pct>=40?`Reads as ${sc[0][0]} (${pct} %)`:"Attractor pattern",pct>=40?sc[0][2]:`Doesn't closely match common bass forage (nearest: ${sc[0][0]}). Fish it as a reaction bait in stained water or wind, or lean shape and color toward ${sc[0][0]}.`)}
+ if(D.mat==="print"){const fl=D.fil||"petg";add(fl!=="pla",fl==="pla"?"PLA: seal it":fl==="asa"?"ASA: light and UV-proof":"PETG: the all-rounder",fl==="pla"?"PLA softens in a hot car and unsealed PLA slowly takes on water over wet-dry cycles, so the bait runs deeper over time. Seal it fully in epoxy; expect about a season.":fl==="asa"?"About 1.07 g/cm³, so it needs far less hollow space to float or suspend; handles heat and sun better than PLA. Print in an enclosure, it warps.":"Tougher and more water-resistant than PLA, survives rock hits; the usual choice for printed baits, good for two or three seasons.")}
  {const n=P.net,cm=g=>de(g/.089),pt=P.pitch,wk=D.style==="wake";   // 1 mm lead wire ≈ 0.089 g per cm
   if(!wk&&n<-.3)add(0,`Tune: add ${de(-n)} g to suspend`,`About ${cm(-n)} cm of 1 mm lead wire wrapped on the hook shanks, or a suspend strip on the belly just ahead of the belly hanger. Keep the weight forward of center: a slightly nose-down fall looks right, a tail-heavy bait is the classic tuning mistake.`);
   else if(!wk&&n>.3&&D.style==="glide")add(n<3,`Tune: ${de(n)} g heavy`,n<3?`A slow sink suits a glide. To suspend, take out about ${de(n)} g of ballast (${cm(n)} cm of 1 mm lead wire).`:`Remove about ${de(n)} g of ballast so it stays in the zone between glides.`);
@@ -867,7 +869,7 @@ function prodText(){const sp=[...document.querySelectorAll("#specs .spec")].map(
  const opt=k=>{const e=document.getElementById("i_"+k);return e&&e.selectedOptions&&e.selectedOptions[0]?e.selectedOptions[0].textContent:""};
  const rd=pick(PT.reads),sz=pick(PT.sized),gr=pick(PT.gear),jt=pick(PT.joint);if(sp.length<5)return"";
  const L=[(D.name||"Swimbait").toUpperCase(),`${sp[0][0]} · ${sp[3][0]} · ${sp[4][0]}`,"",`${PT.adj[D.joints]||""} ${PT.kind}${rd?", "+PT.match+" "+rd.m[1]:""}. ${jt?jt.d:""}`.trim(),""];
- L.push(`• ${PT.size}: ${sp[0][0]} (${sp[0][1]}), ${sp[1][0]}`,`• ${PT.weight}: ${sp[3][0]} (${sp[3][1]})`,`• ${PT.fall}: ${sp[4][0]}, ${sp[4][1]}`,`• ${PT.hooks}: ${opt("rig")}`,`• ${PT.body}: ${opt("mat")}${opt("coat")?", "+PT.coat+" "+opt("coat"):""}`);
+ L.push(`• ${PT.size}: ${sp[0][0]} (${sp[0][1]}), ${sp[1][0]}`,`• ${PT.weight}: ${sp[3][0]} (${sp[3][1]})`,`• ${PT.fall}: ${sp[4][0]}, ${sp[4][1]}`,`• ${PT.hooks}: ${opt("rig")}`,`• ${PT.body}: ${opt("mat")}${D.mat==="print"?" "+opt("fil"):""}${opt("coat")?", "+PT.coat+" "+opt("coat"):""}`);
  const best=[sz&&sz.m[1],gr&&gr.m[1]].filter(Boolean);if(best.length)L.push(`• ${PT.best}: ${best.join(" · ")}`);
  if(rd)L.push("",rd.d);return L.join("\n")}
 let prodEdited=false;function prodOut(force){const el=$("prod");if(!el)return;if(force)prodEdited=false;if(prodEdited||document.activeElement===el)return;el.value=prodText()}
@@ -892,7 +894,7 @@ function scadOut(){const E=eyeDim();const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=
  return`// Bass Swimbait Studio – hard bait ${(D.name||"Design").replace(/[^\w .-]/g,"")}
 // Millimeters, nose toward +x, back toward +z. Length ${D.len} mm, ${D.joints} joint(s).
 // Joints: tongue on the head-side segment, fork on the tail-side segment, vertical pin (parts "pin_*", print lying down).
-// Line tie at the nose, belly hanger for a split ring and treble. Print: PETG, ${D.wall} mm wall, ${D.infill} % infill, 5+ top/bottom layers.
+// Line tie at the nose, belly hanger for a split ring and treble. Print: ${fil()[0]}, ${D.wall} mm wall, ${D.infill} % infill, 5+ top/bottom layers.
 layout = "assembled";   // "print": parts spread apart on one bed plane; split to objects in the slicer, print standing with a brim
 gap = 0.8; cl = 0.3;   // Gelenkspalt, Spiel / joint gap, clearance
 S = ${JSON.stringify(st)};   // [x, halbe Breite, halbe Höhe, Mitte z] / [x, half width, half depth, center z]
@@ -944,7 +946,7 @@ async function specCard(){try{await document.fonts.load('700 20px "JetBrains Mon
  q.font=F(700,20);q.fillText(CL.brand,80,84);q.textAlign="right";q.font=F(400,20);q.fillStyle=mid;q.fillText(new Date().toISOString().slice(0,10),W-80,84);q.textAlign="left";
  q.fillStyle=ink;q.fillRect(80,104,W-160,3);
  q.font=F(800,76);q.fillText((D.name||"Swimbait").slice(0,34),80,200);
- q.font=F(400,26);q.fillStyle=mid;q.fillText(`${CL.sub} · ${CL.joints[D.joints]||""} · ${(MAT[D.mat]||[""])[0]}`,80,246);
+ q.font=F(400,26);q.fillStyle=mid;q.fillText(`${CL.sub} · ${CL.joints[D.joints]||""} · ${matLabel()}`,80,246);
  // bait image, scaled to a fixed box and a matching ruler
  {const tg=[...document.querySelectorAll("#clist li strong")].map(e=>e.textContent).filter(t=>/^(Sized for|Gear:|Gerät:)/.test(t)).map(t=>t.replace(/^Gear: |^Gerät: /,"")).sort((a,b)=>/^Sized/.test(b)-/^Sized/.test(a));if(tg.length){q.font=F(700,22);q.fillStyle=ink;let t=tg.join("  ·  ");while(q.measureText(t).width>W-160&&t.length>8)t=t.slice(0,-2);q.fillText(t,80,288)}}
  const bw=x1-x0+1,bh=y1-y0+1,s=Math.min((W-200)/bw,420/bh),dw=bw*s,dh=bh*s,ix=(W-dw)/2,iy=310+(420-dh)/2;

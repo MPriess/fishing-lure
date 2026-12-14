@@ -266,7 +266,8 @@ const PRE=[
  {name:"Laube",len:75,hr:.19,tp:.38,belly:.56,hump:.05,nose:.4,stalk:.2,wr:.42,tail:"paddle",tailSize:.9,joints:1,back:"#4d6474",flank:"#dfe6ea",bellyC:"#ffffff",blend:.4,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.35,flash:"chrome",flashA:.6,gloss:.8,ghost:.15,finColor:"#e6dccb",finA:.45,dorsal:1,gill:.35,gillColor:"#d04040",eyeColor:"#f2f0e8",eyeSize:.6,tremble:.3,ballast:.8,mat:"soft",seed:4040},
  {name:"Mitternacht",len:170,hr:.24,tp:.33,belly:.55,hump:.2,nose:.5,stalk:.25,wr:.5,tail:"paddle",tailSize:1.2,joints:4,back:"#141821",flank:"#3b2f5c",bellyC:"#8f7fb8",blend:.5,bars:5,barW:.4,barDark:.6,barColor:"#05060a",scale:.55,scaleA:.4,spots:20,spotSize:.25,spotColor:"#c9b8ff",band:0,bandColor:"#fff",latLine:.4,flash:"holo",flashA:.6,gloss:.7,ghost:0,finColor:"#7a3cff",finA:.7,dorsal:1,gill:.5,gillColor:"#ff2d6a",eyeColor:"#39ffb0",eyeSize:.6,tremble:.65,freq:6,mat:"soft",seed:77}
 ];
-const MAT={print:["3D-Druck PETG",1.27],hollow:["Hohlkörper (hart)",.85],resin:["Gießharz",1.15],wood:["Holz (Abachi)",.42]};
+const MAT={print:["3D-Druck",1.27],hollow:["Hohlkörper (hart)",.85],resin:["Gießharz",1.15],wood:["Holz (Abachi)",.42]};const FIL={petg:["PETG",1.27],pla:["PLA",1.24],asa:["ASA",1.07]},fil=()=>FIL[D.fil]||FIL.petg,matLabel=()=>D.mat==="print"?MAT.print[0]+" "+fil()[0]:(MAT[D.mat]||[""])[0];   // Filamentdichte g/cm³
+
 const UI=[
  ["Form",[
   ["len","Gesamtlänge",60,260,1,v=>v+" mm"],["hr","Hochrückigkeit",.14,.34,.005,v=>Math.round(v*100)+" %"],["tp","Lage der größten Höhe",.22,.5,.01,v=>Math.round(v*100)+" %"],
@@ -284,12 +285,12 @@ const UI=[
  ["Finish",[
   ["flash","Flash",{none:"ohne",holo:"Holo",chrome:"Chrom",gold:"Gold",pearl:"Perlmutt"}],["flashA","Flash-Stärke",0,1,.01,pc],["gloss","Glanz",0,1,.01,pc],
   ["ghost","Ghost (transparent)",0,1,.01,pc],["ballast","Haken und Blei",0,30,.5,v=>String(v).replace(".",",")+" g"],["coat","Klarlack",{none:"keiner",epoxy:"2K-Epoxid",urethane:"Urethan (Tauchlack)"}],["rattle","Rassel",{none:"keine (leise)",one:"Einzelkugel (Klock)",multi:"mehrere Kugeln"}],["tieH","Ösenhöhe",-1,1,.05,v=>v>.02?"hoch "+Math.round(v*100)+" %":v<-.02?"tief "+Math.round(-v*100)+" %":"mittig"],["balpos","Bleiposition",.15,.75,.01,v=>Math.round(v*100)+" % ab Nase"],
-  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
+  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["fil","Filament",{petg:"PETG",pla:"PLA",asa:"ASA"}],["wall","Druck: Wandstärke",.4,3,.1,v=>v.toFixed(1).replace(".",",")+" mm"],["infill","Druck: Infill",0,100,1,v=>v+" %"],["seed","Musterverteilung",1,9999,1,v=>"#"+v]]]
 ];
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
+function hardify(o){if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(!o.fil)o.fil="petg";if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+(o.trim??6))))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);o.mat="print";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
@@ -497,9 +498,9 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  let Sf=0,Vx=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);{const dV=Math.PI/4*h*w*dx;V+=dV;Vx+=dV*(g.X[i]-g.x0)/ppm}A+=w*dx;
   Sf+=Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))*dx}   // Oberfläche (Ellipsenumfang nach Ramanujan)
  const xc=Vx/V/D.len;V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
- if(D.mat==="print"){const r=1.27e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // gedruckt: Hülle massiv, innen Infill, Rest Luft
+ if(D.mat==="print"){const r=(FIL[D.fil]||FIL.petg)[1]*1e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // gedruckt: Hülle massiv, innen Infill, Rest Luft
  else m=V*1e-3*MAT[D.mat][1]+D.ballast;
- const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;if(need!=null)need-=coatG/1.27e-3/(V-shell)*100;   // Klarlack-Gewicht mit einrechnen / include topcoat weight   // Klarlack: Oberfläche × Schichtdicke × Dichte
+ const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;if(need!=null)need-=coatG/((FIL[D.fil]||FIL.petg)[1]*1e-3)/(V-shell)*100;   // Klarlack-Gewicht mit einrechnen / include topcoat weight   // Klarlack: Oberfläche × Schichtdicke × Dichte
  V/=1000;const net=m-V;   // g Übergewicht gegenüber Wasser
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
  const bp=D.balpos??.42,xcg=((m-D.ballast)*xc+D.ballast*bp)/m,pitch=Math.max(-55,Math.min(55,(xc-xcg)*600));   // Schwerpunkt vor dem Auftriebspunkt: Kopf sinkt voraus
@@ -685,7 +686,7 @@ function drawCmp(g){if(!CMP)return;const gB=geom(CMP),k=(g.xMax-g.x0)/(gB.xMax-g
  tc.setLineDash([]);tc.font="700 13px 'JetBrains Mono',monospace";tc.fillStyle="#000";tc.fillText(same?"B":`B-Form (${(CMP.len/D.len).toFixed(2).replace(".",",")}× so groß wie A)`,Math.min(g.x0+(gB.xMax-gB.x0)*k+6,DW-340),g.cy-34);tc.restore()}
 function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
  const sink=Math.abs(P.vs)*100,it=[[D.len+" mm",`${de(D.len/25.4)} Zoll`],[Math.round(P.hm)+"×"+Math.round(P.hm*D.wr)+" mm","Höhe × Breite"],
-  [de(P.V)+" cm³","Volumen"],[(P.m<10?de(P.m):Math.round(P.m))+" g",`${MAT[D.mat][0]} + ${de(D.ballast).replace(",0","")} g`],
+  [de(P.V)+" cm³","Volumen"],[(P.m<10?de(P.m):Math.round(P.m))+" g",`${matLabel()} + ${de(D.ballast).replace(",0","")} g`],
   [Math.abs(P.net)<.05?"schwebt":de(sink,0)+" cm/s",P.net>0?"sinkt (Pause)":P.net<0?"steigt (Pause)":"neutral"],[de(K.fOf(D.speed))+" Hz",`bei ${de(D.speed,2)} m/s`]];
  $("specs").innerHTML=it.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join("");check(P,K);cmpRender();prodOut()}
 // ---------- Köder-Check: Faustregeln zu Lauf, Auftrieb und Farbwirkung ----------
@@ -717,12 +718,13 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  if(D.joints>0){const a=D.jstop||30;add(1,a<22?`Enger Gelenkanschlag ±${a}°`:a>35?`Weiter Gelenkanschlag ±${a}°`:`Gelenkanschlag ±${a}°`,a<22?"Die Segmente schlagen bei jedem Ausschlag aneinander: hörbares Klacken und ein engerer, schnellerer Lauf. Ob das Klacken Bisse bringt, ist Anglererfahrung, nicht belegt.":a>35?"Größter Ausschlag; die Gelenkflächen werden am Rand dünn, also dort massiv drucken.":"Freier Lauf beim Einholen; die Flächen berühren sich nur in scharfen Kurven. Guter Allround-Wert.")}
  {const m=P.m,G=m<8?["Leichte Spinnrute","3–15 g","0,20er Fluorocarbon oder 0,08er Geflecht mit Vorfach"]:m<18?["Spinnrute MH","7–28 g","0,25er Fluorocarbon oder 0,12er Geflecht mit Vorfach"]:m<45?["Baitcaster bis 60 g","20–60 g","0,30er Fluorocarbon oder 0,15er Geflecht mit Vorfach"]:m<90?["Swimbait-Rute bis 120 g","40–120 g","0,35er Fluorocarbon oder 0,19er Geflecht mit Vorfach"]:["Big-Bait-Rute","80–250 g","0,40er Fluorocarbon oder 0,23er Geflecht mit Vorfach"];
   add(1,`Gerät: ${G[0]}`,`Bei ${Math.round(m)} g eine Rute mit etwa ${G[1]} Wurfgewicht, damit der Köder in der Mitte des Bereichs liegt; dazu ${G[2]}. Herstellerangaben schwanken; ein paar Probewürfe entscheiden.`)}
- if(D.mat==="print"){const vol=(P.shell+(P.V-P.shell)*D.infill/100)*1.05,g=vol*1.27,m=g/3.05,h=vol*1000/8/3600*1.3;   // +5 % Brim/Stifte; ~8 mm³/s effektiv bei 0,2 mm; 1,75-mm-PETG ≈ 3,05 g/m
-  add(1,`Druck: etwa ${Math.round(g)} g, ${h<1?Math.round(h*60)+" min":de(h)+" h"}`,`Etwa ${Math.round(g)} g (${de(m)} m) 1,75-mm-PETG, grob ${h<1?Math.round(h*60)+" Minuten":de(h)+" Stunden"} bei 0,2 mm Schichthöhe und rund ${de(g*.025,2)} € Filament bei 25 € pro kg. Farbe, Augen, Haken und Sprengringe kommen dazu.`)}
+ if(D.mat==="print"){const vol=(P.shell+(P.V-P.shell)*D.infill/100)*1.05,g=vol*fil()[1],m=g/(fil()[1]*2.405),h=vol*1000/8/3600*1.3;   // +5 % Brim/Stifte; ~8 mm³/s effektiv bei 0,2 mm; 1,75-mm-PETG ≈ 3,05 g/m
+  add(1,`Druck: etwa ${Math.round(g)} g, ${h<1?Math.round(h*60)+" min":de(h)+" h"}`,`Etwa ${Math.round(g)} g (${de(m)} m) 1,75-mm-${fil()[0]}, grob ${h<1?Math.round(h*60)+" Minuten":de(h)+" Stunden"} bei 0,2 mm Schichthöhe und rund ${de(g*.025,2)} € Filament bei 25 € pro kg. Farbe, Augen, Haken und Sprengringe kommen dazu.`)}
  if(D.style==="glide"){const vs=P.vs*100;
   add(D.joints===1,D.joints===1?"Für Glide gebaut":D.joints===0?"Kein Gelenk zum Gleiten":"Zu viele Gelenke für Glide",D.joints===1?`Ein Gelenk: weite Gleitbögen um ±${Math.round(glideAngle())}° auf halbe Kurbelumdrehungen; Rutenspitze ruhig halten.`:D.joints===0?"Ein einteiliger Körper bricht nur kurz aus. Für echtes Gleiten ein Gelenk einbauen.":"Mehrteilige Köder schwimmen ein S, verlieren aber den weiten Gleitbogen. Für Glide ein Gelenk.");
   add(Math.abs(vs)<1.5||(vs>0&&vs<=15),vs>15?"Sinkt zu schnell zum Gleiten":vs<-1.5?"Steigt beim Gleiten":"Gleittiefe hält",vs>15?"Ein Glidebait sollte langsam sinken oder schweben, sonst fällt er zwischen den Bögen aus dem Fangbereich. Hohlkörper oder weniger Gewicht.":vs<-1.5?"Glidebaits steigen beim Einholen gern auf; Bleiband an die Haken.":"Langsam sinkend oder schwebend bleibt er im Fangbereich; eine lange Pause nach einigen Bögen wirkt wie ein kranker Fisch.");
   add(1,"Rhythmus","Im Winter langsam: zwei, drei halbe Kurbelumdrehungen, dann lange Pause. Barsche folgen oft lange; der Biss kommt meist in der Pause.")}
+ if(D.mat==="print"){const fl=D.fil||"petg";add(fl!=="pla",fl==="pla"?"PLA: versiegeln":fl==="asa"?"ASA: leicht und UV-fest":"PETG: der Allrounder",fl==="pla"?"PLA wird im heißen Auto weich und nimmt unversiegelt über viele Nass-Trocken-Zyklen Wasser auf; der Köder läuft dann tiefer. Komplett in Epoxid versiegeln; rechne mit etwa einer Saison.":fl==="asa"?"Etwa 1,07 g/cm³: braucht viel weniger Hohlraum zum Schweben oder Treiben und hält Hitze und Sonne besser aus als PLA. Im geschlossenen Drucker drucken, es verzieht sich.":"Zäher und wasserfester als PLA, übersteht Steinkontakt; die übliche Wahl für gedruckte Köder, hält zwei bis drei Saisons.")}
  {const n=P.net,cm=g=>de(g/.089),pt=P.pitch;   // 1-mm-Bleidraht ≈ 0,089 g pro cm
   if(n<-.3)add(0,`Tunen: ${de(-n)} g bis schwebend`,`Etwa ${cm(-n)} cm Bleidraht 1 mm um die Hakenschenkel wickeln oder Bleiband am Bauch knapp vor der Bauchöse. Gewicht vor die Mitte: leicht kopflastig sinken wirkt natürlich, ein schwanzlastiger Köder ist der klassische Tuningfehler.`);
   else add(1,"Feintuning",`Plattgeklopftes Blei oder 1-mm-Bleidraht (${de(.089*10)} g pro 10 cm) außen aufkleben und im durchsichtigen Wasserbehälter prüfen, bevor etwas eingeklebt wird.`);
@@ -864,7 +866,7 @@ function prodText(){const sp=[...document.querySelectorAll("#specs .spec")].map(
  const opt=k=>{const e=document.getElementById("i_"+k);return e&&e.selectedOptions&&e.selectedOptions[0]?e.selectedOptions[0].textContent:""};
  const rd=pick(PT.reads),sz=pick(PT.sized),gr=pick(PT.gear),jt=pick(PT.joint);if(sp.length<5)return"";
  const L=[(D.name||"Swimbait").toUpperCase(),`${sp[0][0]} · ${sp[3][0]} · ${sp[4][0]}`,"",`${PT.adj[D.joints]||""} ${PT.kind}${rd?" "+PT.match+" "+rd.m[1]:""}. ${jt?jt.d:""}`.trim(),""];
- L.push(`• ${PT.size}: ${sp[0][0]} (${sp[0][1]}), ${sp[1][0]}`,`• ${PT.weight}: ${sp[3][0]} (${sp[3][1]})`,`• ${PT.fall}: ${sp[4][0]}, ${sp[4][1]}`,`• ${PT.hooks}: ${opt("rig")}`,`• ${PT.body}: ${opt("mat")}${opt("coat")?", "+PT.coat+" "+opt("coat"):""}`);
+ L.push(`• ${PT.size}: ${sp[0][0]} (${sp[0][1]}), ${sp[1][0]}`,`• ${PT.weight}: ${sp[3][0]} (${sp[3][1]})`,`• ${PT.fall}: ${sp[4][0]}, ${sp[4][1]}`,`• ${PT.hooks}: ${opt("rig")}`,`• ${PT.body}: ${opt("mat")}${D.mat==="print"?" "+opt("fil"):""}${opt("coat")?", "+PT.coat+" "+opt("coat"):""}`);
  const best=[sz&&sz.m[1],gr&&gr.m[1]].filter(Boolean);if(best.length)L.push(`• ${PT.best}: ${best.join(" · ")}`);
  if(rd)L.push("",rd.d);return L.join("\n")}
 let prodEdited=false;function prodOut(force){const el=$("prod");if(!el)return;if(force)prodEdited=false;if(prodEdited||document.activeElement===el)return;el.value=prodText()}
@@ -889,7 +891,7 @@ function scadOut(){const E=eyeDim();const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=
  return`// Swimbait Studio – Hardbait ${(D.name||"Entwurf").replace(/[^\wäöüÄÖÜß .-]/g,"")}
 // Maße in mm, Nase bei +x, Rücken bei +z. Länge ${D.len} mm, ${D.joints} Gelenk(e).
 // Gelenke: Zunge im Kopfteil, Gabel im Schwanzteil, senkrechter Stift (Teile "pin_*", liegend drucken, ${"Ø"}${JP.length?f(JP[0][4]*2):1.6} mm).
-// Schnuröse an der Nase, Hakenöse am Bauch (Sprengring). Druck: PETG, ${String(D.wall).replace(".",",")} mm Wand, ${D.infill} % Infill, mind. 5 Deck-/Bodenschichten.
+// Schnuröse an der Nase, Hakenöse am Bauch (Sprengring). Druck: ${fil()[0]}, ${String(D.wall).replace(".",",")} mm Wand, ${D.infill} % Infill, mind. 5 Deck-/Bodenschichten.
 layout = "assembled";   // "print": Teile auseinandergezogen auf einer Bodenebene; im Slicer in Einzelobjekte trennen, stehend mit Brim drucken
 gap = 0.8; cl = 0.3;   // Gelenkspalt, Spiel / joint gap, clearance
 S = ${JSON.stringify(st)};   // [x, halbe Breite, halbe Höhe, Mitte z] / [x, half width, half depth, center z]
@@ -941,7 +943,7 @@ async function specCard(){try{await document.fonts.load('700 20px "JetBrains Mon
  q.font=F(700,20);q.fillText(CL.brand,80,84);q.textAlign="right";q.font=F(400,20);q.fillStyle=mid;q.fillText(new Date().toISOString().slice(0,10),W-80,84);q.textAlign="left";
  q.fillStyle=ink;q.fillRect(80,104,W-160,3);
  q.font=F(800,76);q.fillText((D.name||"Swimbait").slice(0,34),80,200);
- q.font=F(400,26);q.fillStyle=mid;q.fillText(`${CL.sub} · ${CL.joints[D.joints]||""} · ${(MAT[D.mat]||[""])[0]}`,80,246);
+ q.font=F(400,26);q.fillStyle=mid;q.fillText(`${CL.sub} · ${CL.joints[D.joints]||""} · ${matLabel()}`,80,246);
  // bait image, scaled to a fixed box and a matching ruler
  {const tg=[...document.querySelectorAll("#clist li strong")].map(e=>e.textContent).filter(t=>/^(Sized for|Gear:|Gerät:)/.test(t)).map(t=>t.replace(/^Gear: |^Gerät: /,"")).sort((a,b)=>/^Sized/.test(b)-/^Sized/.test(a));if(tg.length){q.font=F(700,22);q.fillStyle=ink;let t=tg.join("  ·  ");while(q.measureText(t).width>W-160&&t.length>8)t=t.slice(0,-2);q.fillText(t,80,288)}}
  const bw=x1-x0+1,bh=y1-y0+1,s=Math.min((W-200)/bw,420/bh),dw=bw*s,dh=bh*s,ix=(W-dw)/2,iy=310+(420-dh)/2;
