@@ -36,6 +36,15 @@ button.pri{background:var(--ink);border-color:var(--ink);color:var(--inv)}
 .under{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-top:1px solid var(--line)}
 #top{display:block;width:100%;aspect-ratio:1000/480;background:#fff}
 .topbox{border-right:1px solid var(--line);position:relative}
+dialog.wiz{width:min(1000px,96vw);max-height:92vh;padding:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--ink)}   /* Export-Assistent */
+dialog.wiz[open]{display:flex;flex-direction:column}.whead,.wsteps,.wfoot{flex:none}.wiz::backdrop{background:#0008}
+.whead{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}.whead h2{margin:0;font-size:17px}#xwclose{margin-left:auto;min-height:36px;padding:0 12px}
+.wsteps{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}.wsteps button{flex:none;border:0;border-radius:0;background:none;min-height:46px;padding:0 16px;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}.wsteps button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.wbody{overflow:auto;padding:14px 16px;flex:1 1 auto;min-height:0}.wbody .check{border:0;padding:0}.wbody textarea{min-height:240px}
+.wfoot{display:flex;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}.wprog{margin-left:auto;font-size:12px;color:var(--mute)}
+.wbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wbtns button{flex:0 1 auto}.wbody>.wpane>.hint:first-child{margin-top:0}
+.wsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.wsum div{border:1px solid var(--line);padding:10px 12px}.wsum b{display:block;font-size:13px}.wsum span{font-size:12px;color:var(--mute)}
+@media(max-width:620px){dialog.wiz{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;box-shadow:none;border:0}}
 .views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line)}   /* Draufsicht und 3D nebeneinander */
 .views .topbox{display:flex;align-items:center}
 #v3d{background:light-dark(#f4f4f2,#141414);background:radial-gradient(ellipse 75% 70% at 50% 40%,light-dark(#ffffff,#2e2e2e) 0%,light-dark(#f6f6f4,#1b1b1b) 50%,light-dark(#e6e6e3,#0b0b0b) 100%)}   /* Studiohintergrund mit Lichtkegel, nur auf dem Bildschirm */
@@ -172,7 +181,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <button id="undo" title="Rückgängig (Strg+Z)">Zurück</button>
     <button id="redo" title="Wiederholen (Strg+Umschalt+Z)">Vor</button>
     <button id="dice" title="Zufälliger Entwurf">Würfeln</button>
-    <button id="stencil" title="Lackierschablone der Seite 1:1 als SVG speichern (Umriss, Binden, Auge, Kiemen, Gelenke)">Schablone</button><button id="lineup" title="Diesen Körper in allen sechs Lackschemata als PNG speichern">Farbreihe</button><button id="card" title="Datenblatt dieses Köders als PNG speichern">Datenblatt</button><button id="save" class="pri">Merken</button>
+    <button id="xwopen" title="Export-Assistent öffnen: Köder-Check, 3D-Druck-Code, Lackierplan, Vermarktung und Produktionspaket (Strg+Umschalt+E)">Export…</button><button id="save" class="pri">Merken</button>
   </div>
 </header>
 <aside class="side" aria-label="Vorlagen und Export">
@@ -190,24 +199,6 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   <div class="code">
     <textarea id="code" aria-label="Design-Code" spellcheck="false"></textarea>
     <div class="cbtn"><button id="copy">Kopieren</button><button id="load">Code laden</button></div>
-  </div>
-</section>
-<section>
-  <h2>Lackierplan</h2>
-  <p class="hint" style="margin:0 0 10px">Reihenfolge fürs Airbrush, vom rohen Körper bis zum Klarlack. Die Farbfelder sind die Studiofarben; nächstliegende Farbe mischen oder wählen.</p>
-  <ol id="paint" class="paint"></ol><div class="cbtn" style="margin-top:10px"><button id="copypaint">Kopieren</button></div>
-</section>
-<section>
-  <h2>Produkttext</h2>
-  <p class="hint" style="margin:0 0 10px">Ein Beschreibungstext für Shop oder Verpackung, gebaut aus den Kennwerten und dem Köder-Check. Er läuft beim Entwerfen mit.</p>
-  <div class="code"><textarea id="prod" aria-label="Produkttext" spellcheck="false" style="min-height:220px"></textarea><div class="cbtn"><button id="regenprod" title="Von Hand bearbeitet: läuft nicht mehr mit dem Entwurf mit. „Neu erzeugen“ baut ihn neu.">Neu erzeugen</button><button id="copyprod">Kopieren</button></div></div>
-</section>
-<section>
-  <h2>3D-Druck-Export</h2>
-  <p class="hint" style="margin:0 0 10px">Druckfertiges OpenSCAD-Modell: Segmente mit Zungen-Gabel-Scharnier und angeschrägten Gelenkflächen (etwa ±30° Ausschlag), gedruckte Gelenkstifte, Schnuröse an der Nase und Hakenöse am Bauch. Maße in mm, Nase bei +x. Mit <code>layout = "print"</code> liegen die Teile auseinandergezogen für den Slicer.</p>
-  <div class="code">
-    <textarea id="scad" aria-label="OpenSCAD-Code" spellcheck="false" style="min-height:140px"></textarea>
-    <div class="cbtn"><button id="copyscad">Kopieren</button></div>
   </div>
 </section>
 <details class="notes"><summary>Hinweise zur Rechnung</summary><p>Hinweise im Köder-Check sind Faustregeln aus der Angelpraxis. Hakengrößen und Bogenweiten sind Richtwerte; jeder Hersteller nummeriert etwas anders. Die Härte verschiebt die geschätzte Anlaufgeschwindigkeit des Schwanzes; Messdaten dazu gibt es nicht. Der Beutefisch-Abgleich vergleicht Hochrückigkeit, Muster und Flankenfarbe mit typischen Barschbeutefischen. In Strömung zählt für den Lauf die Anströmung durchs Wasser: gegen die Strömung Zug plus Strömung, mit ihr Zug minus Strömung, quer beides kombiniert. Beim Faulenzen hebt der Zug den Köder etwa 40 cm vom Grund. Die Druckwelle ist ein Vergleichswert aus Schwanzfläche und Ausschlag, keine Messung. Die Tiefe dämpft das Licht je Farbe exponentiell (klares Wasser: Rot zuerst, trübes Wasser: Blau zuerst). Die Barsch-Sicht ist eine Näherung: Rot-Orange und Gelb-Grün bleiben unterscheidbar, Blau und Violett werden grau, Rot wird im Wasser schwächer, in trübem Wasser sinkt der Kontrast, in der Dämmerung bleibt nur Helligkeit. Gewicht und Volumen sind aus der Seitenkontur mit elliptischem Querschnitt geschätzt, massiv gerechnet (beim 3D-Druck: massive Hülle, Infill, Rest Luft), plus Haken und Blei. Die Sinkrate ist die Endgeschwindigkeit eines flach liegenden Körpers (Widerstandsbeiwert 1,1), die Schlagfrequenz folgt aus Tempo und Ausschlag über die Strouhal-Zahl (0,28). Beides sind Richtwerte. Gemerkte Entwürfe liegen nur in diesem Browser; zum Teilen den Design-Code kopieren.</p></details>
@@ -238,6 +229,12 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div class="tabs" role="tablist" id="tabs"></div>
     <div id="panes"></div>
   </div>
+</aside>
+<dialog id="xwiz" class="wiz" aria-labelledby="xwizt">
+ <div class="whead"><h2 id="xwizt">Export</h2><span class="hint" id="xwname" style="margin:0"></span><button id="xwclose" aria-label="Schließen">×</button></div>
+ <div class="wsteps" role="tablist"><button role="tab" data-ws="0" id="ws0">1 · Prüfen</button><button role="tab" data-ws="1" id="ws1">2 · 3D-Druck</button><button role="tab" data-ws="2" id="ws2">3 · Lackieren</button><button role="tab" data-ws="3" id="ws3">4 · Vermarkten</button><button role="tab" data-ws="4" id="ws4">5 · Paket</button></div>
+ <div class="wbody">
+  <section class="wpane" role="tabpanel" aria-labelledby="ws0"><p class="hint">Vor dem Druck den Köder-Check durchgehen. „Austrimmen“ setzt Füllgrad oder Blei; die Bedingungen ändern die Hinweise.</p>
   <div class="check" id="checkbox">
     <div class="chead"><h3>Köder-Check</h3><button id="suggest" title="Vorlage, Einholstil und Tempo passend zu Wassertemperatur, Sichtigkeit, Licht und Strömung wählen">Vorschlag für die Bedingungen</button><button id="trim" title="Füllgrad (Druck) oder Blei so setzen, dass der Köder zum gewählten Einholstil treibt, schwebt oder sinkt">Austrimmen</button>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Wasser<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="1" max="22" step="1"></label>
@@ -249,7 +246,32 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div id="cverdict"></div>
     <ul id="clist"></ul>
   </div>
-</aside>
+  </section>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws1" hidden>
+  <p class="hint" style="margin:0 0 10px">Druckfertiges OpenSCAD-Modell: Segmente mit Zungen-Gabel-Scharnier und angeschrägten Gelenkflächen (etwa ±30° Ausschlag), gedruckte Gelenkstifte, Schnuröse an der Nase und Hakenöse am Bauch. Maße in mm, Nase bei +x. Mit <code>layout = "print"</code> liegen die Teile auseinandergezogen für den Slicer.</p>
+  <div class="code">
+    <textarea id="scad" aria-label="OpenSCAD-Code" spellcheck="false" style="min-height:140px"></textarea>
+    <div class="cbtn"><button id="copyscad">Kopieren</button></div>
+  </div>
+<div class="wbtns"><button id="xwscad">.scad herunterladen</button></div>
+  </section>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws2" hidden>
+  <p class="hint" style="margin:0 0 10px">Reihenfolge fürs Airbrush, vom rohen Körper bis zum Klarlack. Die Farbfelder sind die Studiofarben; nächstliegende Farbe mischen oder wählen.</p>
+  <ol id="paint" class="paint"></ol><div class="cbtn" style="margin-top:10px"><button id="copypaint">Kopieren</button></div>
+<div class="wbtns"><button id="stencil" title="Lackierschablone der Seite 1:1 als SVG speichern (Umriss, Binden, Auge, Kiemen, Gelenke)">Schablone</button></div>
+  </section>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws3" hidden>
+  <p class="hint" style="margin:0 0 10px">Ein Beschreibungstext für Shop oder Verpackung, gebaut aus den Kennwerten und dem Köder-Check. Er läuft beim Entwerfen mit.</p>
+  <div class="code"><textarea id="prod" aria-label="Produkttext" spellcheck="false" style="min-height:220px"></textarea><div class="cbtn"><button id="regenprod" title="Von Hand bearbeitet: läuft nicht mehr mit dem Entwurf mit. „Neu erzeugen“ baut ihn neu.">Neu erzeugen</button><button id="copyprod">Kopieren</button></div></div>
+<div class="wbtns"><button id="card" title="Datenblatt dieses Köders als PNG speichern">Datenblatt</button><button id="lineup" title="Diesen Körper in allen sechs Lackschemata als PNG speichern">Farbreihe</button><button id="xw3d">3D-Bild (PNG)</button></div>
+  </section>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws4" hidden><p class="hint">Alles für die Werkstatt in zwei Dateien: das Produktionsblatt (Checkliste, Daten, Lackierplan, Produkttext, Design-Code) und das OpenSCAD-Modell.</p>
+   <div id="xwsum" class="wsum"></div>
+   <div class="wbtns"><button id="xwsheet">Produktionsblatt herunterladen (.md)</button><button id="xwscad2">.scad herunterladen</button><button id="xwall" class="pri">Beides herunterladen</button></div>
+  </section>
+ </div>
+ <div class="wfoot"><button id="xwback">Zurück</button><span class="wprog" id="xwprog"></span><button id="xwnext" class="pri">Weiter</button></div>
+</dialog>
 <footer class="status"><span id="msg" role="status"></span><span class="sthint">Leertaste Start/Pause · Strg+Z Rückgängig · Doppelklick setzt Regler zurück</span></footer>
 </div>
 
@@ -1168,6 +1190,24 @@ function shot3D(){const W=2400,H=1350,r=T3.r,c=r.domElement,ow=T3.w,oh=T3.h,pr=r
  c.toBlob(async bl=>{r.setPixelRatio(pr);r.setSize(ow,oh,false);T3.cam.aspect=ow/oh;T3.cam.updateProjectionMatrix();if(!bl){msg(CL.fail);return}const fn=(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()+"-3d.png";
   if(DLS){try{await DLS.save({filename:fn,data:bl});msg("3D-Bild gespeichert")}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}
   const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg("3D-Bild gespeichert")},"image/png")};
+// Export-Assistent: Prüfen → 3D-Druck → Lackieren → Vermarkten → Paket / export wizard
+{const WZ=$("xwiz"),N=5,T={"back": "Zurück", "next": "Weiter", "done": "Fertig", "saved": "Gespeichert", "steps": ["Prüfen", "3D-Druck", "Lackieren", "Vermarkten", "Paket"], "fn": "produktion", "h": "Produktionsblatt", "spec": "Daten", "check": "Köder-Check", "paint": "Lackierplan", "print": "3D-Druck", "prod": "Produkttext", "code": "Design-Code", "printnote": "OpenSCAD-Modell in der gleichnamigen .scad-Datei. Mit F6 rendern, als STL exportieren und, wo das Modell es zulässt, ohne Stützen drucken."};let wi=0;
+ const slug=()=>(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"swimbait";
+ const saveF=async(fn,txt,type)=>{const bl=new Blob([txt],{type});if(typeof DLS!=="undefined"&&DLS){try{await DLS.save({filename:fn,data:bl});msg(T.saved+": "+fn)}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(T.saved+": "+fn)};
+ const specs=()=>[...document.querySelectorAll("#specs .spec")].map(e=>[e.querySelector("b").textContent,e.querySelector("span").textContent]);
+ const tx=el=>[...el.querySelectorAll(":scope > *")].map(c=>c.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join(" — ")||el.textContent.trim(),checks=()=>[...document.querySelectorAll("#clist li")].map(li=>{const st=li.querySelector("strong"),sp=li.querySelector("span");return"- ["+(li.classList.contains("ok")?"x":" ")+"] **"+(st?st.textContent:"")+"** — "+(sp?sp.textContent.slice(st?st.textContent.length:0):li.textContent).trim()});
+ const sheet=()=>{const L=["# "+(D.name||"Swimbait")+" · "+T.h,"","## "+T.spec,...specs().map(([b,s])=>"- "+s+": "+b),"","## "+T.check,tx($("cverdict")),...checks(),"","## "+T.print,T.printnote,"","## "+T.paint,...paintText().split("\n").slice(1),"","## "+T.prod,$("prod").value,"","## "+T.code,"```",$("code").value,"```",""];return L.join("\n")};
+ const scadF=()=>saveF(slug()+".scad",$("scad").value,"text/plain"),sheetF=()=>saveF(slug()+"-"+T.fn+".md",sheet(),"text/markdown");
+ const sum=()=>{const w=document.querySelectorAll("#clist li").length,sp=specs();$("xwsum").innerHTML=[[T.check,tx($("cverdict")).slice(0,90)],[T.spec,sp.slice(0,4).map(x=>x[0]).join(" · ")],[T.print,($("scad").value.split("\n").length)+" Zeilen OpenSCAD"],[T.paint,paintPlan().length+" Schritte"],[T.prod,($("prod").value.split(/\s+/).length)+" Wörter"]].map(([h,v])=>`<div><b>${esc(h)}</b><span>${esc(v)}</span></div>`).join("")};
+ const go=i=>{wi=Math.max(0,Math.min(N-1,i));WZ.querySelectorAll(".wsteps button").forEach((b,k)=>{b.setAttribute("aria-selected",String(k===wi));b.tabIndex=k===wi?0:-1});WZ.querySelectorAll(".wpane").forEach((p,k)=>p.hidden=k!==wi);$("xwback").disabled=wi===0;$("xwnext").textContent=wi===N-1?T.done:T.next;$("xwprog").textContent=(wi+1)+" / "+N;if(wi===N-1)sum();WZ.querySelector(".wbody").scrollTop=0};
+ window.openWiz=i=>{codeOut();try{prodOut()}catch(e){}$("xwname").textContent=D.name||"";go(i||0);if(WZ.showModal){if(!WZ.open)WZ.showModal()}else WZ.setAttribute("open","")};
+ const close=()=>{if(WZ.close)WZ.close();else WZ.removeAttribute("open")};
+ $("xwopen").onclick=()=>openWiz(0);$("xwclose").onclick=close;$("xwback").onclick=()=>go(wi-1);$("xwnext").onclick=()=>wi===N-1?close():go(wi+1);
+ WZ.querySelector(".wsteps").onclick=e=>{const b=e.target.closest("[data-ws]");if(b)go(+b.dataset.ws)};
+ WZ.querySelector(".wsteps").onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(wi+(e.key==="ArrowRight"?1:-1));$("ws"+wi).focus()}};
+ WZ.addEventListener("click",e=>{if(e.target===WZ)close()});
+ $("xwscad").onclick=scadF;$("xwscad2").onclick=scadF;$("xwsheet").onclick=sheetF;$("xwall").onclick=async()=>{await sheetF();await scadF()};$("xw3d").onclick=()=>$("v3dshot").click()}
 $("card").onclick=exportCard;$("lineup").onclick=exportLineup;$("stencil").onclick=exportStencil;
 $("prod").addEventListener("input",()=>{if(!prodEdited){prodEdited=true;msg("Von Hand bearbeitet: läuft nicht mehr mit dem Entwurf mit. „Neu erzeugen“ baut ihn neu.")}});$("regenprod").onclick=()=>prodOut(true);
 $("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
@@ -1179,7 +1219,7 @@ $("load").onclick=()=>{try{const s=$("code").value.replace(/^SBS1:/,"");const o=
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];d.slow=1;d.style="steady";D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
-{const MENU=[["Datei",[["Neu aus Vorlage",()=>$("presets").querySelector(".card").click()],["Merken",()=>$("save").click(),"Strg+S"],["-"],["Design-Code kopieren",()=>$("copy").click()],["Design-Code laden",()=>$("load").click()],["OpenSCAD-Modell kopieren",()=>$("copyscad").click(),"Strg+E"],["Lackierplan kopieren",()=>$("copypaint").click()],["Produkttext kopieren",()=>$("copyprod").click()],["Datenblatt exportieren (PNG)",()=>exportCard()],["Farbreihe exportieren (PNG)",()=>exportLineup()],["Lackierschablone exportieren (SVG, 1:1)",()=>exportStencil()],["3D-Bild exportieren (PNG)",()=>$("v3dshot").click()]]],
+{const MENU=[["Datei",[["Neu aus Vorlage",()=>$("presets").querySelector(".card").click()],["Merken",()=>$("save").click(),"Strg+S"],["Export…",()=>openWiz(0),"Strg+Shift+E"],["-"],["Design-Code kopieren",()=>$("copy").click()],["Design-Code laden",()=>$("load").click()],["OpenSCAD-Modell kopieren",()=>$("copyscad").click(),"Strg+E"],["Lackierplan kopieren",()=>$("copypaint").click()],["Produkttext kopieren",()=>$("copyprod").click()],["Datenblatt exportieren (PNG)",()=>exportCard()],["Farbreihe exportieren (PNG)",()=>exportLineup()],["Lackierschablone exportieren (SVG, 1:1)",()=>exportStencil()],["3D-Bild exportieren (PNG)",()=>$("v3dshot").click()]]],
  ["Bearbeiten",[["Rückgängig",()=>goHist(-1),"Strg+Z"],["Wiederholen",()=>goHist(1),"Strg+Y"],["-"],["Zufälliger Entwurf",()=>$("dice").click(),"R"],["Als B merken",()=>$("pinb").click(),"B"],["Vorschlag für die Bedingungen",()=>$("suggest").click()],["Austrimmen",()=>$("trim").click(),"T"]]],
  ["Ansicht",[["Start / Pause",togglePlay,"Leertaste"],["Echtzeit",()=>segClick("slow","1"),"1"],["Halbe Geschwindigkeit",()=>segClick("slow","0.5"),"2"],["Zeitlupe ¼",()=>segClick("slow","0.25"),"3"],["-"],["Mensch",()=>segClick("view","human")],["Barsch klar",()=>segClick("view","klar")],["Barsch trüb",()=>segClick("view","trueb")],["Dämmerung",()=>segClick("view","nacht")],["Von unten",()=>segClick("view","unten")]]],
  ["Hilfe",[["Hinweise zur Rechnung",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Tastenkürzel",()=>msg("Leertaste Start/Pause · Strg+Z/Y · Strg+S Merken · Strg+E OpenSCAD · R Würfeln · B als B merken · T austrimmen · 1–3 Tempo")]]]];const bar=$("menubar");let openI=-1;
@@ -1190,7 +1230,7 @@ function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] butto
  bar.addEventListener("mouseover",e=>{const m=e.target.closest("[data-m]");if(m&&openI>=0&&+m.dataset.m!==openI){close();m.nextElementSibling.classList.add("open");m.setAttribute("aria-expanded","true");openI=+m.dataset.m}});
  document.addEventListener("click",e=>{if(!bar.contains(e.target))close()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();const tg=e.target.tagName;if(tg==="TEXTAREA"||(tg==="INPUT"&&e.target.type!=="range")||tg==="SELECT")return;const c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
-  if(c&&k==="s"){e.preventDefault();$("save").click()}else if(c&&k==="e"){e.preventDefault();$("copyscad").click()}
+  if(c&&k==="s"){e.preventDefault();$("save").click()}else if(c&&k==="e"&&e.shiftKey){e.preventDefault();openWiz(0)}else if(c&&k==="e"){e.preventDefault();$("copyscad").click()}
   else if(!c&&!e.altKey&&k==="r"){$("dice").click()}else if(!c&&!e.altKey&&k==="b"){$("pinb").click()}else if(!c&&!e.altKey&&k==="t"){$("trim").click()}
   else if(!c&&!e.altKey&&["1","2","3"].includes(k)){segClick("slow",{1:"1",2:"0.5",3:"0.25"}[k])}})}
 

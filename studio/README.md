@@ -37,6 +37,8 @@ Alle Hinweise im Köder-Check sind Faustregeln aus Angelpraxis und Literatur, ke
 
 ## Ausgaben
 
+- **Export-Assistent** (Datei → Export…, Strg+Umschalt+E): fünf Schritte – Prüfen (Köder-Check mit Austrimmen und Bedingungen), 3D-Druck (OpenSCAD-Code, .scad-Download), Lackieren (Lackierplan, Schablone), Vermarkten (Produkttext, Datenblatt, Farbreihe, 3D-Bild) und Paket (Produktionsblatt als Markdown mit Checkliste, Daten, Lackierplan, Produkttext und Design-Code, dazu das .scad-Modell).
+
 - **OpenSCAD-Modell:** Segmente mit Zunge-Gabel-Gelenken und Stiften, Schnur- und Bauchösen (mitwachsend), Ballastkammer, Rassel, TPU-Flosse; `layout = "print"` legt alle Teile aufs Bett. Geprüft: wasserdicht, Gelenke kollisionsfrei bis zum Anschlag.
 - **Datenblatt (PNG), Farbreihe (PNG), Lackierschablone 1:1 (SVG), Lackierplan, Produkttext.**
 
