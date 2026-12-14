@@ -252,7 +252,7 @@ const UI=[
   ["len","Gesamtlänge",60,260,1,v=>v+" mm"],["hr","Hochrückigkeit",.14,.34,.005,v=>Math.round(v*100)+" %"],["tp","Lage der größten Höhe",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Rückenbuckel",0,.5,.01,pc],["belly","Bauchanteil",.42,.66,.01,pc],["nose","Kopf rund",0,1,.01,pc],["stalk","Schwanzwurzel",.12,.42,.01,pc],
   ["wr","Körperbreite",.3,.75,.01,v=>Math.round(v*100)+" % d. Höhe"],["joints","Gelenke",0,4,1,v=>v?v+"×":"keins"],["jspread","Gelenkverteilung",.6,1.8,.05,v=>v<.9?"zum Kopf":v>1.1?"zum Schwanz":"gleichmäßig"],
-  ["tail","Schwanzflosse",{fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["finMat","Flossenmaterial",{hard:"hart (wie Körper)",tpu:"TPU flexibel"}],["dorsal","Rückenflosse",{1:"ja",0:"nein"}],["rig","Haken",{treble:"Bauchdrilling",both:"Einzelhaken + Drilling",single:"Einzelhaken oben"}]]],
+  ["tail","Schwanzflosse",{fork:"Gabel",wedge:"Keil"}],["tailSize","Schwanzgröße",.6,1.5,.01,v=>v.toFixed(2)+"×"],["finMat","Flossenmaterial",{hard:"hart (wie Körper)",tpu:"TPU flexibel"}],["dorsal","Rückenflosse",{1:"ja",0:"nein"}],["rig","Haken",{two:"Zwei Bauchdrillinge",treble:"Bauchdrilling",both:"Einzelhaken + Drilling",single:"Einzelhaken oben"}]]],
  ["Farbe",[
   ["back","Rücken","c"],["flank","Flanke","c"],["bellyC","Bauch","c"],["blend","Farbverlauf weich",0,1,.01,pc],
   ["finColor","Flossen","c"],["finA","Flossen deckend",.2,1,.01,pc],["gillColor","Kiemenrot","c"],["gill","Kiemen kräftig",0,1,.01,pc],
@@ -544,22 +544,23 @@ function drawSliced(B,K,ph,go,th,ga,fm){const g=B.g,img=B.base,fl=B.flashed,kk=i
   tc.globalAlpha=ga;tc.drawImage(img,q.a*kk,0,sw*kk,img.height,q.P,dy,sw*q.c+.7,dh);
   const fk=Math.min(1,fm*(.55+1.4*Math.max(0,Math.sin(q.th)*Math.sign(D.joints?1:1))));tc.globalAlpha=ga*fk;tc.drawImage(fl,q.a*kk,0,sw*kk,fl.height,q.P,dy,sw*q.c+.7,dh)}
  tc.globalAlpha=1}
+function trebleT(){return D.rig==="two"?[.34,.68]:[.4]}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
  if(D.ballast>.3){const bx=g.x0+(D.balpos??.42)*(g.xMax-g.x0),q=g.at(Math.min(.95,(bx-g.x0)/g.Lb)),r=Math.min(g.Hp*.12,4+Math.sqrt(D.ballast)*2.2);c.save();c.setLineDash([3,3]);c.strokeStyle="rgba(0,0,0,.75)";c.lineWidth=1.3;c.beginPath();c.ellipse(bx,q.t+(q.b-q.t)*.74,r*1.5,r*.8,0,0,7);c.stroke();c.restore()}
  if(D.rattle&&D.rattle!=="none"){const q=g.at(Math.min(.9,(g.x0+(1-.74)*(g.xMax-g.x0)-g.x0)/g.Lb)),cyy=(q.t+q.b)/2,r=Math.min((q.b-q.t)*.16,9);c.save();c.setLineDash([2,3]);c.strokeStyle="rgba(0,0,0,.7)";c.lineWidth=1.2;c.beginPath();c.arc(q.x,cyy,r,0,7);c.stroke();c.setLineDash([]);c.fillStyle="rgba(0,0,0,.7)";
   const n=D.rattle==="one"?1:3;for(let i=0;i<n;i++){const a=ph*1.7+i*2.1;c.beginPath();c.arc(q.x+Math.cos(a)*r*(n>1?.5:.35),cyy+Math.sin(a)*r*(n>1?.5:.35),n>1?r*.26:r*.4,0,7);c.fill()}c.restore()}
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
- if(D.rig!=="treble"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
+ if(D.rig==="single"||D.rig==="both"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
   c.strokeStyle=steel;c.lineWidth=3.8;c.beginPath();c.moveTo(x-h*.5,y+h*.35);c.quadraticCurveTo(x-h*.1,y-h*.15,x+h*.45,y-h*.95);c.stroke();
   c.fillStyle=steel;c.beginPath();c.moveTo(x+h*.45,y-h*.95);c.lineTo(x+h*.2,y-h*.6);c.lineTo(x+h*.42,y-h*.62);c.closePath();c.fill();
   c.strokeStyle=hi;c.lineWidth=1;c.beginPath();c.moveTo(x-h*.3,y+h*.1);c.quadraticCurveTo(x,y-h*.2,x+h*.35,y-h*.75);c.stroke()}
- if(D.rig!=="single"){const q=g.at(.4),x=q.x,y=q.b+1,L=H*.22,sw=go*Math.sin(ph*.5)*.12;c.translate(x,y);c.rotate(sw);
+ if(D.rig!=="single")for(const tq of trebleT()){c.save();const q=g.at(tq),x=q.x,y=q.b+1,L=H*.22*(D.rig==="two"?.85:1),sw=go*Math.sin(ph*.5+tq*4)*.12;c.translate(x,y);c.rotate(sw);
   c.strokeStyle=steel;c.lineWidth=2;c.beginPath();c.ellipse(0,5,4,5,0,0,7);c.stroke();
   c.lineWidth=2.6;c.beginPath();c.moveTo(0,10);c.lineTo(0,10+L);c.stroke();
   const bend=(dir,al)=>{c.globalAlpha=al;c.beginPath();c.moveTo(0,10+L*.55);c.quadraticCurveTo(0,10+L*1.15,dir*L*.32,10+L*.98);c.lineTo(dir*L*.36,10+L*.6);c.stroke();
    c.beginPath();c.moveTo(dir*L*.36,10+L*.6);c.lineTo(dir*L*.25,10+L*.75);c.stroke();c.globalAlpha=1};
-  bend(1,1);bend(-1,1);c.lineWidth=2;bend(.35,.55)}
+  bend(1,1);bend(-1,1);c.lineWidth=2;bend(.35,.55);c.restore()}
  c.restore()}
 const L3={nolib:"3D-Ansicht nicht verfügbar (Bibliothek nicht geladen)."};
 // ---------- 3D-Ansicht: Segmente als lackierte Körper, Gelenke schwingen mit der Simulation ----------
@@ -658,11 +659,12 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  else if(D.len<=130)add(1,"Größer als üblich",`${D.len} mm spricht vor allem größere Barsche an; im tiefen Winter sind 40–90 mm üblich.`);
  else add(0,"Sehr groß für Winterbarsch",`${D.len} mm – kleine Barsche können ihn kaum einsaugen. Für Winterbarsch auf 40–90 mm verkleinern, für Großbarsch passt es.`);
  add(1,`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,K.press<.6?"Wenig Wasserverdrängung: unauffällig in klarem Wasser, im trüben schwer zu orten.":K.press<1.4?"Spürbar über die Seitenlinie auf kurze Distanz, ohne aufdringlich zu sein.":"Viel Druck: Barsche orten ihn auch in trübem Wasser und im Dunkeln über die Seitenlinie.");
- if(D.rig!=="treble"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
+ if(D.rig==="single"||D.rig==="both"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Haken: Größe ${hs}`,`Für ${D.len} mm Länge ist etwa Größe ${hs} üblich (Bogenweite rund ${String(gap).replace(".",",")} mm, je nach Hersteller). Die Hakenspitze sitzt bei einem Drittel der Länge.`+(ok?"":` Der Körper ist dort zusammengedrückt noch etwa ${Math.round(w)} mm breit – zu dick für den Bogen, Bisse werden schlecht verwertet. Schlanker machen oder größeren Haken wählen.`));
   if(D.len>=100&&D.rig==="single")add(0,"Angstdrilling empfohlen","Ab etwa 10 cm Köderlänge empfehlen Hersteller einen Zusatzdrilling, weil Barsche oft nur hinten zupacken.")}
  if(D.rig==="single")add(1,"Einzelhaken oben","Hängerarm, läuft über Kraut und Holz. Bei vorsichtigen Bissen hilft ein Angstdrilling am Bauch.");
  else if(D.rig==="treble")add(1,"Bauchdrilling","Fasst auch zaghafte Bisse von unten, hängt aber leicht in Kraut. Für freies Wasser.");
+ else if(D.rig==="two")add(1,"Zwei Bauchdrillinge","Klassische Hardbait-Montage: fasst Bisse von vorn und hinten; nur über freiem Grund und ohne Kraut fischen.");
  else add(1,"Einzelhaken mit Angstdrilling","Gute Bissverwertung bei kurz zupackenden Winterbarschen; nur über hindernisfreiem Grund fischen.");
  if(D.style==="jig"){if(vs<=0)add(0,"Faulenzen geht so nicht","Der Köder steigt in der Pause auf und erreicht den Grund nicht. Haken und Blei deutlich erhöhen.");
   else{const td=40/vs+.5,tgt=40/2,need=P.net*((tgt/vs)**2),dg=need-P.net;   // +0,5 s für Umkehr und Beschleunigung, wie in der Simulation
@@ -700,6 +702,9 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  add(1,"Hakenlast","Drillinge ziehen bei Drill und Hänger stark an den Ösen: Ösen kräftig ausführen und um die Öse massiv drucken (100 % Infill per Modifier).");
  if(D.joints>=2){const jx=[];for(let j=0;j<D.joints;j++)jx.push(jointT(j,D));jx.push(1);let mn=1;for(let j=1;j<jx.length;j++)mn=Math.min(mn,(jx[j]-jx[j-1])*.8);if(mn*D.len<13)add(0,"Segmente zu kurz","Mindestens ein Segment ist kürzer als etwa 13 mm – zu kurz für ein gedrucktes Scharnier. Gelenke gleichmäßiger verteilen oder eines weniger.")}
  if(D.joints>=2){const sp=D.jspread||1;if(sp>1.15)add(1,"Kurze Schwanzsegmente","Gelenke zum Schwanz gerückt: ruhiger, langer Kopf und eine schnelle, feine Schwanzaktion – wirkt wie ein gemütlich schwimmender Fisch.");else if(sp<.88)add(1,"Lange Schwanzsegmente","Gelenke zum Kopf gerückt: der ganze Körper schlängelt weit und langsam, der Kopf wackelt mit.")}
+ if(D.rig==="two"||D.rig==="treble"){const tz=D.len<90?"8":D.len<120?"6":D.len<150?"4":D.len<190?"2":D.len<230?"1":"1/0",tl=D.len*.13;   // grobe Drillingslänge samt Sprengring
+  if(D.rig==="two"){const sp=(.68-.34)*.8*D.len;add(sp>=tl*2,sp>=tl*2?"Zwei Drillinge, frei":"Drillinge verhaken sich",sp>=tl*2?`Etwa Größe ${tz}; ${Math.round(sp)} mm Abstand – die Drillinge erreichen sich nicht.`:`Bei ${Math.round(sp)} mm Abstand können sich die Drillinge (Größe ${tz}) ineinander verhaken. Kleinere Drillinge oder einen weglassen.`)}
+  else add(1,`Drilling Größe ${tz}`,"Im Lauf legen sich meist zwei Spitzen an den Bauch, eine zeigt nach unten. Blei-Klebeband am Drilling ist ein einfacher Trick zum Feintarieren der Sinkrate.")}
  // Auftrieb
  if(Math.abs(vs)<6)add(1,"Nahezu schwebend",`Sinkt nur ${de(Math.abs(vs),0)} cm/s: bleibt in der Pause im Sichtfeld – ideal für lange Stopps im Winter.`);
  else if(vs>0)add(vs<=25,`Sinkt ${de(vs,0)} cm/s`,vs>25?"Sinkt schnell: für tiefe Spots und Faulenzen. Für langsame Stopps Blei reduzieren oder leichteres Material wählen.":"Sinkt kontrolliert: gut zum Abtasten von Kanten in der Pause.");
@@ -767,7 +772,7 @@ function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st
   tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
  const SA=st.slice().sort((a,b)=>a[0]-b[0]),at=x=>SA.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,SA[0]);
  const JP=J.map(x=>{const s=at(x),R=f(Math.max(1.6,Math.min(s[1]*.7,s[2]*.42))),tz=f(Math.max(1.6,s[2]*.5)),pr=f(Math.max(.6,Math.min(1.2,s[2]*.12)));return[x,R,tz,s[3],pr,f(2*s[2])]});
- const rt=D.rattle&&D.rattle!=="none"?(()=>{const x=+(D.len*.74).toFixed(2),s=at(x),r=+Math.max(2.5,Math.min(5,s[2]*.3,s[1]*.5)).toFixed(2);return{x,z:s[3],r}})():null,pk=pocket(SA,at),nose=at(D.len),xb=(()=>{let x=(g.xMax-g.at(.4).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm);   // Hakenöse nicht auf eine Gelenkebene legen
+ const rt=D.rattle&&D.rattle!=="none"?(()=>{const x=+(D.len*.74).toFixed(2),s=at(x),r=+Math.max(2.5,Math.min(5,s[2]*.3,s[1]*.5)).toFixed(2);return{x,z:s[3],r}})():null,pk=pocket(SA,at),nose=at(D.len),xb2=(()=>{let x=(g.xMax-g.at(.68).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz2=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb2*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm),xb=(()=>{let x=(g.xMax-g.at(D.rig==="two"?.34:.4).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm);   // Hakenöse nicht auf eine Gelenkebene legen
  return`// Swimbait Studio – Hardbait ${(D.name||"Entwurf").replace(/[^\wäöüÄÖÜß .-]/g,"")}
 // Maße in mm, Nase bei +x, Rücken bei +z. Länge ${D.len} mm, ${D.joints} Gelenk(e).
 // Gelenke: Zunge im Kopfteil, Gabel im Schwanzteil, senkrechter Stift (Teile "pin_*", liegend drucken, ${"Ø"}${JP.length?f(JP[0][4]*2):1.6} mm).
@@ -780,7 +785,7 @@ module station(s) translate([s[0],0,s[3]]) scale([0.01,s[1],s[2]]) sphere(1,$fn=
 module body() for(i=[0:len(S)-2]) hull(){ station(S[i]); station(S[i+1]); }
 module tail() ${tail}
 module eye(p) translate(p) rotate([90,0,0]) difference(){ cylinder(r=2.4,h=1.8,center=true,$fn=32); cylinder(r=1.2,h=3,center=true,$fn=24); }
-module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); }
+module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); ${D.rig==="two"?`eye([${xb2},0,${f(bz2-1.6)}]);`:""} }
 function px(j) = j[0];   // Drehpunkt mitten im Spalt / pivot in the joint gap
 bv = 0.25;   // Abschrägung der Gelenkflächen, erlaubt etwa ±30° / face bevel, allows about ±30°
 W = ${f(Math.max(...st.map(s=>s[1]))+3)};

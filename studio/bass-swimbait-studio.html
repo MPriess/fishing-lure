@@ -248,7 +248,7 @@ const UI=[
   ["len","Length",60,305,1,v=>`${inch(v)} · ${v} mm`],["hr","Body depth",.14,.36,.005,v=>Math.round(v*100)+" %"],["tp","Deepest point",.22,.5,.01,v=>Math.round(v*100)+" %"],
   ["hump","Back hump",0,.5,.01,pc],["belly","Belly share",.42,.66,.01,pc],["nose","Round head",0,1,.01,pc],["stalk","Tail wrist",.12,.42,.01,pc],
   ["wr","Body width",.3,.75,.01,v=>Math.round(v*100)+" % of depth"],["joints","Joints",0,4,1,v=>v?v+"×":"none"],["jspread","Joint spacing",.6,1.8,.05,v=>v<.9?"toward head":v>1.1?"toward tail":"even"],
-  ["tail","Tail fin",{fork:"Fork",wedge:"Wedge"}],["tailSize","Tail size",.6,1.5,.01,v=>v.toFixed(2)+"×"],["finMat","Tail material",{hard:"hard (as body)",tpu:"flexible TPU"}],["dorsal","Dorsal fin",{1:"yes",0:"no"}],["rig","Hooks",{treble:"Belly treble",both:"Top hook + belly treble",single:"Top hook (weedless)"}]]],
+  ["tail","Tail fin",{fork:"Fork",wedge:"Wedge"}],["tailSize","Tail size",.6,1.5,.01,v=>v.toFixed(2)+"×"],["finMat","Tail material",{hard:"hard (as body)",tpu:"flexible TPU"}],["dorsal","Dorsal fin",{1:"yes",0:"no"}],["rig","Hooks",{two:"Two belly trebles",treble:"Belly treble",both:"Top hook + belly treble",single:"Top hook (weedless)"}]]],
  ["Color",[
   ["back","Back","c"],["flank","Flank","c"],["bellyC","Belly","c"],["blend","Soft blend",0,1,.01,pc],
   ["finColor","Fins","c"],["finA","Fin opacity",.2,1,.01,pc],["gillColor","Gill","c"],["gill","Gill strength",0,1,.01,pc],
@@ -544,22 +544,23 @@ function drawSliced(B,K,ph,go,th,ga,fm){const g=B.g,img=B.base,fl=B.flashed,kk=i
   tc.globalAlpha=ga;tc.drawImage(img,q.a*kk,0,sw*kk,img.height,q.P,dy,sw*q.c+.7,dh);
   const fk=Math.min(1,fm*(.55+1.4*Math.max(0,Math.sin(q.th)*Math.sign(D.joints?1:1))));tc.globalAlpha=ga*fk;tc.drawImage(fl,q.a*kk,0,sw*kk,fl.height,q.P,dy,sw*q.c+.7,dh)}
  tc.globalAlpha=1}
+function trebleT(){return D.rig==="two"?[.34,.68]:[.4]}
 function drawRig(c,g,ph,go){const H=g.Hp,steel="#2b2d30",hi="rgba(255,255,255,.75)";c.save();c.lineCap="round";c.lineJoin="round";
  if(D.ballast>.3){const bx=g.x0+(D.balpos??.42)*(g.xMax-g.x0),q=g.at(Math.min(.95,(bx-g.x0)/g.Lb)),r=Math.min(g.Hp*.12,4+Math.sqrt(D.ballast)*2.2);c.save();c.setLineDash([3,3]);c.strokeStyle="rgba(0,0,0,.75)";c.lineWidth=1.3;c.beginPath();c.ellipse(bx,q.t+(q.b-q.t)*.74,r*1.5,r*.8,0,0,7);c.stroke();c.restore()}
  if(D.rattle&&D.rattle!=="none"){const q=g.at(Math.min(.9,(g.x0+(1-.74)*(g.xMax-g.x0)-g.x0)/g.Lb)),cyy=(q.t+q.b)/2,r=Math.min((q.b-q.t)*.16,9);c.save();c.setLineDash([2,3]);c.strokeStyle="rgba(0,0,0,.7)";c.lineWidth=1.2;c.beginPath();c.arc(q.x,cyy,r,0,7);c.stroke();c.setLineDash([]);c.fillStyle="rgba(0,0,0,.7)";
   const n=D.rattle==="one"?1:3;for(let i=0;i<n;i++){const a=ph*1.7+i*2.1;c.beginPath();c.arc(q.x+Math.cos(a)*r*(n>1?.5:.35),cyy+Math.sin(a)*r*(n>1?.5:.35),n>1?r*.26:r*.4,0,7);c.fill()}c.restore()}
  // Schnuröse an der Nase
  const n=g.at(.015),ny=(n.t+n.b)/2;c.strokeStyle=steel;c.lineWidth=2.2;c.beginPath();c.ellipse(g.x0-7,ny,6,4.5,0,0,7);c.stroke();
- if(D.rig!=="treble"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
+ if(D.rig==="single"||D.rig==="both"){const p=g.at(hookT(g)),x=p.x,y=p.t,h=H*.16;   // Hakenspitze tritt am Rücken aus
   c.strokeStyle=steel;c.lineWidth=3.8;c.beginPath();c.moveTo(x-h*.5,y+h*.35);c.quadraticCurveTo(x-h*.1,y-h*.15,x+h*.45,y-h*.95);c.stroke();
   c.fillStyle=steel;c.beginPath();c.moveTo(x+h*.45,y-h*.95);c.lineTo(x+h*.2,y-h*.6);c.lineTo(x+h*.42,y-h*.62);c.closePath();c.fill();
   c.strokeStyle=hi;c.lineWidth=1;c.beginPath();c.moveTo(x-h*.3,y+h*.1);c.quadraticCurveTo(x,y-h*.2,x+h*.35,y-h*.75);c.stroke()}
- if(D.rig!=="single"){const q=g.at(.4),x=q.x,y=q.b+1,L=H*.22,sw=go*Math.sin(ph*.5)*.12;c.translate(x,y);c.rotate(sw);
+ if(D.rig!=="single")for(const tq of trebleT()){c.save();const q=g.at(tq),x=q.x,y=q.b+1,L=H*.22*(D.rig==="two"?.85:1),sw=go*Math.sin(ph*.5+tq*4)*.12;c.translate(x,y);c.rotate(sw);
   c.strokeStyle=steel;c.lineWidth=2;c.beginPath();c.ellipse(0,5,4,5,0,0,7);c.stroke();
   c.lineWidth=2.6;c.beginPath();c.moveTo(0,10);c.lineTo(0,10+L);c.stroke();
   const bend=(dir,al)=>{c.globalAlpha=al;c.beginPath();c.moveTo(0,10+L*.55);c.quadraticCurveTo(0,10+L*1.15,dir*L*.32,10+L*.98);c.lineTo(dir*L*.36,10+L*.6);c.stroke();
    c.beginPath();c.moveTo(dir*L*.36,10+L*.6);c.lineTo(dir*L*.25,10+L*.75);c.stroke();c.globalAlpha=1};
-  bend(1,1);bend(-1,1);c.lineWidth=2;bend(.35,.55)}
+  bend(1,1);bend(-1,1);c.lineWidth=2;bend(.35,.55);c.restore()}
  c.restore()}
 const L3={nolib:"3D view unavailable (library did not load)."};
 // ---------- 3D-Ansicht: Segmente als lackierte Körper, Gelenke schwingen mit der Simulation ----------
@@ -706,12 +707,16 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  add(1,"Hook load","Trebles pull hard on the hangers during fights and snags: make the eyes beefy and print solid around them (100 % infill modifier).");
  if(D.joints>=2){const jx=[];for(let j=0;j<D.joints;j++)jx.push(jointT(j,D));jx.push(1);let mn=1;for(let j=1;j<jx.length;j++)mn=Math.min(mn,(jx[j]-jx[j-1])*.8);if(mn*D.len<13)add(0,"Sections too short","At least one section is shorter than about 13 mm (0.5 in), too short for a printed hinge. Spread the joints more evenly or use one fewer.")}
  if(D.joints>=2){const sp=D.jspread||1;if(sp>1.15)add(1,"Short tail sections","Joints moved toward the tail: a long, calm head and a quick, fine tail kick, like a baitfish cruising.");else if(sp<.88)add(1,"Long tail sections","Joints moved toward the head: the whole body snakes wide and slow, the head swings too.")}
+ if(D.rig==="two"||D.rig==="treble"){const tz=D.len<90?"#8":D.len<120?"#6":D.len<150?"#4":D.len<190?"#2":D.len<230?"#1":"1/0",tl=D.len*.13;
+  if(D.rig==="two"){const sp=(.68-.34)*.8*D.len;add(sp>=tl*2,sp>=tl*2?"Two trebles, clear":"Trebles can tangle",sp>=tl*2?`About size ${tz}; ${(sp/25.4).toFixed(1)} in apart, they can't reach each other.`:`At ${(sp/25.4).toFixed(1)} in apart the ${tz} trebles can foul each other. Go smaller or drop one.`)}
+  else add(1,`Treble ${tz}`,"Underway two points usually tuck up against the belly and one hangs down. Lead tape on the treble is an easy way to fine-tune the sink rate.")}
  // rigging
- if(D.rig!=="treble"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
+ if(D.rig==="single"||D.rig==="both"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Hook: ${hs}`,`About a ${hs} swimbait hook suits ${(D.len/25.4).toFixed(1)} in (gap roughly ${(gap/25.4).toFixed(2)} in; sizes vary by brand). The point sits about a third of the way back.`+(ok?"":` Compressed on the bite the body is still about ${(w/25.4).toFixed(2)} in wide there, too thick for the gap; hookups suffer. Slim the body or go up a size.`));
   if(D.len>=150&&D.rig==="single")add(0,"Consider a belly treble","On 6-inch-plus baits a stinger treble catches the short strikes a single top hook misses; skip it in heavy cover.")}
  if(D.rig==="single")add(1,"Top hook, weedless","Comes through grass and wood. Add a belly treble for short strikes in open water.");
  else if(D.rig==="treble")add(1,"Belly treble","Catches fish that swipe from below, but fouls in grass. Open water only.");
+ else if(D.rig==="two")add(1,"Two belly trebles","Classic hard-bait rigging: hooks fish striking from front or back; open water only, keep it out of grass.");
  else add(1,"Top hook + belly treble","Best hookups on short-striking or schooling fish; keep it out of heavy cover.");
  if(vs>0&&D.depth>0){const t=D.depth/(vs/12);add(t>=2,`Count down ${Math.round(t)} s`,`At ${de(vs/12)} ft/s it takes about ${Math.round(t)} s to fall ${D.depth} ft (classic countdown baits fall about 1 ft/s).${D.style==="steady"?" It rises a foot or two once you start reeling; pause and count it back down.":""}`+(t<2?" That's fast; easy to snag bottom.":""))}
  // buoyancy
@@ -774,7 +779,7 @@ function scadOut(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=>+v.toFixed(2),st
   tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
  const SA=st.slice().sort((a,b)=>a[0]-b[0]),at=x=>SA.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,SA[0]);
  const JP=J.map(x=>{const s=at(x),R=f(Math.max(1.6,Math.min(s[1]*.7,s[2]*.42))),tz=f(Math.max(1.6,s[2]*.5)),pr=f(Math.max(.6,Math.min(1.2,s[2]*.12)));return[x,R,tz,s[3],pr,f(2*s[2])]});
- const rt=D.rattle&&D.rattle!=="none"?(()=>{const x=+(D.len*.74).toFixed(2),s=at(x),r=+Math.max(2.5,Math.min(5,s[2]*.3,s[1]*.5)).toFixed(2);return{x,z:s[3],r}})():null,pk=pocket(SA,at),nose=at(D.len),xb=(()=>{let x=(g.xMax-g.at(.4).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm);   // Hakenöse nicht auf eine Gelenkebene legen
+ const rt=D.rattle&&D.rattle!=="none"?(()=>{const x=+(D.len*.74).toFixed(2),s=at(x),r=+Math.max(2.5,Math.min(5,s[2]*.3,s[1]*.5)).toFixed(2);return{x,z:s[3],r}})():null,pk=pocket(SA,at),nose=at(D.len),xb2=(()=>{let x=(g.xMax-g.at(.68).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz2=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb2*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm),xb=(()=>{let x=(g.xMax-g.at(D.rig==="two"?.34:.4).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm);   // Hakenöse nicht auf eine Gelenkebene legen
  return`// Bass Swimbait Studio – hard bait ${(D.name||"Design").replace(/[^\w .-]/g,"")}
 // Millimeters, nose toward +x, back toward +z. Length ${D.len} mm, ${D.joints} joint(s).
 // Joints: tongue on the head-side segment, fork on the tail-side segment, vertical pin (parts "pin_*", print lying down).
@@ -787,7 +792,7 @@ module station(s) translate([s[0],0,s[3]]) scale([0.01,s[1],s[2]]) sphere(1,$fn=
 module body() for(i=[0:len(S)-2]) hull(){ station(S[i]); station(S[i+1]); }
 module tail() ${tail}
 module eye(p) translate(p) rotate([90,0,0]) difference(){ cylinder(r=2.4,h=1.8,center=true,$fn=32); cylinder(r=1.2,h=3,center=true,$fn=24); }
-module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); }
+module whole() union(){ body(); ${D.finMat==="tpu"?"":"tail();"} eye([${f(SA[SA.length-1][0]+1.3)},0,${SA[SA.length-1][3]}]); eye([${xb},0,${f(bz-1.6)}]); ${D.rig==="two"?`eye([${xb2},0,${f(bz2-1.6)}]);`:""} }
 function px(j) = j[0];   // Drehpunkt mitten im Spalt / pivot in the joint gap
 bv = 0.25;   // Abschrägung der Gelenkflächen, erlaubt etwa ±30° / face bevel, allows about ±30°
 W = ${f(Math.max(...st.map(s=>s[1]))+3)};
