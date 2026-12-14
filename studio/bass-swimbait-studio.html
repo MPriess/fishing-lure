@@ -596,7 +596,7 @@ function init3D(){if(T3!==null)return;const cv=$("v3d");if(!window.THREE){T3=fal
  T3={r,sc,cam,root:null,key:"",rx:.32,ry:-.55,piv:[],w:0,h:0};let drag=null;
  cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointerup",()=>drag=null);
  cv.addEventListener("pointermove",e=>{if(!drag)return;T3.ry+=(e.clientX-drag[0])*.01;T3.rx=Math.max(-1.3,Math.min(1.3,T3.rx+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]})}
-function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D.len,D.hr,D.tp,D.belly,D.hump,D.nose,D.stalk,D.wr,D.joints,D.jspread,D.tail,D.tailSize,D.back,D.flank,D.bellyC,D.blend,D.finColor,D.eyeColor,D.eyeSize]);
+function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D.len,D.hr,D.tp,D.belly,D.hump,D.nose,D.stalk,D.wr,D.joints,D.jspread,D.tail,D.tailSize,D.back,D.flank,D.bellyC,D.blend,D.finColor,D.eyeColor,D.eyeSize,D.rig,D.tieH]);
  if(T3.key===key&&T3.bk===BK)return;T3.key=key;T3.bk=BK;const tex=new THREE.CanvasTexture(BK.base);if(T3.root)T3.sc.remove(T3.root);
  const st=[];for(let i=0;i<=g.N;i+=2){const h=(g.B[i]-g.T[i])/ppm;st.push([(g.xMax-g.X[i])/ppm,Math.max(.05,h*D.wr/2),Math.max(.05,h/2),-((g.T[i]+g.B[i])/2-g.cy)/ppm])}st.sort((a,b)=>a[0]-b[0]);
  const J=[];for(let j=0;j<D.joints;j++)J.push((g.xMax-g.at(jointT(j,D)).x)/ppm);J.sort((a,b)=>b-a);   // vom Kopf nach hinten
@@ -618,6 +618,21 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
  // Augen
  {const p=g.at(D.tp*.3),x=(g.xMax-p.x)/ppm,s=ip(x),y=-((p.t+(p.b-p.t)*.4)-g.cy)/ppm,r=g.Hp/ppm*(.055+.06*D.eyeSize);const em=new THREE.MeshStandardMaterial({color:D.eyeColor,roughness:.15,metalness:.1});
   for(const z of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),em);e.position.set(x,y,z*s[1]*.82);T3.piv[0].pv.add(e)}}
+ // Beschläge: Schnuröse, Bauchösen, Drillinge, Einzelhaken / hardware: line tie, hangers, trebles, top hook
+ {const steel=new THREE.MeshStandardMaterial({color:"#2b2d30",roughness:.28,metalness:.85}),segOf=x=>{for(let i=0;i<C.length-1;i++)if(x<=C[i]&&x>=C[i+1])return T3.piv[i];return T3.piv[0]};
+  const add=(o,x)=>{const sg=segOf(x);o.position.x+=x-sg.jx;sg.pv.add(o)};
+  const ring=(r,t)=>new THREE.Mesh(new THREE.TorusGeometry(r,t,8,24),steel);
+  {const s0=ip(D.len-.5),tie=ring(1.6,.35);tie.position.set(0,s0[3]+(D.tieH||0)*s0[2]*.7,0);add(tie,D.len+1.4)}
+  const hs=D.len*.085;
+  const treble=()=>{const gq=new THREE.Group(),sr=ring(2,.35);sr.rotation.y=Math.PI/2;gq.add(sr);const ey=ring(1,.3);ey.position.y=-2.6;gq.add(ey);
+   const sh=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,hs,8),steel);sh.position.y=-3.4-hs/2;gq.add(sh);
+   for(let k=0;k<3;k++){const bend=new THREE.Mesh(new THREE.TorusGeometry(hs*.24,.33,6,14,Math.PI*1.15),steel),arm=new THREE.Group();bend.rotation.z=Math.PI;bend.position.set(hs*.24,0,0);arm.add(bend);arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
+  if(D.rig!=="single"){for(const t of trebleT()){const p=g.at(t),x=(g.xMax-p.x)/ppm,yb=-(p.b-g.cy)/ppm,tr=treble();tr.position.y=yb-1;add(tr,x)}}
+  if(D.rig==="single"||D.rig==="both"){const p=g.at(.42),x=(g.xMax-p.x)/ppm,yt=-(p.t-g.cy)/ppm,hk=new THREE.Group(),L=D.len*.16;
+   const sh=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,L,8),steel);sh.rotation.z=Math.PI/2;sh.position.x=-L/2;hk.add(sh);
+   const bd=new THREE.Mesh(new THREE.TorusGeometry(L*.18,.45,6,16,Math.PI),steel);bd.position.set(-L,L*.18,0);bd.rotation.z=Math.PI/2;hk.add(bd);
+   const pt=new THREE.Mesh(new THREE.ConeGeometry(.6,L*.22,8),steel);pt.position.set(-L+L*.11,L*.36,0);pt.rotation.z=-Math.PI/2;hk.add(pt);
+   hk.position.y=yt+.6;add(hk,x)}}
  root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;T3.sc.add(wrap)}
 function draw3D(K,go){if(!T3)return;const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.w||h!==T3.h){T3.w=w;T3.h=h;T3.r.setSize(w,h,false);T3.cam.aspect=w/h;T3.cam.updateProjectionMatrix()}
  build3D();const g=BK.g,ppm=(g.xMax-g.x0)/D.len,lat=xm=>go*K.lat(g.xMax-xm*ppm,S.ph),ang=(a,b)=>Math.atan2(lat(a)-lat(b),(a-b)*ppm);let prev=0;
