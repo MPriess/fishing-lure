@@ -655,7 +655,10 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
   const TLm=D.len<90?15:D.len<120?18:D.len<150?22:D.len<190?27:D.len<230?30:34,hs=TLm*.62;   // Drillingslänge in mm zur empfohlenen Größe #8…1/0 (Richtwerte) / treble length for the recommended size
   const treble=()=>{const gq=new THREE.Group(),sr=ring(2,.35);sr.rotation.y=Math.PI/2;gq.add(sr);const ey=ring(1,.3);ey.position.y=-2.6;gq.add(ey);
    const sh=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,hs,8),steel);sh.position.y=-3.4-hs/2;gq.add(sh);
-   for(let k=0;k<3;k++){const bend=new THREE.Mesh(new THREE.TorusGeometry(TLm*.19,.33,6,14,Math.PI*1.15),steel),arm=new THREE.Group();bend.rotation.z=Math.PI;bend.position.set(TLm*.19,0,0);arm.add(bend);arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
+   for(let k=0;k<3;k++){const bend=new THREE.Mesh(new THREE.TorusGeometry(TLm*.19,.33,6,14,Math.PI*1.15),steel),arm=new THREE.Group();bend.rotation.z=Math.PI;bend.position.set(TLm*.19,0,0);arm.add(bend);
+    {const R=TLm*.19,th=Math.PI*1.15,ex=R-R*Math.cos(th),ey=-R*Math.sin(th),tx=R*Math.sin(th),ty=-R*Math.cos(th),an=-Math.atan2(tx,ty),L=TLm*.13;   // Hakenspitze und Widerhaken am Bogenende
+     const pt=new THREE.Mesh(new THREE.ConeGeometry(.36,L,8),steel);pt.rotation.z=an;pt.position.set(ex+Math.sin(-an)*L/2,ey+Math.cos(an)*L/2,0);arm.add(pt);
+     const bb=new THREE.Mesh(new THREE.ConeGeometry(.22,L*.45,6),steel);bb.rotation.z=an+2.6;bb.position.set(ex+Math.sin(-an)*L*.45+.35,ey+Math.cos(an)*L*.45-.2,0);arm.add(bb)}arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
   if(D.rig!=="single"){for(const t of trebleT()){const p=g.at(t),x=(g.xMax-p.x)/ppm,yb=-(p.b-g.cy)/ppm,tr=treble();tr.position.y=yb-1;add(tr,x)}}
   if(D.rig==="single"||D.rig==="both"){const p=g.at(.42),x=(g.xMax-p.x)/ppm,yt=-(p.t-g.cy)/ppm,hk=new THREE.Group(),L=D.len*.16;
    const sh=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,L,8),steel);sh.rotation.z=Math.PI/2;sh.position.x=-L/2;hk.add(sh);
