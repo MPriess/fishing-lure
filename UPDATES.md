@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-14 – Swimbait-Studios
+- Zwei Browser-Studios für Hardbait-Swimbaits: `studio/swimbait-studio.html` (Barsch, Deutsch) und `studio/bass-swimbait-studio.html` (Schwarzbarsch, Englisch); Beschreibung in `studio/README.md`.
+- Entwerfen mit Live-Simulation (Seite, Draufsicht, 3D), Fischsicht, Köder-Check mit Faustregeln, Austrimmen und Vorschlag für die Bedingungen.
+- Ausgaben: OpenSCAD-Druckmodell mit Gelenken (kollisionsfrei geprüft), Datenblatt, Farbreihe, Lackierschablone 1:1, Lackierplan, Produkttext.
+- Offen: Rechenmodell sind Näherungen; Wassertest gedruckter Studio-Entwürfe steht aus.
+
 ## 2026-12-13 – Köder 073: Flatterflosse
 - Winter-Barsch-Swimbait (16,8 g, ≈ 68 mm) mit federlosem Zwei-Glied-Flatterschwanz: Stiel (5,5 mm) und Fächerflosse an zwei Stiften; die Anströmung als Folgekraft macht die Kette flatterinstabil (Ziegler-Mechanismus).
 - Kupfersaum 5,2 mm hinter der Flossenachse (umgekehrter Massenausgleich) verstärkt die Anfachung ≈ 2,4-fach (+11,4 statt +4,8 1/s je m/s); Grenzzyklus an den Anschlägen: 3,7 / 5,2 / 6,5 Hz bei 0,15 / 0,20 / 0,25 m/s, Flossenspitze ±7 mm, Anschlag-Klick.
