@@ -1080,9 +1080,9 @@ try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(con
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
 {const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()]]],
- ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Pin as B",()=>$("pinb").click(),"B"],["Suggest for conditions",()=>$("suggest").click()]]],
+ ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Pin as B",()=>$("pinb").click(),"B"],["Suggest for conditions",()=>$("suggest").click()],["Auto-trim",()=>$("trim").click(),"T"]]],
  ["View",[["Play / pause",togglePlay,"Space"],["Real time",()=>segClick("slow","1"),"1"],["Half speed",()=>segClick("slow","0.5"),"2"],["Slow motion ¼",()=>segClick("slow","0.25"),"3"],["-"],["Human",()=>segClick("view","human")],["Bass · clear",()=>segClick("view","klar")],["Bass · stained",()=>segClick("view","trueb")],["Low light",()=>segClick("view","nacht")],["From below",()=>segClick("view","unten")]]],
- ["Help",[["Notes on the math",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Keyboard shortcuts",()=>msg("Space play/pause · Ctrl+Z/Y · Ctrl+S save · Ctrl+E OpenSCAD · R random · B pin as B · 1–3 speed")]]]];const bar=$("menubar");let openI=-1;
+ ["Help",[["Notes on the math",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Keyboard shortcuts",()=>msg("Space play/pause · Ctrl+Z/Y · Ctrl+S save · Ctrl+E OpenSCAD · R random · B pin as B · T auto-trim · 1–3 speed")]]]];const bar=$("menubar");let openI=-1;
  bar.innerHTML=MENU.map(([n,items],i)=>`<div><button aria-expanded="false" data-m="${i}">${n}</button><div class="dd" role="menu">${items.map((it,j)=>it[0]==="-"?"<hr>":`<button role="menuitem" data-i="${i}" data-j="${j}"><span>${it[0]}</span>${it[2]?`<kbd>${it[2]}</kbd>`:""}</button>`).join("")}</div></div>`).join("");
  const close=()=>{bar.querySelectorAll(".dd").forEach(d=>d.classList.remove("open"));bar.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-expanded","false"));openI=-1};
  bar.addEventListener("click",e=>{const m=e.target.closest("[data-m]");if(m){const i=+m.dataset.m,was=openI===i;close();if(!was){m.nextElementSibling.classList.add("open");m.setAttribute("aria-expanded","true");openI=i}return}
@@ -1091,7 +1091,7 @@ function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] butto
  document.addEventListener("click",e=>{if(!bar.contains(e.target))close()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();const tg=e.target.tagName;if(tg==="TEXTAREA"||(tg==="INPUT"&&e.target.type!=="range")||tg==="SELECT")return;const c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
   if(c&&k==="s"){e.preventDefault();$("save").click()}else if(c&&k==="e"){e.preventDefault();$("copyscad").click()}
-  else if(!c&&!e.altKey&&k==="r"){$("dice").click()}else if(!c&&!e.altKey&&k==="b"){$("pinb").click()}
+  else if(!c&&!e.altKey&&k==="r"){$("dice").click()}else if(!c&&!e.altKey&&k==="b"){$("pinb").click()}else if(!c&&!e.altKey&&k==="t"){$("trim").click()}
   else if(!c&&!e.altKey&&["1","2","3"].includes(k)){segClick("slow",{1:"1",2:"0.5",3:"0.25"}[k])}})}
 
 buildUI();syncUI();sizeAll();stats();push();presets();saved();
