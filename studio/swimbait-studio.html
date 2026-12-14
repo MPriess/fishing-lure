@@ -687,12 +687,13 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
   const ring=(r,t)=>new THREE.Mesh(new THREE.TorusGeometry(r,t,8,24),steel);
   {const s0=ip(D.len-.5),tr0=Math.max(.9,Math.min(1.8,D.len*.009)),tie=ring(tr0,tr0*.22);tie.position.set(0,s0[3]+(D.tieH||0)*s0[2]*.7,0);add(tie,D.len+1.4)}
   const TLm=D.len<90?15:D.len<120?18:D.len<150?22:D.len<190?27:D.len<230?30:34,hs=TLm*.62;   // Drillingslänge in mm zur empfohlenen Größe #8…1/0 (Richtwerte) / treble length for the recommended size
-  const treble=()=>{const gq=new THREE.Group(),sr=ring(2,.35);sr.rotation.y=Math.PI/2;gq.add(sr);const ey=ring(1,.3);ey.position.y=-2.6;gq.add(ey);
-   const sh=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,hs,8),steel);sh.position.y=-3.4-hs/2;gq.add(sh);
-   for(let k=0;k<3;k++){const bend=new THREE.Mesh(new THREE.TorusGeometry(TLm*.19,.33,6,14,Math.PI*1.15),steel),arm=new THREE.Group();bend.rotation.z=Math.PI;bend.position.set(TLm*.19,0,0);arm.add(bend);
-    {const R=TLm*.19,th=Math.PI*1.15,ex=R-R*Math.cos(th),ey=-R*Math.sin(th),tx=R*Math.sin(th),ty=-R*Math.cos(th),an=-Math.atan2(tx,ty),L=TLm*.13;   // Hakenspitze und Widerhaken am Bogenende
-     const pt=new THREE.Mesh(new THREE.ConeGeometry(.36,L,8),steel);pt.rotation.z=an;pt.position.set(ex+Math.sin(-an)*L/2,ey+Math.cos(an)*L/2,0);arm.add(pt);
-     const bb=new THREE.Mesh(new THREE.ConeGeometry(.22,L*.45,6),steel);bb.rotation.z=an+2.6;bb.position.set(ex+Math.sin(-an)*L*.45+.35,ey+Math.cos(an)*L*.45-.2,0);arm.add(bb)}arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
+  const hw=Math.max(.3,TLm*.024),treble=()=>{const gq=new THREE.Group(),sr=ring(2,.35);sr.rotation.y=Math.PI/2;gq.add(sr);const ey=ring(1,.3);ey.position.y=-2.6;gq.add(ey);
+   const sh=new THREE.Mesh(new THREE.CylinderGeometry(hw*1.45,hw*1.45,hs,10),steel);sh.position.y=-3.4-hs/2;gq.add(sh);
+   for(let k=0;k<3;k++){const arm=new THREE.Group(),R=TLm*.19,h=TLm*.31,V=(x,y)=>new THREE.Vector3(x,y,0),pts=[V(0,.8)];for(let q=0;q<=12;q++){const a=q/12*Math.PI;pts.push(V(R-R*Math.cos(a),-R*Math.sin(a)*1.08))}pts.push(V(2*R+R*.03,h*.42),V(2*R-R*.16,h));   // Drillingsschenkel: runder Bogen, weiter Hakenbogen, Spitze leicht nach innen
+    const cv=new THREE.CatmullRomCurve3(pts);arm.add(new THREE.Mesh(new THREE.TubeGeometry(cv,48,hw,8,false),steel));
+    {const e=cv.getPoint(1),tg=cv.getTangent(1),pl=TLm*.13,an=-Math.atan2(tg.x,tg.y),nx=-tg.y,ny=tg.x;const pt=new THREE.Mesh(new THREE.ConeGeometry(hw,pl,10),steel);pt.rotation.z=an;pt.position.set(e.x+tg.x*pl/2,e.y+tg.y*pl/2,0);arm.add(pt);
+     const dx=-tg.x*.75+nx*.66,dy=-tg.y*.75+ny*.66,bl=pl*.4,bb=new THREE.Mesh(new THREE.ConeGeometry(hw*.6,bl,6),steel);bb.rotation.z=-Math.atan2(dx,dy);bb.position.set(e.x+tg.x*pl*.42+nx*hw*.7+dx*bl/2,e.y+tg.y*pl*.42+ny*hw*.7+dy*bl/2,0);arm.add(bb)}   // Widerhaken innen, kurz und flach
+    arm.position.y=-3.4-hs;arm.rotation.y=k*Math.PI*2/3;gq.add(arm)}return gq};
   if(D.rig!=="single"){for(const t of trebleT()){const p=g.at(t),x=(g.xMax-p.x)/ppm,yb=-(p.b-g.cy)/ppm,tr=treble();tr.position.y=yb-1;add(tr,x);T3.hooks.push({o:tr,sg:segOf(x),a:0,pa:null})}}
   if(D.rig==="single"||D.rig==="both"){const p=g.at(hookT(g)),x=(g.xMax-p.x)/ppm,yt=-(p.t-g.cy)/ppm,hk=new THREE.Group(),L=D.len*.16,h=L*.32;   // Top-Hook: Schaft im Körper, Bogen tritt am Rücken aus, Spitze zeigt zum Kopf
    const V=(a,b)=>new THREE.Vector3(a,b,0),cv=new THREE.CatmullRomCurve3([V(-L*.35,-4),V(-L*.12,-1),V(-L*.04,h*.55),V(0,h*.95),V(L*.1,h*1.05),V(L*.22,h*.78),V(L*.32,h*.5)]);
@@ -717,8 +718,9 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
    const m=new THREE.Mesh(geo,mm);m.position.set(-sg.jx,0,z||0);if(rx)m.rotation.x=rx;sg.pv.add(m)};
   if(+D.dorsal){mk(...finAlong(g,.4,.63,-1,.26,.08,.55,14));mk(...finAlong(g,.66,.82,-1,.11,.06,.35,10))}
   mk(...finAlong(g,.42,.5,1,.17,.06,.7,8));mk(...finAlong(g,.68,.81,1,.13,.05,.5,10));}
- root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;T3.sc.add(wrap)}
+ root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;try{T3.bb=new THREE.Box3().setFromObject(wrap)}catch(e){T3.bb=null}T3.sc.add(wrap)}
 let V3VIS=true;try{new IntersectionObserver(es=>{for(const e of es)V3VIS=e.isIntersecting}).observe($("v3d"))}catch(e){}   // 3D nur rendern, solange sichtbar / render 3D only while on screen
+function cam3D(shY){const bb=T3.bb,top=bb&&isFinite(bb.max.y)?bb.max.y:D.len*D.hr*.6,wd=bb&&isFinite(bb.max.x)?bb.max.x-bb.min.x:D.len*1.25,tn=Math.tan(15*Math.PI/180),asp=T3.cam.aspect||1.5,yc=(top+shY)/2,d=Math.max((top-shY+6)/2/tn*1.16,wd/2/(tn*asp)*1.08)*(T3.zoom||1);T3.cam.position.set(0,yc,d);T3.cam.lookAt(0,yc,0)}   // Bildausschnitt: Köder, Haken und Schatten passen in jede Fenstergröße
 function draw3D(K,go){if(!T3||!V3VIS)return;T3.n=(T3.n||0)+1;if(T3.n%(T3.every||1))return;   // langsame Geräte: 3D nur jedes 2./3. Bild
 const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.w||h!==T3.h){T3.w=w;T3.h=h;T3.r.setSize(w,h,false);T3.cam.aspect=w/h;T3.cam.updateProjectionMatrix()}
  build3D();const g=BK.g,ppm=(g.xMax-g.x0)/D.len,lat=xm=>go*K.lat(g.xMax-xm*ppm,S.ph),ang=(a,b)=>Math.atan2(lat(a)-lat(b),(a-b)*ppm);let prev=0;
@@ -728,7 +730,7 @@ const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.
  if(T3.tgt){const a=.18*(T3.every||1);T3.rx+=(T3.tgt[0]-T3.rx)*a;T3.ry+=(T3.tgt[1]-T3.ry)*a;if(Math.abs(T3.tgt[0]-T3.rx)+Math.abs(T3.tgt[1]-T3.ry)<.002)T3.tgt=null}if(T3.spin&&!T3.tgt)T3.ry+=.008*(T3.every||1);
  {const w=T3.water,tr=D.view==="trueb";if(w){const col=tr?0x3d4a2a:0x14505c;if(!T3.sc.fog||T3.fogc!==col){T3.sc.fog=new THREE.FogExp2(col,tr?.0042:.0022);T3.fogc=col}T3.r.setClearColor(col,1);T3.floor.visible=true;T3.floor.position.y=-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4))-.5;T3.floor.material.color.set(tr?0x9a9a70:0xcff6ff);T3.caus.offset.x=(T3.caus.offset.x+.0009*(T3.every||1))%1;{const P=T3.parts;P.visible=true;P.material.color.set(tr?0xb9b98a:0xe6fbff);P.material.size=tr?2.6:2.0;const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)+.05*(T3.every||1),x=a.getX(i)+.03*(T3.every||1);if(y>150)y-=300;if(x>350)x-=700;a.setXY(i,x,y)}a.needsUpdate=true}T3.caus.offset.y=(T3.caus.offset.y+.0006*(T3.every||1))%1}   // Unterwasser: Dunst, Grund mit wandernden Kaustiken
   else if(T3.sc.fog||T3.floor.visible){T3.sc.fog=null;T3.fogc=null;T3.r.setClearColor(0x000000,0);T3.floor.visible=false;T3.parts.visible=false}}
- const wr=T3.root;wr.rotation.set(T3.rx,T3.ry+(S.yaw||0),0);wr.rotation.order="YXZ";const d=D.len*1.72*(T3.zoom||1),shY=-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4)),ly=shY*.3;T3.cam.position.set(0,ly,d);if(T3.shadow){if(T3.shadow.parent!==wr)wr.add(T3.shadow);T3.shadow.position.set(0,shY,0);T3.shadow.scale.set(D.len*1.15,D.len*(.25+.5*D.hr),1)}T3.cam.lookAt(0,ly,0);{const t0=performance.now();T3.r.render(T3.sc,T3.cam);const dt=performance.now()-t0;T3.avg=(T3.avg??dt)*.9+dt*.1;T3.every=T3.avg>16?3:T3.avg>8?2:1}}
+ const wr=T3.root;wr.rotation.set(T3.rx,T3.ry+(S.yaw||0),0);wr.rotation.order="YXZ";const shY=-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4));cam3D(shY);if(T3.shadow){if(T3.shadow.parent!==wr)wr.add(T3.shadow);T3.shadow.position.set(0,shY,0);T3.shadow.scale.set(D.len*1.15,D.len*(.25+.5*D.hr),1)}{const t0=performance.now();T3.r.render(T3.sc,T3.cam);const dt=performance.now()-t0;T3.avg=(T3.avg??dt)*.9+dt*.1;T3.every=T3.avg>16?3:T3.avg>8?2:1}}
 function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph;c.setTransform(s,0,0,s,0,0);c.fillStyle="#ffffff";c.fillRect(0,0,TW,TH);
  const z=Math.min(1.35,TW/(g.xMax-g.x0+230)),cy=TH/2/z+4;
  c.strokeStyle="rgba(0,0,0,.07)";c.lineWidth=1;for(let x=(S.xs*z)%40;x<TW;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,TH);c.stroke()}
@@ -1162,7 +1164,7 @@ $("impfile").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(
 $("v3dshot").onclick=()=>{if(!T3||!T3.root){msg(CL.fail);return}msg("Produktbild wird erstellt…");setTimeout(shot3D,40)};
 function shot3D(){const W=2400,H=1350,r=T3.r,c=r.domElement,ow=T3.w,oh=T3.h,pr=r.getPixelRatio();   // freigestelltes Produktbild
  const bm=T3.piv[0]&&[].concat(T3.piv[0].mesh.material)[0],om=bm&&bm.map;let hx=null;try{if(bm){const hb=bake(Object.assign({},D,{view:"human"}),3);hx=new THREE.CanvasTexture(hb.flashed0||hb.flashed||hb.base);hx.encoding=THREE.sRGBEncoding;hx.anisotropy=8;bm.map=hx;bm.needsUpdate=true}}catch(e){}   // Lackierung in 3-facher Auflösung und Menschensicht
- r.setPixelRatio(1);r.setSize(W,H,false);T3.cam.aspect=W/H;T3.cam.updateProjectionMatrix();if(T3.water&&T3.fogc!=null)r.setClearColor(T3.fogc,1);else r.setClearColor(0x000000,0);r.render(T3.sc,T3.cam);if(bm&&hx){bm.map=om;bm.needsUpdate=true;hx.dispose()}
+ r.setPixelRatio(1);r.setSize(W,H,false);T3.cam.aspect=W/H;T3.cam.updateProjectionMatrix();cam3D(-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4)));if(T3.water&&T3.fogc!=null)r.setClearColor(T3.fogc,1);else r.setClearColor(0x000000,0);r.render(T3.sc,T3.cam);if(bm&&hx){bm.map=om;bm.needsUpdate=true;hx.dispose()}
  c.toBlob(async bl=>{r.setPixelRatio(pr);r.setSize(ow,oh,false);T3.cam.aspect=ow/oh;T3.cam.updateProjectionMatrix();if(!bl){msg(CL.fail);return}const fn=(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()+"-3d.png";
   if(DLS){try{await DLS.save({filename:fn,data:bl});msg("3D-Bild gespeichert")}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}
   const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg("3D-Bild gespeichert")},"image/png")};
