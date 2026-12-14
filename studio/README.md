@@ -13,6 +13,7 @@ Beide teilen denselben Kern; Unterschiede stehen unten.
 
 - **Form:** Länge, Körperhöhe, höchste Stelle, Rücken, Bauch, Kopf, Schwanzwurzel, Breite, 0–4 Gelenke mit Verteilung und Gelenkanschlag (±15–45°), Gabel- oder Keilschwanz (hart oder TPU).
 - **Lackierung:** Rücken, Flanke, Bauch, Querbinden, Seitenstreifen, Tupfen, Schuppen (rund oder Netz), Seitenlinie, Flash (Holo, Chrom, Gold, Perlmutt), Ghost, Kiemen, Flossen, Auge, Glanz; sechs Lackschemata ändern nur die Farbe.
+- **Marke:** Signatur (Text, vier Schriften, Farbe, Größe, Position, Winkel, Deckkraft) und Logo-Upload (PNG/SVG/JPG, verkleinert im Entwurf gespeichert); beides wird in die Lackierung eingebrannt, ist in 3D auf beiden Seiten lesbar und bleibt beim Vorlagenwechsel erhalten.
 - **Bau:** Material (3D-Druck mit PETG/PLA/ASA, Hohlkörper, Harz, Holz), Wandstärke und Füllgrad, Ballast und Position, Rassel, Klarlack, Hakenmontage, Schnurösenhöhe.
 - Vorlagen, Zufall, Rückgängig/Wiederholen, gemerkte Entwürfe (Export/Import als JSON), Design-Code zum Teilen, A/B-Vergleich.
 
