@@ -607,7 +607,7 @@ function init3D(){if(T3!==null)return;const cv=$("v3d");if(!window.THREE){T3=fal
  T3={r,sc,cam,root:null,key:"",rx:.32,ry:-.55,piv:[],w:0,h:0,zoom:1,shadow:SHD};cv.addEventListener("wheel",e=>{e.preventDefault();T3.zoom=Math.max(.45,Math.min(2.2,T3.zoom*Math.exp(e.deltaY*.0012)))},{passive:false});let drag=null;
  cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointerup",()=>drag=null);
  cv.addEventListener("pointermove",e=>{if(!drag)return;T3.ry+=(e.clientX-drag[0])*.01;T3.rx=Math.max(-1.3,Math.min(1.3,T3.rx+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]})}
-function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D.len,D.hr,D.tp,D.belly,D.hump,D.nose,D.stalk,D.wr,D.joints,D.jspread,D.tail,D.tailSize,D.back,D.flank,D.bellyC,D.blend,D.finColor,D.eyeColor,D.eyeSize,D.rig,D.tieH,D.gloss,D.coat]);
+function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D.len,D.hr,D.tp,D.belly,D.hump,D.nose,D.stalk,D.wr,D.joints,D.jspread,D.tail,D.tailSize,D.back,D.flank,D.bellyC,D.blend,D.finColor,D.eyeColor,D.eyeSize,D.rig,D.tieH,D.gloss,D.coat,D.dorsal,D.finA]);
  if(T3.key===key&&T3.bk===BK)return;T3.key=key;T3.bk=BK;const tex=new THREE.CanvasTexture(BK.base);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;if(T3.root)T3.sc.remove(T3.root);
  const st=[];for(let i=0;i<=g.N;i+=2){const h=(g.B[i]-g.T[i])/ppm;st.push([(g.xMax-g.X[i])/ppm,Math.max(.05,h*D.wr/2),Math.max(.05,h/2),-((g.T[i]+g.B[i])/2-g.cy)/ppm])}st.sort((a,b)=>a[0]-b[0]);
  const J=[];for(let j=0;j<D.joints;j++)J.push((g.xMax-g.at(jointT(j,D)).x)/ppm);J.sort((a,b)=>b-a);   // vom Kopf nach hinten
@@ -647,6 +647,17 @@ function build3D(){const g=geom(D),ppm=(g.xMax-g.x0)/D.len,key=JSON.stringify([D
    const bd=new THREE.Mesh(new THREE.TorusGeometry(L*.18,.45,6,16,Math.PI),steel);bd.position.set(-L,L*.18,0);bd.rotation.z=Math.PI/2;hk.add(bd);
    const pt=new THREE.Mesh(new THREE.ConeGeometry(.6,L*.22,8),steel);pt.position.set(-L+L*.11,L*.36,0);pt.rotation.z=-Math.PI/2;hk.add(pt);
    hk.position.y=yt+.6;add(hk,x)}}
+ // Flossen wie in der 2D-Zeichnung: Rücken-, Bauch-, After- und Brustflossen / fins as in the 2D drawing
+ {const rc=document.createElement("canvas");rc.width=rc.height=64;{const q=rc.getContext("2d");q.fillStyle="#fff";q.fillRect(0,0,64,64);q.strokeStyle="rgba(0,0,0,.35)";q.lineWidth=3;for(let x=8;x<64;x+=16){q.beginPath();q.moveTo(x,0);q.lineTo(x,64);q.stroke()}}   // Flossenstrahlen
+  const rt=new THREE.CanvasTexture(rc);rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.repeat.set(.08,.08);rt.encoding=THREE.sRGBEncoding;
+  const fm=new THREE.MeshPhysicalMaterial({color:D.finColor,map:rt,roughness:.45,clearcoat:.6,transparent:true,opacity:.35+.6*D.finA,side:THREE.DoubleSide,depthWrite:false}),P=(px,py)=>new THREE.Vector2((g.xMax-px)/ppm,-(py-g.cy)/ppm);
+  const seg=x=>{for(let i=0;i<C.length-1;i++)if(x<=C[i]&&x>=C[i+1])return T3.piv[i];return T3.piv[0]};
+  const mk=(b,t,z,rx)=>{const pts=[...b.map(p=>P(...p)),...t.slice().reverse().map(p=>P(...p))],xs=pts.map(p=>p.x),cx=(Math.min(...xs)+Math.max(...xs))/2,sg=seg(cx);
+   const geo=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:.7,bevelEnabled:false});geo.translate(0,0,-.35);const m=new THREE.Mesh(geo,fm);m.position.set(-sg.jx,0,z||0);if(rx)m.rotation.x=rx;sg.pv.add(m)};
+  if(+D.dorsal){mk(...finAlong(g,.4,.63,-1,.26,.08,.55,14));mk(...finAlong(g,.66,.82,-1,.11,.06,.35,10))}
+  mk(...finAlong(g,.42,.5,1,.17,.06,.7,8));mk(...finAlong(g,.68,.81,1,.13,.05,.5,10));
+  {const p=g.at(D.tp*.86),h=p.b-p.t,ox=p.x+6,oy=p.t+h*.62,L=g.Hp*.24,b=[],t=[];for(let i=0;i<9;i++){const u=i/8;b.push([ox,oy+u*h*.08]);const a=-.15+u*.75,l=L*(.75+.25*Math.sin(Math.PI*u));t.push([ox+Math.cos(a)*l,oy+Math.sin(a)*l])}
+   const s0=ip((g.xMax-ox)/ppm);for(const z of[-1,1])mk(b,t,z*(s0[1]+.6),z*.5)}}
  root.position.x=-D.len/2;const wrap=new THREE.Group();wrap.add(root);T3.root=wrap;T3.sc.add(wrap)}
 let V3VIS=true;try{new IntersectionObserver(es=>{for(const e of es)V3VIS=e.isIntersecting}).observe($("v3d"))}catch(e){}   // 3D nur rendern, solange sichtbar / render 3D only while on screen
 function draw3D(K,go){if(!T3||!V3VIS)return;const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.w||h!==T3.h){T3.w=w;T3.h=h;T3.r.setSize(w,h,false);T3.cam.aspect=w/h;T3.cam.updateProjectionMatrix()}
