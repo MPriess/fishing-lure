@@ -248,6 +248,7 @@ const DW=1000,DH=420,TW=1000,TH=260;
 const PRE=[
  {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.25,slow:.5,style:"steady",cover:"open",view:"human",temp:4,shore:21,depth:3,current:0,flowdir:"quer",wall:1.2,infill:20,rig:"single",ballast:4,mat:"soft",seed:4711},
  {name:"Rotauge",len:120,hr:.31,tp:.38,belly:.55,hump:.15,nose:.55,stalk:.2,wr:.42,tail:"fork",tailSize:1,joints:1,back:"#2c3e55",flank:"#b9c6cf",bellyC:"#f4f4f0",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.45,flash:"chrome",flashA:.55,gloss:.75,ghost:0,finColor:"#d9442f",finA:.7,dorsal:1,gill:.5,gillColor:"#c8202a",eyeColor:"#c8202a",eyeSize:.55,tremble:.5,freq:9,mat:"resin",seed:2201},
+ {name:"Glide-Rotauge",len:130,hr:.34,tp:.38,belly:.55,hump:.15,nose:.55,stalk:.2,wr:.5,tail:"fork",tailSize:1,joints:1,back:"#3a4a4a",flank:"#b9c6cf",bellyC:"#f4f4f0",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.45,flash:"chrome",flashA:.55,gloss:.75,ghost:0,finColor:"#d9442f",finA:.7,dorsal:1,gill:.5,gillColor:"#c8202a",eyeColor:"#c8202a",eyeSize:.55,tremble:.5,freq:9,mat:"hollow",seed:2121,wall:1.2,trim:1},
  {name:"Regenbogenforelle",len:180,hr:.22,tp:.32,belly:.55,hump:.12,nose:.5,stalk:.26,wr:.5,tail:"paddle",tailSize:1.1,joints:3,back:"#4a5a3a",flank:"#c7c3b0",bellyC:"#f5efe6",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.25,scaleA:.25,spots:60,spotSize:.35,spotColor:"#1b1b1b",band:.6,bandColor:"#e06a7a",latLine:.3,flash:"pearl",flashA:.45,gloss:.6,ghost:0,finColor:"#a7896a",finA:.6,dorsal:1,gill:.6,gillColor:"#e0566a",eyeColor:"#d6c48a",eyeSize:.45,tremble:.55,freq:6,mat:"soft",seed:913},
  {name:"Hecht junior",len:200,hr:.18,tp:.3,belly:.52,hump:0,nose:.3,stalk:.3,wr:.62,tail:"wedge",tailSize:1,joints:3,back:"#2f3b1a",flank:"#6f7d35",bellyC:"#efe8c4",blend:.5,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.3,scaleA:.25,spots:45,spotSize:.6,spotColor:"#e8e2a8",band:0,bandColor:"#fff",latLine:.35,flash:"none",flashA:0,gloss:.5,ghost:0,finColor:"#a4552b",finA:.75,dorsal:0,gill:.45,gillColor:"#b8452e",eyeColor:"#e0b030",eyeSize:.4,tremble:.45,freq:5,mat:"print",seed:3307},
  {name:"Ghost Shiner",len:130,hr:.26,tp:.36,belly:.55,hump:.12,nose:.6,stalk:.22,wr:.45,tail:"paddle",tailSize:1,joints:2,back:"#9fb3b8",flank:"#e8eef0",bellyC:"#ffffff",blend:.6,bars:0,barW:.5,barDark:.5,barColor:"#555",scale:.5,scaleA:.35,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.3,flash:"holo",flashA:.5,gloss:.8,ghost:.55,finColor:"#e8eef0",finA:.35,dorsal:1,gill:.4,gillColor:"#ff5a6a",eyeColor:"#d8e8f0",eyeSize:.55,tremble:.6,freq:8,mat:"soft",seed:808},
@@ -283,7 +284,7 @@ function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.6,v=>v.toFixed(2).replace(".",",")+" m/s"],["tremble",0,0,0,1,v=>v<.34?"eng":v<.67?"mittel":"weit"],["temp",0,0,1,22,v=>v+" °C"],["current",0,0,0,.6,v=>v?v.toFixed(2).replace(".",",")+" m/s":"stehend"],["depth",0,0,0,10,v=>String(v).replace(".",",")+" m"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
 function hardify(o){if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.balpos==null)o.balpos=.42;if(o.tieH==null)o.tieH=0;if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="print";return o}
-function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
+function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+(o.trim??6))))}
  else if(o.mat!=="wood"){const P=phys(o,g);o.ballast=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2)}}
 PRE.forEach((o,i)=>{if(i)for(const k in PRE[0])if(o[k]===undefined)o[k]=PRE[0][k];hardify(o);o.mat="print";if(o.rig==="single"||!o.rig)o.rig="treble";if(!o.wall)o.wall=1.2;if(o.infill==null)o.infill=20;tuneBuoy(o)});
 let D=JSON.parse(JSON.stringify(PRE[0])),BASE=JSON.parse(JSON.stringify(PRE[0])),hist=[],hi=-1,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -456,7 +457,7 @@ function sizeAll(){const dpr=Math.min(2,devicePixelRatio||1);const w=tank.client
 const ro=new ResizeObserver(()=>sizeAll());ro.observe(tank);
 
 const MOTE=(()=>{const R=rng(5);return Array.from({length:40},()=>[R()*DW,R()*DH,.3+.7*R()])})();
-const S={ph:0,xs:0,ys:0,vz:0,U:0,tl:0,yaw:0,yawT:0,dir:1,gt:0,last:0,vort:[],ring:[],tipv:0,tipd:0,pull:1,amp:0,f:0};
+const S={ph:0,xs:0,ys:0,vz:0,U:0,tl:0,trail:[],lat:0,tr:0,yaw:0,yawT:0,dir:1,gt:0,last:0,vort:[],ring:[],tipv:0,tipd:0,pull:1,amp:0,f:0};
 function arrow(c,x,y,dx,dy){const a=Math.atan2(dy,dx);c.beginPath();c.moveTo(x,y);c.lineTo(x-7*Math.cos(a-.3),y-7*Math.sin(a-.3));c.lineTo(x-7*Math.cos(a+.3),y-7*Math.sin(a+.3));c.closePath();c.fill()}
 const de=(v,d=1)=>v.toFixed(d).replace(".",",");
 function dims(g,K,P,oy){const c=tc,ink="#000000",yL=DH-26,p=g.at(D.tp),xh=g.x0-34,hm=(p.b-p.t)/K.ppm;c.save();c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=.8;
@@ -492,7 +493,7 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  const xc=Vx/V/D.len;V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
  if(D.mat==="print"){const r=1.27e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // gedruckt: Hülle massiv, innen Infill, Rest Luft
  else m=V*1e-3*MAT[D.mat][1]+D.ballast;
- const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;   // Klarlack: Oberfläche × Schichtdicke × Dichte
+ const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;if(need!=null)need-=coatG/1.27e-3/(V-shell)*100;   // Klarlack-Gewicht mit einrechnen / include topcoat weight   // Klarlack: Oberfläche × Schichtdicke × Dichte
  V/=1000;const net=m-V;   // g Übergewicht gegenüber Wasser
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
  const bp=D.balpos??.42,xcg=((m-D.ballast)*xc+D.ballast*bp)/m,pitch=Math.max(-55,Math.min(55,(xc-xcg)*600));   // Schwerpunkt vor dem Auftriebspunkt: Kopf sinkt voraus
@@ -520,7 +521,8 @@ function step(dt,K){S.pitch=S.pitch||0;{const tg=!PH?0:S.pull?(D.tieH||0)*6*Math
  if(S.pull)S.vz+=(((D.tieH||0)*S.U*80-S.ys)/.45-S.vz)*(1-Math.exp(-dt/.12));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.35));
  S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
  const c=D.current||0,Uw=D.flowdir==="gegen"?S.U+c:D.flowdir==="mit"?Math.max(0,S.U-c):Math.hypot(S.U,c);S.Uw=Uw;   // Anströmung durchs Wasser
- const Ue=Math.hypot(Uw,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-startU())/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=Uw*1000*K.ppm*dt}
+ const Ue=Math.hypot(Uw,S.vz/1000);S.amp=Math.max(0,Math.min(1,(Ue-startU())/.07));S.f=K.fOf(Ue);S.ph+=2*Math.PI*S.f*dt;S.xs+=Uw*1000*K.ppm*dt;
+ S.lat=(S.lat||0)-S.U*1000*Math.sin(S.yaw||0)*dt;S.tr=(S.tr||0)+dt;if(S.tr>.05){S.tr=0;S.trail=S.trail||[];S.trail.push({xs:S.xs,lat:S.lat});if(S.trail.length>90)S.trail.shift()}}
 function frame(now){
  if(!BK){requestAnimationFrame(frame);return}
  const real=Math.min(.05,S.last?(now-S.last)/1000:0);S.last=now;const sl=+D.slow||1,B=BK,g=B.g,s=tank.width/DW,K=kin(D,g);
@@ -626,6 +628,8 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.strokeStyle="rgba(0,0,0,.07)";c.lineWidth=1;for(let x=(S.xs*z)%40;x<TW;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,TH);c.stroke()}
  c.strokeStyle="rgba(0,0,0,.45)";c.setLineDash([22,5,3,5]);c.beginPath();c.moveTo(0,TH/2+4*z);c.lineTo(TW,TH/2+4*z);c.stroke();c.setLineDash([]);
  c.save();c.scale(z,z);c.translate(24/z-g.x0,0);
+ if(S.trail&&S.trail.length>1&&(D.style==="glide"||Math.abs(S.yaw||0)>.02)){c.strokeStyle="rgba(0,0,0,.4)";c.lineWidth=1.4/z;c.setLineDash([6/z,5/z]);c.beginPath();let f=1;   // Laufspur beim Gleiten
+  for(const p of S.trail){const x=g.x0+(S.xs-p.xs),y=cy+(p.lat-S.lat)*K.ppm;if(x>g.x0+TW/z)continue;f?c.moveTo(x,y):c.lineTo(x,y);f=0}c.stroke();c.setLineDash([])}
  const lat=x=>go*K.lat(x,ph),L=[],Rr=[];
  // Wirbelstraße: an jedem Umkehrpunkt der Schwanzspitze löst sich ein Wirbel und treibt nach hinten
  const tipv=lat(g.xMax)-S.tipv;if(playing&&dt>0){if(S.tipd&&Math.sign(tipv)!==Math.sign(S.tipd)&&go>.3&&Math.abs(tipv)>1e-3){S.vort.push({x:g.xMax+4,y:cy+lat(g.xMax),s:Math.sign(S.tipd),age:0});if(S.tipd>0)S.ring.push({x:g.xMax,y:cy+lat(g.xMax),age:0})}S.tipd=tipv;S.tipv=lat(g.xMax);
@@ -798,7 +802,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
  $("panes").addEventListener("click",e=>{const b=e.target.closest("[data-sch]");if(!b)return;const x=SCH[+b.dataset.sch];push();Object.assign(D,x[2]);syncUI();rebake();push();msg(x[0]+" ✓")});
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>{push();if(rq||(BK&&BK.fast))rebake(false)})}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
- document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.gt=0;S.yaw=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
+ document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.gt=0;S.yaw=0;S.trail=[];S.lat=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
 function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(k==="slow"?+b.dataset.v===+D[k]:b.dataset.v===D[k])))})}
 const fmt={};UI.forEach(([,it])=>it.forEach(([k,,a,b,st,f])=>{if(typeof f==="function")fmt[k]=[f,a,b]}));RUN.forEach(([k,,,a,b,f])=>fmt[k]=[f,a,b]);
 function paintCtl(k){const el=$("i_"+k);if(!el)return;if(fmt[k]){const[f,a,b]=fmt[k];$("o_"+k).textContent=f(D[k]);el.style.setProperty("--p",((D[k]-a)/(b-a)*100)+"%")}}

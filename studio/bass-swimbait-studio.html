@@ -490,7 +490,7 @@ function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  const xc=Vx/V/D.len;V*=1.03;Sf*=1.03;const shell=Math.min(V,Sf*D.wall);let m,need=null;
  if(D.mat==="print"){const r=1.27e-3;m=(shell+(V-shell)*D.infill/100)*r+D.ballast;need=((V*1e-3-D.ballast)/r-shell)/(V-shell)*100}   // printed: solid shell, infill inside, the rest is air
  else m=V*1e-3*MAT[D.mat][1]+D.ballast;
- const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;   // Klarlack: Oberfläche × Schichtdicke × Dichte
+ const coatG=D.coat==="epoxy"?Sf*.3*1.15e-3:D.coat==="urethane"?Sf*.15*1.1e-3:0;m+=coatG;if(need!=null)need-=coatG/1.27e-3/(V-shell)*100;   // Klarlack-Gewicht mit einrechnen / include topcoat weight   // Klarlack: Oberfläche × Schichtdicke × Dichte
  V/=1000;const net=m-V;   // grams heavier than the displaced water
  const vs=Math.sign(net)*Math.sqrt(2*Math.abs(net)/1000*9.81/(1000*1.1*A*1e-6));
  const bp=D.balpos??.42,xcg=((m-D.ballast)*xc+D.ballast*bp)/m,pitch=Math.max(-55,Math.min(55,(xc-xcg)*600));   // Schwerpunkt vor dem Auftriebspunkt: Kopf sinkt voraus
