@@ -164,7 +164,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <button id="undo" title="Rückgängig (Strg+Z)">Zurück</button>
     <button id="redo" title="Wiederholen (Strg+Umschalt+Z)">Vor</button>
     <button id="dice" title="Zufälliger Entwurf">Würfeln</button>
-    <button id="save" class="pri">Merken</button>
+    <button id="card" title="Datenblatt dieses Köders als PNG speichern">Datenblatt</button><button id="save" class="pri">Merken</button>
   </div>
 </header>
 <aside class="side">
@@ -863,6 +863,39 @@ translate([0,-60,0]) rotate([-90,0,0]) finpart();   // fin`:""}
 for(k=[0:len(J)-1]) translate([-20-12*k,40,J[k][4]]) rotate([90,0,0]) cylinder(r=J[k][4],h=J[k][5]-.6,center=true,$fn=24);   // pin_k
 `}const msg=t=>{$("msg").textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$("msg").textContent="",3500)};
 
+const CL={"btn": "Datenblatt", "menu": "Datenblatt exportieren (PNG)", "saved": "Datenblatt gespeichert", "declined": "Speichern abgebrochen", "fail": "Datenblatt konnte nicht gespeichert werden", "sw": ["Rücken", "Flanke", "Bauch", "Flossen", "Kiemen", "Auge"], "brand": "SWIMBAIT STUDIO", "sub": "Hardbait-Swimbait", "joints": ["einteilig", "2-teilig", "3-teilig", "4-teilig", "5-teilig"], "unit": "cm", "title": "Datenblatt dieses Köders als PNG speichern"};let DLS=null;(async()=>{try{DLS=await window.claude?.use?.("downloads")}catch(e){}})();
+async function specCard(){try{await document.fonts.load('700 20px "JetBrains Mono"');await document.fonts.load('400 20px "JetBrains Mono"')}catch(e){}
+ const k=2.4,b=bake(Object.assign({},D,{view:"human"}),k),o=document.createElement("canvas"),MG=90;o.width=DW*k;o.height=(DH+2*MG)*k;const x=o.getContext("2d");x.scale(k,k);x.translate(0,MG);
+ x.globalAlpha=1-.6*D.ghost;drawTail(x,b,0,0);x.globalAlpha=1;x.drawImage(b.flashed,0,0,DW,DH);drawRig(x,b.g,0,0);
+ const px=x.getImageData(0,0,o.width,o.height).data;let x0=o.width,x1=0,y0=o.height,y1=0;
+ for(let y=0;y<o.height;y+=2)for(let i=0;i<o.width;i+=2)if(px[(y*o.width+i)*4+3]>16){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
+ const W=1800,H=1120,c=document.createElement("canvas");c.width=W;c.height=H;const q=c.getContext("2d"),F=(w,z)=>`${w} ${z}px "JetBrains Mono",monospace`,ink="#111",mid="#777",hair="#d8d8d8";
+ q.fillStyle="#fff";q.fillRect(0,0,W,H);q.fillStyle=ink;q.textBaseline="alphabetic";
+ q.font=F(700,20);q.fillText(CL.brand,80,84);q.textAlign="right";q.font=F(400,20);q.fillStyle=mid;q.fillText(new Date().toISOString().slice(0,10),W-80,84);q.textAlign="left";
+ q.fillStyle=ink;q.fillRect(80,104,W-160,3);
+ q.font=F(800,76);q.fillText((D.name||"Swimbait").slice(0,34),80,200);
+ q.font=F(400,26);q.fillStyle=mid;q.fillText(`${CL.sub} · ${CL.joints[D.joints]||""} · ${(MAT[D.mat]||[""])[0]}`,80,246);
+ // bait image, scaled to a fixed box and a matching ruler
+ const bw=x1-x0+1,bh=y1-y0+1,s=Math.min((W-200)/bw,440/bh),dw=bw*s,dh=bh*s,ix=(W-dw)/2,iy=290+(440-dh)/2;
+ q.drawImage(o,x0,y0,bw,bh,ix,iy,dw,dh);
+ {const g=b.g,lx0=ix+(g.x0*k-x0)*s,lx1=ix+(g.xMax*k-x0)*s,ry=760;q.strokeStyle=ink;q.lineWidth=2;q.beginPath();q.moveTo(lx0,ry);q.lineTo(lx1,ry);q.stroke();
+  const unit=CL.unit==="in"?25.4:10,n=Math.floor(D.len/unit);for(let i=0;i<=n;i++){const t=lx0+(lx1-lx0)*i*unit/D.len;q.beginPath();q.moveTo(t,ry);q.lineTo(t,ry-(i%5===0||CL.unit==="in"?16:9));q.stroke()}
+  q.beginPath();q.moveTo(lx1,ry);q.lineTo(lx1,ry-22);q.stroke();q.font=F(400,20);q.fillStyle=mid;q.textAlign="center";q.fillText(`${D.len} mm · ${(D.len/25.4).toFixed(1)} in`,(lx0+lx1)/2,ry+34);q.textAlign="left"}
+ // specs
+ const sp=[...document.querySelectorAll("#specs .spec")].map(e=>[e.querySelector("b").textContent,e.querySelector("span").textContent]).slice(0,6),cw=(W-160)/sp.length;
+ q.fillStyle=hair;q.fillRect(80,830,W-160,1);
+ sp.forEach(([v,l],i)=>{const cx=80+i*cw;q.fillStyle=ink;q.font=F(700,30);q.fillText(v,cx,884);q.fillStyle=mid;q.font=F(400,17);let t=l;while(q.measureText(t).width>cw-20&&t.length>4)t=t.slice(0,-2);if(t!==l)t+="…";q.fillText(t,cx,914)});
+ q.fillStyle=hair;q.fillRect(80,944,W-160,1);
+ // colorway
+ const cs=[D.back,D.flank,D.bellyC,D.finColor,D.gillColor,D.eyeColor],sw=(W-160)/cs.length;
+ cs.forEach((h,i)=>{const cx=80+i*sw;q.fillStyle=h;q.fillRect(cx,980,44,44);q.strokeStyle=ink;q.lineWidth=1.5;q.strokeRect(cx+.75,980.75,42.5,42.5);q.fillStyle=ink;q.font=F(700,18);q.fillText(CL.sw[i],cx+60,998);q.fillStyle=mid;q.font=F(400,17);q.fillText(String(h).toUpperCase(),cx+60,1022)});
+ q.fillStyle=ink;q.fillRect(80,H-56,W-160,3);
+ return c}
+async function exportCard(){let c;try{c=await specCard()}catch(e){msg(CL.fail);return}
+ const fn=(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()+"-spec.png";
+ c.toBlob(async bl=>{if(!bl){msg(CL.fail);return}
+  if(DLS){try{await DLS.save({filename:fn,data:bl});msg(CL.saved)}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(CL.saved)},"image/png")}
 function thumb(cv,d){const k=.32,b=bake(Object.assign({},d,{view:"human"}),k),x=cv.getContext("2d");cv.width=DW*k;cv.height=DH*k;
  x.fillStyle="#ffffff";x.fillRect(0,0,cv.width,cv.height);
  x.scale(k,k);x.globalAlpha=1-.6*d.ghost;drawTail(x,b,.5,0);x.drawImage(b.flashed,0,0,DW,DH)}
@@ -896,6 +929,7 @@ document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="TEXTA
 $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push();
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Speichern ist in diesem Browser gesperrt – bitte den Design-Code kopieren.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Entwurf")+(j>=0?" aktualisiert":" gemerkt"))}catch(e){msg("Speichern fehlgeschlagen – bitte den Design-Code kopieren.")}saved()};
+$("card").onclick=exportCard;
 $("copypaint").onclick=async()=>{try{await navigator.clipboard.writeText(paintText());msg("Lackierplan kopiert")}catch(e){const r=document.createRange();r.selectNodeContents($("paint"));getSelection().removeAllRanges();getSelection().addRange(r);msg("Kopieren nicht erlaubt – Plan ist markiert, Strg+C drücken.")}};
 $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD-Code kopiert")}catch(e){$("scad").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design-Code kopiert")}catch(e){$("code").select();msg("Kopieren nicht erlaubt – Code ist markiert, bitte mit Strg+C kopieren.")}};
@@ -904,7 +938,7 @@ $("load").onclick=()=>{try{const s=$("code").value.replace(/^SBS1:/,"");const o=
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
-{const MENU=[["Datei",[["Neu aus Vorlage",()=>$("presets").querySelector(".card").click()],["Merken",()=>$("save").click(),"Strg+S"],["-"],["Design-Code kopieren",()=>$("copy").click()],["Design-Code laden",()=>$("load").click()],["OpenSCAD-Modell kopieren",()=>$("copyscad").click(),"Strg+E"],["Lackierplan kopieren",()=>$("copypaint").click()]]],
+{const MENU=[["Datei",[["Neu aus Vorlage",()=>$("presets").querySelector(".card").click()],["Merken",()=>$("save").click(),"Strg+S"],["-"],["Design-Code kopieren",()=>$("copy").click()],["Design-Code laden",()=>$("load").click()],["OpenSCAD-Modell kopieren",()=>$("copyscad").click(),"Strg+E"],["Lackierplan kopieren",()=>$("copypaint").click()],["Datenblatt exportieren (PNG)",()=>exportCard()]]],
  ["Bearbeiten",[["Rückgängig",()=>goHist(-1),"Strg+Z"],["Wiederholen",()=>goHist(1),"Strg+Y"],["-"],["Zufälliger Entwurf",()=>$("dice").click(),"R"],["Als B merken",()=>$("pinb").click(),"B"]]],
  ["Ansicht",[["Start / Pause",togglePlay,"Leertaste"],["Echtzeit",()=>segClick("slow","1"),"1"],["Halbe Geschwindigkeit",()=>segClick("slow","0.5"),"2"],["Zeitlupe ¼",()=>segClick("slow","0.25"),"3"],["-"],["Mensch",()=>segClick("view","human")],["Barsch klar",()=>segClick("view","klar")],["Barsch trüb",()=>segClick("view","trueb")],["Dämmerung",()=>segClick("view","nacht")],["Von unten",()=>segClick("view","unten")]]],
  ["Hilfe",[["Hinweise zur Rechnung",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Tastenkürzel",()=>msg("Leertaste Start/Pause · Strg+Z/Y · Strg+S Merken · Strg+E OpenSCAD · R Würfeln · B als B merken · 1–3 Tempo")]]]];const bar=$("menubar");let openI=-1;
