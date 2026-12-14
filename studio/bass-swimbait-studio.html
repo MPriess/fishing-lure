@@ -177,6 +177,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 <section>
   <h2>Saved designs</h2>
   <div class="strip" id="saved"></div>
+  <div class="cbtn" style="margin-top:8px;grid-template-columns:1fr 1fr"><button id="expsaved" title="Save all saved designs as one JSON file (backup or move to another device)">Export all</button><button id="impsaved" title="Add designs from a JSON backup; designs with the same name are replaced">Import</button><input type="file" id="impfile" accept=".json,application/json" hidden></div>
 </section>
 <section>
   <h2>Design code</h2>
@@ -1035,6 +1036,14 @@ document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="TEXTA
 $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push();
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Saving is blocked in this browser; copy the design code instead.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Design")+(j>=0?" updated":" saved"))}catch(e){msg("Saving failed; copy the design code instead.")}saved()};
+const BKL={"exp": "Export all", "imp": "Import", "te": "Save all saved designs as one JSON file (backup or move to another device)", "ti": "Add designs from a JSON backup; designs with the same name are replaced", "none": "Nothing saved to export yet.", "done": "Backup saved", "bad": "That file is not a design backup.", "added": "designs imported", "cut": "kept the newest 24", "fn": "designs"};
+$("expsaved").onclick=()=>{const L=getSaved();if(!L||!L.length){msg(BKL.none);return}const bl=new Blob([JSON.stringify({app:KEY,designs:L},null,1)],{type:"application/json"}),fn=KEY.replace(/-v1$/,"")+"-"+BKL.fn+".json";
+ if(DLS){DLS.save({filename:fn,data:bl}).then(()=>msg(BKL.done),e=>msg(e&&e.code==="declined"?CL.declined:CL.fail));return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(BKL.done)};
+$("impsaved").onclick=()=>$("impfile").click();
+$("impfile").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{const o=JSON.parse(await fl.text()),arr=Array.isArray(o)?o:o&&o.designs;if(!Array.isArray(arr))throw 0;
+ const L=getSaved()||[];let n=0;for(const d of arr){if(!d||typeof d!=="object"||!(d.len>0))continue;const c={};for(const k in d)if(k in PRE[0])c[k]=d[k];const nm=(c.name||"").trim(),j=nm?L.findIndex(x=>(x.name||"").trim()===nm):-1;if(j>=0)L[j]=c;else L.unshift(c);n++}
+ if(!n)throw 0;const cut=L.length>24;if(cut)L.length=24;localStorage.setItem(KEY,JSON.stringify(L));saved();msg(n+" "+BKL.added+(cut?" · "+BKL.cut:""))}catch(_){msg(BKL.bad)}};
 $("card").onclick=exportCard;$("lineup").onclick=exportLineup;$("stencil").onclick=exportStencil;
 $("prod").addEventListener("input",()=>{if(!prodEdited){prodEdited=true;msg("Edited by hand: it no longer follows the design. Press Regenerate to rebuild it.")}});$("regenprod").onclick=()=>prodOut(true);
 $("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};

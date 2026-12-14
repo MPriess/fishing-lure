@@ -177,6 +177,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 <section>
   <h2>Gemerkte Entwürfe</h2>
   <div class="strip" id="saved"></div>
+  <div class="cbtn" style="margin-top:8px;grid-template-columns:1fr 1fr"><button id="expsaved" title="Alle gemerkten Entwürfe als eine JSON-Datei speichern (Sicherung oder Umzug auf ein anderes Gerät)">Alle exportieren</button><button id="impsaved" title="Entwürfe aus einer JSON-Sicherung übernehmen; gleichnamige werden ersetzt">Importieren</button><input type="file" id="impfile" accept=".json,application/json" hidden></div>
 </section>
 <section>
   <h2>Design-Code</h2>
@@ -1025,6 +1026,14 @@ document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="TEXTA
 $("nm").oninput=e=>{D.name=e.target.value;codeOut()};$("nm").onchange=()=>push();
 $("save").onclick=()=>{const L=getSaved();if(L===null){msg("Speichern ist in diesem Browser gesperrt – bitte den Design-Code kopieren.");return}
  const nm=(D.name||"").trim(),j=nm?L.findIndex(d=>(d.name||"").trim()===nm):-1,cp=JSON.parse(JSON.stringify(D));if(j>=0)L[j]=cp;else L.unshift(cp);if(L.length>24)L.length=24;try{localStorage.setItem(KEY,JSON.stringify(L));msg((nm||"Entwurf")+(j>=0?" aktualisiert":" gemerkt"))}catch(e){msg("Speichern fehlgeschlagen – bitte den Design-Code kopieren.")}saved()};
+const BKL={"exp": "Alle exportieren", "imp": "Importieren", "te": "Alle gemerkten Entwürfe als eine JSON-Datei speichern (Sicherung oder Umzug auf ein anderes Gerät)", "ti": "Entwürfe aus einer JSON-Sicherung übernehmen; gleichnamige werden ersetzt", "none": "Noch nichts gemerkt, das exportiert werden könnte.", "done": "Sicherung gespeichert", "bad": "Die Datei ist keine Entwurfs-Sicherung.", "added": "Entwürfe importiert", "cut": "die neuesten 24 behalten", "fn": "entwuerfe"};
+$("expsaved").onclick=()=>{const L=getSaved();if(!L||!L.length){msg(BKL.none);return}const bl=new Blob([JSON.stringify({app:KEY,designs:L},null,1)],{type:"application/json"}),fn=KEY.replace(/-v1$/,"")+"-"+BKL.fn+".json";
+ if(DLS){DLS.save({filename:fn,data:bl}).then(()=>msg(BKL.done),e=>msg(e&&e.code==="declined"?CL.declined:CL.fail));return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(BKL.done)};
+$("impsaved").onclick=()=>$("impfile").click();
+$("impfile").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{const o=JSON.parse(await fl.text()),arr=Array.isArray(o)?o:o&&o.designs;if(!Array.isArray(arr))throw 0;
+ const L=getSaved()||[];let n=0;for(const d of arr){if(!d||typeof d!=="object"||!(d.len>0))continue;const c={};for(const k in d)if(k in PRE[0])c[k]=d[k];const nm=(c.name||"").trim(),j=nm?L.findIndex(x=>(x.name||"").trim()===nm):-1;if(j>=0)L[j]=c;else L.unshift(c);n++}
+ if(!n)throw 0;const cut=L.length>24;if(cut)L.length=24;localStorage.setItem(KEY,JSON.stringify(L));saved();msg(n+" "+BKL.added+(cut?" · "+BKL.cut:""))}catch(_){msg(BKL.bad)}};
 $("card").onclick=exportCard;$("lineup").onclick=exportLineup;$("stencil").onclick=exportStencil;
 $("prod").addEventListener("input",()=>{if(!prodEdited){prodEdited=true;msg("Von Hand bearbeitet: läuft nicht mehr mit dem Entwurf mit. „Neu erzeugen“ baut ihn neu.")}});$("regenprod").onclick=()=>prodOut(true);
 $("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
