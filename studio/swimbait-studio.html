@@ -205,7 +205,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <canvas id="tank" aria-label="Seitenansicht des Köders auf dem Zeichenblatt"></canvas>
     <div class="runbar" id="runbar">
       <button id="play" title="Start/Pause (Leertaste)">Pause</button>
-      <div class="seg" data-k="style" role="group" aria-label="Einholstil"><button data-v="steady">Gleichmäßig</button><button data-v="stopgo">Stop &amp; Go</button><button data-v="jig">Faulenzen</button></div>
+      <div class="seg" data-k="style" role="group" aria-label="Einholstil"><button data-v="steady">Gleichmäßig</button><button data-v="stopgo">Stop &amp; Go</button><button data-v="jig">Faulenzen</button><button data-v="glide">Glide</button></div>
       <label class="mini" for="i_speed">Tempo<output id="o_speed"></output><input type="range" id="i_speed" data-k="speed" min=".05" max=".6" step=".01"></label>
       <label class="mini" for="i_tremble">Aktion<output id="o_tremble"></output><input type="range" id="i_tremble" data-k="tremble" min="0" max="1" step=".01"></label>
       <div class="seg" data-k="slow" role="group" aria-label="Wiedergabe"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
@@ -456,7 +456,7 @@ function sizeAll(){const dpr=Math.min(2,devicePixelRatio||1);const w=tank.client
 const ro=new ResizeObserver(()=>sizeAll());ro.observe(tank);
 
 const MOTE=(()=>{const R=rng(5);return Array.from({length:40},()=>[R()*DW,R()*DH,.3+.7*R()])})();
-const S={ph:0,xs:0,ys:0,vz:0,U:0,tl:0,last:0,vort:[],ring:[],tipv:0,tipd:0,pull:1,amp:0,f:0};
+const S={ph:0,xs:0,ys:0,vz:0,U:0,tl:0,yaw:0,yawT:0,dir:1,gt:0,last:0,vort:[],ring:[],tipv:0,tipd:0,pull:1,amp:0,f:0};
 function arrow(c,x,y,dx,dy){const a=Math.atan2(dy,dx);c.beginPath();c.moveTo(x,y);c.lineTo(x-7*Math.cos(a-.3),y-7*Math.sin(a-.3));c.lineTo(x-7*Math.cos(a+.3),y-7*Math.sin(a+.3));c.closePath();c.fill()}
 const de=(v,d=1)=>v.toFixed(d).replace(".",",");
 function dims(g,K,P,oy){const c=tc,ink="#000000",yL=DH-26,p=g.at(D.tp),xh=g.x0-34,hm=(p.b-p.t)/K.ppm;c.save();c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=.8;
@@ -501,6 +501,7 @@ let PH=null;
 function soft(){return D.mat==="soft"||D.mat==="tpe"}
 function startU(){   // Anströmung, ab der die Schaufel anspringt: dünne Wurzel und weiches Gummi springen früher an (Schätzung)
  const h=soft()?Math.max(.55,Math.min(1.4,D.shore/21)):1.15;return .03*h*Math.max(.7,Math.min(1.5,D.stalk/.24))}
+function glideAngle(){return([28,62,42,32,26][D.joints]||26)*(.55+.45*D.tremble)*(D.joints?Math.min(1,(D.jstop||30)/30):1)}
 function step(dt,K){S.pitch=S.pitch||0;{const tg=!PH?0:S.pull?(D.tieH||0)*6*Math.min(1,S.U/.3):PH.pitch*Math.min(1,Math.abs(S.vz)/Math.max(30,Math.abs(PH.vs*1000)));S.pitch+=(tg-S.pitch)*(1-Math.exp(-dt/.45))} // eine Zeitscheibe Simulation (Sekunden Simulationszeit)
  S.tl+=dt;
  if(D.style==="jig"){ // Faulenzen: zwei Kurbelumdrehungen heben den Köder etwa 40 cm vom Grund, dann sinkt er an gespannter Schnur zurück
@@ -509,7 +510,12 @@ function step(dt,K){S.pitch=S.pitch||0;{const tg=!PH?0:S.pull?(D.tieH||0)*6*Math
   else if(S.jp==="drop"){S.pull=0;S.U+=(0-S.U)*(1-Math.exp(-dt/.5));S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.25));if(S.ys>=0||S.jt>5){S.lastDrop=S.jt;S.jp="rest";S.jt=0}}
   else{S.pull=0;S.U*=Math.exp(-dt/.1);S.vz=0;S.ys=0;if(S.jt>.45){S.jp="lift";S.jt=0}}
   S.ys=Math.max(-900,Math.min(0,S.ys+S.vz*dt));if(S.ys>=0&&S.jp==="drop")S.vz=0}
- else{const cyc=S.tl%3.4;S.pull=D.style!=="stopgo"||cyc<2.1;const Ut=S.pull?D.speed:0;
+ else if(D.style==="glide"){ // halbe Kurbelumdrehung, dann gleitet der Köder zur Seite aus; jede Umdrehung wechselt die Richtung
+  S.gt=(S.gt||0)+dt;S.dir=S.dir||1;if(S.gt>=1.4){S.gt=0;S.dir*=-1}S.pull=S.gt<.35;
+  S.yawT=S.dir*glideAngle()*Math.PI/180;S.U+=((S.pull?D.speed*2.2:0)-S.U)*(1-Math.exp(-dt/(S.pull?.12:.6)));S.yaw=(S.yaw||0)+(S.yawT-(S.yaw||0))*(1-Math.exp(-dt/(S.pull?.16:.35)));
+  if(S.pull)S.vz+=(-60-S.ys/.8-S.vz)*(1-Math.exp(-dt/.15));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.5));
+  S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
+ else{const cyc=S.tl%3.4;S.pull=D.style!=="stopgo"||cyc<2.1;S.yaw=(S.yaw||0)*Math.exp(-dt/.3);const Ut=S.pull?D.speed:0;
  S.U+=(Ut-S.U)*(1-Math.exp(-dt/(Ut>S.U?.22:.5)));
  if(S.pull)S.vz+=(((D.tieH||0)*S.U*80-S.ys)/.45-S.vz)*(1-Math.exp(-dt/.12));else S.vz+=(PH.vs*1000-S.vz)*(1-Math.exp(-dt/.35));
  S.ys=Math.max(-400,Math.min(400,S.ys+S.vz*dt))}
@@ -520,7 +526,7 @@ function frame(now){
  const real=Math.min(.05,S.last?(now-S.last)/1000:0);S.last=now;const sl=+D.slow||1,B=BK,g=B.g,s=tank.width/DW,K=kin(D,g);
  if(!PH)PH=phys(D,g);
  if(playing){const dt=real*sl,n=Math.ceil(dt/.004);for(let i=0;i<n;i++)step(dt/n,K)}
- const go=playing?S.amp:0,ph=S.ph,ys=S.ys*K.ppm,oy=Math.max(-28,Math.min(28,ys*.12));
+ const go=playing?S.amp*(D.style==="glide"?.35:1):0,ph=S.ph,ys=S.ys*K.ppm,oy=Math.max(-28,Math.min(28,ys*.12));
  tc.setTransform(s,0,0,s,0,0);tc.drawImage(BG,0,0,DW,DH);
  // Strömungslinien: Wasser relativ zum Köder (nach hinten, beim Absinken nach oben)
  const fx=S.Uw??S.U,fy=-S.vz/1000,fl=Math.hypot(fx,fy),ux=fl>1e-4?fx/fl:1,uy=fl>1e-4?fy/fl:0;tc.lineCap="round";
@@ -533,10 +539,10 @@ function frame(now){
   if(S.jp==="rest"&&S.jt<.35){tc.fillStyle=`rgba(0,0,0,${(.25*(1-S.jt/.35)).toFixed(2)})`;for(let i=0;i<7;i++){const a=i/6*Math.PI,r=20+60*S.jt;tc.beginPath();tc.arc(g.x0+.4*g.Lb+Math.cos(a)*r*1.8,gy-Math.sin(a)*r*.5,2.5,0,7);tc.fill()}}tc.restore()}}
  dims(g,K,{f:playing?S.f*(S.amp>0?1:0):K.fOf(D.speed)},oy);
  // Seitenansicht ohne Nicken: Rollen um die Längsachse, Gieren des Schwanzes
- const rl=go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
+ const rl=D.style==="glide"&&playing?(S.yaw||0)*180/Math.PI*.3:go*K.roll*Math.sin(ph-1.1),rr=rl*Math.PI/180,dy=-Math.sin(rr)*g.Hp*.12+oy;
  const xe=g.xe,th=go*Math.atan((K.lat(xe+4,ph)-K.lat(xe-10,ph))/14);
- tc.translate(0,dy);{const pv=(S.pitch||0)*Math.PI/180;if(Math.abs(pv)>.002){const px=(g.x0+g.xMax)/2;tc.translate(px,g.cy);tc.rotate(-pv);tc.translate(-px,-g.cy)}}const ga=1-.6*D.ghost;
- const rm=K.roll*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;drawSliced(B,K,ph,go,th,ga,fm);
+ tc.translate(0,dy);{const pv=(S.pitch||0)*Math.PI/180;if(Math.abs(pv)>.002){const px=(g.x0+g.xMax)/2;tc.translate(px,g.cy);tc.rotate(-pv);tc.translate(-px,-g.cy)}}if(Math.abs(S.yaw||0)>.005){const px=(g.x0+g.xMax)/2;tc.translate(px,0);tc.scale(Math.max(.35,Math.cos(S.yaw)),1);tc.translate(-px,0)}const ga=1-.6*D.ghost;
+ const rm=Math.max(K.roll,D.style==="glide"?glideAngle()*.3:0)*Math.PI/180,fm=playing?.12+.88*Math.pow(Math.max(0,Math.sin(rr))/Math.sin(rm),1.6):.6;drawSliced(B,K,ph,go,th,ga,fm);
  if(Math.abs(rl)>.3){tc.save();bodyPath(tc,g);tc.clip();const q=Math.abs(rr)/rm,gr=tc.createLinearGradient(0,g.yTop,0,g.yBot);
   if(rl<0){gr.addColorStop(0,`rgba(0,0,0,${.3*q})`);gr.addColorStop(.45,"rgba(0,0,0,0)")}else{gr.addColorStop(.55,"rgba(255,255,255,0)");gr.addColorStop(1,`rgba(255,255,255,${.28*q})`)}
   tc.fillStyle=gr;tc.fillRect(g.x0,g.yTop,g.xe-g.x0,g.yBot-g.yTop);tc.restore()}
@@ -687,6 +693,10 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
   add(1,`Gerät: ${G[0]}`,`Bei ${Math.round(m)} g eine Rute mit etwa ${G[1]} Wurfgewicht, damit der Köder in der Mitte des Bereichs liegt; dazu ${G[2]}. Herstellerangaben schwanken; ein paar Probewürfe entscheiden.`)}
  if(D.mat==="print"){const vol=(P.shell+(P.V-P.shell)*D.infill/100)*1.05,g=vol*1.27,m=g/3.05,h=vol*1000/8/3600*1.3;   // +5 % Brim/Stifte; ~8 mm³/s effektiv bei 0,2 mm; 1,75-mm-PETG ≈ 3,05 g/m
   add(1,`Druck: etwa ${Math.round(g)} g, ${h<1?Math.round(h*60)+" min":de(h)+" h"}`,`Etwa ${Math.round(g)} g (${de(m)} m) 1,75-mm-PETG, grob ${h<1?Math.round(h*60)+" Minuten":de(h)+" Stunden"} bei 0,2 mm Schichthöhe und rund ${de(g*.025,2)} € Filament bei 25 € pro kg. Farbe, Augen, Haken und Sprengringe kommen dazu.`)}
+ if(D.style==="glide"){const vs=P.vs*100;
+  add(D.joints===1,D.joints===1?"Für Glide gebaut":D.joints===0?"Kein Gelenk zum Gleiten":"Zu viele Gelenke für Glide",D.joints===1?`Ein Gelenk: weite Gleitbögen um ±${Math.round(glideAngle())}° auf halbe Kurbelumdrehungen; Rutenspitze ruhig halten.`:D.joints===0?"Ein einteiliger Körper bricht nur kurz aus. Für echtes Gleiten ein Gelenk einbauen.":"Mehrteilige Köder schwimmen ein S, verlieren aber den weiten Gleitbogen. Für Glide ein Gelenk.");
+  add(Math.abs(vs)<1.5||(vs>0&&vs<=15),vs>15?"Sinkt zu schnell zum Gleiten":vs<-1.5?"Steigt beim Gleiten":"Gleittiefe hält",vs>15?"Ein Glidebait sollte langsam sinken oder schweben, sonst fällt er zwischen den Bögen aus dem Fangbereich. Hohlkörper oder weniger Gewicht.":vs<-1.5?"Glidebaits steigen beim Einholen gern auf; Bleiband an die Haken.":"Langsam sinkend oder schwebend bleibt er im Fangbereich; eine lange Pause nach einigen Bögen wirkt wie ein kranker Fisch.");
+  add(1,"Rhythmus","Im Winter langsam: zwei, drei halbe Kurbelumdrehungen, dann lange Pause. Barsche folgen oft lange; der Biss kommt meist in der Pause.")}
  {const n=P.net,cm=g=>de(g/.089),pt=P.pitch;   // 1-mm-Bleidraht ≈ 0,089 g pro cm
   if(n<-.3)add(0,`Tunen: ${de(-n)} g bis schwebend`,`Etwa ${cm(-n)} cm Bleidraht 1 mm um die Hakenschenkel wickeln oder Bleiband am Bauch knapp vor der Bauchöse. Gewicht vor die Mitte: leicht kopflastig sinken wirkt natürlich, ein schwanzlastiger Köder ist der klassische Tuningfehler.`);
   else add(1,"Feintuning",`Plattgeklopftes Blei oder 1-mm-Bleidraht (${de(.089*10)} g pro 10 cm) außen aufkleben und im durchsichtigen Wasserbehälter prüfen, bevor etwas eingeklebt wird.`);
@@ -788,7 +798,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
  $("panes").addEventListener("click",e=>{const b=e.target.closest("[data-sch]");if(!b)return;const x=SCH[+b.dataset.sch];push();Object.assign(D,x[2]);syncUI();rebake();push();msg(x[0]+" ✓")});
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>{push();if(rq||(BK&&BK.fast))rebake(false)})}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Zurückgesetzt")});
- document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
+ document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="style"){S.tl=0;S.gt=0;S.yaw=0;S.jp="";S.jt=0;S.lastDrop=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
 function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(k==="slow"?+b.dataset.v===+D[k]:b.dataset.v===D[k])))})}
 const fmt={};UI.forEach(([,it])=>it.forEach(([k,,a,b,st,f])=>{if(typeof f==="function")fmt[k]=[f,a,b]}));RUN.forEach(([k,,,a,b,f])=>fmt[k]=[f,a,b]);
 function paintCtl(k){const el=$("i_"+k);if(!el)return;if(fmt[k]){const[f,a,b]=fmt[k];$("o_"+k).textContent=f(D[k]);el.style.setProperty("--p",((D[k]-a)/(b-a)*100)+"%")}}
