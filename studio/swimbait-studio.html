@@ -34,8 +34,13 @@ button.pri{background:var(--ink);border-color:var(--ink);color:var(--inv)}
 @media(max-width:979px){.stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 10px 24px #0002}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}}
 #tank{display:block;width:100%;aspect-ratio:1000/420;background:#fff}
 .under{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-top:1px solid var(--line)}
-#top{display:block;width:100%;aspect-ratio:1000/260;background:#fff}
+#top{display:block;width:100%;aspect-ratio:1000/480;background:#fff}
 .topbox{border-right:1px solid var(--line);position:relative}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line)}   /* Draufsicht und 3D nebeneinander */
+.views .topbox{display:flex;align-items:center}
+.v3{padding:6px 10px 0;min-width:0;position:relative}.v3 .chead{flex-wrap:wrap;gap:4px 8px;margin:0}#box3d h3{margin:0;font-size:12px;font-weight:400;color:#5c5c5c}.v3 .seg button{min-height:28px;padding:0 8px;font-size:12px}.v3 #v3dmsg{font-size:11px;flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.specsbox{background:var(--paper);border:1px solid var(--line)}.specsbox .specs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media(max-width:760px){.views{grid-template-columns:minmax(0,1fr)}.views .topbox{border-right:0;border-bottom:1px solid var(--line)}}
 .cap{position:absolute;left:10px;top:6px;font-size:12px;color:#5c5c5c}
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;padding:12px 16px;align-content:center}
 .spec b{display:block;font:700 clamp(15px,1.4vw,19px)/1.2 "JetBrains Mono",monospace;white-space:nowrap}
@@ -216,12 +221,12 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
       <label class="mini" for="i_tremble">Aktion<output id="o_tremble"></output><input type="range" id="i_tremble" data-k="tremble" min="0" max="1" step=".01"></label>
       <div class="seg" data-k="slow" role="group" aria-label="Wiedergabe"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
     </div>
-    <div class="under">
-      <div class="topbox"><canvas id="top" aria-label="Aufsicht"></canvas><span class="cap">Aufsicht</span></div>
-      <div class="specs" id="specs"></div>
-    </div>
   </div>
-  <div class="check" id="box3d"><div class="chead"><h3>3D-Ansicht</h3><div class="seg" id="v3dview" role="group" aria-label="Blickwinkel"><button data-view="side">Seite</button><button data-view="top">Oben</button><button data-view="front">Vorne</button><button data-view="persp" aria-pressed="true">3/4</button><button id="v3dwater" aria-pressed="false" title="Köder unter Wasser zeigen (Trübung folgt der Ansicht klar/trüb)">Wasser</button><button id="v3dshot" title="3D-Ansicht als PNG 2400×1350 mit transparentem Hintergrund speichern">PNG</button><button id="v3dspin" aria-pressed="false" title="Doppelklick setzt die Ansicht zurück">Drehen</button></div><span class="hint" id="v3dmsg" style="margin:0">Ziehen zum Drehen – die Gelenke schwingen mit der Simulation.</span></div><canvas id="v3d" style="display:block;width:100%;height:320px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
+  <div class="views">
+      <div class="topbox"><canvas id="top" aria-label="Aufsicht"></canvas><span class="cap">Aufsicht</span></div>
+    <div class="v3" id="box3d"><div class="chead"><h3>3D-Ansicht</h3><div class="seg" id="v3dview" role="group" aria-label="Blickwinkel"><button data-view="side">Seite</button><button data-view="top">Oben</button><button data-view="front">Vorne</button><button data-view="persp" aria-pressed="true">3/4</button><button id="v3dwater" aria-pressed="false" title="Köder unter Wasser zeigen (Trübung folgt der Ansicht klar/trüb)">Wasser</button><button id="v3dshot" title="3D-Ansicht als PNG 2400×1350 mit transparentem Hintergrund speichern">PNG</button><button id="v3dspin" aria-pressed="false" title="Doppelklick setzt die Ansicht zurück">Drehen</button></div><span class="hint" id="v3dmsg" style="margin:0">Ziehen zum Drehen – die Gelenke schwingen mit der Simulation.</span></div><canvas id="v3d" style="display:block;width:100%;height:300px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
+  </div>
+  <div class="specsbox"><div class="specs" id="specs"></div></div>
   <div class="check" id="cmpbox">
     <div class="chead"><h3>Vergleich A / B</h3><div class="tools"><button id="pinb">Als B merken</button><button id="swapb">Tauschen</button><button id="clearb">Leeren</button></div></div>
     <div id="cmp"></div>
@@ -250,7 +255,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>document.documentElement.lang="de";
 {
-const DW=1000,DH=420,TW=1000,TH=260;
+const DW=1000,DH=420,TW=1000,TH=480;
 const PRE=[
  {name:"Winterbarsch",len:140,hr:.27,tp:.34,belly:.56,hump:.28,nose:.6,stalk:.24,wr:.5,tail:"paddle",tailSize:1,joints:2,back:"#3d4a1f",flank:"#9aa84a",bellyC:"#f2e9cf",blend:.55,bars:7,barW:.55,barDark:.75,barColor:"#1f2a12",scale:.45,scaleA:.3,spots:0,spotSize:.4,spotColor:"#151515",band:0,bandColor:"#e06a7a",latLine:.5,flash:"holo",flashA:.28,gloss:.6,ghost:0,finColor:"#ff6a1a",finA:.8,dorsal:1,gill:.7,gillColor:"#d23a2e",eyeColor:"#f0c419",eyeSize:.5,tremble:.6,freq:7,speed:.14,slow:1,style:"steady",cover:"open",view:"human",temp:4,shore:21,depth:3,current:0,flowdir:"quer",wall:1.2,infill:20,rig:"single",ballast:4,mat:"soft",seed:4711},
  {name:"Rotauge",len:120,hr:.31,tp:.38,belly:.55,hump:.15,nose:.55,stalk:.2,wr:.42,tail:"fork",tailSize:1,joints:1,back:"#2c3e55",flank:"#b9c6cf",bellyC:"#f4f4f0",blend:.45,bars:0,barW:.5,barDark:.5,barColor:"#222",scale:.35,scaleA:.45,spots:0,spotSize:.4,spotColor:"#111",band:0,bandColor:"#fff",latLine:.45,flash:"chrome",flashA:.55,gloss:.75,ghost:0,finColor:"#d9442f",finA:.7,dorsal:1,gill:.5,gillColor:"#c8202a",eyeColor:"#c8202a",eyeSize:.55,tremble:.5,freq:9,mat:"resin",seed:2201},
@@ -707,7 +712,7 @@ const cv=$("v3d"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==T3.
  if(T3.tgt){const a=.18*(T3.every||1);T3.rx+=(T3.tgt[0]-T3.rx)*a;T3.ry+=(T3.tgt[1]-T3.ry)*a;if(Math.abs(T3.tgt[0]-T3.rx)+Math.abs(T3.tgt[1]-T3.ry)<.002)T3.tgt=null}if(T3.spin&&!T3.tgt)T3.ry+=.008*(T3.every||1);
  {const w=T3.water,tr=D.view==="trueb";if(w){const col=tr?0x3d4a2a:0x14505c;if(!T3.sc.fog||T3.fogc!==col){T3.sc.fog=new THREE.FogExp2(col,tr?.0042:.0022);T3.fogc=col}T3.r.setClearColor(col,1);T3.floor.visible=true;T3.floor.position.y=-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4))-.5;T3.floor.material.color.set(tr?0x9a9a70:0xcff6ff);T3.caus.offset.x=(T3.caus.offset.x+.0009*(T3.every||1))%1;{const P=T3.parts;P.visible=true;P.material.color.set(tr?0xb9b98a:0xe6fbff);P.material.size=tr?2.6:2.0;const a=P.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)+.05*(T3.every||1),x=a.getX(i)+.03*(T3.every||1);if(y>150)y-=300;if(x>350)x-=700;a.setXY(i,x,y)}a.needsUpdate=true}T3.caus.offset.y=(T3.caus.offset.y+.0006*(T3.every||1))%1}   // Unterwasser: Dunst, Grund mit wandernden Kaustiken
   else if(T3.sc.fog||T3.floor.visible){T3.sc.fog=null;T3.fogc=null;T3.r.setClearColor(0x000000,0);T3.floor.visible=false;T3.parts.visible=false}}
- const wr=T3.root;wr.rotation.set(T3.rx,T3.ry+(S.yaw||0),0);wr.rotation.order="YXZ";const d=D.len*1.72*(T3.zoom||1),shY=-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4)),ly=shY*.3;T3.cam.position.set(0,ly,d);if(T3.shadow){T3.shadow.position.set(0,shY,0);T3.shadow.scale.set(D.len*1.15,D.len*(.25+.5*D.hr),1)}T3.cam.lookAt(0,ly,0);{const t0=performance.now();T3.r.render(T3.sc,T3.cam);const dt=performance.now()-t0;T3.avg=(T3.avg??dt)*.9+dt*.1;T3.every=T3.avg>16?3:T3.avg>8?2:1}}
+ const wr=T3.root;wr.rotation.set(T3.rx,T3.ry+(S.yaw||0),0);wr.rotation.order="YXZ";const d=D.len*1.72*(T3.zoom||1),shY=-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4)),ly=shY*.3;T3.cam.position.set(0,ly,d);if(T3.shadow){if(T3.shadow.parent!==wr)wr.add(T3.shadow);T3.shadow.position.set(0,shY,0);T3.shadow.scale.set(D.len*1.15,D.len*(.25+.5*D.hr),1)}T3.cam.lookAt(0,ly,0);{const t0=performance.now();T3.r.render(T3.sc,T3.cam);const dt=performance.now()-t0;T3.avg=(T3.avg??dt)*.9+dt*.1;T3.every=T3.avg>16?3:T3.avg>8?2:1}}
 function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph;c.setTransform(s,0,0,s,0,0);c.fillStyle="#ffffff";c.fillRect(0,0,TW,TH);
  const z=Math.min(1.35,TW/(g.xMax-g.x0+230)),cy=TH/2/z+4;
  c.strokeStyle="rgba(0,0,0,.07)";c.lineWidth=1;for(let x=(S.xs*z)%40;x<TW;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,TH);c.stroke()}
