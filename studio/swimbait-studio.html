@@ -153,6 +153,8 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 .schemes .hint{grid-column:1/-1}
 .sch{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px;font-size:12px;text-align:left}
 .sch i{width:22px;height:22px;flex:none;border:1px solid var(--ink)}
+@media(max-width:600px){#presets{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}#presets .card{flex:0 0 44%;scroll-snap-align:start}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools button{white-space:nowrap;font-size:12px;padding:0 2px}}
+@media(max-width:1099px){.wrap{display:flex;flex-direction:column}.wrap>header{order:0}.wrap>.center{order:1}.wrap>.side{display:contents}.wrap>.side>*{order:4}.wrap>.side>section:has(#presets){order:2}.wrap>.insp{order:3}.wrap>.status{order:5}}
 </style>
 
 <div class="wrap">
