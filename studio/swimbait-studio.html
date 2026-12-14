@@ -30,7 +30,9 @@ button.pri{background:var(--ink);border-color:var(--ink);color:var(--inv)}
 #nm{font:500 16px "JetBrains Mono",monospace;background:transparent;border:0;border-bottom:1px solid var(--ink);color:var(--ink);border-radius:0;padding:6px 2px;min-height:40px;width:14em}
 .main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 @media(min-width:980px){.main{grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);align-items:start}}
-.stage{background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.stage{background:var(--paper);border:1px solid var(--line);overflow:hidden;position:relative}
+.vlab{position:absolute;left:8px;top:8px;z-index:2;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 7px;pointer-events:none}   /* Beschriftung jeder Ansicht */
+#box3d h3.vl{position:static;display:inline-block;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 7px;margin:0}
 @media(max-width:979px){.stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 10px 24px #0002}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}}
 #tank{display:block;width:100%;aspect-ratio:1000/420;background:#fff}
 .under{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-top:1px solid var(--line)}
@@ -205,7 +207,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 </aside>
 <main class="center">
   <div class="stage">
-    <canvas id="tank" aria-label="Seitenansicht des Köders auf dem Zeichenblatt"></canvas>
+    <span class="vlab">Lackieransicht</span><canvas id="tank" aria-label="Seitenansicht des Köders auf dem Zeichenblatt"></canvas>
     <div class="runbar" id="runbar">
       <button id="play" title="Start/Pause (Leertaste)">Pause</button>
       <span class="mini" style="flex:0 0 auto"><b>Gleichmäßiger Einzug</b></span>
@@ -215,8 +217,8 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     </div>
   </div>
   <div class="views">
-      <div class="topbox"><canvas id="top" aria-label="Aufsicht"></canvas><span class="cap">Aufsicht</span></div>
-    <div class="v3" id="box3d"><div class="chead"><h3>3D-Ansicht</h3><div class="seg" id="v3dview" role="group" aria-label="Blickwinkel"><button data-view="side">Seite</button><button data-view="top">Oben</button><button data-view="front">Vorne</button><button data-view="persp" aria-pressed="true">3/4</button><button id="v3dwater" aria-pressed="false" title="Köder unter Wasser zeigen (Trübung folgt der Ansicht klar/trüb)">Wasser</button><button id="v3dshot" title="3D-Ansicht als PNG 2400×1350 mit transparentem Hintergrund speichern">PNG</button><button id="v3dspin" aria-pressed="false" title="Doppelklick setzt die Ansicht zurück">Drehen</button></div><span class="hint" id="v3dmsg" style="margin:0">Ziehen zum Drehen – die Gelenke schwingen mit der Simulation.</span></div><canvas id="v3d" style="display:block;width:100%;height:300px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
+      <div class="topbox"><canvas id="top" aria-label="Aufsicht"></canvas><span class="vlab">Draufsicht</span></div>
+    <div class="v3" id="box3d"><div class="chead"><h3 class="vl">3D-Ansicht</h3><div class="seg" id="v3dview" role="group" aria-label="Blickwinkel"><button data-view="side">Seite</button><button data-view="top">Oben</button><button data-view="front">Vorne</button><button data-view="persp" aria-pressed="true">3/4</button><button id="v3dwater" aria-pressed="false" title="Köder unter Wasser zeigen (Trübung folgt der Ansicht klar/trüb)">Wasser</button><button id="v3dshot" title="3D-Ansicht als PNG 2400×1350 mit transparentem Hintergrund speichern">PNG</button><button id="v3dspin" aria-pressed="false" title="Doppelklick setzt die Ansicht zurück">Drehen</button></div><span class="hint" id="v3dmsg" style="margin:0">Ziehen zum Drehen – die Gelenke schwingen mit der Simulation.</span></div><canvas id="v3d" style="display:block;width:100%;height:300px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
   </div>
   <div class="specsbox"><div class="specs" id="specs"></div></div>
   <div class="check" id="cmpbox">
@@ -534,9 +536,44 @@ const stop=(D.jstop||30)*Math.PI/180;let cph=null,cY=null;
   cph=ph;cY=Y;return Y};
   const lat=(x,ph)=>{const u=Math.max(0,Math.min(1,(x-g.x0)/Lx));if(D.joints===0)return wave(u,ph);
   const Y=nodeY(ph);let k=0;while(k<nodes.length-2&&u>nodes[k+1])k++;const u0=nodes[k],u1=nodes[k+1],w=(u-u0)/(u1-u0);return Y[k]*(1-w)+Y[k+1]*w};
+ const st=simStats(D,g);let App2=App,head=0,u0=null,fOf=U=>.28*U*1000/App;if(st&&st.tail>.3){App2=2*st.tail;head=st.head;u0=st.u0;const f0=st.f;fOf=U=>f0>0?f0*U/Math.max(.02,D.speed):.28*U*1000/App2}   // Kennwerte aus der Simulation
  const Hm=g.Hp/ppm,Lm=g.Lp/ppm,ts=D.tailSize,A=D.tail==="paddle"?Math.PI/4*(.8*Hm*ts)*(.22*Hm*ts):D.tail==="boot"?.5*(.78*Hm*ts)*(.11*Lm*ts):D.tail==="fork"?.35*(.9*Hm*ts)*(.17*Lm*ts):.3*(.2*Hm*ts)*(.16*Lm*ts);
- const press=Math.sqrt(A)*a*L/180*(D.finMat==="tpu"?1.15:1);   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
- return{a,App,ppm,lat,press,roll:4+10*D.tremble+6*Math.abs(D.tieH||0),fOf:U=>.28*U*1000/App}}
+ const press=Math.sqrt(A)*App2/2/180*(D.finMat==="tpu"?1.15:1);   // Druckwellen-Index: Schwanzfläche × Ausschlag, 1 ≈ mittlerer Paddel-Swimbait
+ return{a,App:App2,ppm,lat,press,roll:4+10*D.tremble+6*Math.abs(D.tieH||0),fOf,head,u0}}
+// Echte Laufsimulation in der Draufsicht: Segmentkette an der Schnur, Wasserwiderstand und mitbewegtes Wasser je Segment,
+// Gelenke mit Anschlag und Reibung, Wirbelablösung am Heck als Nachlauf-Oszillator (Facchinetti/de Langre) / real swim simulation
+function simMake(D,g){const ppm=(g.xMax-g.x0)/D.len,mm=v=>v/ppm/1000,rho=1000;
+ const jx=[];for(let j=0;j<D.joints;j++)jx.push(g.at(jointT(j,D)).x);jx.sort((a,b)=>a-b);
+ const ends=[0,...jx.map(x=>mm(x-g.x0)),mm(g.xe-g.x0)],tip=Math.max(ends[ends.length-1]+.002,mm(g.xMax-g.x0));
+ const hAt=s=>{const x=g.x0+s*1000*ppm;let i=0;while(i<g.N-1&&g.X[i+1]<x)i++;return Math.max(1e-3,mm(g.B[i]-g.T[i]))};
+ const H=mm(g.Hp),Wr=D.wr,mass=Math.max(.005,phys(D,g).m/1000),finH=H*(D.tailSize||1)*(D.tail==="fork"?.9:.55);
+ const nodes=[...ends,tip].map(s=>({x:-s,y:0,px:-s,py:0,m:0,fx:0,fy:0,ay:0}));
+ const segs=[];for(let k=0;k<ends.length-1;k++){const s0=ends[k],s1=ends[k+1];let V=0,Al=0;for(let q=0;q<10;q++){const s=s0+(s1-s0)*(q+.5)/10,h=hAt(s);V+=Math.PI/4*h*h*Wr*(s1-s0)/10;Al+=h*(s1-s0)/10}segs.push({a:k,b:k+1,l:s1-s0,V,Al,hm:Al/(s1-s0)})}
+ {const l=tip-ends[ends.length-1];segs.push({a:ends.length-1,b:ends.length,l,V:0,Al:finH*l*.6,hm:finH*.6,fin:1})}
+ const Vt=segs.reduce((a,s)=>a+s.V,0)||1;for(const s of segs){const ma=rho*Math.PI/4*s.hm*s.hm*s.l*(s.fin?.3:1)+mass*s.V/Vt;nodes[s.a].m+=ma/2;nodes[s.b].m+=ma/2}
+ return{nodes,segs,H,Wr,finH,stop:(D.jstop||30)*Math.PI/180,tpu:D.finMat==="tpu",CL:.8+1.6*D.tremble,q:.05,dq:0,t:0,acc:0}}
+function simStep(S,dt,U){const{nodes,segs}=S,rho=1000,ne=nodes.length-2;
+ for(const n of nodes){n.fx=0;n.fy=0}
+ for(const s of segs){const A=nodes[s.a],B=nodes[s.b],tx=(A.x-B.x)/s.l,ty=(A.y-B.y)/s.l,nx=-ty,ny=tx,vx=((A.x-A.px)+(B.x-B.px))/2/dt,vy=((A.y-A.py)+(B.y-B.py))/2/dt,vn=vx*nx+vy*ny,vt=vx*tx+vy*ty;   // Wasser ruht, der Köder bewegt sich
+  const Fn=-.5*rho*1.1*s.Al*vn*Math.abs(vn),Ft=-.5*rho*.02*s.Al*3*vt*Math.abs(vt),fx=Fn*nx+Ft*tx,fy=Fn*ny+Ft*ty;A.fx+=fx/2;A.fy+=fy/2;B.fx+=fx/2;B.fy+=fy/2}
+ for(let k=1;k<segs.length-1;k++){const s0=segs[k-1],s1=segs[k],A=nodes[s0.a],J=nodes[s0.b],B=nodes[s1.b],r=Math.atan2(J.y-B.y,J.x-B.x)-Math.atan2(A.y-J.y,A.x-J.x),rp=Math.atan2(J.py-B.py,J.px-B.px)-Math.atan2(A.py-J.py,A.px-J.px),w=(r-rp)/dt;   // Gelenkreibung und Rückstellung durch die Anströmung
+  const tau=-2e-4*Math.tanh(w/.3)-.5*rho*U*U*s1.Al*s1.l*.12*Math.sin(r),nx=-(J.y-B.y)/s1.l,ny=(J.x-B.x)/s1.l;B.fx-=tau/s1.l*nx;B.fy-=tau/s1.l*ny;J.fx+=tau/s1.l*nx;J.fy+=tau/s1.l*ny}
+ if(U>.005){const E=nodes[ne],Dw=S.H*S.Wr*.9,ws=2*Math.PI*.2*U/Dw,ddq=-.3*ws*(S.q*S.q-1)*S.dq-ws*ws*S.q+12/Dw*E.ay;S.dq+=ddq*dt;S.q=Math.max(-2.5,Math.min(2.5,S.q+S.dq*dt));   // Wirbelablösung an der Schwanzwurzel
+  const FL=.5*rho*U*U*Dw*S.finH*.8*S.CL/2*S.q;E.fy+=FL/2;nodes[ne+1].fy+=FL/2}
+ {const N0=nodes[0],T=.5*rho*U*U*(.4*Math.PI/4*S.H*S.H*S.Wr+.02*segs.reduce((a,s)=>a+s.Al,0)),vy=(N0.y-N0.py)/dt;N0.fy+=-T*N0.y/.1-.5*rho*1.2*.0004*.3*vy*Math.abs(vy)*50}   // die Schnur führt die Nase
+ for(let i=0;i<nodes.length;i++){const n=nodes[i],ny=2*n.y-n.py+n.fy/n.m*dt*dt,nx=2*n.x-n.px+n.fx/n.m*dt*dt;n.ay=(ny-2*n.y+n.py)/dt/dt;n.px=n.x;n.py=n.y;n.x=i===0?n.x+U*dt:nx;n.y=n.py+Math.max(-3*U*dt-1e-5,Math.min(3*U*dt+1e-5,ny-n.py))}
+ for(let it=0;it<4;it++){for(const s of segs){const A=nodes[s.a],B=nodes[s.b],dx=A.x-B.x,dy=A.y-B.y,d=Math.hypot(dx,dy)||1e-9,e=(d-s.l)/d,wa=1/A.m,wb=1/B.m,w=wa+wb;if(s.a!==0)A.x-=dx*e*wa/w;else B.x+=dx*e*wa/w;A.y-=dy*e*wa/w;B.x+=dx*e*wb/w;B.y+=dy*e*wb/w}
+  for(let k=1;k<segs.length;k++){const s0=segs[k-1],s1=segs[k],A=nodes[s0.a],J=nodes[s0.b],B=nodes[s1.b],a0=Math.atan2(A.y-J.y,A.x-J.x);let r=Math.atan2(J.y-B.y,J.x-B.x)-a0;r=Math.atan2(Math.sin(r),Math.cos(r));
+   const lim=s1.fin?(S.tpu?.6:0):S.stop;if(Math.abs(r)>lim){const na=a0+Math.sign(r)*lim;B.x=J.x-Math.cos(na)*s1.l;B.y=J.y-Math.sin(na)*s1.l}}}
+ S.t+=dt}
+function simLat(S,s){let acc=0;const L=S.segs.length;for(let k=0;k<L;k++){const sg=S.segs[k];if(s<=acc+sg.l||k===L-1){const A=S.nodes[sg.a],B=S.nodes[sg.b],t=Math.max(0,Math.min(1,(s-acc)/sg.l));return A.y+(B.y-A.y)*t}acc+=sg.l}return 0}
+function simRun(D,g,U,secs){const S=simMake(D,g),dt=1/800,n=Math.round(secs/dt),m0=n-Math.round(2/dt);let tail=0,head=0,last=0,tc=[];for(let i=0;i<n;i++){simStep(S,dt,U);if(i>=m0){const N=S.nodes,ty=N[N.length-1].y-N[0].y;tail=Math.max(tail,Math.abs(N[N.length-1].y));head=Math.max(head,Math.abs(N[0].y));if(last<0&&ty>=0)tc.push(S.t);last=ty}}
+ const f=tc.length>1?(tc.length-1)/(tc[tc.length-1]-tc[0]):0;return{tail:tail*1000,head:head*1000,f}}
+const SIMC=new Map();let SIMQ=null;const simKey=(D,sp)=>JSON.stringify([D.len,D.hr,D.tp,D.belly,D.hump,D.nose,D.stalk,D.wr,D.joints,D.jspread,D.jstop,D.tail,D.tailSize,D.finMat,D.tremble,D.mat,D.fil,D.wall,D.infill,D.ballast,D.coat,sp?D.speed:0]);
+function simCalc(D,g){const r=simRun(D,g,Math.max(.03,D.speed),3.5);let u0=.35;for(const U of[.05,.08,.11,.14,.18,.23,.29]){if(U>=D.speed){u0=Math.min(u0,U);break}const q=simRun(D,g,U,2.2);if(q.tail>=Math.max(3,.4*r.tail)){u0=U;break}}return Object.assign(r,{u0})}
+function simStats(D,g,sync){const k=simKey(D,1);if(SIMC.has(k))return SIMC.get(k);if(sync){const v=simCalc(D,g);SIMC.set(k,v);return v}
+ if(!SIMQ){const Dc=JSON.parse(JSON.stringify(D));SIMQ=setTimeout(()=>{SIMQ=null;try{const gg=geom(Dc);SIMC.set(simKey(Dc,1),simCalc(Dc,gg));if(SIMC.size>40)SIMC.delete(SIMC.keys().next().value);stats()}catch(e){console.warn(e)}},BK&&BK.fast?400:120)}return null}   // Kennwerte im Hintergrund, nach dem Ziehen eines Reglers
+let LIVE={k:null,S:null};function simLive(g){const k=simKey(D,0);if(LIVE.k!==k){if(LIVE.S&&BK&&BK.fast)return LIVE.S;LIVE={k,S:simMake(D,g)};for(let i=0;i<1600;i++)simStep(LIVE.S,1/800,Math.max(.03,D.speed))}return LIVE.S}
 function phys(D,g){const ppm=(g.xMax-g.x0)/D.len;let V=0,A=0,hm=0;
  let Sf=0,Vx=0;for(let i=0;i<g.N;i++){const h=(g.B[i]-g.T[i])/ppm,w=h*D.wr,dx=(g.X[i+1]-g.X[i])/ppm,a=h/2,b=w/2;hm=Math.max(hm,h);{const dV=Math.PI/4*h*w*dx;V+=dV;Vx+=dV*(g.X[i]-g.x0)/ppm}A+=w*dx;
   Sf+=Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))*dx}   // Oberfläche (Ellipsenumfang nach Ramanujan)
@@ -578,6 +615,7 @@ function frame(now){
  const real=Math.min(.05,S.last?(now-S.last)/1000:0);S.last=now;const sl=+D.slow||1,B=BK,g=B.g,s=tank.width/DW,K=kin(D,g);
  if(!PH)PH=phys(D,g);
  if(playing){const dt=real*sl,n=Math.ceil(dt/.004);for(let i=0;i<n;i++)step(dt/n,K)}
+ {const SS=simLive(g);if(playing){SS.acc+=real*sl;let c=0;while(SS.acc>=1/800&&c<90){simStep(SS,1/800,Math.max(0,S.U));SS.acc-=1/800;c++}if(c>=90)SS.acc=0}const pp=K.ppm;K.lat=(x)=>simLat(SS,Math.max(0,(x-g.x0)/pp/1000))*1000*pp}   // Ansichten zeigen die laufende Simulation
  const go=playing?S.amp*(D.style==="glide"?.35:1):0,ph=S.ph,ys=S.ys*K.ppm,oy=Math.max(-28,Math.min(28,ys*.12));
  tc.setTransform(s,0,0,s,0,0);tc.drawImage(BG,0,0,DW,DH);
  // Strömungslinien: Wasser relativ zum Köder (nach hinten, beim Absinken nach oben)
@@ -601,8 +639,8 @@ function frame(now){
  drawRig(tc,g,ph,go);
  tc.setTransform(s,0,0,s,0,0);
  drawCmp(g);
- if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Zeitlupe "+de(sl,2).replace(/0$/,"")+"×",26,34)}
- if(!playing){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("angehalten · Leertaste startet",26,sl<1?52:34)}
+ if(sl<1){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("Zeitlupe "+de(sl,2).replace(/0$/,"")+"×",26,64)}
+ if(!playing){tc.font="500 13px 'JetBrains Mono',monospace";tc.fillStyle="#5c5c5c";tc.fillText("angehalten · Leertaste startet",26,sl<1?86:64)}
  drawTop(K,go,real*sl);try{init3D();draw3D(K,go)}catch(e){if(T3)console.error(e);T3=false}requestAnimationFrame(frame)}
 function hookT(g){return Math.min(.6,((g.xMax-g.x0)/3)/g.Lb)}   // Hakenspitze bei etwa einem Drittel der Köderlänge
 const HOOKS=[["2",8],["1",9],["1/0",10],["2/0",11.5],["3/0",13],["4/0",14.5],["5/0",16],["6/0",18],["7/0",20],["8/0",22],["10/0",25]];   // Größe, ungefähre Bogenweite in mm (herstellerabhängig)
@@ -825,6 +863,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  else if(D.len<=130)add(1,"Größer als üblich",`${D.len} mm spricht vor allem größere Barsche an; im tiefen Winter sind 40–90 mm üblich.`);
  else if(D.len<=180)add(1,"Großbarsch-Format",`${D.len} mm zielt auf große Barsche; kleine können ihn kaum einsaugen. Für Masse im tiefen Winter sind 40–90 mm üblich.`);
  else add(0,"Sehr groß für Barsch",`${D.len} mm – das ist eher Hechtformat. Für Barsch auf höchstens 180 mm, im Winter meist 40–90 mm.`);
+ if(K.u0!=null){const fs=v=>v.toFixed(2).replace(".",",")+" m/s";if(D.speed<K.u0)add(0,"Zu langsam zum Schwimmen",`Laut Simulation setzt die Aktion erst bei etwa ${fs(K.u0)} ein; bei ${fs(D.speed)} läuft der Köder nur geradeaus mit. Schneller einholen oder mehr Gelenke bzw. mehr Aktion wählen.`);else add(1,`Schwimmt ab ${fs(K.u0)}`,`Simulierter Ausschlag ±${Math.round(K.App/2)} mm bei ${(K.fOf(D.speed)).toFixed(1).replace(".",",")} Hz, Kopf ±${(K.head).toFixed(1).replace(".",",")} mm. Darunter bleiben die Gelenke fast gerade.`)}
  add(1,`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,K.press<.6?"Wenig Wasserverdrängung: unauffällig in klarem Wasser, im trüben schwer zu orten.":K.press<1.4?"Spürbar über die Seitenlinie auf kurze Distanz, ohne aufdringlich zu sein.":"Viel Druck: Barsche orten ihn auch in trübem Wasser und im Dunkeln über die Seitenlinie.");
  if(D.rig==="single"||D.rig==="both"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Haken: Größe ${hs}`,`Für ${D.len} mm Länge ist etwa Größe ${hs} üblich (Bogenweite rund ${String(gap).replace(".",",")} mm, je nach Hersteller). Die Hakenspitze sitzt bei einem Drittel der Länge.`+(ok?"":` Der Körper ist dort zusammengedrückt noch etwa ${Math.round(w)} mm breit – zu dick für den Bogen, Bisse werden schlecht verwertet. Schlanker machen oder größeren Haken wählen.`));

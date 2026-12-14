@@ -19,7 +19,7 @@ Beide teilen denselben Kern; Unterschiede stehen unten.
 
 ## Simulation
 
-- Seitenansicht mit Unterwasserlicht, Draufsicht mit Laufspur, 3D-Modell mit Haken und Ösen; Echtzeit, ½× und ¼×.
+- Ein Viewport mit drei beschrifteten Ansichten: Lackier-/Seitenansicht mit Unterwasserlicht, Draufsicht mit Laufspur und 3D-Ansicht mit Haken und Ösen; Echtzeit, ½× und ¼×.
 - Einholstil: nur gleichmäßiger Einzug (Tempo per Regler). Barsch-Studio zusätzlich mit Strömung.
 - Fischsicht: klares und trübes Wasser, Dämmerung, von unten (Farbumrechnung je Pixel, Rotverlust mit der Tiefe).
 
@@ -27,7 +27,7 @@ Beide teilen denselben Kern; Unterschiede stehen unten.
 
 - Volumen und Oberfläche aus Ellipsen-Stationen, Masse je Material, Klarlack als Schicht auf der Oberfläche.
 - Sinkrate aus Netto-Gewicht und Draufsicht-Fläche (cw 1,1); Lage beim Absinken aus Schwer- und Auftriebspunkt.
-- Schwanzschlag über die Strouhal-Zahl 0,28; Laufwelle je Gelenk abschnittsweise starr, Knick auf den Gelenkanschlag begrenzt.
+- **Laufsimulation (echt, Draufsicht-Ebene):** Der Köder ist eine Kette starrer Segmente mit den Massen aus dem Volumenmodell; die Schnur zieht und führt die Nase. Auf jedes Segment wirken Querwiderstand (cw 1,1), Längsreibung und mitbewegtes Wasser; die Gelenke haben Anschlag (Regler) und Reibung, die Anströmung richtet sie leicht zurück. Angetrieben wird die Bewegung von der Wirbelablösung an der Schwanzwurzel, gerechnet als Nachlauf-Oszillator (Facchinetti/de Langre, St 0,2), der sich mit der Eigenbewegung des Köders synchronisiert. Ausschlag, Frequenz, Kopfbewegung und die Anlaufgeschwindigkeit ergeben sich daraus; mehr Gelenke, mehr Aktion oder eine TPU-Flosse ändern sie physikalisch. Alle drei Ansichten zeigen die laufende Simulation.
 - Füllgrad bis schwebend inklusive Klarlack; „Austrimmen“ setzt Füllgrad oder Blei so, dass der Köder schwebt.
 - Ösenfestigkeit: zwei Stege × etwa 20 MPa quer zu den Druckschichten (vorsichtige Annahme für PETG).
 - Druckabschätzung: etwa 8 mm³/s effektiv bei 0,2 mm Schicht, +30 % Wege.
