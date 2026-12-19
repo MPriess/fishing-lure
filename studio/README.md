@@ -1,13 +1,6 @@
-# Swimbait-Studios
+# Bass Swimbait Studio
 
-Zwei Design-Studios für Hardbait-Swimbaits, je eine einzelne HTML-Datei ohne Build-Schritt. Im Browser öffnen genügt; die 3D-Ansicht lädt three.js r128 von cdnjs.
-
-| Datei | Sprache | Zielfisch | Einheiten |
-|---|---|---|---|
-| `swimbait-studio.html` | Deutsch | Barsch, Schwerpunkt Winter | mm, g, cm/s, °C |
-| `bass-swimbait-studio.html` | Englisch | Schwarzbarsch (Largemouth) | in, oz, in/s, °F |
-
-Beide teilen denselben Kern; Unterschiede stehen unten.
+Design-Studio für Hardbait-Swimbaits auf Schwarzbarsch (Largemouth), eine einzelne HTML-Datei ohne Build-Schritt: `bass-swimbait-studio.html`. Im Browser öffnen genügt; die 3D-Ansicht lädt three.js r128 von cdnjs. Oberfläche auf Englisch, Einheiten in, oz, ft/s, °F.
 
 ## Entwerfen
 
@@ -20,7 +13,7 @@ Beide teilen denselben Kern; Unterschiede stehen unten.
 ## Simulation
 
 - Ein Viewport mit drei beschrifteten Ansichten: Lackier-/Seitenansicht mit Unterwasserlicht, Draufsicht mit Laufspur und 3D-Ansicht mit Haken und Ösen; Echtzeit, ½× und ¼×.
-- Einholstil: nur gleichmäßiger Einzug (Tempo per Regler). Barsch-Studio zusätzlich mit Strömung.
+- Einholstil: nur gleichmäßiger Einzug (Tempo per Regler).
 - Fischsicht: klares und trübes Wasser, Dämmerung, von unten (Farbumrechnung je Pixel, Rotverlust mit der Tiefe).
 
 ## Rechenmodell (Näherungen)
@@ -31,17 +24,17 @@ Beide teilen denselben Kern; Unterschiede stehen unten.
 - Füllgrad bis schwebend inklusive Klarlack; „Austrimmen“ setzt Füllgrad oder Blei so, dass der Köder schwebt.
 - Ösenfestigkeit: zwei Stege × etwa 20 MPa quer zu den Druckschichten (vorsichtige Annahme für PETG).
 - Druckabschätzung: etwa 8 mm³/s effektiv bei 0,2 mm Schicht, +30 % Wege.
-- Bass-Studio: größte Beute etwa 34–45 % der Basslänge (Rachenweiten-Modelle), Gewicht über die Standard-Längen-Gewichts-Formel.
+- Größte Beute etwa 34–45 % der Basslänge (Rachenweiten-Modelle), Gewicht über die Standard-Längen-Gewichts-Formel.
 
 Alle Hinweise im Köder-Check sind Faustregeln aus Angelpraxis und Literatur, keine Messungen. Wassertest und Eimer-Trimmen ersetzen sie nicht.
 
 ## Ausgaben
 
-- **Export-Assistent** (Datei → Export…, Strg+Umschalt+E): sechs Schritte – Prüfen (Köder-Check mit Austrimmen und Bedingungen), Beckentest, 3D-Druck (OpenSCAD-Code, .scad-Download), Lackieren (Lackierplan, Schablone), Vermarkten (Produkttext, Datenblatt, Farbreihe, 3D-Bild; im Bass-Studio auch die Explosionszeichnung) und Paket (Produktionsblatt als Markdown mit Checkliste, Beckentest, Daten, Lackierplan, Produkttext und Design-Code, dazu das .scad-Modell).
+- **Export-Assistent** (File → Export…, Ctrl+Shift+E): sechs Schritte – Prüfen (Köder-Check mit Austrimmen und Bedingungen), Beckentest, 3D-Druck (OpenSCAD-Code, .scad-Download), Lackieren (Lackierplan, Schablone), Vermarkten (Produkttext, Datenblatt, Farbreihe, 3D-Bild, Explosionszeichnung) und Paket (Produktionsblatt als Markdown mit Checkliste, Beckentest, Daten, Lackierplan, Produkttext und Design-Code, dazu das .scad-Modell).
 - **Beckentest:** Der Köder wird mit gleichmäßigem Tempo durch 1 m stehendes Wasser geleiert, von der Seite und von oben gezeigt, angetrieben von der Laufsimulation. Jeder Durchgang misst Ausschlag, Schlagfrequenz, Kopfbewegung und Spur und gibt ein Urteil (läuft sauber, keine Aktion, zieht zur Seite, bricht aus); Tempo-Regler, Pause, Neustart.
 
 - **OpenSCAD-Modell:** Segmente mit Zunge-Gabel-Gelenken und Stiften, Schnur- und Bauchösen (mitwachsend), Ballastkammer, Rassel, TPU-Flosse; `layout = "print"` legt alle Teile aufs Bett. Geprüft: wasserdicht, Gelenke kollisionsfrei bis zum Anschlag.
-- **Explosionszeichnung (Bass-Studio, PNG 1800×1000):** Blueprint-Blatt mit allen Teilen auseinandergezogen (Segmente, gedruckte Gelenkstifte, Flossen, 3D-Augen, Schnuröse, Blei, Rassel, Sprengringe, Drillinge), gepunkteten Einbaulinien und Beschriftung; rechts der lackierte Köder, unten der Datenkasten. Im Export-Assistenten unter „Marketing“.
+- **Explosionszeichnung (PNG 1800×1000):** Blueprint-Blatt mit allen Teilen auseinandergezogen (Segmente, gedruckte Gelenkstifte, Flossen, 3D-Augen, Schnuröse, Blei, Rassel, Sprengringe, Drillinge), gepunkteten Einbaulinien und Beschriftung; rechts der lackierte Köder, unten der Datenkasten. Im Export-Assistenten unter „Marketing“.
 - **Datenblatt (PNG), Farbreihe (PNG), Lackierschablone 1:1 (SVG), Lackierplan, Produkttext.**
 
 ## Prüfen

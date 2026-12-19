@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-19 – Nur noch Bass Swimbait Studio
+- Das Barsch-Studio (`studio/swimbait-studio.html`) ist aus dem Produkt entfernt; weiterentwickelt wird nur `studio/bass-swimbait-studio.html` für Schwarzbarsch. Der alte Stand bleibt in der Git-Historie.
+- Neu im Bass-Studio seit dem letzten Eintrag: echte Laufsimulation, beschrifteter Viewport, Export-Assistent mit Beckentest, Explosionszeichnung, Signatur und Logo.
+
 ## 2026-12-14 – Swimbait-Studios
 - Zwei Browser-Studios für Hardbait-Swimbaits: `studio/swimbait-studio.html` (Barsch, Deutsch) und `studio/bass-swimbait-studio.html` (Schwarzbarsch, Englisch); Beschreibung in `studio/README.md`.
 - Entwerfen mit Live-Simulation (Seite, Draufsicht, 3D), Fischsicht, Köder-Check mit Faustregeln, Austrimmen und Vorschlag für die Bedingungen.

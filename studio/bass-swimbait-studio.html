@@ -381,7 +381,7 @@ function fin(c,base,tip,col,a,rays){ // base: array of points along body, tip: a
 function finAlong(g,t0,t1,side,h0,h1,lean,n=12){const base=[],tip=[];for(let i=0;i<n;i++){const u=i/(n-1),p=g.at(t0+(t1-t0)*u),y=side<0?p.t+1:p.b-1,h=(h0+(h1-h0)*u)*g.Hp*(1-.6*u*u*0+0)*(.4+.6*Math.sin(Math.PI*Math.min(1,u*1.15+.05)));
  base.push([p.x,y]);tip.push([p.x+lean*h,y+side*h])}return[base,tip]}
 
-// ---------- Barsch-Sicht: Farben so umrechnen, wie ein Barsch sie ungefähr wahrnimmt ----------
+// ---------- Bass-Sicht: Farben so umrechnen, wie ein Schwarzbarsch sie ungefähr wahrnimmt ----------
 const MURK=[104,112,70];
 const ATT={klar:[.45,.07,.06],trueb:[.3,.42,.95]};   // attenuation per meter for red, green, blue: clear lake vs. stained, tannic water (approximation)
 function seeRGB(r,g,b,v){
@@ -853,7 +853,7 @@ function stats(){const g=BK?BK.g:geom(D),K=kin(D,g),P=PH=phys(D,g);
 // ---------- Köder-Check: Faustregeln zu Lauf, Auftrieb und Farbwirkung ----------
 const lin=c=>hx(c).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
 const lum=c=>{const[r,g,b]=lin(c);return .2126*r+.7152*g+.0722*b};
-const lumF=lum; // Barsch-Näherung: Rot-Grün-Gegenfarbe bleibt, Blau-Gelb-Achse fällt weg, Helligkeit unverändert
+const lumF=lum; // Bass-Näherung: Rot-Grün-Gegenfarbe bleibt, Blau-Gelb-Achse fällt weg, Helligkeit unverändert
 const cr=(a,b)=>{const x=Math.max(a,b),y=Math.min(a,b);return(x+.05)/(y+.05)};
 const hsv=c=>{const[r,g,b]=hx(c).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return{h,s:mx?d/mx:0,v:mx}};
 function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,T=D.temp,inL=D.len/25.4;
