@@ -46,6 +46,7 @@ dialog.wiz[open]{display:flex;flex-direction:column}.whead,.wsteps,.wfoot{flex:n
 .wfoot{display:flex;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}.wprog{margin-left:auto;font-size:12px;color:var(--mute)}
 .wbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wbtns button{flex:0 1 auto}.wbody>.wpane>.hint:first-child{margin-top:0}
 .xpbox{position:relative}#xpcv{display:block;width:100%;height:auto;aspect-ratio:1800/1000;background:#0a2a6e}#xpmsg{position:absolute;left:12px;bottom:8px;color:#cfe0ff;margin:0}
+#tkres .bad{border-color:#c8281e}#tkres .bad b{color:#c8281e}#tktol{margin-left:8px;font:inherit;min-height:32px}
 #tkcv{display:block;width:100%;height:auto;aspect-ratio:1200/600;border:1px solid var(--line);background:#cfe6ea}.tkctl{align-items:center}
 .wsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.wsum div{border:1px solid var(--line);padding:10px 12px}.wsum b{display:block;font-size:13px}.wsum span{font-size:12px;color:var(--mute)}
 @media(max-width:620px){dialog.wiz{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;box-shadow:none;border:0}}
@@ -249,9 +250,9 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <ul id="clist"></ul>
   </div>
   </section>
-  <section class="wpane" role="tabpanel" aria-labelledby="ws1" hidden><p class="hint">Virtual test tank: the bait is reeled through 1 m of still water at a steady speed. Segments and tail move with the swim simulation; each pass is measured.</p>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws1" hidden><p class="hint">Virtual test tank to catch production faults before you print: the bait is reeled through 1 m of still water at a steady speed. The rig computes the swim, buoyancy, pitch, running depth and roll from the design (weights, lead and hooks, line tie), checks the joint stops and hook clearance, and can add a line-tie tolerance. Each pass ends with a production check.</p>
    <canvas id="tkcv" width="1200" height="600" role="img" aria-label="Tank test"></canvas>
-   <div class="wbtns tkctl"><button id="tkplay" class="pri">Pause</button><button id="tkreset">Restart</button><label class="mini" for="tkspd" style="flex:0 1 260px">Speed<output id="tkspdo"></output><input type="range" id="tkspd" min=".05" max=".9" step=".01"></label></div>
+   <div class="wbtns tkctl"><button id="tkplay" class="pri">Pause</button><button id="tkreset">Restart</button><button id="tksweep" title="Runs the bait at ten speeds from 0.3 to 3 ft/s and reports the range in which it swims without rolling">Speed sweep</button><label class="mini" for="tktol">Production tolerance<select id="tktol"><option value="0">exact</option><option value="1">typical: tie ±0.5 mm, tail 1°, lead ±0.5 mm</option><option value="2">coarse: tie ±1.5 mm, tail 3°, lead ±1.5 mm</option></select></label><label class="mini" for="tkspd" style="flex:0 1 260px">Speed<output id="tkspdo"></output><input type="range" id="tkspd" min=".05" max=".9" step=".01"></label></div>
    <div id="tkres" class="wsum" style="margin-top:10px"></div>
   </section>
   <section class="wpane" role="tabpanel" aria-labelledby="ws2" hidden>
@@ -564,7 +565,9 @@ function simStep(S,dt,U){const{nodes,segs}=S,rho=1000,ne=nodes.length-2;
   const tau=-S.fr*Math.tanh(w/.3)-.5*rho*U*U*s1.Al*s1.l*.12*Math.sin(r),nx=-(J.y-B.y)/s1.l,ny=(J.x-B.x)/s1.l;B.fx-=tau/s1.l*nx;B.fy-=tau/s1.l*ny;J.fx+=tau/s1.l*nx;J.fy+=tau/s1.l*ny}
  if(U>.005){const E=nodes[ne],Dw=S.H*S.Wr*.9,ws=2*Math.PI*.2*U/Dw,ddq=-.3*ws*(S.q*S.q-1)*S.dq-ws*ws*S.q+12/Dw*E.ay;S.dq+=ddq*dt;S.q=Math.max(-2.5,Math.min(2.5,S.q+S.dq*dt));   // Wirbelablösung an der Schwanzwurzel
   const FL=.5*rho*U*U*Dw*S.finH*.8*S.CL/2*S.q;E.fy+=FL/2;nodes[ne+1].fy+=FL/2}
- {const N0=nodes[0],T=.5*rho*U*U*(.4*Math.PI/4*S.H*S.H*S.Wr+.02*segs.reduce((a,s)=>a+s.Al,0)),vy=(N0.y-N0.py)/dt;N0.fy+=-T*N0.y/.1-.5*rho*1.2*.0004*.3*vy*Math.abs(vy)*50}   // die Schnur führt die Nase
+ if(S.finD&&U>.005){const fs=segs[segs.length-1];nodes[fs.b].fy+=.5*rho*U*U*fs.Al/.6*Math.PI*S.finD}   // schief sitzende Schwanzflosse: dauernde Seitenkraft
+ S.Fy=nodes.reduce((a,n)=>a+n.fy,0);   // Seitenkraft gesamt (treibt das Rollen im Beckentest)
+ {const N0=nodes[0],T=.5*rho*U*U*(.4*Math.PI/4*S.H*S.H*S.Wr+.02*segs.reduce((a,s)=>a+s.Al,0)),vy=(N0.y-N0.py)/dt;if(S.tol&&U>.005){const l=segs[0].l,Mt=T*S.tol;N0.fy+=Mt/l;nodes[1].fy-=Mt/l}N0.fy+=-T*N0.y/.1-.5*rho*1.2*.0004*.3*vy*Math.abs(vy)*50}   // die Schnur führt die Nase; S.tol: seitlich versetzte Öse erzeugt ein Giermoment
  for(let i=0;i<nodes.length;i++){const n=nodes[i],ny=2*n.y-n.py+n.fy/n.m*dt*dt,nx=2*n.x-n.px+n.fx/n.m*dt*dt;n.ay=(ny-2*n.y+n.py)/dt/dt;n.px=n.x;n.py=n.y;n.x=i===0?n.x+U*dt:nx;n.y=n.py+Math.max(-3*U*dt-1e-5,Math.min(3*U*dt+1e-5,ny-n.py))}
  for(let it=0;it<4;it++){for(const s of segs){const A=nodes[s.a],B=nodes[s.b],dx=A.x-B.x,dy=A.y-B.y,d=Math.hypot(dx,dy)||1e-9,e=(d-s.l)/d,wa=1/A.m,wb=1/B.m,w=wa+wb;if(s.a!==0)A.x-=dx*e*wa/w;else B.x+=dx*e*wa/w;A.y-=dy*e*wa/w;B.x+=dx*e*wb/w;B.y+=dy*e*wb/w}
   for(let k=1;k<segs.length;k++){const s0=segs[k-1],s1=segs[k],A=nodes[s0.a],J=nodes[s0.b],B=nodes[s1.b],a0=Math.atan2(A.y-J.y,A.x-J.x);let r=Math.atan2(J.y-B.y,J.x-B.x)-a0;r=Math.atan2(Math.sin(r),Math.cos(r));
@@ -1313,53 +1316,102 @@ function explodeView(cv){if(!T3||!T3.root||!window.THREE)return false;build3D();
  let xpK="";const xpAuto=(force)=>{const k=JSON.stringify([T3&&T3.key,D.ballast,D.balpos,D.rattle,D.name,D.finMat,BK&&BK.fast]);if(!force&&k===xpK)return;$("xpmsg").textContent="Rendering…";setTimeout(()=>{let ok=false;try{ok=explodeView($("xpcv"))}catch(e){console.warn(e)}xpK=ok?k:"";$("xpmsg").textContent=ok?"":"3D view needed for the exploded view"},30)};
  $("xprender").onclick=()=>xpAuto(true);$("xpsave").onclick=()=>{xpAuto();setTimeout(()=>$("xpcv").toBlob(async bl=>{if(!bl){msg(CL.fail);return}const fn=slug()+"-exploded.png";if(typeof DLS!=="undefined"&&DLS){try{await DLS.save({filename:fn,data:bl});msg(T.saved+": "+fn)}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(T.saved+": "+fn)},"image/png"),120)};
 
- // Beckentest: gleichmäßiges Einholen durch 1 m stehendes Wasser, Laufsimulation, Messung je Durchgang / tank test
- const TT={"tail": "Tail swing", "beat": "Tail beat", "head": "Head wobble", "track": "Tracking", "verdict": "Verdict", "ok": "Runs true", "none": "No action at this speed", "blow": "Blows out", "drift": "Tracks off to the side", "straight": "straight", "off": "off-line", "pass": "Pass", "measuring": "measuring…", "sheet": "Tank test", "pause": "Pause", "play": "Play", "side": "Tank test · side", "top": "From above"};const TKR={on:false,run:true,S:null,raf:0,last:[],n:0};const um=v=>(v/25.4).toFixed(2)+" in",us=v=>(v*3.281).toFixed(2)+" ft/s";
- const tkNew=()=>{const g=BK.g;TKR.S=simMake(D,g);TKR.t=0;TKR.x0=TKR.S.nodes[0].x;TKR.trail=[];TKR.m={tail:0,head:0,drift:0,cr:[],last:0,ok:true};TKR.bub=TKR.bub||Array.from({length:40},()=>[Math.random(),Math.random(),.3+Math.random()*.7])};
+ // Beckentest als Prüfstand: Schwimmkette in der Draufsicht + Starrkörper in der Senkrechten (Tiefe, Nicken) und Rollen.
+ // Auftrieb, Schwer- und Auftriebspunkt, Schnurzug an der Öse, Anströmung; Fertigungstoleranz der Öse, Tempo-Lauf und Prüfliste / tank rig
+ const TT={side:"Tank test · side",top:"From above",pause:"Pause",play:"Play",pass:"Pass",measuring:"measuring…",sheet:"Tank test",
+  rest:"At rest",att:"Rest attitude",roll0:"Roll stability",act:"Swimming action",roll:"Roll while swimming",depth:"Running depth",track:"Tracking",stops:"Joint stops",hooks:"Hooks",range:"Safe speed range",verdict:"Verdict",
+  ready:"Ready for production",fix:"Fix before production",sweep:"Testing speeds…"};
+ const TKR={on:false,run:true,S:null,raf:0,last:[],n:0,tol:0,sweep:null};
+ const um=v=>(v/25.4).toFixed(2)+" in",us=v=>(v*3.281).toFixed(2)+" ft/s",ucm=v=>(v/2.54).toFixed(1)+" in",dg=v=>Math.round(v)+"°";
+ const tkBody=()=>{const g=BK.g,ppm=(g.xMax-g.x0)/D.len,P=phys(D,g),rho=1000;
+  let sA=0,sc=0,As=0;for(let i=0;i<g.N;i++){const h=g.B[i]-g.T[i],A=h*h;sA+=A;sc+=A*(g.T[i]+g.B[i])/2;As+=h/ppm*(g.X[i+1]-g.X[i])/ppm}const ycb=sc/sA;   // Auftriebspunkt: Flächenschwerpunkt der Querschnitte
+  const TLm=D.len<90?15:D.len<120?18:D.len<150?22:D.len<190?27:D.len<230?30:34,mh=.0035*Math.pow(TLm,1.9);   // Drillingsgewicht grob aus der Größe
+  const hooks=D.rig==="single"?[]:trebleT().map(t=>{const p=g.at(t);return{x:p.x,yb:p.b,y:p.b+TLm*ppm*.55}});
+  const mH=Math.min(D.ballast,hooks.length*mh),lead=Math.max(0,D.ballast-mH),pb=g.at(D.balpos??.42),ylead=pb.b-(pb.b-pb.t)*.22,mb=Math.max(.1,P.m-D.ballast);
+  const ycg=(mb*ycb+lead*ylead+hooks.reduce((a,h)=>a+mH/Math.max(1,hooks.length)*h.y,0))/(mb+lead+mH);   // Schwerpunkt: Körper, Blei unten im Bauch, Drillinge hängen darunter
+  const xcM=P.xc*D.len,xcg=(mb*xcM+lead*(pb.x-g.x0)/ppm+hooks.reduce((a,h)=>a+mH/Math.max(1,hooks.length)*(h.x-g.x0)/ppm,0))/(mb+lead+mH);   // Schwerpunkt längs, mit Blei und Drillingen
+  const GM=(ycg-ycb)/ppm/1000,ytie=g.cy-(D.tieH||0)*g.Hp*.35,r_h=TLm*.42;
+  let c1=null,c2=null;if(hooks.length>1)c1=(hooks[1].x-hooks[0].x)/ppm-2*r_h;   // Abstand der Drillinge
+  if(hooks.length){const h=hooks[hooks.length-1],reach=h.x/ppm+r_h+TLm*Math.sin(.25),finBot=g.cyT+.5*g.Hp*(D.tailSize||1)*(D.tail==="fork"?.9:.55);c2=(h.yb<finBot&&h.yb+TLm*ppm>g.cyT)?g.xe/ppm-reach:99}   // hinterer Drilling und Schwanzflosse
+  return{g,ppm,P,lead,m:P.m/1000,V:P.V*1e-6,GM,dxb:(xcM-xcg)/1000,Xn:xcg/1000,xcp:P.xc*D.len/1000,hT:(ycg-ytie)/ppm/1000,Ap:P.A*1e-6,As:As*1e-6,H:P.hm/1000,L:D.len/1000,ecp:(+D.dorsal?.12:.05)*P.hm/1000,c1,c2,TLm,
+   rest:GM>0?Math.atan2((xcM-xcg)/1000,GM)*180/Math.PI:((xcM-xcg)>=0?90:-90)}};
+ const TOL=[[0,0,0],[.5,1,.5],[1.5,3,1.5]];   // Öse mm, Schwanzflosse Grad, Blei seitlich mm
+ const tkState=(B)=>{const S=simMake(D,B.g),tl=TOL[TKR.tol]||TOL[0];S.tol=tl[0]/1000;S.finD=tl[1]*Math.PI/180;return{S,B,el:tl[2]/1000,z:0,w:0,th:0,q:0,phi:0,p:0,t:0,x0:S.nodes[0].x,m:{tail:0,head:0,cr:[],last:0,roll:0,cap:false,z1:null,crab:0,cn:0,stop:0,sn:0,thm:0,hit:null,trav:0}}};
+ const tkStep=(X,dt,U)=>{const S=X.S,B=X.B,rho=1000,G=9.81;simStep(S,dt,U);
+  const T=.5*rho*U*U*(.4*Math.PI/4*B.H*B.H*D.wr+.02*S.segs.reduce((a,s)=>a+s.Al,0)),trav=S.nodes[0].x-X.x0,dxw=Math.max(.05,1.05-trav),al=Math.atan2(X.z,dxw),th=X.th;
+  // Senkrechte: Netto-Gewicht, Schnur zur Umlenkrolle auf Starttiefe, Auftrieb durch Anstellwinkel, Querwiderstand
+  const Fz=(B.m-rho*B.V)*G-T*Math.sin(al)+.5*rho*U*U*B.Ap*.8*th-.5*rho*1.1*B.Ap*X.w*Math.abs(X.w);X.w+=Fz/(B.m+.8*rho*B.V)*dt;X.z+=X.w*dt;
+  if(X.z>.12){X.z=.12;X.w=Math.min(0,X.w)}if(X.z<-.125){X.z=-.125;X.w=Math.max(0,X.w)}   // Beckenboden und Oberfläche
+  // Nicken: Auftriebsmoment (Lage von Schwer- und Auftriebspunkt), Schnurzug an der Öse, Anströmung, Munk-Moment, Dämpfung
+  const Lf=.5*rho*U*U*B.Ap*.8*th,M=rho*B.V*G*(B.dxb*Math.cos(th)-B.GM*Math.sin(th))+T*(Math.cos(al)*(B.hT*Math.cos(th)-B.Xn*Math.sin(th))-Math.sin(al)*(B.Xn*Math.cos(th)+B.hT*Math.sin(th)))-Lf*(B.xcp-B.Xn)+.5*rho*U*U*B.V*.4*D.wr*D.wr*Math.sin(2*th)
+   -(rho*Math.max(U,.05)*B.Ap*B.L*B.L/12*.6+.5*rho*1.1*B.Ap*Math.pow(B.L/2,3)/4*Math.abs(X.q))*X.q;
+  X.q+=M/((B.m+rho*B.V)*B.L*B.L/16)*dt;X.th=Math.max(-1.5,Math.min(1.5,X.th+X.q*dt));
+  // Rollen: Aufrichtmoment aus der Höhe von Schwer- und Auftriebspunkt gegen die Seitenkräfte beim Schwimmen
+  const Ix=(B.m+.5*rho*B.V)*Math.pow(.3*B.H,2),K=rho*B.V*G*B.GM,c=2*.25*Math.sqrt(Ix*Math.max(1e-7,Math.abs(K)))+rho*.02*B.As*B.H*B.H;
+  X.p+=((S.Fy||0)*(B.GM+B.ecp)+B.lead/1000*G*(1-1000/11340)*X.el*Math.cos(X.phi)-K*Math.sin(X.phi)-c*X.p)/Ix*dt;   // seitlich versetztes Blei gibt Schlagseite
+  X.phi+=X.p*dt;if(X.phi>Math.PI)X.phi-=2*Math.PI;if(X.phi<-Math.PI)X.phi+=2*Math.PI;
+  X.t+=dt;const N=S.nodes,m=X.m;m.trav=trav;if(m.hit==null&&(X.z>=.12||X.z<=-.125))m.hit={d:Math.max(.02,trav),z:X.z};   // Boden oder Oberfläche erreicht
+  if(X.t>1){const tl=N[N.length-1].y-N[0].y;m.tail=Math.max(m.tail,Math.abs(N[N.length-1].y)*1000);m.head=Math.max(m.head,Math.abs(N[0].y)*1000);if(m.last<0&&tl>=0)m.cr.push(X.t);m.last=tl;
+   m.roll=Math.max(m.roll,Math.abs(X.phi)*180/Math.PI);if(Math.abs(X.phi)>Math.PI/2)m.cap=true;if(m.z1==null)m.z1=X.z;m.thm+=X.th;
+   m.crab+=Math.atan2(N[0].y-N[1].y,N[0].x-N[1].x);m.cn++;
+   for(let k=1;k<S.segs.length-1;k++){const s0=S.segs[k-1],s1=S.segs[k],A=N[s0.a],J=N[s0.b],Bn=N[s1.b];let r=Math.atan2(J.y-Bn.y,J.x-Bn.x)-Math.atan2(A.y-J.y,A.x-J.x);r=Math.atan2(Math.sin(r),Math.cos(r));if(Math.abs(r)>S.stop*.97)m.stop++;m.sn++}}
+  return trav};
+ const tkRows=(X,U,final)=>{const B=X.B,m=X.m,f0=m.cr.length>1?(m.cr.length-1)/(m.cr[m.cr.length-1]-m.cr[0]):0,Lb=D.len,dzpm=m.hit?m.hit.z/m.hit.d:X.z/Math.max(.05,m.trav),neutral=Math.abs(B.P.net)<.05,Tc=.5*1000*(.4*Math.PI/4*B.H*B.H*D.wr+.02*X.S.segs.reduce((a,s)=>a+s.Al,0)),Wn=Math.abs(B.P.net)*9.81/1000,lineA=Math.asin(Math.min(1,Wn/Math.max(1e-6,Tc*U*U)))*180/Math.PI,U10=Math.sqrt(Wn/(Tc*Math.sin(10*Math.PI/180))),crab=m.cn?Math.abs(m.crab/m.cn)*180/Math.PI:0,st=m.sn?m.stop/m.sn*100:0,vs=B.P.vs*1000,gm=B.GM*1000;
+  const R=[[true,TT.rest,Math.abs(B.P.net)<.05?"suspends":vs>0?"sinks "+ucm(vs/10)+"/s":"rises "+ucm(-vs/10)+"/s"],
+   [Math.abs(B.rest)<=20,TT.att,Math.abs(B.rest)<3?"level":(B.rest>0?"nose down ":"tail down ")+dg(Math.abs(B.rest))+(Math.abs(B.rest)>20?" – move the lead "+(B.rest>0?"back":"forward"):"")],
+   (()=>{const el=(TOL[TKR.tol]||TOL[0])[2]/1000,lst=gm>0?Math.atan2(B.lead/1000*(1-1000/11340)*el,B.V*1000*gm/1000)*180/Math.PI:90;return[gm>=1.5&&lst<=10,TT.roll0,gm<0?"turns belly-up – lead too high":"keel "+um(gm)+(gm<1.5?" – lies on its side, add lead low in the belly":"")+(el&&gm>0?", lists "+dg(lst)+" with lead off-center"+(lst>10?" – center the lead":""):"")]})(),
+   [m.tail>=3,TT.act,m.tail>=3?"±"+um(m.tail)+" at "+(f0?f0.toFixed(1)+" Hz":"–"):"no action at "+us(U)],
+   [!m.cap&&m.roll<35,TT.roll,m.cap?"rolls over – blows out at "+us(U):dg(m.roll)+(m.roll>=35?" – rolls, slow down or lower the CG":"")],
+   [!neutral||Math.abs(dzpm)<.05,TT.depth,(Math.abs(dzpm)<.03?"holds depth":(dzpm>0?"dives ":"rises ")+(Math.abs(dzpm)*12).toFixed(1)+" in per ft of retrieve"+(m.hit?" (reaches the "+(dzpm>0?"bottom":"surface")+")":""))+(neutral&&Math.abs(dzpm)>=.05?" – meant to suspend: trim it":"")+(neutral?"":lineA>=85?"; heavier in water than the line pull at this speed, runs level from "+us(U10):"; runs "+dg(lineA)+" "+(B.P.net>0?"below":"above")+" the line, level from "+us(U10))],
+   [crab<5,TT.track,(TKR.tol?"with tolerance: ":"")+(crab<1.5?"straight":"crabs "+crab.toFixed(1)+"°"+(crab>=5?" – check tail alignment and line tie":""))],
+   [st<25,TT.stops,st<1?"free":"at the stop "+Math.round(st)+" % of the time"+(st>=25?" – widen the stop or reduce action":"")],
+   [(B.c1==null||B.c1>0)&&(B.c2==null||B.c2>0),TT.hooks,[B.c1!=null?(B.c1>0?"trebles clear by "+um(B.c1):"trebles can tangle ("+um(-B.c1)+" overlap)"):null,B.c2!=null&&B.c2<99?(B.c2>0?"tail clear by "+um(B.c2):"rear treble catches the tail"):null].filter(Boolean).join(", ")||"–"]];
+  if(TKR.sweep)R.push([TKR.sweep.ok,TT.range,TKR.sweep.txt]);
+  const bad=R.filter(r=>r[0]===false).length;if(final)R.push([bad===0,TT.verdict,bad?TT.fix+" ("+bad+")":TT.ready]);return R};
+ const tkShow=(R)=>{$("tkres").innerHTML=R.map(([ok,h,q])=>`<div class="${ok===false?"bad":""}"><b>${ok===false?"✗":"✓"} ${esc(h)}</b><span>${esc(q)}</span></div>`).join("")};
+ const tkNew=()=>{TKR.B=tkBody();TKR.X=tkState(TKR.B);TKR.trail=[];TKR.path=[];TKR.bub=TKR.bub||Array.from({length:40},()=>[Math.random(),Math.random(),.3+Math.random()*.7])};
  const tkU=()=>+$("tkspd").value;
- const tkDraw=()=>{const cv=$("tkcv"),x=cv.getContext("2d"),W=1200,S=TKR.S,g=BK.g,N=S.nodes,ppm=(g.xMax-g.x0)/D.len,sc=1.06,L0=60,L1=1140,yS=60,yW=86,yB=372,yc=232,f=sc/ppm,U=tkU();
+ const tkDraw=()=>{const cv=$("tkcv"),x=cv.getContext("2d"),W=1200,X=TKR.X,S=X.S,g=BK.g,N=S.nodes,ppm=(g.xMax-g.x0)/D.len,sc=1.06,L0=60,L1=1140,yS=60,yW=86,yB=372,yc0=232,f=sc/ppm,U=tkU(),tm=performance.now()/1000;
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,600);
-  // Seitenansicht: Becken
   let gr=x.createLinearGradient(0,yW,0,yB);gr.addColorStop(0,"#d6eef2");gr.addColorStop(1,"#8fc3cd");x.fillStyle="#eef4f5";x.fillRect(0,0,W,600);x.fillStyle=gr;x.fillRect(L0,yW,L1-L0,yB-yW);
-  x.save();x.beginPath();x.rect(L0,yW,L1-L0,yB-yW);x.clip();x.globalAlpha=.18;x.strokeStyle="#fff";x.lineWidth=2;for(let k=0;k<9;k++){x.beginPath();for(let px=L0;px<=L1;px+=10){const yy=yW+18+k*30+Math.sin(px*.02+TKR.t*1.6+k)*6+Math.sin(px*.007-TKR.t*.9)*5;px===L0?x.moveTo(px,yy):x.lineTo(px,yy)}x.stroke()}x.globalAlpha=1;
-  for(const b of TKR.bub){b[1]-=.0016*b[2];if(b[1]<0){b[1]=1;b[0]=Math.random()}const bx=L0+b[0]*(L1-L0)+Math.sin(TKR.t*2+b[2]*9)*3,by=yW+b[1]*(yB-yW-30);x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=1;x.beginPath();x.arc(bx,by,1.2+b[2]*1.6,0,7);x.stroke()}x.restore();
+  x.save();x.beginPath();x.rect(L0,yW,L1-L0,yB-yW);x.clip();x.globalAlpha=.18;x.strokeStyle="#fff";x.lineWidth=2;for(let k=0;k<9;k++){x.beginPath();for(let px=L0;px<=L1;px+=10){const yy=yW+18+k*30+Math.sin(px*.02+tm*1.6+k)*6+Math.sin(px*.007-tm*.9)*5;px===L0?x.moveTo(px,yy):x.lineTo(px,yy)}x.stroke()}x.globalAlpha=1;
+  for(const b of TKR.bub){b[1]-=.0016*b[2];if(b[1]<0){b[1]=1;b[0]=Math.random()}const bx=L0+b[0]*(L1-L0)+Math.sin(tm*2+b[2]*9)*3,by=yW+b[1]*(yB-yW-30);x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=1;x.beginPath();x.arc(bx,by,1.2+b[2]*1.6,0,7);x.stroke()}x.restore();
   gr=x.createLinearGradient(0,yB-26,0,yB);gr.addColorStop(0,"#d9c79f");gr.addColorStop(1,"#b59f72");x.fillStyle=gr;x.beginPath();x.moveTo(L0,yB-18);for(let px=L0;px<=L1;px+=20)x.lineTo(px,yB-20+Math.sin(px*.05)*3);x.lineTo(L1,yB);x.lineTo(L0,yB);x.fill();
-  x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=1.5;x.beginPath();for(let px=L0;px<=L1;px+=6){const yy=yW+Math.sin(px*.05+TKR.t*3)*1.5;px===L0?x.moveTo(px,yy):x.lineTo(px,yy)}x.stroke();
+  x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=1.5;x.beginPath();for(let px=L0;px<=L1;px+=6){const yy=yW+Math.sin(px*.05+tm*3)*1.5;px===L0?x.moveTo(px,yy):x.lineTo(px,yy)}x.stroke();
+  x.fillStyle="#333";x.font='400 11px "JetBrains Mono",monospace';for(let cm=-10;cm<=10;cm+=5){const yy=yc0+cm*10*sc;x.fillRect(L1-10,yy,10,1);x.fillText((cm>0?"+":"")+(cm/2.54).toFixed(0)+" in",L1-58,yy+4)}   // Tiefenskala
   x.strokeStyle="#1a1a1a";x.lineWidth=3;x.strokeRect(L0-2,yS,L1-L0+4,yB-yS+2);x.fillStyle="rgba(255,255,255,.25)";x.fillRect(L0+6,yS+4,12,yB-yS-8);
-  // Schnur zur Rolle
-  const nX=L1-60-(N[0].x-TKR.x0)*1000*sc,nY=yc+(D.tieH||0)*g.Hp*f*.35;
-  x.strokeStyle="rgba(30,30,30,.65)";x.lineWidth=1;x.beginPath();x.moveTo(nX-2,nY);x.lineTo(L0-2,nY);x.lineTo(L0-30,yS-30);x.stroke();x.fillStyle="#1a1a1a";x.beginPath();x.arc(L0-30,yS-30,9,0,7);x.fill();x.fillStyle="#eef4f5";x.beginPath();x.arc(L0-30,yS-30,3,0,7);x.fill();
-  // Köder von der Seite: Segmente perspektivisch verkürzt nach ihrem Winkel aus der Simulation
-  const img=BK.base,k=img.width/DW,sy0=g.cy-g.Hp*1.05,sy1=g.cy+g.Hp*1.05,ends=[g.x0];for(let j=0;j<D.joints;j++)ends.push(g.at(jointT(j,D)).x);ends.sort((a,b)=>a-b);ends.push(g.xe);
-  let X=nX;x.save();x.globalAlpha=1-.5*(D.ghost||0);
-  for(let i=0;i<ends.length-1;i++){const sg=S.segs[i],A=N[sg.a],B=N[sg.b],c=Math.abs(Math.cos(Math.atan2(A.y-B.y,A.x-B.x))),w=(ends[i+1]-ends[i])*f*c;x.drawImage(img,ends[i]*k,sy0*k,(ends[i+1]-ends[i])*k,(sy1-sy0)*k,X,yc-(g.cy-sy0)*f,w+.6,(sy1-sy0)*f);X+=w}
-  {const fs=S.segs[S.segs.length-1],A=N[fs.a],B=N[fs.b],pv=S.segs[S.segs.length-2],P=N[pv.a],th=Math.atan2(A.y-B.y,A.x-B.x)-Math.atan2(P.y-A.y,P.x-A.x)+Math.atan2(P.y-A.y,P.x-A.x);x.save();x.setTransform(f,0,0,f,X-g.xe*f,yc-g.cy*f);drawTail(x,BK,th,1);x.restore()}
-  x.restore();
-  // Draufsicht
+  const nX=L1-60-(N[0].x-X.x0)*1000*sc,yc=yc0+X.z*1000*sc,img=BK.base,k=img.width/DW,sy0=g.cy-g.Hp*1.05,sy1=g.cy+g.Hp*1.05,ends=[g.x0];for(let j=0;j<D.joints;j++)ends.push(g.at(jointT(j,D)).x);ends.sort((a,b)=>a-b);ends.push(g.xe);
+  const ws=[];for(let i=0;i<ends.length-1;i++){const sg=S.segs[i],A=N[sg.a],Bn=N[sg.b];ws.push((ends[i+1]-ends[i])*f*Math.abs(Math.cos(Math.atan2(A.y-Bn.y,A.x-Bn.x))))}const Lpx=ws.reduce((a,b)=>a+b,0),cx=nX+Lpx/2;
+  const nose=[cx-Lpx/2*Math.cos(X.th),yc+Lpx/2*Math.sin(X.th)];
+  TKR.path.push([nose[0],nose[1]]);if(TKR.path.length>600)TKR.path.shift();x.setLineDash([3,4]);x.strokeStyle="rgba(0,0,0,.35)";x.lineWidth=1;x.beginPath();TKR.path.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();x.setLineDash([]);
+  x.strokeStyle="rgba(30,30,30,.65)";x.lineWidth=1;x.beginPath();x.moveTo(nose[0],nose[1]);x.lineTo(L0-2,yc0);x.lineTo(L0-30,yS-30);x.stroke();x.fillStyle="#1a1a1a";x.beginPath();x.arc(L0-2,yc0,4,0,7);x.fill();x.beginPath();x.arc(L0-30,yS-30,9,0,7);x.fill();x.fillStyle="#eef4f5";x.beginPath();x.arc(L0-30,yS-30,3,0,7);x.fill();
+  x.save();x.translate(cx,yc);x.rotate(-X.th);x.scale(1,.55+.45*Math.abs(Math.cos(X.phi)));x.translate(-cx,-yc);x.globalAlpha=1-.5*(D.ghost||0);let XX=nX;   // Köder: Segmente aus der Simulation, genickt und gerollt
+  for(let i=0;i<ends.length-1;i++){x.drawImage(img,ends[i]*k,sy0*k,(ends[i+1]-ends[i])*k,(sy1-sy0)*k,XX,yc-(g.cy-sy0)*f,ws[i]+.6,(sy1-sy0)*f);XX+=ws[i]}
+  {const fs=S.segs[S.segs.length-1],A=N[fs.a],Bn=N[fs.b],th=Math.atan2(A.y-Bn.y,A.x-Bn.x);x.save();x.setTransform(1,0,0,1,0,0);x.translate(cx,yc);x.rotate(-X.th);x.scale(1,.55+.45*Math.abs(Math.cos(X.phi)));x.translate(-cx,-yc);x.transform(f,0,0,f,XX-g.xe*f,yc-g.cy*f);drawTail(x,BK,th,1);x.restore()}x.restore();
+  {const gx=L1-110,gy=yS+44,R=24,ph=X.phi;x.strokeStyle="#111";x.lineWidth=1.5;x.beginPath();x.arc(gx,gy,R,0,7);x.stroke();x.fillStyle="rgba(200,40,30,.25)";x.beginPath();x.moveTo(gx,gy);x.arc(gx,gy,R,-Math.PI/2+35*Math.PI/180,Math.PI*1.5-35*Math.PI/180);x.fill();x.strokeStyle=Math.abs(ph)>35*Math.PI/180?"#c8281e":"#111";x.lineWidth=3;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+Math.sin(ph)*R,gy-Math.cos(ph)*R);x.stroke();x.fillStyle="#111";x.font='500 11px "JetBrains Mono",monospace';x.textAlign="center";x.fillText("roll "+dg(Math.abs(ph*180/Math.PI)),gx,gy+R+14);x.textAlign="left"}   // Rollanzeige
   const tY0=410,tY1=590,lane=(tY0+tY1)/2,ls=sc*1.6;gr=x.createLinearGradient(0,tY0,0,tY1);gr.addColorStop(0,"#b7dbe2");gr.addColorStop(.5,"#cde8ec");gr.addColorStop(1,"#b7dbe2");x.fillStyle=gr;x.fillRect(L0,tY0,L1-L0,tY1-tY0);x.strokeStyle="#1a1a1a";x.lineWidth=3;x.strokeRect(L0-2,tY0-2,L1-L0+4,tY1-tY0+4);
   x.setLineDash([6,6]);x.strokeStyle="rgba(0,0,0,.25)";x.lineWidth=1;x.beginPath();x.moveTo(L0,lane);x.lineTo(L1,lane);x.stroke();x.setLineDash([]);
-  const P=n=>[L1-60-(n.x-TKR.x0)*1000*sc,lane+n.y*1000*ls];
-  x.strokeStyle="rgba(30,30,30,.6)";x.beginPath();x.moveTo(...P(N[0]));x.lineTo(L0,lane);x.stroke();
+  const P=n=>[L1-60-(n.x-X.x0)*1000*sc,lane+n.y*1000*ls];x.strokeStyle="rgba(30,30,30,.6)";x.beginPath();x.moveTo(...P(N[0]));x.lineTo(L0,lane);x.stroke();
   TKR.trail.forEach((q,i)=>{x.fillStyle=`rgba(255,255,255,${(.15+.6*i/TKR.trail.length).toFixed(2)})`;x.beginPath();x.arc(q[0],q[1],1.8,0,7);x.fill()});
   x.lineCap="round";for(const sg of S.segs){const a=P(N[sg.a]),b=P(N[sg.b]),wd=sg.fin?2:Math.max(3,sg.hm*S.Wr*1000*sc);x.strokeStyle=sg.fin?mix(D.finColor,"#000000",.2):mix(D.back,D.flank,.3);x.lineWidth=wd;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}
   for(let i=1;i<S.segs.length-1;i++){const q=P(N[S.segs[i].a]);x.fillStyle="#111";x.beginPath();x.arc(q[0],q[1],2.2,0,7);x.fill()}
-  // Beschriftung und Messwerte
-  const chip=(t,px,py)=>{x.font='600 13px "JetBrains Mono",monospace';const w=x.measureText(t).width+14;x.fillStyle="#111";x.fillRect(px,py,w,22);x.fillStyle="#fff";x.textBaseline="middle";x.fillText(t,px+7,py+11);x.textBaseline="alphabetic"};chip(TT.side.toUpperCase(),L0,yS-34);chip(TT.top.toUpperCase(),L0,tY0-30+2);
-  x.font='500 14px "JetBrains Mono",monospace';x.fillStyle="#111";x.textAlign="right";x.fillText(us(U)+" · "+TT.pass+" "+(TKR.n+1),L1,yS-16);x.textAlign="left";
+  const chip=(t,px,py)=>{x.font='600 13px "JetBrains Mono",monospace';const w=x.measureText(t).width+14;x.fillStyle="#111";x.fillRect(px,py,w,22);x.fillStyle="#fff";x.textBaseline="middle";x.fillText(t,px+7,py+11);x.textBaseline="alphabetic"};chip(TT.side.toUpperCase(),L0,yS-34);chip(TT.top.toUpperCase(),L0,tY0-28);
+  x.font='500 14px "JetBrains Mono",monospace';x.fillStyle="#111";x.textAlign="right";x.fillText(us(U)+(TKR.tol?" · "+["","typical","coarse"][TKR.tol]+" tolerance":"")+" · "+TT.pass+" "+(TKR.n+1),L1-80,yS-16);x.textAlign="left";
   x.font='400 12px "JetBrains Mono",monospace';x.fillStyle="#333";x.fillText("1 m",L1-46,yB+16);x.fillStyle="#111";x.fillRect(L1-100,yB+6,94,2)};
- const tkRes=(final)=>{const m=TKR.m,f0=m.cr.length>1?(m.cr.length-1)/(m.cr[m.cr.length-1]-m.cr[0]):0,Lb=D.len;let v=m.tail<3?TT.none:m.drift>Lb*.12||m.tail>Lb*.4?TT.blow:Math.abs(m.mean||0)>Lb*.05?TT.drift:TT.ok;
-  const R=[[TT.tail,"±"+um(m.tail)],[TT.beat,f0?f0.toFixed(1)+" Hz":"–"],[TT.head,"±"+um(m.head)],[TT.track,m.drift>Lb*.12?TT.off:TT.straight+" (±"+um(m.drift)+")"],[TT.verdict,final?v:TT.measuring]];if(final){TKR.last=[[TT.pass,us(tkU())],...R];TKR.n++}
-  $("tkres").innerHTML=R.map(([h,q])=>`<div><b>${esc(h)}</b><span>${esc(q)}</span></div>`).join("")};
  const tkLoop=()=>{if(!TKR.on)return;const now=performance.now(),dt=Math.min(.05,(now-(TKR.lt||now))/1000);TKR.lt=now;
-  if(TKR.run&&BK){const U=tkU(),S=TKR.S;let n=Math.round(dt*800);for(let i=0;i<n;i++){simStep(S,1/800,U);TKR.t+=1/800;const N=S.nodes,m=TKR.m;if(TKR.t>1.2){const tl=N[N.length-1].y-N[0].y;m.tail=Math.max(m.tail,Math.abs(N[N.length-1].y)*1000);m.head=Math.max(m.head,Math.abs(N[0].y)*1000);m.drift=Math.max(m.drift,Math.abs(N[0].y)*1000);m.sum=(m.sum||0)+N[0].y*1000;m.cnt=(m.cnt||0)+1;m.mean=m.sum/m.cnt;if(m.last<0&&tl>=0)m.cr.push(TKR.t);m.last=tl}}
-   const N=S.nodes,ppx=1060-60-(N[0].x-TKR.x0)*1000*1.06;if(TKR.t%0.05<dt+1e-4){TKR.trail.push([1140-60-(N[N.length-1].x-TKR.x0)*1000*1.06,500+N[N.length-1].y*1000*1.06*1.6]);if(TKR.trail.length>140)TKR.trail.shift()}
-   if(TKR.t>1.2&&Math.round(TKR.t*10)%5===0)tkRes(false);
-   if((N[0].x-TKR.x0)*1000*1.06>1140-60-60-40){tkRes(true);tkNew()}}
+  if(TKR.run&&BK){const U=tkU(),X=TKR.X;let n=Math.round(dt*800),trav=0;for(let i=0;i<n;i++)trav=tkStep(X,1/800,U);
+   const N=X.S.nodes;if(X.t%0.05<dt+1e-4){TKR.trail.push([1140-60-(N[N.length-1].x-X.x0)*1000*1.06,500+N[N.length-1].y*1000*1.06*1.6]);if(TKR.trail.length>140)TKR.trail.shift()}
+   if(X.t>1.2&&Math.round(X.t*10)%5===0)tkShow(tkRows(X,U,false));
+   if(trav>.96||X.t>30){const R=tkRows(X,U,true);tkShow(R);window.TKLAST={R,z1:X.m.z1,z:X.z,th:X.th,t:X.t};TKR.last=[["Pass",us(U)+(TKR.tol?", "+["","typical","coarse"][TKR.tol]+" production tolerance":"")],...R.map(r=>[(r[0]===false?"✗ ":"✓ ")+r[1],r[2]])];TKR.n++;tkNew()}}
   try{tkDraw()}catch(e){console.warn(e)}TKR.raf=requestAnimationFrame(tkLoop)};
- window.tkOn=()=>{if(!BK)return;if(!TKR.S||TKR.key!==simKey(D,0)){TKR.key=simKey(D,0);tkNew()}if($("tkspd").value==="0.5"&&!TKR.sp){}if(!TKR.sp){$("tkspd").value=D.speed;TKR.sp=1}$("tkspdo").textContent=us(tkU());TKR.on=true;TKR.lt=0;cancelAnimationFrame(TKR.raf);TKR.raf=requestAnimationFrame(tkLoop)};
+ const tkSweep=()=>{if(!BK)return;$("tksweep").disabled=true;msg(TT.sweep);const sp=[.1,.15,.2,.25,.3,.4,.5,.6,.75,.9],res=[];let i=0;
+  const one=()=>{const U=sp[i],X=tkState(tkBody());let t=0;while(t<2.6){tkStep(X,1/800,U);t+=1/800}const dz=X.m.hit?X.m.hit.z/X.m.hit.d:X.z/Math.max(.05,X.m.trav);res.push({U,ok:X.m.tail>=3&&!X.m.cap&&X.m.roll<35,swim:X.m.tail>=3,roll:X.m.roll,lvl:Math.abs(dz)<.05});i++;if(i<sp.length){setTimeout(one,0);return}
+   const ok=res.filter(r=>r.ok);let txt;if(!ok.length)txt=res.some(r=>r.swim)?"none – rolls once it swims":"none – no action up to 3 ft/s";else{const lo=ok[0].U,hi=ok[ok.length-1].U,bl=res.find(r=>r.U>hi&&r.swim&&!r.ok);txt=us(lo)+" – "+us(hi)+(bl?", rolls above":"")}
+   const lv=res.find(r=>r.lvl);TKR.sweep={ok:ok.length>0,txt,lvl:lv?us(lv.U):"–"};$("tksweep").disabled=false;msg(TT.range+": "+txt);tkShow(tkRows(TKR.X,tkU(),false))};setTimeout(one,20)};
+ window.tkOn=()=>{if(!BK)return;if(!TKR.X||TKR.key!==simKey(D,0)+TKR.tol){TKR.key=simKey(D,0)+TKR.tol;TKR.sweep=null;tkNew()}if(!TKR.sp){$("tkspd").value=D.speed;TKR.sp=1}$("tkspdo").textContent=us(tkU());TKR.on=true;TKR.lt=0;cancelAnimationFrame(TKR.raf);TKR.raf=requestAnimationFrame(tkLoop);tkShow(tkRows(TKR.X,tkU(),false))};
  window.tkOff=()=>{TKR.on=false;cancelAnimationFrame(TKR.raf)};
- $("tkplay").onclick=()=>{TKR.run=!TKR.run;$("tkplay").textContent=TKR.run?TT.pause:TT.play};$("tkreset").onclick=()=>{tkNew();$("tkres").innerHTML=""};
- $("tkspd").addEventListener("input",()=>{$("tkspdo").textContent=us(tkU());tkNew()});
+ $("tkplay").onclick=()=>{TKR.run=!TKR.run;$("tkplay").textContent=TKR.run?TT.pause:TT.play};$("tkreset").onclick=()=>{tkNew();tkShow(tkRows(TKR.X,tkU(),false))};
+ $("tkspd").addEventListener("input",()=>{$("tkspdo").textContent=us(tkU());tkNew()});$("tktol").onchange=e=>{TKR.tol=+e.target.value;TKR.key="";tkNew();tkShow(tkRows(TKR.X,tkU(),false))};$("tksweep").onclick=tkSweep;
  window.openWiz=i=>{TKR.sp=0;codeOut();try{prodOut()}catch(e){}$("xwname").textContent=D.name||"";go(i||0);if(WZ.showModal){if(!WZ.open)WZ.showModal()}else WZ.setAttribute("open","")};
  const close=()=>{tkOff();if(WZ.close)WZ.close();else WZ.removeAttribute("open")};
  $("xwopen").onclick=()=>openWiz(0);$("xwclose").onclick=close;$("xwback").onclick=()=>go(wi-1);$("xwnext").onclick=()=>wi===N-1?close():go(wi+1);
