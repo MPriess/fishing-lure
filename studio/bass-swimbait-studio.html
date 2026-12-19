@@ -256,12 +256,12 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
    <div id="tkres" class="wsum" style="margin-top:10px"></div>
   </section>
   <section class="wpane" role="tabpanel" aria-labelledby="ws2" hidden>
-  <p class="hint" style="margin:0 0 10px">Print-ready OpenSCAD model: segments with tongue-and-fork hinges and beveled joint faces (about ±30° swing), printed hinge pins, a line tie at the nose and a belly hanger. Millimeters, nose toward +x. Set <code>layout = "print"</code> to spread the parts apart for the slicer.</p>
+  <p class="hint" style="margin:0 0 10px">Print-ready OpenSCAD model: segments with tongue-and-fork hinges and beveled joint faces (about ±30° swing), printed hinge pins, a line tie at the nose and a belly hanger. Millimeters, nose toward +x. Set <code>layout = "print"</code> to lay the parts out for a 220 mm bed.</p>
   <div class="code">
     <textarea id="scad" aria-label="OpenSCAD code" spellcheck="false" style="min-height:140px"></textarea>
     <div class="cbtn"><button id="copyscad">Copy</button></div>
   </div>
-<div class="wbtns"><button id="xwscad">Download .scad</button></div>
+<div class="wbtns"><button id="xwstl" class="pri">Download STL for the printer</button><button id="xwscad">Download OpenSCAD model (.zip)</button></div><p class="hint" id="xwstlmsg" style="margin-top:8px">The STL is rendered right here from the model above, in print layout: every segment and hinge pin laid out for one bed. Load it in your slicer, split it into objects, print the segments standing on the belly with a brim and the pins lying down.</p>
   </section>
   <section class="wpane" role="tabpanel" aria-labelledby="ws3" hidden>
   <p class="hint" style="margin:0 0 10px">Airbrush order for this design, from bare body to topcoat. Swatches are the studio colors; mix or pick the closest paint.</p>
@@ -275,7 +275,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </section>
   <section class="wpane" role="tabpanel" aria-labelledby="ws5" hidden><p class="hint">Everything for the workshop in two files: the production sheet (checklist, specs, paint schedule, product copy, design code) and the OpenSCAD model.</p>
    <div id="xwsum" class="wsum"></div>
-   <div class="wbtns"><button id="xwsheet">Download production sheet (.md)</button><button id="xwscad2">Download .scad</button><button id="xwall" class="pri">Download both</button></div>
+   <div class="wbtns"><button id="xwsheet">Download production sheet (.md)</button><button id="xwscad2">Download STL</button><button id="xwall" class="pri">Download production package (.zip)</button></div>
   </section>
  </div>
  <div class="wfoot"><button id="xwback">Back</button><span class="wprog" id="xwprog"></span><button id="xwnext" class="pri">Next</button></div>
@@ -1064,12 +1064,17 @@ function scadOut(){const E=eyeDim();const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=
   tail=`translate([${xr},0,${zt}]) rotate([90,0,0]) linear_extrude(1.6,center=true) polygon(${JSON.stringify(P.map(p=>p.map(f)))});`}
  const SA=st.slice().sort((a,b)=>a[0]-b[0]),at=x=>SA.reduce((b,s)=>Math.abs(s[0]-x)<Math.abs(b[0]-x)?s:b,SA[0]);
  const JP=J.map(x=>{const s=at(x),R=f(Math.max(1.6,Math.min(s[1]*.7,s[2]*.42))),tz=f(Math.max(1.6,s[2]*.5)),pr=f(Math.max(.6,Math.min(1.2,s[2]*.12)));return[x,R,tz,s[3],pr,f(2*s[2])]});
+ const PK=(()=>{const n=JP.length,W=Math.max(...st.map(q=>q[1]))+E[0]*0+4,pitch=f(2*W+8),BED=200,out=[];let cx=0,row=0,maxX=0,longest=0;   // Druckanordnung: Segmente in Reihen auf ein Bett von 200 mm
+  for(let i=0;i<=n;i++){const lo=i===0?0:JP[i-1][0]-JP[i-1][1],hi=i===n?D.len+2:JP[i][0],L=hi-lo;longest=Math.max(longest,L);if(cx>0&&cx+L>BED){row++;cx=0}out.push([f(cx-lo),f(row*pitch)]);cx+=L+8;maxX=Math.max(maxX,cx-8)}
+  const pinY=f((row+1)*pitch+Math.max(10,...JP.map(j=>j[5]/2))),bedY=f(pinY+Math.max(10,...JP.map(j=>j[5]/2)));return{PL:out,PP:[6,pinY],w:f(Math.max(maxX,6+8*n)),h:n?bedY:f((row+1)*pitch),longest:f(longest)}})();
  const rt=D.rattle&&D.rattle!=="none"?(()=>{const x=+(D.len*.74).toFixed(2),s=at(x),r=+Math.max(2.5,Math.min(5,s[2]*.3,s[1]*.5)).toFixed(2);return{x,z:s[3],r}})():null,pk=pocket(SA,at),nose=at(D.len),xb2=(()=>{let x=(g.xMax-g.at(.68).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz2=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb2*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm),xb=(()=>{let x=(g.xMax-g.at(D.rig==="two"?.34:.4).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm);   // Hakenöse nicht auf eine Gelenkebene legen
  return`// Bass Swimbait Studio – hard bait ${(D.name||"Design").replace(/[^\w .-]/g,"")}
 // Millimeters, nose toward +x, back toward +z. Length ${D.len} mm, ${D.joints} joint(s).
 // Joints: tongue on the head-side segment, fork on the tail-side segment, vertical pin (parts "pin_*", print lying down).
 // Line tie at the nose, belly hanger for a split ring and treble. Print: ${fil()[0]}, ${D.wall} mm wall, ${D.infill} % infill, 5+ top/bottom layers.
-layout = "assembled";   // "print": parts spread apart on one bed plane; split to objects in the slicer, print standing with a brim
+layout = "assembled";   // Druckbett belegt ${PK.w} × ${PK.h} mm, längstes Teil ${PK.longest} mm / print layout covers ${PK.w} x ${PK.h} mm
+PL = ${JSON.stringify(PK.PL)}; PP = ${JSON.stringify(PK.PP)};
+//   // "print": parts spread apart on one bed plane; split to objects in the slicer, print standing with a brim
 gap = 0.8; cl = 0.3;   // Gelenkspalt, Spiel / joint gap, clearance
 S = ${JSON.stringify(st)};   // [x, halbe Breite, halbe Höhe, Mitte z] / [x, half width, half depth, center z]
 J = ${JSON.stringify(JP)};   // [x, Zungenradius, Zungendicke, z, Stiftradius, Höhe] / [x, tongue radius, tongue thickness, z, pin radius, depth]
@@ -1091,7 +1096,7 @@ ${rt?`module rattle() translate([${rt.x},0,${rt.z}]) sphere(${rt.r},$fn=40);   /
 ${pk.ok?`module pocket() translate([${pk.x},0,${pk.z}]) hull(){ translate([-${pk.r},0,0]) sphere(${pk.r},$fn=32); translate([${pk.r},0,0]) sphere(${pk.r},$fn=32); }   // ${pk.note}`:`module pocket() ;   // ${pk.note}`}
 C = concat([-60], [for(j=J) j[0]], [${D.len+10}]);
 zb = ${f(Math.min(...st.map(s=>s[3]-s[2]),bz-E[0]-E[1]-.8)-.2)};   // tiefster Punkt / lowest point
-for(i=[0:len(C)-2]) translate(layout=="print"?[i*14,0,-zb]:[0,0,0]) difference(){
+for(i=[0:len(C)-2]) translate(layout=="print"?[PL[i][0],PL[i][1],-zb]:[0,0,0]) difference(){
   union(){
     intersection(){ whole(); slab(C[i],C[i+1],i,i==len(C)-2); }
     if(i>0) intersection(){ tongue(J[i-1]); hull() whole(); }
@@ -1106,7 +1111,7 @@ module pins2() for(x=[${f(xr+1.8)},${f(xr+4.6)}]) translate([x,0,${zt}]) rotate(
 module finslot(){ translate([${f(xr-1)},-.95,${f(zt-ht*.7-.15)}]) cube([7.5,1.9,${f(1.4*ht+.3)}]); pins2(); }
 module finpart() difference(){ union(){ tail(); translate([${f(xr-.5)},-.8,${f(zt-ht*.7)}]) cube([6.5,1.6,${f(1.4*ht)}]); } pins2(); }
 translate([0,-60,0]) rotate([-90,0,0]) finpart();   // fin`:""}
-for(k=[0:len(J)-1]) translate([-20-12*k,40,J[k][4]]) rotate([90,0,0]) cylinder(r=J[k][4],h=J[k][5]-.6,center=true,$fn=24);   // pin_k
+for(k=[0:len(J)-1]) translate(layout=="print"?[PP[0]+8*k,PP[1],J[k][4]]:[-20-12*k,40,J[k][4]]) rotate([90,0,0]) cylinder(r=J[k][4],h=J[k][5]-.6,center=true,$fn=24);   // pin_k
 `}const msg=t=>{$("msg").textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$("msg").textContent="",3500)};
 
 const CL={"btn": "Spec card", "menu": "Export spec card (PNG)", "saved": "Spec card saved", "declined": "Save cancelled", "fail": "Could not save the spec card", "sw": ["Back", "Flank", "Belly", "Fins", "Gills", "Eye"], "brand": "SWIMBAIT STUDIO", "sub": "Hard swimbait", "joints": ["one piece", "2 sections", "3 sections", "4 sections", "5 sections"], "unit": "in", "title": "Save a spec card of this bait as PNG"};let DLS=null;(async()=>{try{DLS=await window.claude?.use?.("downloads")}catch(e){}})();
@@ -1303,14 +1308,28 @@ function explodeView(cv){if(!T3||!T3.root||!window.THREE)return false;build3D();
  x.font='400 14px "JetBrains Mono",monospace';x.fillStyle="rgba(255,255,255,.75)";x.textAlign="right";x.fillText("ASSEMBLED · PAINTED",1720,800);x.textAlign="left";
  return true}
 // Export-Assistent: Prüfen → 3D-Druck → Lackieren → Vermarkten → Paket / export wizard
-{const WZ=$("xwiz"),N=6,T={"back": "Back", "next": "Next", "done": "Done", "saved": "Saved", "steps": ["Check", "3D print", "Paint", "Marketing", "Package"], "fn": "production", "h": "Production sheet", "spec": "Specs", "check": "Bait check", "paint": "Paint schedule", "print": "3D print", "prod": "Product copy", "code": "Design code", "printnote": "OpenSCAD model in the .scad file of the same name. Render with F6, export STL, print without supports where the model allows it."};let wi=0;
+{const WZ=$("xwiz"),N=6,T={"back": "Back", "next": "Next", "done": "Done", "saved": "Saved", "steps": ["Check", "3D print", "Paint", "Marketing", "Package"], "fn": "production", "h": "Production sheet", "spec": "Specs", "check": "Bait check", "paint": "Paint schedule", "print": "3D print", "prod": "Product copy", "code": "Design code", "printnote": "Print file: the -print.stl of the same name (STL button in the 3D print step), all segments and hinge pins laid out for a 220 mm bed. Split to objects in the slicer; segments stand on the belly with a brim, pins lie down. The editable OpenSCAD model is the .scad of the same name."};let wi=0;
  const slug=()=>(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"swimbait";
  const saveF=async(fn,txt,type)=>{const bl=new Blob([txt],{type});if(typeof DLS!=="undefined"&&DLS){try{await DLS.save({filename:fn,data:bl});msg(T.saved+": "+fn)}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}
   const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(T.saved+": "+fn)};
  const specs=()=>[...document.querySelectorAll("#specs .spec")].map(e=>[e.querySelector("b").textContent,e.querySelector("span").textContent]);
  const tx=el=>[...el.querySelectorAll(":scope > *")].map(c=>c.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join(" — ")||el.textContent.trim(),checks=()=>[...document.querySelectorAll("#clist li")].map(li=>{const st=li.querySelector("strong"),sp=li.querySelector("span");return"- ["+(li.classList.contains("ok")?"x":" ")+"] **"+(st?st.textContent:"")+"** — "+(sp?sp.textContent.slice(st?st.textContent.length:0):li.textContent).trim()});
  const sheet=()=>{const L=["# "+(D.name||"Swimbait")+" · "+T.h,"","## "+T.spec,...specs().map(([b,s])=>"- "+s+": "+b),"","## "+T.check,tx($("cverdict")),...checks(),"","## "+T.print,T.printnote,"","## "+T.paint,...paintText().split("\n").slice(1),"","## "+T.prod,$("prod").value,"","## "+T.code,"```",$("code").value,"```",""];if(TKR.n){const tr=TKR.last;L.splice(L.indexOf("## "+T.print),0,"## "+TT.sheet,...tr.map(([h,v])=>"- "+h+": "+v),"")}return L.join("\n")};
- const scadF=()=>saveF(slug()+".scad",$("scad").value,"text/plain"),sheetF=()=>saveF(slug()+"-"+T.fn+".md",sheet(),"text/markdown");
+
+ // STL direkt im Browser: OpenSCAD (WebAssembly) rechnet das Modell in Druckanordnung; ZIP für .scad und Paket / STL and zip export
+ const OSC="https://cdn.jsdelivr.net/npm/openscad-wasm@0.0.4/openscad.js";let oscMod=null;
+ const toSTL=async()=>{const st=$("xwstlmsg");st.textContent=oscMod?"Rendering the STL…":"Loading OpenSCAD (about 14 MB, once)…";if(!oscMod)oscMod=await import(OSC);st.textContent="Rendering the STL…";
+  const inst=await oscMod.createOpenSCAD({print:()=>{},printErr:()=>{}}),o=inst.getInstance();o.FS.writeFile("/in.scad",$("scad").value);
+  const rc=o.callMain(["/in.scad","-o","/out.stl","--backend=manifold","-D",'layout="print"',"--export-format","binstl"]);if(rc!==0)throw new Error("OpenSCAD "+rc);const b=o.FS.readFile("/out.stl");if(!b||b.length<100)throw new Error("empty STL");
+  const m=$("scad").value.match(/covers ([\d.]+) x ([\d.]+) mm/),tri=new DataView(b.buffer,b.byteOffset).getUint32(80,true);st.textContent=`STL ready: ${tri.toLocaleString("en-US")} triangles`+(m?`, parts cover ${Math.round(m[1])} × ${Math.round(m[2])} mm of the bed.`:".")+" Split to objects in the slicer; print the segments standing on the belly with a brim, the pins lying down.";return new Uint8Array(b)};
+ const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),crc=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+ const zip=files=>{const enc=new TextEncoder(),parts=[],cen=[];let off=0;for(const[name,data]of files){const nb=enc.encode(name),d=typeof data==="string"?enc.encode(data):data,c=crc(d),h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);parts.push(new Uint8Array(h.buffer),nb,d);   // ZIP ohne Kompression
+   const ce=new DataView(new ArrayBuffer(46));ce.setUint32(0,0x02014b50,true);ce.setUint16(4,20,true);ce.setUint16(6,20,true);ce.setUint16(14,0x21,true);ce.setUint32(16,c,true);ce.setUint32(20,d.length,true);ce.setUint32(24,d.length,true);ce.setUint16(28,nb.length,true);ce.setUint32(42,off,true);cen.push(new Uint8Array(ce.buffer),nb);off+=30+nb.length+d.length}
+  const cs=cen.reduce((a,u)=>a+u.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);return new Blob([...parts,...cen,new Uint8Array(e.buffer)])};
+ const saveB=async(fn,bl)=>{if(typeof DLS!=="undefined"&&DLS){try{await DLS.save({filename:fn,data:bl});msg(T.saved+": "+fn)}catch(e){msg(e&&e.code==="declined"?CL.declined:e&&e.code?"Could not save "+fn+" ("+e.code+")":CL.fail)}return}const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(T.saved+": "+fn)};
+ const busy=(on)=>["xwstl","xwscad2","xwall"].forEach(id=>{const b=$(id);if(b)b.disabled=on});
+ const stlF=async()=>{busy(true);try{const b=await toSTL();await saveB(slug()+"-print.stl",new Blob([b]))}catch(e){console.warn(e);$("xwstlmsg").textContent="The STL could not be rendered here ("+(e&&e.message||e)+"). Download the OpenSCAD model instead and export the STL in OpenSCAD (F6, then F7).";msg(CL.fail)}busy(false)};
+ const scadF=()=>saveB(slug()+"-openscad.zip",zip([[slug()+".scad",$("scad").value]])),sheetF=()=>saveF(slug()+"-"+T.fn+".md",sheet(),"text/markdown");
  const sum=()=>{const w=document.querySelectorAll("#clist li").length,sp=specs();$("xwsum").innerHTML=[[T.check,tx($("cverdict")).slice(0,90)],[T.spec,sp.slice(0,4).map(x=>x[0]).join(" · ")],[T.print,($("scad").value.split("\n").length)+" lines OpenSCAD"],[T.paint,paintPlan().length+" steps"],[T.prod,($("prod").value.split(/\s+/).length)+" words"]].map(([h,v])=>`<div><b>${esc(h)}</b><span>${esc(v)}</span></div>`).join("")};
  const go=i=>{wi=Math.max(0,Math.min(N-1,i));WZ.querySelectorAll(".wsteps button").forEach((b,k)=>{b.setAttribute("aria-selected",String(k===wi));b.tabIndex=k===wi?0:-1});WZ.querySelectorAll(".wpane").forEach((p,k)=>p.hidden=k!==wi);$("xwback").disabled=wi===0;$("xwnext").textContent=wi===N-1?T.done:T.next;$("xwprog").textContent=(wi+1)+" / "+N;if(wi===N-1)sum();if(wi===4)xpAuto();if(wi===1)tkOn();else tkOff();WZ.querySelector(".wbody").scrollTop=0};
  let xpK="";const xpAuto=(force)=>{const k=JSON.stringify([T3&&T3.key,D.ballast,D.balpos,D.rattle,D.name,D.finMat,BK&&BK.fast]);if(!force&&k===xpK)return;$("xpmsg").textContent="Rendering…";setTimeout(()=>{let ok=false;try{ok=explodeView($("xpcv"))}catch(e){console.warn(e)}xpK=ok?k:"";$("xpmsg").textContent=ok?"":"3D view needed for the exploded view"},30)};
@@ -1418,7 +1437,7 @@ function explodeView(cv){if(!T3||!T3.root||!window.THREE)return false;build3D();
  WZ.querySelector(".wsteps").onclick=e=>{const b=e.target.closest("[data-ws]");if(b)go(+b.dataset.ws)};
  WZ.querySelector(".wsteps").onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(wi+(e.key==="ArrowRight"?1:-1));$("ws"+wi).focus()}};
  WZ.addEventListener("click",e=>{if(e.target===WZ)close()});
- $("xwscad").onclick=scadF;$("xwscad2").onclick=scadF;$("xwsheet").onclick=sheetF;$("xwall").onclick=async()=>{await sheetF();await scadF()};$("xw3d").onclick=()=>$("v3dshot").click()}
+ $("xwscad").onclick=scadF;$("xwstl").onclick=stlF;$("xwscad2").onclick=stlF;$("xwsheet").onclick=sheetF;$("xwall").onclick=async()=>{busy(true);let files=[[slug()+".scad",$("scad").value],[slug()+"-"+T.fn+".md",sheet()]];try{files.unshift([slug()+"-print.stl",await toSTL()])}catch(e){console.warn(e)}await saveB(slug()+"-package.zip",zip(files));busy(false)};$("xw3d").onclick=()=>$("v3dshot").click()}
 $("card").onclick=exportCard;$("lineup").onclick=exportLineup;$("stencil").onclick=exportStencil;
 $("prod").addEventListener("input",()=>{if(!prodEdited){prodEdited=true;msg("Edited by hand: it no longer follows the design. Press Regenerate to rebuild it.")}});$("regenprod").onclick=()=>prodOut(true);
 $("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
