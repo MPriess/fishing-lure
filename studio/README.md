@@ -37,7 +37,8 @@ Alle Hinweise im Köder-Check sind Faustregeln aus Angelpraxis und Literatur, ke
 
 ## Ausgaben
 
-- **Export-Assistent** (Datei → Export…, Strg+Umschalt+E): fünf Schritte – Prüfen (Köder-Check mit Austrimmen und Bedingungen), 3D-Druck (OpenSCAD-Code, .scad-Download), Lackieren (Lackierplan, Schablone), Vermarkten (Produkttext, Datenblatt, Farbreihe, 3D-Bild) und Paket (Produktionsblatt als Markdown mit Checkliste, Daten, Lackierplan, Produkttext und Design-Code, dazu das .scad-Modell).
+- **Export-Assistent** (Datei → Export…, Strg+Umschalt+E): sechs Schritte – Prüfen (Köder-Check mit Austrimmen und Bedingungen), Beckentest, 3D-Druck (OpenSCAD-Code, .scad-Download), Lackieren (Lackierplan, Schablone), Vermarkten (Produkttext, Datenblatt, Farbreihe, 3D-Bild; im Bass-Studio auch die Explosionszeichnung) und Paket (Produktionsblatt als Markdown mit Checkliste, Beckentest, Daten, Lackierplan, Produkttext und Design-Code, dazu das .scad-Modell).
+- **Beckentest:** Der Köder wird mit gleichmäßigem Tempo durch 1 m stehendes Wasser geleiert, von der Seite und von oben gezeigt, angetrieben von der Laufsimulation. Jeder Durchgang misst Ausschlag, Schlagfrequenz, Kopfbewegung und Spur und gibt ein Urteil (läuft sauber, keine Aktion, zieht zur Seite, bricht aus); Tempo-Regler, Pause, Neustart.
 
 - **OpenSCAD-Modell:** Segmente mit Zunge-Gabel-Gelenken und Stiften, Schnur- und Bauchösen (mitwachsend), Ballastkammer, Rassel, TPU-Flosse; `layout = "print"` legt alle Teile aufs Bett. Geprüft: wasserdicht, Gelenke kollisionsfrei bis zum Anschlag.
 - **Explosionszeichnung (Bass-Studio, PNG 1800×1000):** Blueprint-Blatt mit allen Teilen auseinandergezogen (Segmente, gedruckte Gelenkstifte, Flossen, 3D-Augen, Schnuröse, Blei, Rassel, Sprengringe, Drillinge), gepunkteten Einbaulinien und Beschriftung; rechts der lackierte Köder, unten der Datenkasten. Im Export-Assistenten unter „Marketing“.

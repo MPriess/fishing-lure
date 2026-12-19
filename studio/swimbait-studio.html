@@ -45,6 +45,7 @@ dialog.wiz[open]{display:flex;flex-direction:column}.whead,.wsteps,.wfoot{flex:n
 .wbody{overflow:auto;padding:14px 16px;flex:1 1 auto;min-height:0}.wbody .check{border:0;padding:0}.wbody textarea{min-height:240px}
 .wfoot{display:flex;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}.wprog{margin-left:auto;font-size:12px;color:var(--mute)}
 .wbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wbtns button{flex:0 1 auto}.wbody>.wpane>.hint:first-child{margin-top:0}
+#tkcv{display:block;width:100%;height:auto;aspect-ratio:1200/600;border:1px solid var(--line);background:#cfe6ea}.tkctl{align-items:center}
 .wsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.wsum div{border:1px solid var(--line);padding:10px 12px}.wsum b{display:block;font-size:13px}.wsum span{font-size:12px;color:var(--mute)}
 @media(max-width:620px){dialog.wiz{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;box-shadow:none;border:0}}
 .views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line)}   /* Draufsicht und 3D nebeneinander */
@@ -234,7 +235,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 </aside>
 <dialog id="xwiz" class="wiz" aria-labelledby="xwizt">
  <div class="whead"><h2 id="xwizt">Export</h2><span class="hint" id="xwname" style="margin:0"></span><button id="xwclose" aria-label="Schließen">×</button></div>
- <div class="wsteps" role="tablist"><button role="tab" data-ws="0" id="ws0">1 · Prüfen</button><button role="tab" data-ws="1" id="ws1">2 · 3D-Druck</button><button role="tab" data-ws="2" id="ws2">3 · Lackieren</button><button role="tab" data-ws="3" id="ws3">4 · Vermarkten</button><button role="tab" data-ws="4" id="ws4">5 · Paket</button></div>
+ <div class="wsteps" role="tablist"><button role="tab" data-ws="0" id="ws0">1 · Prüfen</button><button role="tab" data-ws="1" id="ws1">2 · Beckentest</button><button role="tab" data-ws="2" id="ws2">3 · 3D-Druck</button><button role="tab" data-ws="3" id="ws3">4 · Lackieren</button><button role="tab" data-ws="4" id="ws4">5 · Vermarkten</button><button role="tab" data-ws="5" id="ws5">6 · Paket</button></div>
  <div class="wbody">
   <section class="wpane" role="tabpanel" aria-labelledby="ws0"><p class="hint">Vor dem Druck den Köder-Check durchgehen. „Austrimmen“ setzt Füllgrad oder Blei; die Bedingungen ändern die Hinweise.</p>
   <div class="check" id="checkbox">
@@ -249,7 +250,12 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <ul id="clist"></ul>
   </div>
   </section>
-  <section class="wpane" role="tabpanel" aria-labelledby="ws1" hidden>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws1" hidden><p class="hint">Virtuelles Testbecken: Der Köder wird mit gleichmäßigem Tempo durch 1 m stehendes Wasser geleiert. Segmente und Schwanz bewegen sich nach der Laufsimulation; jeder Durchgang wird gemessen.</p>
+   <canvas id="tkcv" width="1200" height="600" role="img" aria-label="Beckentest"></canvas>
+   <div class="wbtns tkctl"><button id="tkplay" class="pri">Pause</button><button id="tkreset">Neu starten</button><label class="mini" for="tkspd" style="flex:0 1 260px">Tempo<output id="tkspdo"></output><input type="range" id="tkspd" min=".05" max=".9" step=".01"></label></div>
+   <div id="tkres" class="wsum" style="margin-top:10px"></div>
+  </section>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws2" hidden>
   <p class="hint" style="margin:0 0 10px">Druckfertiges OpenSCAD-Modell: Segmente mit Zungen-Gabel-Scharnier und angeschrägten Gelenkflächen (etwa ±30° Ausschlag), gedruckte Gelenkstifte, Schnuröse an der Nase und Hakenöse am Bauch. Maße in mm, Nase bei +x. Mit <code>layout = "print"</code> liegen die Teile auseinandergezogen für den Slicer.</p>
   <div class="code">
     <textarea id="scad" aria-label="OpenSCAD-Code" spellcheck="false" style="min-height:140px"></textarea>
@@ -257,17 +263,17 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </div>
 <div class="wbtns"><button id="xwscad">.scad herunterladen</button></div>
   </section>
-  <section class="wpane" role="tabpanel" aria-labelledby="ws2" hidden>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws3" hidden>
   <p class="hint" style="margin:0 0 10px">Reihenfolge fürs Airbrush, vom rohen Körper bis zum Klarlack. Die Farbfelder sind die Studiofarben; nächstliegende Farbe mischen oder wählen.</p>
   <ol id="paint" class="paint"></ol><div class="cbtn" style="margin-top:10px"><button id="copypaint">Kopieren</button></div>
 <div class="wbtns"><button id="stencil" title="Lackierschablone der Seite 1:1 als SVG speichern (Umriss, Binden, Auge, Kiemen, Gelenke)">Schablone</button></div>
   </section>
-  <section class="wpane" role="tabpanel" aria-labelledby="ws3" hidden>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws4" hidden>
   <p class="hint" style="margin:0 0 10px">Ein Beschreibungstext für Shop oder Verpackung, gebaut aus den Kennwerten und dem Köder-Check. Er läuft beim Entwerfen mit.</p>
   <div class="code"><textarea id="prod" aria-label="Produkttext" spellcheck="false" style="min-height:220px"></textarea><div class="cbtn"><button id="regenprod" title="Von Hand bearbeitet: läuft nicht mehr mit dem Entwurf mit. „Neu erzeugen“ baut ihn neu.">Neu erzeugen</button><button id="copyprod">Kopieren</button></div></div>
 <div class="wbtns"><button id="card" title="Datenblatt dieses Köders als PNG speichern">Datenblatt</button><button id="lineup" title="Diesen Körper in allen sechs Lackschemata als PNG speichern">Farbreihe</button><button id="xw3d">3D-Bild (PNG)</button></div>
   </section>
-  <section class="wpane" role="tabpanel" aria-labelledby="ws4" hidden><p class="hint">Alles für die Werkstatt in zwei Dateien: das Produktionsblatt (Checkliste, Daten, Lackierplan, Produkttext, Design-Code) und das OpenSCAD-Modell.</p>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws5" hidden><p class="hint">Alles für die Werkstatt in zwei Dateien: das Produktionsblatt (Checkliste, Daten, Lackierplan, Produkttext, Design-Code) und das OpenSCAD-Modell.</p>
    <div id="xwsum" class="wsum"></div>
    <div class="wbtns"><button id="xwsheet">Produktionsblatt herunterladen (.md)</button><button id="xwscad2">.scad herunterladen</button><button id="xwall" class="pri">Beides herunterladen</button></div>
   </section>
@@ -551,13 +557,13 @@ function simMake(D,g){const ppm=(g.xMax-g.x0)/D.len,mm=v=>v/ppm/1000,rho=1000;
  const segs=[];for(let k=0;k<ends.length-1;k++){const s0=ends[k],s1=ends[k+1];let V=0,Al=0;for(let q=0;q<10;q++){const s=s0+(s1-s0)*(q+.5)/10,h=hAt(s);V+=Math.PI/4*h*h*Wr*(s1-s0)/10;Al+=h*(s1-s0)/10}segs.push({a:k,b:k+1,l:s1-s0,V,Al,hm:Al/(s1-s0)})}
  {const l=tip-ends[ends.length-1];segs.push({a:ends.length-1,b:ends.length,l,V:0,Al:finH*l*.6,hm:finH*.6,fin:1})}
  const Vt=segs.reduce((a,s)=>a+s.V,0)||1;for(const s of segs){const ma=rho*Math.PI/4*s.hm*s.hm*s.l*(s.fin?.3:1)+mass*s.V/Vt;nodes[s.a].m+=ma/2;nodes[s.b].m+=ma/2}
- return{nodes,segs,H,Wr,finH,stop:(D.jstop||30)*Math.PI/180,tpu:D.finMat==="tpu",CL:.8+1.6*D.tremble,q:.05,dq:0,t:0,acc:0}}
+ return{nodes,segs,H,Wr,finH,stop:(D.jstop||30)*Math.PI/180,tpu:D.finMat==="tpu",CL:.8+1.6*D.tremble,fr:2e-4*(mass/.097)*(D.len/178),q:.05,dq:0,t:0,acc:0}}   // Gelenkreibung wächst mit Gewicht und Größe der Stifte
 function simStep(S,dt,U){const{nodes,segs}=S,rho=1000,ne=nodes.length-2;
  for(const n of nodes){n.fx=0;n.fy=0}
  for(const s of segs){const A=nodes[s.a],B=nodes[s.b],tx=(A.x-B.x)/s.l,ty=(A.y-B.y)/s.l,nx=-ty,ny=tx,vx=((A.x-A.px)+(B.x-B.px))/2/dt,vy=((A.y-A.py)+(B.y-B.py))/2/dt,vn=vx*nx+vy*ny,vt=vx*tx+vy*ty;   // Wasser ruht, der Köder bewegt sich
   const Fn=-.5*rho*1.1*s.Al*vn*Math.abs(vn),Ft=-.5*rho*.02*s.Al*3*vt*Math.abs(vt),fx=Fn*nx+Ft*tx,fy=Fn*ny+Ft*ty;A.fx+=fx/2;A.fy+=fy/2;B.fx+=fx/2;B.fy+=fy/2}
  for(let k=1;k<segs.length-1;k++){const s0=segs[k-1],s1=segs[k],A=nodes[s0.a],J=nodes[s0.b],B=nodes[s1.b],r=Math.atan2(J.y-B.y,J.x-B.x)-Math.atan2(A.y-J.y,A.x-J.x),rp=Math.atan2(J.py-B.py,J.px-B.px)-Math.atan2(A.py-J.py,A.px-J.px),w=(r-rp)/dt;   // Gelenkreibung und Rückstellung durch die Anströmung
-  const tau=-2e-4*Math.tanh(w/.3)-.5*rho*U*U*s1.Al*s1.l*.12*Math.sin(r),nx=-(J.y-B.y)/s1.l,ny=(J.x-B.x)/s1.l;B.fx-=tau/s1.l*nx;B.fy-=tau/s1.l*ny;J.fx+=tau/s1.l*nx;J.fy+=tau/s1.l*ny}
+  const tau=-S.fr*Math.tanh(w/.3)-.5*rho*U*U*s1.Al*s1.l*.12*Math.sin(r),nx=-(J.y-B.y)/s1.l,ny=(J.x-B.x)/s1.l;B.fx-=tau/s1.l*nx;B.fy-=tau/s1.l*ny;J.fx+=tau/s1.l*nx;J.fy+=tau/s1.l*ny}
  if(U>.005){const E=nodes[ne],Dw=S.H*S.Wr*.9,ws=2*Math.PI*.2*U/Dw,ddq=-.3*ws*(S.q*S.q-1)*S.dq-ws*ws*S.q+12/Dw*E.ay;S.dq+=ddq*dt;S.q=Math.max(-2.5,Math.min(2.5,S.q+S.dq*dt));   // Wirbelablösung an der Schwanzwurzel
   const FL=.5*rho*U*U*Dw*S.finH*.8*S.CL/2*S.q;E.fy+=FL/2;nodes[ne+1].fy+=FL/2}
  {const N0=nodes[0],T=.5*rho*U*U*(.4*Math.PI/4*S.H*S.H*S.Wr+.02*segs.reduce((a,s)=>a+s.Al,0)),vy=(N0.y-N0.py)/dt;N0.fy+=-T*N0.y/.1-.5*rho*1.2*.0004*.3*vy*Math.abs(vy)*50}   // die Schnur führt die Nase
@@ -570,7 +576,7 @@ function simLat(S,s){let acc=0;const L=S.segs.length;for(let k=0;k<L;k++){const 
 function simRun(D,g,U,secs){const S=simMake(D,g),dt=1/800,n=Math.round(secs/dt),m0=n-Math.round(2/dt);let tail=0,head=0,last=0,tc=[];for(let i=0;i<n;i++){simStep(S,dt,U);if(i>=m0){const N=S.nodes,ty=N[N.length-1].y-N[0].y;tail=Math.max(tail,Math.abs(N[N.length-1].y));head=Math.max(head,Math.abs(N[0].y));if(last<0&&ty>=0)tc.push(S.t);last=ty}}
  const f=tc.length>1?(tc.length-1)/(tc[tc.length-1]-tc[0]):0;return{tail:tail*1000,head:head*1000,f}}
 const SIMC=new Map();let SIMQ=null;const simKey=(D,sp)=>JSON.stringify([D.len,D.hr,D.tp,D.belly,D.hump,D.nose,D.stalk,D.wr,D.joints,D.jspread,D.jstop,D.tail,D.tailSize,D.finMat,D.tremble,D.mat,D.fil,D.wall,D.infill,D.ballast,D.coat,sp?D.speed:0]);
-function simCalc(D,g){const r=simRun(D,g,Math.max(.03,D.speed),3.5);let u0=.35;for(const U of[.05,.08,.11,.14,.18,.23,.29]){if(U>=D.speed){u0=Math.min(u0,U);break}const q=simRun(D,g,U,2.2);if(q.tail>=Math.max(3,.4*r.tail)){u0=U;break}}return Object.assign(r,{u0})}
+function simCalc(D,g){const sp=Math.max(.03,D.speed),r=simRun(D,g,sp,3.5);let u0=sp;if(r.tail>=3){for(const U of[.05,.08,.11,.14,.18,.23,.29,.37]){if(U>=sp)break;const q=simRun(D,g,U,2.2);if(q.tail>=Math.max(3,.4*r.tail)){u0=U;break}}}else{u0=Infinity;for(const U of[sp*1.4,sp*2,sp*3,.9]){if(U>.9)continue;const q=simRun(D,g,U,2.5);if(q.tail>=3){u0=U;break}}}return Object.assign(r,{u0})}   // Anlaufgeschwindigkeit: kleinstes Tempo mit sichtbarem Ausschlag
 function simStats(D,g,sync){const k=simKey(D,1);if(SIMC.has(k))return SIMC.get(k);if(sync){const v=simCalc(D,g);SIMC.set(k,v);return v}
  if(!SIMQ){const Dc=JSON.parse(JSON.stringify(D));SIMQ=setTimeout(()=>{SIMQ=null;try{const gg=geom(Dc);SIMC.set(simKey(Dc,1),simCalc(Dc,gg));if(SIMC.size>40)SIMC.delete(SIMC.keys().next().value);stats()}catch(e){console.warn(e)}},BK&&BK.fast?400:120)}return null}   // Kennwerte im Hintergrund, nach dem Ziehen eines Reglers
 let LIVE={k:null,S:null};function simLive(g){const k=simKey(D,0);if(LIVE.k!==k){if(LIVE.S&&BK&&BK.fast)return LIVE.S;LIVE={k,S:simMake(D,g)};for(let i=0;i<1600;i++)simStep(LIVE.S,1/800,Math.max(.03,D.speed))}return LIVE.S}
@@ -863,7 +869,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*100;
  else if(D.len<=130)add(1,"Größer als üblich",`${D.len} mm spricht vor allem größere Barsche an; im tiefen Winter sind 40–90 mm üblich.`);
  else if(D.len<=180)add(1,"Großbarsch-Format",`${D.len} mm zielt auf große Barsche; kleine können ihn kaum einsaugen. Für Masse im tiefen Winter sind 40–90 mm üblich.`);
  else add(0,"Sehr groß für Barsch",`${D.len} mm – das ist eher Hechtformat. Für Barsch auf höchstens 180 mm, im Winter meist 40–90 mm.`);
- if(K.u0!=null){const fs=v=>v.toFixed(2).replace(".",",")+" m/s";if(D.speed<K.u0)add(0,"Zu langsam zum Schwimmen",`Laut Simulation setzt die Aktion erst bei etwa ${fs(K.u0)} ein; bei ${fs(D.speed)} läuft der Köder nur geradeaus mit. Schneller einholen oder mehr Gelenke bzw. mehr Aktion wählen.`);else add(1,`Schwimmt ab ${fs(K.u0)}`,`Simulierter Ausschlag ±${Math.round(K.App/2)} mm bei ${(K.fOf(D.speed)).toFixed(1).replace(".",",")} Hz, Kopf ±${(K.head).toFixed(1).replace(".",",")} mm. Darunter bleiben die Gelenke fast gerade.`)}
+ if(K.u0!=null){const fs=v=>v.toFixed(2).replace(".",",")+" m/s";if(!isFinite(K.u0))add(0,"Kaum Aktion","Selbst bei 0,9 m/s zeigt die Simulation beim gleichmäßigen Einholen fast keinen Ausschlag. Mehr Gelenke, eine TPU-Flosse oder mehr Aktion bringen Leben hinein.");else if(D.speed<K.u0)add(0,"Zu langsam zum Schwimmen",`Laut Simulation setzt die Aktion erst bei etwa ${fs(K.u0)} ein; bei ${fs(D.speed)} läuft der Köder nur geradeaus mit. Schneller einholen oder mehr Gelenke bzw. mehr Aktion wählen.`);else add(1,`Schwimmt ab ${fs(K.u0)}`,`Simulierter Ausschlag ±${Math.round(K.App/2)} mm bei ${(K.fOf(D.speed)).toFixed(1).replace(".",",")} Hz, Kopf ±${(K.head).toFixed(1).replace(".",",")} mm. Darunter bleiben die Gelenke fast gerade.`)}
  add(1,`Druckwelle ${K.press<.6?"dezent":K.press<1.4?"mittel":"stark"}`,K.press<.6?"Wenig Wasserverdrängung: unauffällig in klarem Wasser, im trüben schwer zu orten.":K.press<1.4?"Spürbar über die Seitenlinie auf kurze Distanz, ohne aufdringlich zu sein.":"Viel Druck: Barsche orten ihn auch in trübem Wasser und im Dunkeln über die Seitenlinie.");
  if(D.rig==="single"||D.rig==="both"){const g=BK?BK.g:geom(D),ppm=(g.xMax-g.x0)/D.len,p=g.at(hookT(g)),w=(p.b-p.t)/ppm*D.wr*(D.mat==="soft"||D.mat==="tpe"?.6:1),[hs,gap]=hookFor(D.len),ok=w<=gap;   // weiches Gummi gibt beim Biss etwa 40 % nach
   add(ok,`Haken: Größe ${hs}`,`Für ${D.len} mm Länge ist etwa Größe ${hs} üblich (Bogenweite rund ${String(gap).replace(".",",")} mm, je nach Hersteller). Die Hakenspitze sitzt bei einem Drittel der Länge.`+(ok?"":` Der Körper ist dort zusammengedrückt noch etwa ${Math.round(w)} mm breit – zu dick für den Bogen, Bisse werden schlecht verwertet. Schlanker machen oder größeren Haken wählen.`));
@@ -1238,18 +1244,66 @@ function shot3D(){const W=2400,H=1350,r=T3.r,c=r.domElement,ow=T3.w,oh=T3.h,pr=r
   if(DLS){try{await DLS.save({filename:fn,data:bl});msg("3D-Bild gespeichert")}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}
   const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg("3D-Bild gespeichert")},"image/png")};
 // Export-Assistent: Prüfen → 3D-Druck → Lackieren → Vermarkten → Paket / export wizard
-{const WZ=$("xwiz"),N=5,T={"back": "Zurück", "next": "Weiter", "done": "Fertig", "saved": "Gespeichert", "steps": ["Prüfen", "3D-Druck", "Lackieren", "Vermarkten", "Paket"], "fn": "produktion", "h": "Produktionsblatt", "spec": "Daten", "check": "Köder-Check", "paint": "Lackierplan", "print": "3D-Druck", "prod": "Produkttext", "code": "Design-Code", "printnote": "OpenSCAD-Modell in der gleichnamigen .scad-Datei. Mit F6 rendern, als STL exportieren und, wo das Modell es zulässt, ohne Stützen drucken."};let wi=0;
+{const WZ=$("xwiz"),N=6,T={"back": "Zurück", "next": "Weiter", "done": "Fertig", "saved": "Gespeichert", "steps": ["Prüfen", "3D-Druck", "Lackieren", "Vermarkten", "Paket"], "fn": "produktion", "h": "Produktionsblatt", "spec": "Daten", "check": "Köder-Check", "paint": "Lackierplan", "print": "3D-Druck", "prod": "Produkttext", "code": "Design-Code", "printnote": "OpenSCAD-Modell in der gleichnamigen .scad-Datei. Mit F6 rendern, als STL exportieren und, wo das Modell es zulässt, ohne Stützen drucken."};let wi=0;
  const slug=()=>(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"swimbait";
  const saveF=async(fn,txt,type)=>{const bl=new Blob([txt],{type});if(typeof DLS!=="undefined"&&DLS){try{await DLS.save({filename:fn,data:bl});msg(T.saved+": "+fn)}catch(e){msg(e&&e.code==="declined"?CL.declined:CL.fail)}return}
   const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(T.saved+": "+fn)};
  const specs=()=>[...document.querySelectorAll("#specs .spec")].map(e=>[e.querySelector("b").textContent,e.querySelector("span").textContent]);
  const tx=el=>[...el.querySelectorAll(":scope > *")].map(c=>c.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join(" — ")||el.textContent.trim(),checks=()=>[...document.querySelectorAll("#clist li")].map(li=>{const st=li.querySelector("strong"),sp=li.querySelector("span");return"- ["+(li.classList.contains("ok")?"x":" ")+"] **"+(st?st.textContent:"")+"** — "+(sp?sp.textContent.slice(st?st.textContent.length:0):li.textContent).trim()});
- const sheet=()=>{const L=["# "+(D.name||"Swimbait")+" · "+T.h,"","## "+T.spec,...specs().map(([b,s])=>"- "+s+": "+b),"","## "+T.check,tx($("cverdict")),...checks(),"","## "+T.print,T.printnote,"","## "+T.paint,...paintText().split("\n").slice(1),"","## "+T.prod,$("prod").value,"","## "+T.code,"```",$("code").value,"```",""];return L.join("\n")};
+ const sheet=()=>{const L=["# "+(D.name||"Swimbait")+" · "+T.h,"","## "+T.spec,...specs().map(([b,s])=>"- "+s+": "+b),"","## "+T.check,tx($("cverdict")),...checks(),"","## "+T.print,T.printnote,"","## "+T.paint,...paintText().split("\n").slice(1),"","## "+T.prod,$("prod").value,"","## "+T.code,"```",$("code").value,"```",""];if(TKR.n){const tr=TKR.last;L.splice(L.indexOf("## "+T.print),0,"## "+TT.sheet,...tr.map(([h,v])=>"- "+h+": "+v),"")}return L.join("\n")};
  const scadF=()=>saveF(slug()+".scad",$("scad").value,"text/plain"),sheetF=()=>saveF(slug()+"-"+T.fn+".md",sheet(),"text/markdown");
  const sum=()=>{const w=document.querySelectorAll("#clist li").length,sp=specs();$("xwsum").innerHTML=[[T.check,tx($("cverdict")).slice(0,90)],[T.spec,sp.slice(0,4).map(x=>x[0]).join(" · ")],[T.print,($("scad").value.split("\n").length)+" Zeilen OpenSCAD"],[T.paint,paintPlan().length+" Schritte"],[T.prod,($("prod").value.split(/\s+/).length)+" Wörter"]].map(([h,v])=>`<div><b>${esc(h)}</b><span>${esc(v)}</span></div>`).join("")};
- const go=i=>{wi=Math.max(0,Math.min(N-1,i));WZ.querySelectorAll(".wsteps button").forEach((b,k)=>{b.setAttribute("aria-selected",String(k===wi));b.tabIndex=k===wi?0:-1});WZ.querySelectorAll(".wpane").forEach((p,k)=>p.hidden=k!==wi);$("xwback").disabled=wi===0;$("xwnext").textContent=wi===N-1?T.done:T.next;$("xwprog").textContent=(wi+1)+" / "+N;if(wi===N-1)sum();WZ.querySelector(".wbody").scrollTop=0};
- window.openWiz=i=>{codeOut();try{prodOut()}catch(e){}$("xwname").textContent=D.name||"";go(i||0);if(WZ.showModal){if(!WZ.open)WZ.showModal()}else WZ.setAttribute("open","")};
- const close=()=>{if(WZ.close)WZ.close();else WZ.removeAttribute("open")};
+ const go=i=>{wi=Math.max(0,Math.min(N-1,i));WZ.querySelectorAll(".wsteps button").forEach((b,k)=>{b.setAttribute("aria-selected",String(k===wi));b.tabIndex=k===wi?0:-1});WZ.querySelectorAll(".wpane").forEach((p,k)=>p.hidden=k!==wi);$("xwback").disabled=wi===0;$("xwnext").textContent=wi===N-1?T.done:T.next;$("xwprog").textContent=(wi+1)+" / "+N;if(wi===N-1)sum();if(wi===1)tkOn();else tkOff();WZ.querySelector(".wbody").scrollTop=0};
+
+ // Beckentest: gleichmäßiges Einholen durch 1 m stehendes Wasser, Laufsimulation, Messung je Durchgang / tank test
+ const TT={"tail": "Ausschlag", "beat": "Schlagfrequenz", "head": "Kopf", "track": "Spur", "verdict": "Ergebnis", "ok": "Läuft sauber", "none": "Keine Aktion bei diesem Tempo", "blow": "Bricht aus", "drift": "Zieht zur Seite", "straight": "gerade", "off": "seitlich versetzt", "pass": "Durchgang", "measuring": "misst…", "sheet": "Beckentest", "pause": "Pause", "play": "Start", "side": "Beckentest · Seite", "top": "Von oben"};const TKR={on:false,run:true,S:null,raf:0,last:[],n:0};const um=v=>v.toFixed(1).replace(".",",")+" mm",us=v=>v.toFixed(2).replace(".",",")+" m/s";
+ const tkNew=()=>{const g=BK.g;TKR.S=simMake(D,g);TKR.t=0;TKR.x0=TKR.S.nodes[0].x;TKR.trail=[];TKR.m={tail:0,head:0,drift:0,cr:[],last:0,ok:true};TKR.bub=TKR.bub||Array.from({length:40},()=>[Math.random(),Math.random(),.3+Math.random()*.7])};
+ const tkU=()=>+$("tkspd").value;
+ const tkDraw=()=>{const cv=$("tkcv"),x=cv.getContext("2d"),W=1200,S=TKR.S,g=BK.g,N=S.nodes,ppm=(g.xMax-g.x0)/D.len,sc=1.06,L0=60,L1=1140,yS=60,yW=86,yB=372,yc=232,f=sc/ppm,U=tkU();
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,600);
+  // Seitenansicht: Becken
+  let gr=x.createLinearGradient(0,yW,0,yB);gr.addColorStop(0,"#d6eef2");gr.addColorStop(1,"#8fc3cd");x.fillStyle="#eef4f5";x.fillRect(0,0,W,600);x.fillStyle=gr;x.fillRect(L0,yW,L1-L0,yB-yW);
+  x.save();x.beginPath();x.rect(L0,yW,L1-L0,yB-yW);x.clip();x.globalAlpha=.18;x.strokeStyle="#fff";x.lineWidth=2;for(let k=0;k<9;k++){x.beginPath();for(let px=L0;px<=L1;px+=10){const yy=yW+18+k*30+Math.sin(px*.02+TKR.t*1.6+k)*6+Math.sin(px*.007-TKR.t*.9)*5;px===L0?x.moveTo(px,yy):x.lineTo(px,yy)}x.stroke()}x.globalAlpha=1;
+  for(const b of TKR.bub){b[1]-=.0016*b[2];if(b[1]<0){b[1]=1;b[0]=Math.random()}const bx=L0+b[0]*(L1-L0)+Math.sin(TKR.t*2+b[2]*9)*3,by=yW+b[1]*(yB-yW-30);x.strokeStyle="rgba(255,255,255,.7)";x.lineWidth=1;x.beginPath();x.arc(bx,by,1.2+b[2]*1.6,0,7);x.stroke()}x.restore();
+  gr=x.createLinearGradient(0,yB-26,0,yB);gr.addColorStop(0,"#d9c79f");gr.addColorStop(1,"#b59f72");x.fillStyle=gr;x.beginPath();x.moveTo(L0,yB-18);for(let px=L0;px<=L1;px+=20)x.lineTo(px,yB-20+Math.sin(px*.05)*3);x.lineTo(L1,yB);x.lineTo(L0,yB);x.fill();
+  x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=1.5;x.beginPath();for(let px=L0;px<=L1;px+=6){const yy=yW+Math.sin(px*.05+TKR.t*3)*1.5;px===L0?x.moveTo(px,yy):x.lineTo(px,yy)}x.stroke();
+  x.strokeStyle="#1a1a1a";x.lineWidth=3;x.strokeRect(L0-2,yS,L1-L0+4,yB-yS+2);x.fillStyle="rgba(255,255,255,.25)";x.fillRect(L0+6,yS+4,12,yB-yS-8);
+  // Schnur zur Rolle
+  const nX=L1-60-(N[0].x-TKR.x0)*1000*sc,nY=yc+(D.tieH||0)*g.Hp*f*.35;
+  x.strokeStyle="rgba(30,30,30,.65)";x.lineWidth=1;x.beginPath();x.moveTo(nX-2,nY);x.lineTo(L0-2,nY);x.lineTo(L0-30,yS-30);x.stroke();x.fillStyle="#1a1a1a";x.beginPath();x.arc(L0-30,yS-30,9,0,7);x.fill();x.fillStyle="#eef4f5";x.beginPath();x.arc(L0-30,yS-30,3,0,7);x.fill();
+  // Köder von der Seite: Segmente perspektivisch verkürzt nach ihrem Winkel aus der Simulation
+  const img=BK.base,k=img.width/DW,sy0=g.cy-g.Hp*1.05,sy1=g.cy+g.Hp*1.05,ends=[g.x0];for(let j=0;j<D.joints;j++)ends.push(g.at(jointT(j,D)).x);ends.sort((a,b)=>a-b);ends.push(g.xe);
+  let X=nX;x.save();x.globalAlpha=1-.5*(D.ghost||0);
+  for(let i=0;i<ends.length-1;i++){const sg=S.segs[i],A=N[sg.a],B=N[sg.b],c=Math.abs(Math.cos(Math.atan2(A.y-B.y,A.x-B.x))),w=(ends[i+1]-ends[i])*f*c;x.drawImage(img,ends[i]*k,sy0*k,(ends[i+1]-ends[i])*k,(sy1-sy0)*k,X,yc-(g.cy-sy0)*f,w+.6,(sy1-sy0)*f);X+=w}
+  {const fs=S.segs[S.segs.length-1],A=N[fs.a],B=N[fs.b],pv=S.segs[S.segs.length-2],P=N[pv.a],th=Math.atan2(A.y-B.y,A.x-B.x)-Math.atan2(P.y-A.y,P.x-A.x)+Math.atan2(P.y-A.y,P.x-A.x);x.save();x.setTransform(f,0,0,f,X-g.xe*f,yc-g.cy*f);drawTail(x,BK,th,1);x.restore()}
+  x.restore();
+  // Draufsicht
+  const tY0=410,tY1=590,lane=(tY0+tY1)/2,ls=sc*1.6;gr=x.createLinearGradient(0,tY0,0,tY1);gr.addColorStop(0,"#b7dbe2");gr.addColorStop(.5,"#cde8ec");gr.addColorStop(1,"#b7dbe2");x.fillStyle=gr;x.fillRect(L0,tY0,L1-L0,tY1-tY0);x.strokeStyle="#1a1a1a";x.lineWidth=3;x.strokeRect(L0-2,tY0-2,L1-L0+4,tY1-tY0+4);
+  x.setLineDash([6,6]);x.strokeStyle="rgba(0,0,0,.25)";x.lineWidth=1;x.beginPath();x.moveTo(L0,lane);x.lineTo(L1,lane);x.stroke();x.setLineDash([]);
+  const P=n=>[L1-60-(n.x-TKR.x0)*1000*sc,lane+n.y*1000*ls];
+  x.strokeStyle="rgba(30,30,30,.6)";x.beginPath();x.moveTo(...P(N[0]));x.lineTo(L0,lane);x.stroke();
+  TKR.trail.forEach((q,i)=>{x.fillStyle=`rgba(255,255,255,${(.15+.6*i/TKR.trail.length).toFixed(2)})`;x.beginPath();x.arc(q[0],q[1],1.8,0,7);x.fill()});
+  x.lineCap="round";for(const sg of S.segs){const a=P(N[sg.a]),b=P(N[sg.b]),wd=sg.fin?2:Math.max(3,sg.hm*S.Wr*1000*sc);x.strokeStyle=sg.fin?mix(D.finColor,"#000000",.2):mix(D.back,D.flank,.3);x.lineWidth=wd;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}
+  for(let i=1;i<S.segs.length-1;i++){const q=P(N[S.segs[i].a]);x.fillStyle="#111";x.beginPath();x.arc(q[0],q[1],2.2,0,7);x.fill()}
+  // Beschriftung und Messwerte
+  const chip=(t,px,py)=>{x.font='600 13px "JetBrains Mono",monospace';const w=x.measureText(t).width+14;x.fillStyle="#111";x.fillRect(px,py,w,22);x.fillStyle="#fff";x.textBaseline="middle";x.fillText(t,px+7,py+11);x.textBaseline="alphabetic"};chip(TT.side.toUpperCase(),L0,yS-34);chip(TT.top.toUpperCase(),L0,tY0-30+2);
+  x.font='500 14px "JetBrains Mono",monospace';x.fillStyle="#111";x.textAlign="right";x.fillText(us(U)+" · "+TT.pass+" "+(TKR.n+1),L1,yS-16);x.textAlign="left";
+  x.font='400 12px "JetBrains Mono",monospace';x.fillStyle="#333";x.fillText("1 m",L1-46,yB+16);x.fillStyle="#111";x.fillRect(L1-100,yB+6,94,2)};
+ const tkRes=(final)=>{const m=TKR.m,f0=m.cr.length>1?(m.cr.length-1)/(m.cr[m.cr.length-1]-m.cr[0]):0,Lb=D.len;let v=m.tail<3?TT.none:m.drift>Lb*.12||m.tail>Lb*.4?TT.blow:Math.abs(m.mean||0)>Lb*.05?TT.drift:TT.ok;
+  const R=[[TT.tail,"±"+um(m.tail)],[TT.beat,f0?f0.toFixed(1)+" Hz":"–"],[TT.head,"±"+um(m.head)],[TT.track,m.drift>Lb*.12?TT.off:TT.straight+" (±"+um(m.drift)+")"],[TT.verdict,final?v:TT.measuring]];if(final){TKR.last=[[TT.pass,us(tkU())],...R];TKR.n++}
+  $("tkres").innerHTML=R.map(([h,q])=>`<div><b>${esc(h)}</b><span>${esc(q)}</span></div>`).join("")};
+ const tkLoop=()=>{if(!TKR.on)return;const now=performance.now(),dt=Math.min(.05,(now-(TKR.lt||now))/1000);TKR.lt=now;
+  if(TKR.run&&BK){const U=tkU(),S=TKR.S;let n=Math.round(dt*800);for(let i=0;i<n;i++){simStep(S,1/800,U);TKR.t+=1/800;const N=S.nodes,m=TKR.m;if(TKR.t>1.2){const tl=N[N.length-1].y-N[0].y;m.tail=Math.max(m.tail,Math.abs(N[N.length-1].y)*1000);m.head=Math.max(m.head,Math.abs(N[0].y)*1000);m.drift=Math.max(m.drift,Math.abs(N[0].y)*1000);m.sum=(m.sum||0)+N[0].y*1000;m.cnt=(m.cnt||0)+1;m.mean=m.sum/m.cnt;if(m.last<0&&tl>=0)m.cr.push(TKR.t);m.last=tl}}
+   const N=S.nodes,ppx=1060-60-(N[0].x-TKR.x0)*1000*1.06;if(TKR.t%0.05<dt+1e-4){TKR.trail.push([1140-60-(N[N.length-1].x-TKR.x0)*1000*1.06,500+N[N.length-1].y*1000*1.06*1.6]);if(TKR.trail.length>140)TKR.trail.shift()}
+   if(TKR.t>1.2&&Math.round(TKR.t*10)%5===0)tkRes(false);
+   if((N[0].x-TKR.x0)*1000*1.06>1140-60-60-40){tkRes(true);tkNew()}}
+  try{tkDraw()}catch(e){console.warn(e)}TKR.raf=requestAnimationFrame(tkLoop)};
+ window.tkOn=()=>{if(!BK)return;if(!TKR.S||TKR.key!==simKey(D,0)){TKR.key=simKey(D,0);tkNew()}if($("tkspd").value==="0.5"&&!TKR.sp){}if(!TKR.sp){$("tkspd").value=D.speed;TKR.sp=1}$("tkspdo").textContent=us(tkU());TKR.on=true;TKR.lt=0;cancelAnimationFrame(TKR.raf);TKR.raf=requestAnimationFrame(tkLoop)};
+ window.tkOff=()=>{TKR.on=false;cancelAnimationFrame(TKR.raf)};
+ $("tkplay").onclick=()=>{TKR.run=!TKR.run;$("tkplay").textContent=TKR.run?TT.pause:TT.play};$("tkreset").onclick=()=>{tkNew();$("tkres").innerHTML=""};
+ $("tkspd").addEventListener("input",()=>{$("tkspdo").textContent=us(tkU());tkNew()});
+ window.openWiz=i=>{TKR.sp=0;codeOut();try{prodOut()}catch(e){}$("xwname").textContent=D.name||"";go(i||0);if(WZ.showModal){if(!WZ.open)WZ.showModal()}else WZ.setAttribute("open","")};
+ const close=()=>{tkOff();if(WZ.close)WZ.close();else WZ.removeAttribute("open")};
  $("xwopen").onclick=()=>openWiz(0);$("xwclose").onclick=close;$("xwback").onclick=()=>go(wi-1);$("xwnext").onclick=()=>wi===N-1?close():go(wi+1);
  WZ.querySelector(".wsteps").onclick=e=>{const b=e.target.closest("[data-ws]");if(b)go(+b.dataset.ws)};
  WZ.querySelector(".wsteps").onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(wi+(e.key==="ArrowRight"?1:-1));$("ws"+wi).focus()}};
