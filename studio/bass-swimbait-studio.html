@@ -48,6 +48,8 @@ dialog.wiz[open]{display:flex;flex-direction:column}.whead,.wsteps,.wfoot{flex:n
 .xpbox{position:relative}#xpcv{display:block;width:100%;height:auto;aspect-ratio:1800/1000;background:#0a2a6e}#xpmsg{position:absolute;left:12px;bottom:8px;color:#cfe0ff;margin:0}
 #tkres .bad{border-color:#c8281e}#tkres .bad b{color:#c8281e}#tktol{margin-left:8px;font:inherit;min-height:32px}
 #tkcv{display:block;width:100%;height:auto;aspect-ratio:1200/600;border:1px solid var(--line);background:#cfe6ea}.tkctl{align-items:center}
+#clist li{cursor:pointer}#clist li em{display:none;font-style:normal}#clist li.open em{display:block}
+.scadd{margin-top:14px}.scadd summary{cursor:pointer;font-size:13px;color:var(--mute)}.scadd .code{margin-top:8px}
 .wsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.wsum div{border:1px solid var(--line);padding:10px 12px}.wsum b{display:block;font-size:13px}.wsum span{font-size:12px;color:var(--mute)}
 @media(max-width:620px){dialog.wiz{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;box-shadow:none;border:0}}
 .views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line)}   /* Draufsicht und 3D nebeneinander */
@@ -179,7 +181,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 
 <div class="wrap">
 <header>
-  <div class="brand"><div><h1>Bass Swimbait Studio</h1><p class="sub">Design the shape, paint and swim of a hard black bass swimbait.</p></div></div>
+  <div class="brand"><div><h1>Bass Swimbait Studio</h1></div></div>
   <nav class="menubar" id="menubar" aria-label="Menü"></nav>
   <div class="tools">
     <input id="nm" aria-label="Design name" maxlength="40">
@@ -206,7 +208,6 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div class="cbtn"><button id="copy">Copy</button><button id="load">Load code</button></div>
   </div>
 </section>
-<details class="notes"><summary>Notes on the math</summary><p>Hook sizes and gaps are rough guides; every brand sizes differently. Bait-check notes are rules of thumb from bass anglers and pros, not lab results. Depth dims each color exponentially (clear water loses red first, stained tannic water loses blue first); wake mode uses the Kelvin wake angle of 19.5°. Bass vision is approximated as dichromatic (red and green cones): reds and yellow-greens stay distinct, blues and violets turn gray, red fades with depth, stained water costs contrast, low light leaves only brightness. Volume and weight come from the side profile with an elliptical cross-section, solid (3D prints: solid shell, infill, air), plus hooks and weight. Sink rate assumes a body falling flat (drag coefficient 1.1); tail-beat frequency comes from speed and tail swing via a Strouhal number of 0.28. The thump index compares tail area times swing; it is not a measurement. Saved designs live only in this browser; copy the design code to share.</p></details>
 </aside>
 <main class="center">
   <div class="stage">
@@ -221,13 +222,9 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
   </div>
   <div class="views">
       <div class="topbox"><canvas id="top" aria-label="Top view"></canvas><span class="vlab">Top view</span></div>
-    <div class="v3" id="box3d"><div class="chead"><h3 class="vl">3D view</h3><div class="seg" id="v3dview" role="group" aria-label="View angle"><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="front">Front</button><button data-view="persp" aria-pressed="true">3/4</button><button id="v3dwater" aria-pressed="false" title="Show the bait underwater (murk follows the clear/stained view)">Water</button><button id="v3dshot" title="Save the 3D view as a 2400×1350 PNG with transparent background">PNG</button><button id="v3dspin" aria-pressed="false" title="Double-click resets the view">Spin</button></div><span class="hint" id="v3dmsg" style="margin:0">Drag to rotate – the joints swing with the simulation.</span></div><canvas id="v3d" style="display:block;width:100%;height:300px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
+    <div class="v3" id="box3d"><div class="chead"><h3 class="vl">3D view</h3><div class="seg" id="v3dview" role="group" aria-label="View angle"><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="front">Front</button><button data-view="persp" aria-pressed="true">3/4</button><button id="v3dwater" aria-pressed="false" title="Show the bait underwater (murk follows the clear/stained view)">Water</button><button id="v3dshot" title="Save the 3D view as a 2400×1350 PNG with transparent background">PNG</button><button id="v3dspin" aria-pressed="false" title="Double-click resets the view">Spin</button></div><span class="hint" id="v3dmsg" style="margin:0"></span></div><canvas id="v3d" style="display:block;width:100%;height:300px;touch-action:none;cursor:grab;margin-bottom:10px"></canvas></div>
   </div>
   <div class="specsbox"><div class="specs" id="specs"></div></div>
-  <div class="check" id="cmpbox">
-    <div class="chead"><h3>Compare A / B</h3><div class="tools"><button id="pinb">Pin current as B</button><button id="swapb">Swap</button><button id="clearb">Clear</button></div></div>
-    <div id="cmp"></div>
-  </div>
 </main>
 <aside class="insp" aria-label="Design controls">
   <div class="bench">
@@ -239,7 +236,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
  <div class="whead"><h2 id="xwizt">Export</h2><span class="hint" id="xwname" style="margin:0"></span><button id="xwclose" aria-label="Close">×</button></div>
  <div class="wsteps" role="tablist"><button role="tab" data-ws="0" id="ws0">1 · Check</button><button role="tab" data-ws="1" id="ws1">2 · Tank test</button><button role="tab" data-ws="2" id="ws2">3 · 3D print</button><button role="tab" data-ws="3" id="ws3">4 · Paint</button><button role="tab" data-ws="4" id="ws4">5 · Marketing</button><button role="tab" data-ws="5" id="ws5">6 · Package</button></div>
  <div class="wbody">
-  <section class="wpane" role="tabpanel" aria-labelledby="ws0"><p class="hint">Go through the bait check before you print. Auto-trim sets infill or ballast; the conditions change the notes.</p>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws0">
   <div class="check" id="checkbox">
     <div class="chead"><h3>Bait check</h3><button id="trim" title="Set infill (print) or ballast so the bait floats, suspends or sinks as the chosen retrieve wants">Auto-trim</button><button id="suggest" title="Pick preset, retrieve and speed for the water temperature, clarity and light">Suggest for conditions</button>
       <label class="mini" for="i_temp" style="flex:0 1 190px">Water<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="38" max="88" step="1"></label>
@@ -250,37 +247,39 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <ul id="clist"></ul>
   </div>
   </section>
-  <section class="wpane" role="tabpanel" aria-labelledby="ws1" hidden><p class="hint">Virtual test tank to catch production faults before you print: the bait is reeled through 1 m of still water at a steady speed. The rig computes the swim, buoyancy, pitch, running depth and roll from the design (weights, lead and hooks, line tie), checks the joint stops and hook clearance, and can add a line-tie tolerance. Each pass ends with a production check.</p>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws1" hidden>
    <canvas id="tkcv" width="1200" height="600" role="img" aria-label="Tank test"></canvas>
    <div class="wbtns tkctl"><button id="tkplay" class="pri">Pause</button><button id="tkreset">Restart</button><button id="tksweep" title="Runs the bait at ten speeds from 0.3 to 3 ft/s and reports the range in which it swims without rolling">Speed sweep</button><label class="mini" for="tktol">Production tolerance<select id="tktol"><option value="0">exact</option><option value="1">typical: tie ±0.5 mm, tail 1°, lead ±0.5 mm</option><option value="2">coarse: tie ±1.5 mm, tail 3°, lead ±1.5 mm</option></select></label><label class="mini" for="tkspd" style="flex:0 1 260px">Speed<output id="tkspdo"></output><input type="range" id="tkspd" min=".05" max=".9" step=".01"></label></div>
    <div id="tkres" class="wsum" style="margin-top:10px"></div>
   </section>
   <section class="wpane" role="tabpanel" aria-labelledby="ws2" hidden>
-  <p class="hint" style="margin:0 0 10px">Print-ready OpenSCAD model: segments with tongue-and-fork hinges and beveled joint faces (about ±30° swing), printed hinge pins, a line tie at the nose and a belly hanger. Millimeters, nose toward +x. Set <code>layout = "print"</code> to lay the parts out for a 220 mm bed.</p>
+  
+<div class="wbtns"><button id="xwstl" class="pri">Download STL for the printer</button><button id="xwscad">Download OpenSCAD model (.zip)</button></div><p class="hint" id="xwstlmsg" style="margin-top:8px"></p>
+  <details class="scadd"><summary>OpenSCAD code</summary>
   <div class="code">
     <textarea id="scad" aria-label="OpenSCAD code" spellcheck="false" style="min-height:140px"></textarea>
     <div class="cbtn"><button id="copyscad">Copy</button></div>
   </div>
-<div class="wbtns"><button id="xwstl" class="pri">Download STL for the printer</button><button id="xwscad">Download OpenSCAD model (.zip)</button></div><p class="hint" id="xwstlmsg" style="margin-top:8px">The STL is rendered right here from the model above, in print layout: every segment and hinge pin laid out for one bed. Load it in your slicer, split it into objects, print the segments standing on the belly with a brim and the pins lying down.</p>
+  </details>
   </section>
   <section class="wpane" role="tabpanel" aria-labelledby="ws3" hidden>
-  <p class="hint" style="margin:0 0 10px">Airbrush order for this design, from bare body to topcoat. Swatches are the studio colors; mix or pick the closest paint.</p>
+  
   <ol id="paint" class="paint"></ol><div class="cbtn" style="margin-top:10px"><button id="copypaint">Copy</button></div>
 <div class="wbtns"><button id="stencil" title="Save a 1:1 paint stencil of the side (body outline, bars, eye, gill, joints) as SVG">Stencil</button></div>
   </section>
   <section class="wpane" role="tabpanel" aria-labelledby="ws4" hidden><div class="xpbox"><canvas id="xpcv" width="1800" height="1000" role="img" aria-label="Exploded view of the bait: all parts pulled apart with dotted lines to where they fit, the painted bait on the right"></canvas><span class="hint" id="xpmsg"></span></div><div class="wbtns" style="margin:8px 0 16px"><button id="xpsave" class="pri">Save exploded view (PNG)</button><button id="xprender">Render again</button></div>
-  <p class="hint" style="margin:0 0 10px">A ready-to-edit shop description built from the specs and the bait check. It updates as you design.</p>
+  
   <div class="code"><textarea id="prod" aria-label="Product copy" spellcheck="false" style="min-height:220px"></textarea><div class="cbtn"><button id="regenprod" title="Edited by hand: it no longer follows the design. Press Regenerate to rebuild it.">Regenerate</button><button id="copyprod">Copy</button></div></div>
 <div class="wbtns"><button id="card" title="Save a spec card of this bait as PNG">Spec card</button><button id="lineup" title="Save this body in all six paint schemes as one PNG">Lineup</button><button id="xw3d">3D image (PNG)</button></div>
   </section>
-  <section class="wpane" role="tabpanel" aria-labelledby="ws5" hidden><p class="hint">Everything for the workshop in two files: the production sheet (checklist, specs, paint schedule, product copy, design code) and the OpenSCAD model.</p>
+  <section class="wpane" role="tabpanel" aria-labelledby="ws5" hidden>
    <div id="xwsum" class="wsum"></div>
    <div class="wbtns"><button id="xwsheet">Download production sheet (.md)</button><button id="xwscad2">Download STL</button><button id="xwall" class="pri">Download production package (.zip)</button></div>
   </section>
  </div>
  <div class="wfoot"><button id="xwback">Back</button><span class="wprog" id="xwprog"></span><button id="xwnext" class="pri">Next</button></div>
 </dialog>
-<footer class="status"><span id="msg" role="status"></span><span class="sthint">Space play/pause · Ctrl+Z undo · double-click resets a slider</span></footer>
+<footer class="status"><span id="msg" role="status"></span></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -836,7 +835,7 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
 
 let CMP=null;
 const bassFrom=o=>o.len/(o.hr>=.3?.34:o.hr>=.24?.4:.45)/25.4,glideOf=o=>([28,62,42,32,26][o.joints]||26)*(.55+.45*o.tremble)*(o.joints?Math.min(1,(o.jstop||30)/30):1);   // wie im Köder-Check / same as the bait check
-function cmpRender(){const el=$("cmp");if(!CMP){el.innerHTML=`<div class="empty" style="margin:6px 0 12px">Pin a design as B, then change A: B shows as a dashed outline on the sheet and the table lists the differences.</div>`;return}
+function cmpRender(){const el=$("cmp");if(!el)return;if(!CMP){el.innerHTML=`<div class="empty" style="margin:6px 0 12px">Pin a design as B to compare.</div>`;return}
  const gA=BK?BK.g:geom(D),gB=geom(CMP),PA=phys(D,gA),PB=phys(CMP,gB),KA=kin(D,gA),KB=kin(CMP,gB);
  const row=(n,a,b,fm,u)=>{const d=a-b;return`<tr><td>${n}</td><td>${fm(a)}${u}</td><td>${fm(b)}${u}</td><td class="${Math.abs(d)>1e-9?"up":""}">${d>0?"+":d<0?"−":"±"}${fm(Math.abs(d))}${u}</td></tr>`};
  const f1=v=>v.toFixed(1),f2=v=>v.toFixed(2);
@@ -974,7 +973,7 @@ function check(P,K){const out=[],add=(ok,t,x)=>out.push([ok,t,x]),vs=P.vs*39.37,
  if(blue.length)add(0,"Blue and violet","Bass have red and green cones; blues and violets read as gray. Rely on brightness and contrast.");
  if(D.ghost>.4)add(1,"Ghost finish","Very natural in clear water; loses visibility quickly in stained water.");
  {const n=out.length,ok=out.filter(o=>o[0]).length,bad=out.filter(o=>!o[0]).map(o=>o[1]);$("cverdict").innerHTML=`<b>${ok} / ${n}</b><div class="bar" role="img" aria-label="${ok} of ${n} checks pass"><i style="width:${(ok/n*100).toFixed(0)}%"></i></div><p>${bad.length?"Fix first: "+bad.slice(0,3).map(esc).join(" · "):"Every check passes – ready for a water test."}</p>`}
- $("clist").innerHTML=out.map(([ok,t,x])=>`<li class="${ok?"ok":"warn"}"><b aria-label="${ok?"good":"note"}">${ok?"✓":"!"}</b><span><strong>${esc(t)}</strong>${esc(x)}</span></li>`).join("")}
+ $("clist").innerHTML=out.map(([ok,t,x])=>`<li class="${ok?"ok":"warn"}"><b aria-label="${ok?"good":"note"}">${ok?"✓":"!"}</b><span><strong>${esc(t)}</strong><em>${esc(x)}</em></span></li>`).join("")}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SCH=[["Perch","clear",{back:"#2f3a1a",flank:"#9aa84a",bellyC:"#f2e9cf",bars:7,barColor:"#1a220f",barDark:.8,barW:.55,spots:0,band:0,finColor:"#ff6a1a",gillColor:"#d23a2e",flash:"holo",flashA:.25,ghost:0}],
@@ -990,10 +989,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   if(a==="c")return`<div class="row col"><label for="i_${k}">${l}</label><span></span><input type="color" id="i_${k}" data-k="${k}"></div>`;
   if(typeof a==="object")return`<div class="row col"><label for="i_${k}">${l}</label><span></span><select id="i_${k}" data-k="${k}">${Object.entries(a).map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></div>`;
   return`<div class="row"><label for="i_${k}">${l}</label><output id="o_${k}"></output><input type="range" id="i_${k}" data-k="${k}" min="${a}" max="${b}" step="${st}"></div>`}).join("")+
-  (ti==1?`<div class="schemes"><div class="hint" style="margin:8px 0 6px">Paint scheme (keeps the shape)</div>${SCH.map((x,i)=>`<button class="sch" data-sch="${i}" title="for ${x[1]}"><i style="background:linear-gradient(${x[2].back},${x[2].flank} 55%,${x[2].bellyC})"></i>${x[0]}</button>`).join("")}</div>`:"")+
-  (ti==0?`<p class="hint">Double-click a slider to reset it to the loaded preset. <kbd>Space</kbd> plays and pauses, <kbd>Ctrl+Z</kbd> undoes.</p>`:"")+
-  (ti==4?`<p class="hint">Signature and logo are baked into the paint: they show in the side view, in 3D (readable on both sides), on the spec card and in every export. A PNG with a transparent background works best for logos.</p>`:"")+
-  (ti==3?`<p class="hint">Hooks, weight and material decide whether the bait sinks or rises on a pause. In stop &amp; go you see it directly: the flow lines tilt and the tail keeps fluttering on the fall.</p>`:"")+`</div>`});
+  (ti==1?`<div class="schemes"><div class="hint" style="margin:8px 0 6px">Schemes</div>${SCH.map((x,i)=>`<button class="sch" data-sch="${i}" title="for ${x[1]}"><i style="background:linear-gradient(${x[2].back},${x[2].flank} 55%,${x[2].bellyC})"></i>${x[0]}</button>`).join("")}</div>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("logoup").onclick=()=>$("i_logofile").click();$("logoclr").onclick=()=>{if(!D.logo)return;D.logo="";push();rebake();msg("Logo removed")};
  $("i_logofile").onchange=e=>{const fl=e.target.files&&e.target.files[0];e.target.value="";if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();im.onerror=()=>{URL.revokeObjectURL(u);msg("Could not read that image")};
@@ -1201,7 +1197,7 @@ const KEY="bass-swimbait-studio-v1";
 const getSaved=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return null}};
 function saved(){const el=$("saved"),L=getSaved();
  if(L===null){el.innerHTML=`<div class="empty">This browser blocks saving here. Copy the design code below to keep designs.</div>`;return}
- if(!L.length){el.innerHTML=`<div class="empty">Nothing saved yet. Press Save to keep the current design here.</div>`;return}
+ if(!L.length){el.innerHTML=`<div class="empty">No saved designs yet.</div>`;return}
  el.innerHTML=L.map((d,i)=>`<div class="card" role="button" tabindex="0" data-i="${i}"><canvas></canvas><span class="t">${esc(d.name||"Untitled")}</span><button class="x" data-del="${i}" aria-label="Delete">×</button></div>`).join("");
  el.querySelectorAll(".card").forEach((b,i)=>{thumb(b.querySelector("canvas"),L[i]);const open=()=>{setD(L[i]);msg((L[i].name||"Design")+" loaded")};b.onclick=e=>{if(e.target.dataset.del!==undefined){e.stopPropagation();L.splice(+e.target.dataset.del,1);try{localStorage.setItem(KEY,JSON.stringify(L))}catch(_){}saved();return}open()};b.onkeydown=e=>{if(e.key==="Enter")open()}})}
 
@@ -1212,9 +1208,6 @@ $("dice").onclick=()=>{const R=rng(Date.now()%99991),p=PAL[R()*PAL.length|0],pic
   bars:R()<.5?3+(R()*7|0):0,barW:r(.3,.8),barDark:r(.5,.9),barColor:mix(p[0],"#000000",.5).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,a,b,c)=>"#"+[a,b,c].map(v=>(+v).toString(16).padStart(2,"0")).join("")),
   spots:R()<.35?(R()*60|0):0,spotColor:pick(["#151515","#e8e2a8",p[3]]),scale:r(.2,.7),scaleA:r(.15,.5),band:R()<.25?r(.3,.7):0,bandColor:p[3],
   flash:pick(["holo","chrome","gold","pearl","none"]),flashA:r(.2,.7),gloss:r(.4,.9),ghost:R()<.2?r(.3,.6):0,gillColor:"#d8323a",gill:r(.3,.8),eyeColor:pick(["#f0c419","#c8202a","#1a1a1a","#d8e8f0","#39ffb0"]),eyeSize:r(.3,.7),seed:Math.round(R()*9999)})};
-$("pinb").onclick=()=>{CMP=JSON.parse(JSON.stringify(D));if(!CMP.name)CMP.name="B";cmpRender();msg("Pinned as B")};
-$("swapb").onclick=()=>{if(!CMP){msg("Pin a design as B first");return}const a=JSON.parse(JSON.stringify(D));setD(CMP);CMP=a;cmpRender();msg("Swapped A and B")};
-$("clearb").onclick=()=>{CMP=null;cmpRender()};
 $("suggest").onclick=()=>{const T=D.temp,v=D.view,tr=v==="trueb",pick=n=>PRE.find(p=>p.name===n);let L,st,sp,extra={};   // rules of thumb: cold = small and slow, stained = contrast, low light = wake or dark profile; each candidate is checked, fewest warnings wins
  if(T<50){L=tr?["Chartreuse Shad 4","Golden Shiner 6","Threadfin 3.5"]:["Threadfin 3.5","Ghost Shad 5","Yellow Perch 6"];st="steady";sp=.1}
  else if(T<57){L=tr?["Chartreuse Shad 4","Gizzard Shad 7","Golden Shiner 6"]:v==="nacht"?["Golden Shiner 6","Baby Bass 6"]:["Ghost Shad 5","Yellow Perch 6","Threadfin 3.5"];st="stopgo";sp=.15}
@@ -1438,6 +1431,7 @@ function explodeView(cv){if(!T3||!T3.root||!window.THREE)return false;build3D();
  WZ.querySelector(".wsteps").onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(wi+(e.key==="ArrowRight"?1:-1));$("ws"+wi).focus()}};
  WZ.addEventListener("click",e=>{if(e.target===WZ)close()});
  $("xwscad").onclick=scadF;$("xwstl").onclick=stlF;$("xwscad2").onclick=stlF;$("xwsheet").onclick=sheetF;$("xwall").onclick=async()=>{busy(true);let files=[[slug()+".scad",$("scad").value],[slug()+"-"+T.fn+".md",sheet()]];try{files.unshift([slug()+"-print.stl",await toSTL()])}catch(e){console.warn(e)}await saveB(slug()+"-package.zip",zip(files));busy(false)};$("xw3d").onclick=()=>$("v3dshot").click()}
+$("clist").addEventListener("click",e=>{const li=e.target.closest("li");if(li)li.classList.toggle("open")});   // Begründung je Prüfpunkt auf Klick
 $("card").onclick=exportCard;$("lineup").onclick=exportLineup;$("stencil").onclick=exportStencil;
 $("prod").addEventListener("input",()=>{if(!prodEdited){prodEdited=true;msg("Edited by hand: it no longer follows the design. Press Regenerate to rebuild it.")}});$("regenprod").onclick=()=>prodOut(true);
 $("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
@@ -1450,7 +1444,7 @@ try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(con
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
 {const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["Export…",()=>openWiz(0),"Ctrl+Shift+E"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()],["Export 3D image (PNG)",()=>$("v3dshot").click()],["Exploded view (PNG)…",()=>openWiz(4)]]],
- ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Pin as B",()=>$("pinb").click(),"B"],["Suggest for conditions",()=>$("suggest").click()],["Auto-trim",()=>$("trim").click(),"T"]]],
+ ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Suggest for conditions",()=>$("suggest").click()],["Auto-trim",()=>$("trim").click(),"T"]]],
  ["View",[["Play / pause",togglePlay,"Space"],["Real time",()=>segClick("slow","1"),"1"],["Half speed",()=>segClick("slow","0.5"),"2"],["Slow motion ¼",()=>segClick("slow","0.25"),"3"],["-"],["Human",()=>segClick("view","human")],["Bass · clear",()=>segClick("view","klar")],["Bass · stained",()=>segClick("view","trueb")],["Low light",()=>segClick("view","nacht")],["From below",()=>segClick("view","unten")]]],
  ["Help",[["Notes on the math",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Keyboard shortcuts",()=>msg("Space play/pause · Ctrl+Z/Y · Ctrl+S save · Ctrl+E OpenSCAD · R random · B pin as B · T auto-trim · 1–3 speed")]]]];const bar=$("menubar");let openI=-1;
  bar.innerHTML=MENU.map(([n,items],i)=>`<div><button aria-expanded="false" data-m="${i}">${n}</button><div class="dd" role="menu">${items.map((it,j)=>it[0]==="-"?"<hr>":`<button role="menuitem" data-i="${i}" data-j="${j}"><span>${it[0]}</span>${it[2]?`<kbd>${it[2]}</kbd>`:""}</button>`).join("")}</div></div>`).join("");
@@ -1461,7 +1455,7 @@ function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] butto
  document.addEventListener("click",e=>{if(!bar.contains(e.target))close()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();const tg=e.target.tagName;if(tg==="TEXTAREA"||(tg==="INPUT"&&e.target.type!=="range")||tg==="SELECT")return;const c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
   if(c&&k==="s"){e.preventDefault();$("save").click()}else if(c&&k==="e"&&e.shiftKey){e.preventDefault();openWiz(0)}else if(c&&k==="e"){e.preventDefault();$("copyscad").click()}
-  else if(!c&&!e.altKey&&k==="r"){$("dice").click()}else if(!c&&!e.altKey&&k==="b"){$("pinb").click()}else if(!c&&!e.altKey&&k==="t"){$("trim").click()}
+  else if(!c&&!e.altKey&&k==="r"){$("dice").click()}else if(!c&&!e.altKey&&k==="t"){$("trim").click()}
   else if(!c&&!e.altKey&&["1","2","3"].includes(k)){segClick("slow",{1:"1",2:"0.5",3:"0.25"}[k])}})}
 
 buildUI();syncUI();sizeAll();stats();push();presets();saved();
