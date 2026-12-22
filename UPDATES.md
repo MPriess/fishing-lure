@@ -15,7 +15,7 @@
 - Mehr Formregler für Körper, Kopf und Flossen; eigener Reiter „Eyes“ mit Augen- und Pupillenformen.
 - Neu: Auto-tune stimmt Gewicht, Blei, Gelenke, Schwanzgröße und Öse auf ein gewähltes Laufverhalten ab.
 - Fischsicht entfernt: Sie färbte Köder und Hintergrund um und wurde mit dem Entwurf gespeichert.
-- Alle Vorlagen neu austariert.
+- Alle zwölf Vorlagen auf echten 3D-Druck (PETG) umgestellt und neu ausgetrimmt; die Materialwahl entfällt, ältere Entwürfe werden beim Öffnen umgerechnet. Der Export nennt Filament, Wände, Füllgrad, Blei, Druckpause und Sollgewicht.
 
 ## 2026-12-19 – Nur noch Bass Swimbait Studio
 - Das Barsch-Studio (`studio/swimbait-studio.html`) ist aus dem Produkt entfernt; weiterentwickelt wird nur `studio/bass-swimbait-studio.html` für Schwarzbarsch. Der alte Stand bleibt in der Git-Historie.

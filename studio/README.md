@@ -8,7 +8,7 @@ Design-Studio für Hardbait-Swimbaits auf Schwarzbarsch (Largemouth), eine einze
 - **Augen:** acht Umrisse, sechs Pupillen, Farben, Größe, Lage und Winkel; das Augenbett im Druck hat denselben Umriss.
 - **Lackierung:** Rücken, Flanke, Bauch, Querbinden, Seitenstreifen, Tupfen, Schuppen (rund oder Netz), Seitenlinie, Flash (Holo, Chrom, Gold, Perlmutt), Ghost, Kiemen, Flossen, Auge, Glanz; sechs Lackschemata ändern nur die Farbe.
 - **Marke:** Signatur (Text, vier Schriften, Farbe, Größe, Position, Winkel, Deckkraft) und Logo-Upload (PNG/SVG/JPG, verkleinert im Entwurf gespeichert); beides wird in die Lackierung eingebrannt, ist in 3D auf beiden Seiten lesbar und bleibt beim Vorlagenwechsel erhalten.
-- **Bau:** Material (3D-Druck mit PETG/PLA/ASA, Hohlkörper, Harz, Holz), Wandstärke und Füllgrad, Ballast und Position, Rassel, Klarlack, Hakenmontage, Schnurösenhöhe.
+- **Bau:** 3D-Druck (PETG, PLA oder ASA), Wandstärke und Füllgrad, Ballast und Position, Rassel, Klarlack, Hakenmontage, Schnurösenhöhe.
 - Vorlagen und Farbschemata im Reiter „Color“; Zufall, Rückgängig/Wiederholen. Gemerkte Entwürfe unter „Open…“ (Ctrl+O): Import aus Datei (JSON, Text mit Design-Code oder Produktionsblatt), Export des aktuellen Entwurfs oder aller.
 
 ## Simulation
