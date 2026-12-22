@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-22 – Physik, Bleiplatz und Relief
+- Neue Mehrkörper-Simulation: Die Schwimmbewegung entsteht aus Masse, Auftrieb, Strömung, Schnur und Gelenken. Der Regler „Action“ entfällt, der Lauf ist jetzt ein Ergebnis.
+- Beckentest sucht den besten Bleiplatz (eine oder zwei Taschen) und übernimmt ihn; „Test 12 builds“ prüft zufällige Fertigungsfehler. Die Druckdatei enthält die Taschen samt Pausenhöhe.
+- Relief als echte Geometrie: Schuppen, Kiemen, Maul, Nüstern, Augenbett, Seitenlinie, Brustflosse; Flossen mit Strahlen. Lackansicht, 3D und STL zeigen dasselbe.
+- Alle Vorlagen neu austariert.
+
 ## 2026-12-19 – Nur noch Bass Swimbait Studio
 - Das Barsch-Studio (`studio/swimbait-studio.html`) ist aus dem Produkt entfernt; weiterentwickelt wird nur `studio/bass-swimbait-studio.html` für Schwarzbarsch. Der alte Stand bleibt in der Git-Historie.
 - Neu im Bass-Studio seit dem letzten Eintrag: echte Laufsimulation, beschrifteter Viewport, Export-Assistent mit Beckentest, Explosionszeichnung, Signatur und Logo.
