@@ -169,6 +169,9 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 .schemes{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--hair)}
 .grp{font-size:13px;margin:18px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--line)}.pane .grp:first-child{margin-top:8px}.chrow{padding:10px 0;border-bottom:1px solid var(--hair)}.echips{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:6px}.echips button{padding:4px;min-height:0;display:grid;place-items:center}.echips canvas{width:40px;height:40px}.echips button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
 .schemes .hint{grid-column:1/-1}.schemes.prs{order:-2;display:block}.prs .hint{margin:8px 0 6px}#presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#presets .t{font-size:11px;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shdlgt{flex:1}
+@media(min-width:1100px) and (max-width:1399px){.tools{gap:6px}.tools button{padding:0 9px}.tools #nm{width:11em}}
+.pform{display:flex;gap:8px;margin:0 0 8px}.pform input{flex:1;min-width:0;min-height:40px;padding:0 10px;font:500 13px "JetBrains Mono",monospace;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 dialog.wiz.dopen{width:min(640px,96vw)}.dopen section{padding:0 0 18px}.dbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.dopen h3{font-size:14px;margin:0 0 8px}.dopen .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}#atopen[data-on]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:8px}.atrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--hair);flex-wrap:wrap}.atrow input{width:20px;height:20px;accent-color:#000}.atbar{height:8px;border:1px solid var(--ink);margin-top:14px}.atbar i{display:block;height:100%;width:0;background:var(--ink)}#atres table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}#atres th,#atres td{padding:6px 4px;border-bottom:1px solid var(--hair);text-align:right;font-weight:400}#atres th:first-child,#atres td:first-child{text-align:left}#atres tr.big td{font-weight:700;font-size:16px}#atres td.ch{font-weight:700}
 .dx,#dopenx{margin-left:auto;min-height:36px;padding:0 12px}
 .sch{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px;font-size:12px;text-align:left}
@@ -188,7 +191,7 @@ dialog.wiz.dopen{width:min(640px,96vw)}.dopen section{padding:0 0 18px}.dbtn{dis
     <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
     <button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
     <button id="dice" title="Random design">Random</button>
-    <button id="atopen" title="Tune weight, lead, joints, tail size and line tie with the simulation (A)">Auto-tune</button><button id="xwopen" title="Open the export wizard: bait check, 3D-print code, paint schedule, marketing and the production package (Ctrl+Shift+E)">Export…</button><button id="dopenb">Open…</button><button id="save" class="pri">Save</button>
+    <button id="atopen" title="Tune weight, lead, joints, tail size and line tie with the simulation (A)">Auto-tune</button><button id="xwopen" title="Open the export wizard: bait check, 3D-print code, paint schedule, marketing and the production package (Ctrl+Shift+E)">Export…</button><button id="dopenb">Open…</button><button id="share" title="Share this design">Share</button><button id="save" class="pri">Save</button>
   </div>
 </header>
 <main class="center">
@@ -230,8 +233,13 @@ dialog.wiz.dopen{width:min(640px,96vw)}.dopen section{padding:0 0 18px}.dbtn{dis
   <div class="strip" id="saved"></div>
   <div class="dbtn"><button id="impsaved" class="pri">Import file…</button><button id="expcur">Export this design</button><button id="expsaved">Export all</button><input type="file" id="impfile" accept=".json,.txt,.md,application/json,text/plain,text/markdown" hidden></div>
 </section>
+<form id="pform" class="pform"><input id="pcode" aria-label="Shared link or code" placeholder="Paste a shared link or code" autocomplete="off" spellcheck="false"><button>Open</button></form>
 <textarea id="code" hidden aria-hidden="true"></textarea>
  </div>
+</dialog>
+<dialog id="shdlg" class="wiz dopen" aria-labelledby="shdlgt">
+ <div class="whead"><h2 id="shdlgt">Share</h2><button id="shx" aria-label="Close">×</button></div>
+ <div class="wbody"><div class="pform"><input id="shval" readonly aria-label="Link or code to share"><button id="shcopy" class="pri">Copy</button></div></div>
 </dialog>
 <dialog id="xwiz" class="wiz" aria-labelledby="xwizt">
  <div class="whead"><h2 id="xwizt">Export</h2><span class="hint" id="xwname" style="margin:0"></span><button id="xwclose" aria-label="Close">×</button></div>
@@ -1476,9 +1484,9 @@ $("expsaved").onclick=()=>{const L=getSaved();if(!L||!L.length){msg(BKL.none);re
  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(BKL.done)};
 $("expcur").onclick=async()=>{const bl=new Blob([JSON.stringify({app:KEY,designs:[D]},null,1)],{type:"application/json"}),fn=(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()+"-design.json";if(DLS){DLS.save({filename:fn,data:bl}).then(()=>msg(fn+" saved"),e=>msg(e&&e.code==="declined"?CL.declined:CL.fail));return}const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(fn+" saved")};
 $("impsaved").onclick=()=>$("impfile").click();
-$("impfile").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{const tx=await fl.text(),cm=tx.match(/BSS1:([A-Za-z0-9+\/=_-]+)/);let o;if(cm)o=[dec(cm[1])];else o=JSON.parse(tx);if(o&&!Array.isArray(o)&&o.len>0)o=[o];   // Design-Code (auch aus dem Produktionsblatt), einzelner Entwurf oder Sicherung
+$("impfile").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{const tx=await fl.text(),cm=tx.match(/BSS1:([A-Za-z0-9+\/=_-]+)/);let o;if(!cm&&/BSS2:|#d=/.test(tx)){await openShared(tx);$("dopen").close();return}if(cm)o=[dec(cm[1])];else o=JSON.parse(tx);if(o&&!Array.isArray(o)&&o.len>0)o=[o];   // Design-Code (auch aus dem Produktionsblatt), einzelner Entwurf oder Sicherung
  const arr=Array.isArray(o)?o:o&&o.designs;if(!Array.isArray(arr))throw 0;
- const L=getSaved()||[];let n=0;for(const d of arr){if(!d||typeof d!=="object"||!(d.len>0))continue;const c={};for(const k in d)if(k in PRE[0])c[k]=d[k];const nm=(c.name||"").trim(),j=nm?L.findIndex(x=>(x.name||"").trim()===nm):-1;if(j>=0)L[j]=c;else L.unshift(c);n++}
+ const L=getSaved()||[];let n=0;for(const d of arr){if(!d||typeof d!=="object"||!(d.len>0))continue;const c={};for(const k in d)if(k in PRE[0]||k in MKD)c[k]=d[k];const nm=(c.name||"").trim(),j=nm?L.findIndex(x=>(x.name||"").trim()===nm):-1;if(j>=0)L[j]=c;else L.unshift(c);n++}
  if(!n)throw 0;const cut=L.length>24;if(cut)L.length=24;localStorage.setItem(KEY,JSON.stringify(L));saved();if(n===1){setD(L[L.findIndex(x=>x.len===arr[0].len&&(x.name||"")===(arr[0].name||""))]||L[0]);$("dopen").close();msg((D.name||"Design")+" imported");return}msg(n+" "+BKL.added+(cut?" · "+BKL.cut:""))}catch(_){msg(BKL.bad)}};
 const shotGo=()=>{if(!T3||!T3.root){msg(CL.fail);return}msg("Rendering 3D image…");setTimeout(shot3D,40)};
 function shot3D(){const W=2400,H=1350,r=T3.r,c=r.domElement,ow=T3.w,oh=T3.h,pr=r.getPixelRatio();T3.root.rotation.set(T3.rx,T3.ry,0);   // freigestelltes Produktbild
@@ -1662,12 +1670,38 @@ $("prod").addEventListener("input",()=>{if(!prodEdited){prodEdited=true;msg("Edi
 $("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
 $("copypaint").onclick=async()=>{try{await navigator.clipboard.writeText(paintText());msg("Paint schedule copied")}catch(e){const r=document.createRange();r.selectNodeContents($("paint"));getSelection().removeAllRanges();getSelection().addRange(r);msg("Copy blocked; the schedule is selected, press Ctrl+C.")}};
 $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD code copied")}catch(e){$("scad").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
+// ---------- Teilen: ganzer Entwurf komprimiert in Link (#d=…) oder Code (BSS2:…); Logo bleibt draußen, es ist zu groß ----------
+const SHL=/^https?:$/.test(location.protocol)&&!window.claude;   // im Artifact und als lokale Datei gibt es keine teilbare Adresse, dort nur der Code
+const zip=async(b,C)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new C("deflate-raw"))).arrayBuffer());
+async function packD(o){const c=Object.assign({},o);delete c.logo;const u=await zip(new TextEncoder().encode(JSON.stringify(c)),CompressionStream);return btoa(String.fromCharCode(...u)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+async function unpackD(t){if(t.length>8000)throw 0;const u=Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),rd=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(),out=[];let n=0;
+ for(;;){const q=await rd.read();if(q.done)break;n+=q.value.length;if(n>40000){rd.cancel();throw 0}out.push(q.value)}return JSON.parse(await new Blob(out).text())}
+// Fremde Werte: nur bekannte Felder, richtiger Typ, Regler im erlaubten Bereich, Farben nur als Hex
+function cleanD(o){if(!o||typeof o!=="object"||!(o.len>0))throw 0;const R={},c={};for(const[,it]of UI)for(const q of it)R[q[0]]=q;
+ for(const k in Object.assign({},PRE[0],MKD)){if(!Object.prototype.hasOwnProperty.call(o,k)||k==="logo")continue;const v=o[k],q=R[k],base=k in MKD?MKD[k]:PRE[0][k];
+  if(k==="name"||k==="sig"){if(typeof v==="string")c[k]=v.slice(0,40)}
+  else if(/color$|^(back|flank|bellyC)$/i.test(k)){if(/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v))c[k]=v}
+  else if(q&&q[2]&&typeof q[2]==="object"){if(Object.prototype.hasOwnProperty.call(q[2],String(v)))c[k]=v}
+  else if(typeof base==="number"||typeof v==="number"){const x=+v;if(isFinite(x))c[k]=q&&typeof q[2]==="number"&&q[4]===1?Math.round(Math.max(q[2],Math.min(q[3],x))):q&&typeof q[2]==="number"?Math.max(q[2]-(q[3]-q[2])*(q[2]>0&&q[2]<1?.2:0),Math.min(q[3]*1.2,x)):Math.max(-9999,Math.min(9999,x))}
+  else if(typeof v==="string"&&/^[\w-]{0,20}$/.test(v))c[k]=v}
+ return c}
+async function openShared(t){t=t.trim();const m=t.match(/(?:#d=|BSS2:)([\w-]+)/),m1=t.match(/BSS1:([A-Za-z0-9+\/=_-]+)/);if(!m&&!m1)throw 0;
+ const c=Object.assign({},MKD,cleanD(m?await unpackD(m[1]):dec(m1[1])),{logo:""}),kp={};for(const k of["speed","temp","depth","cover","view"])if(c[k]!==undefined)kp[k]=c[k];
+ push();setD(c,false);Object.assign(D,kp);hardify(D);BASE=JSON.parse(JSON.stringify(D));syncUI();rebake();push();msg((D.name||"Design")+" opened")}   // Undo holt den eigenen Entwurf zurück
+$("share").onclick=async()=>{let t;try{t=await packD(D)}catch(e){msg("This browser is too old to share designs.");return}
+ t=SHL?location.origin+location.pathname+"#d="+t:"BSS2:"+t;const nl=D.logo?" (without logo)":"";
+ if(SHL&&navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:D.name||"Swimbait",url:t});return}catch(e){if(e&&e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(t);msg((SHL?"Link copied":"Code copied – paste it under Open…")+nl)}catch(e){$("shval").value=t;$("shdlg").showModal();$("shval").select()}};
+$("shcopy").onclick=async()=>{const i=$("shval");i.select();let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch(e){try{ok=document.execCommand("copy")}catch(_){}}if(ok){$("shdlg").close();msg("Copied")}else msg("Press Ctrl+C to copy.")};
+$("shx").onclick=()=>$("shdlg").close();
+$("pform").onsubmit=async e=>{e.preventDefault();try{await openShared($("pcode").value);$("pcode").value="";$("dopen").close()}catch(_){msg("That is not a shared design.")}};
+const hashD=()=>{if(!/^#d=/.test(location.hash))return;const h=location.hash;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}openShared(h).catch(()=>msg("This link is damaged."))};
 const openD=()=>{saved();codeOut();const d=$("dopen");if(!d.open)d.showModal()};$("dopenb").onclick=openD;$("dopenx").onclick=()=>$("dopen").close();$("dopen").addEventListener("click",e=>{if(e.target===$("dopen"))$("dopen").close()});
 
-try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];d.slow=1;d.style="steady";D=toPrint(hardify(Object.assign(D,d)));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]||k in MKD))delete d[k];d.slow=1;d.style="steady";D=toPrint(hardify(Object.assign(D,d)));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
-{const MENU=[["File",[["Presets",()=>$("tab1").click()],["Open…",()=>openD(),"Ctrl+O"],["Save",()=>$("save").click(),"Ctrl+S"],["Export…",()=>openWiz(0),"Ctrl+Shift+E"],["-"],["Import file…",()=>$("impfile").click()],["Export this design",()=>$("expcur").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()],["Export 3D image (PNG)",()=>shotGo()],["Exploded view (PNG)…",()=>openWiz(4)]]],
+{const MENU=[["File",[["Presets",()=>$("tab1").click()],["Open…",()=>openD(),"Ctrl+O"],["Save",()=>$("save").click(),"Ctrl+S"],["Share",()=>$("share").click()],["Export…",()=>openWiz(0),"Ctrl+Shift+E"],["-"],["Import file…",()=>$("impfile").click()],["Export this design",()=>$("expcur").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()],["Export 3D image (PNG)",()=>shotGo()],["Exploded view (PNG)…",()=>openWiz(4)]]],
  ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Suggest for conditions",()=>$("suggest").click()],["Auto-trim",()=>$("trim").click(),"T"],["Auto-tune…",()=>openTune(),"A"]]],
  ["View",[["Side",()=>setView("side")],["Top",()=>setView("top")],["3D",()=>setView("persp")],["-"],["Play / pause",togglePlay,"Space"],["Real time",()=>segClick("slow","1"),"1"],["Half speed",()=>segClick("slow","0.5"),"2"],["Slow motion ¼",()=>segClick("slow","0.25"),"3"]]],
  ["Help",[["Notes on the math",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Keyboard shortcuts",()=>msg("Space play/pause · Ctrl+Z/Y · Ctrl+S save · Ctrl+E OpenSCAD · R random · B pin as B · T auto-trim · A auto-tune · 1–3 speed")]]]];const bar=$("menubar");let openI=-1;
@@ -1706,6 +1740,7 @@ function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] butto
  window.tuneHook=keepRun;dg.addEventListener("close",()=>keepRun());paint();kk=shapeK()}
 buildUI();syncUI();sizeAll();stats();push();presets();saved();
 window.claude?.hot?.snapshot?.(()=>({D}));
+hashD();addEventListener("hashchange",hashD);
 requestAnimationFrame(frame);
 }
 </script>

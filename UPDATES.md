@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-22 – Entwürfe teilen
+- Neuer Knopf „Share“: Link mit allen Einstellungen des Köders (Signatur ja, Logo nein). Empfänger öffnen den Link oder fügen ihn unter „Open…“ ein.
+- Signatur geht beim Neuladen und beim Datei-Import nicht mehr verloren.
+
 ## 2026-12-22 – Neuer Name: Swimbait Studio
 - Die App heißt jetzt „Swimbait Studio“ (Titel, Kopfzeile, Druckdatei, Zeichnungen). Gespeicherte Entwürfe bleiben erhalten.
 
