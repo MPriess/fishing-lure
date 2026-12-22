@@ -129,17 +129,10 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 #msg{color:var(--ink);font-weight:700}
 @media(min-width:1100px){
  html,body{height:100%;overflow:hidden}
- .wrap{max-width:none;height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr) 30px;grid-template-areas:"t t t" "s c i" "f f f";padding:0}
+ .wrap{max-width:none;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto minmax(0,1fr) 30px;grid-template-areas:"t t" "c i" "f f";padding:0}
  header{grid-area:t;margin:0;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--paper);gap:8px 16px}
  h1{font-size:20px}.sub{font-size:12px;margin:0}
  .tools button,.tools #nm{min-height:32px;font-size:13px}.tools #nm{width:13em;padding:2px}
- .side{grid-area:s;overflow:auto;border-right:1px solid var(--line);padding:10px 12px}
- .side section{padding:0 0 14px}
- .side h2{font-size:13px;margin:4px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
- .side .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .side .card .t{font-size:11px;padding:3px 6px}
- .side .code{grid-template-columns:1fr}.side textarea{min-height:70px;font-size:11px}.side .cbtn{grid-template-columns:1fr 1fr}
- .side .hint{font-size:11px}
  .center{grid-area:c;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
  .center>*{flex:none}
  .insp{grid-area:i;overflow:auto;border-left:1px solid var(--line);background:var(--paper)}
@@ -152,7 +145,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
  .status{margin:0;border-top:1px solid var(--line)}
  .spec b{font-size:16px}
 }
-@media(max-width:1099px){.status{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0 24px}.center,.insp,.side{display:block}.center>*,.insp>*{margin-bottom:18px}.side{order:9}}
+@media(max-width:1099px){.status{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0 24px}.center,.insp{display:block}.center>*,.insp>*{margin-bottom:18px}}
 
 .menubar{display:flex;gap:2px;position:relative;z-index:20}
 .menubar>div{position:relative}
@@ -167,11 +160,12 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
 @media(max-width:1099px){.menubar{display:none}}
 .paint{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:0}.paint li{counter-increment:p;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:13px;line-height:1.5}.paint li::before{content:counter(p,decimal-leading-zero);font-weight:700;grid-row:span 2}.paint b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.paint i{width:14px;height:14px;border:1px solid var(--ink);display:inline-block}.paint code{font:inherit;opacity:.7}
 .schemes{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--hair)}
-.schemes .hint{grid-column:1/-1}
+.schemes .hint{grid-column:1/-1}.schemes.prs{order:-2;display:block}.prs .hint{margin:8px 0 6px}#presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#presets .t{font-size:11px;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog.wiz.dopen{width:min(640px,96vw)}.dopen section{padding:0 0 18px}.dbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.dopen h3{font-size:14px;margin:0 0 8px}.dopen .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}#dopenx{margin-left:auto;min-height:36px;padding:0 12px}
 .sch{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px;font-size:12px;text-align:left}
 .sch i{width:22px;height:22px;flex:none;border:1px solid var(--ink)}
-@media(max-width:600px){#presets{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}#presets .card{flex:0 0 44%;scroll-snap-align:start}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools button{white-space:nowrap;font-size:12px;padding:0 2px}}
-@media(max-width:1099px){.wrap{display:flex;flex-direction:column}.wrap>header{order:0}.wrap>.center{order:1}.wrap>.side{display:contents}.wrap>.side>*{order:4}.wrap>.side>section:has(#presets){order:2}.wrap>.insp{order:3}.wrap>.status{order:5}}
+@media(max-width:600px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools button{white-space:nowrap;font-size:12px;padding:0 2px}}
+@media(max-width:1099px){.wrap{display:flex;flex-direction:column}.wrap>header{order:0}.wrap>.center{order:1}.wrap>.insp{order:3}.wrap>.status{order:5}}
 </style>
 
 <div class="wrap">
@@ -183,27 +177,9 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
     <button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
     <button id="dice" title="Random design">Random</button>
-    <button id="xwopen" title="Open the export wizard: bait check, 3D-print code, paint schedule, marketing and the production package (Ctrl+Shift+E)">Export…</button><button id="save" class="pri">Save</button>
+    <button id="xwopen" title="Open the export wizard: bait check, 3D-print code, paint schedule, marketing and the production package (Ctrl+Shift+E)">Export…</button><button id="dopenb">Open…</button><button id="save" class="pri">Save</button>
   </div>
 </header>
-<aside class="side" aria-label="Presets and exports">
-<section>
-  <h2>Forage presets</h2>
-  <div class="strip" id="presets"></div>
-</section>
-<section>
-  <h2>Saved designs</h2>
-  <div class="strip" id="saved"></div>
-  <div class="cbtn" style="margin-top:8px;grid-template-columns:1fr 1fr"><button id="expsaved" title="Save all saved designs as one JSON file (backup or move to another device)">Export all</button><button id="impsaved" title="Add designs from a JSON backup; designs with the same name are replaced">Import</button><input type="file" id="impfile" accept=".json,application/json" hidden></div>
-</section>
-<section>
-  <h2>Design code</h2>
-  <div class="code">
-    <textarea id="code" aria-label="Design code" spellcheck="false"></textarea>
-    <div class="cbtn"><button id="copy">Copy</button><button id="load">Load code</button></div>
-  </div>
-</section>
-</aside>
 <main class="center">
   <div class="stage">
     <div class="pic">
@@ -225,6 +201,17 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
     <div id="panes"></div>
   </div>
 </aside>
+<dialog id="dopen" class="wiz dopen" aria-labelledby="dopent">
+ <div class="whead"><h2 id="dopent">Open</h2><button id="dopenx" aria-label="Close">×</button></div>
+ <div class="wbody">
+<section>
+  <h3>Saved designs</h3>
+  <div class="strip" id="saved"></div>
+  <div class="dbtn"><button id="impsaved" class="pri">Import file…</button><button id="expcur">Export this design</button><button id="expsaved">Export all</button><input type="file" id="impfile" accept=".json,.txt,.md,application/json,text/plain,text/markdown" hidden></div>
+</section>
+<textarea id="code" hidden aria-hidden="true"></textarea>
+ </div>
+</dialog>
 <dialog id="xwiz" class="wiz" aria-labelledby="xwizt">
  <div class="whead"><h2 id="xwizt">Export</h2><span class="hint" id="xwname" style="margin:0"></span><button id="xwclose" aria-label="Close">×</button></div>
  <div class="wsteps" role="tablist"><button role="tab" data-ws="0" id="ws0">1 · Check</button><button role="tab" data-ws="1" id="ws1">2 · Tank test</button><button role="tab" data-ws="2" id="ws2">3 · 3D print</button><button role="tab" data-ws="3" id="ws3">4 · Paint</button><button role="tab" data-ws="4" id="ws4">5 · Marketing</button><button role="tab" data-ws="5" id="ws5">6 · Package</button></div>
@@ -988,7 +975,7 @@ function keyLight(cam){const p=cam.position,u=cam.up;T3.sc.userData.key.position
 function pass3D(dst,w,h,cam){const r=T3.r;keyLight(cam);w=Math.round(w);h=Math.round(h);if(w>T3.w||h>T3.h){T3.w=Math.max(T3.w,w);T3.h=Math.max(T3.h,h);r.setSize(T3.w,T3.h,false)}r.setViewport(0,0,w,h);r.setScissor(0,0,w,h);r.setScissorTest(true);r.render(T3.sc,cam);r.setScissorTest(false);if(dst.width!==w||dst.height!==h){dst.width=w;dst.height=h}const c=dst.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.drawImage(r.domElement,0,T3.h-h,w,h,0,0,w,h)}
 // Kamera so, dass die Mittelebene des Köders genau auf der Zeichnung liegt: 1 mm = sc Zeichenpunkte, (cx,cy) = Zeichenpunkt der Ködermitte
 function camFlat(top,W,H,sc,cx,cy){const c=T3.cs,d=D.len*8,u=(W/2-cx)/sc,v=(cy-H/2)/sc;c.fov=2*Math.atan(H/sc/2/d)*180/Math.PI;c.aspect=W/H;c.near=d*.3;c.far=d*2;if(top){c.position.set(-u,d,v);c.up.set(0,0,1);c.lookAt(-u,0,v);c.layers.set(0)}else{c.position.set(-u,v,-d);c.up.set(0,1,0);c.lookAt(-u,v,0);c.layers.set(0);c.layers.enable(1)}c.updateProjectionMatrix();return c}
-function draw3D(K,go){if(!T3)return;const t0=performance.now();if(T3.root&&T3.n&&T3.bk===BK&&(t0<(T3.next||0)||$("xwiz").open))return;T3.n=(T3.n||0)+1;   // langsame Geräte: seltener und gröber; hinter dem Export-Fenster gar nicht
+function draw3D(K,go){if(!T3)return;const t0=performance.now();if(T3.root&&T3.n&&T3.bk===BK&&(t0<(T3.next||0)||$("xwiz").open||$("dopen").open))return;T3.n=(T3.n||0)+1;   // langsame Geräte: seltener und gröber; hinter dem Export-Fenster gar nicht
  pose3D(K,go);const g=BK.g,ppm=(g.xMax-g.x0)/D.len,wr=T3.root,shY=-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4));wr.rotation.order="XYZ";
  if(T3.shadow){if(T3.shadow.parent!==wr)wr.add(T3.shadow);T3.shadow.position.set(0,shY,0);T3.shadow.scale.set(D.len*1.15,D.len*(.25+.5*D.hr),1);T3.shadow.visible=false}
  T3.r.setClearColor(0x000000,0);
@@ -1181,7 +1168,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
   if(a==="c")return`<div class="row col"><label for="i_${k}">${l}</label><span></span><input type="color" id="i_${k}" data-k="${k}"></div>`;
   if(typeof a==="object")return`<div class="row col"><label for="i_${k}">${l}</label><span></span><select id="i_${k}" data-k="${k}">${Object.entries(a).map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></div>`;
   return`<div class="row"><label for="i_${k}">${l}</label><output id="o_${k}"></output><input type="range" id="i_${k}" data-k="${k}" min="${a}" max="${b}" step="${st}"></div>`}).join("")+
-  (ti==1?`<div class="schemes"><div class="hint" style="margin:8px 0 6px">Schemes</div>${SCH.map((x,i)=>`<button class="sch" data-sch="${i}" title="for ${x[1]}"><i style="background:linear-gradient(${x[2].back},${x[2].flank} 55%,${x[2].bellyC})"></i>${x[0]}</button>`).join("")}</div>`:"")+`</div>`});
+  (ti==1?`<div class="schemes prs"><div class="hint">Presets</div><div class="strip" id="presets"></div></div><div class="schemes"><div class="hint" style="margin:8px 0 6px">Schemes</div>${SCH.map((x,i)=>`<button class="sch" data-sch="${i}" title="for ${x[1]}"><i style="background:linear-gradient(${x[2].back},${x[2].flank} 55%,${x[2].bellyC})"></i>${x[0]}</button>`).join("")}</div>`:"")+`</div>`});
  $("tabs").innerHTML=tabs;$("panes").innerHTML=panes;
  $("logoup").onclick=()=>$("i_logofile").click();$("logoclr").onclick=()=>{if(!D.logo)return;D.logo="";push();rebake();msg("Logo removed")};
  $("i_logofile").onchange=e=>{const fl=e.target.files&&e.target.files[0];e.target.value="";if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();im.onerror=()=>{URL.revokeObjectURL(u);msg("Could not read that image")};
@@ -1397,7 +1384,7 @@ function saved(){const el=$("saved"),L=getSaved();
  if(L===null){el.innerHTML=`<div class="empty">This browser blocks saving here. Copy the design code below to keep designs.</div>`;return}
  if(!L.length){el.innerHTML=`<div class="empty">No saved designs yet.</div>`;return}
  el.innerHTML=L.map((d,i)=>`<div class="card" role="button" tabindex="0" data-i="${i}"><canvas></canvas><span class="t">${esc(d.name||"Untitled")}</span><button class="x" data-del="${i}" aria-label="Delete">×</button></div>`).join("");
- el.querySelectorAll(".card").forEach((b,i)=>{thumb(b.querySelector("canvas"),L[i]);const open=()=>{setD(L[i]);msg((L[i].name||"Design")+" loaded")};b.onclick=e=>{if(e.target.dataset.del!==undefined){e.stopPropagation();L.splice(+e.target.dataset.del,1);try{localStorage.setItem(KEY,JSON.stringify(L))}catch(_){}saved();return}open()};b.onkeydown=e=>{if(e.key==="Enter")open()}})}
+ el.querySelectorAll(".card").forEach((b,i)=>{thumb(b.querySelector("canvas"),L[i]);const open=()=>{setD(L[i]);$("dopen").close();msg((L[i].name||"Design")+" loaded")};b.onclick=e=>{if(e.target.dataset.del!==undefined){e.stopPropagation();L.splice(+e.target.dataset.del,1);try{localStorage.setItem(KEY,JSON.stringify(L))}catch(_){}saved();return}open()};b.onkeydown=e=>{if(e.key==="Enter")open()}})}
 
 const PAL=[["#3d4a1f","#9aa84a","#f2e9cf","#ff6a1a"],["#1e3a52","#9fc2d6","#f5f7f8","#e0453a"],["#4b2a12","#c98a3a","#fbe9c8","#ff8c2a"],["#14181f","#5a6b7a","#d8dee4","#ff2d6a"],["#2d7a1e","#d8e81a","#ff6a00","#ff3d00"],["#3a2a5c","#a48ad8","#f0e8ff","#7a3cff"],["#5a4a1a","#e0c25a","#fff6d8","#c8401a"],["#1d4d4a","#6fc2b0","#effaf6","#ff8a3a"]];
 $("dice").onclick=()=>{const R=rng(Date.now()%99991),p=PAL[R()*PAL.length|0],pick=a=>a[R()*a.length|0],r=(a,b)=>+(a+R()*(b-a)).toFixed(2);
@@ -1434,10 +1421,12 @@ const BKL={"exp": "Export all", "imp": "Import", "te": "Save all saved designs a
 $("expsaved").onclick=()=>{const L=getSaved();if(!L||!L.length){msg(BKL.none);return}const bl=new Blob([JSON.stringify({app:KEY,designs:L},null,1)],{type:"application/json"}),fn=KEY.replace(/-v1$/,"")+"-"+BKL.fn+".json";
  if(DLS){DLS.save({filename:fn,data:bl}).then(()=>msg(BKL.done),e=>msg(e&&e.code==="declined"?CL.declined:CL.fail));return}
  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(BKL.done)};
+$("expcur").onclick=async()=>{const bl=new Blob([JSON.stringify({app:KEY,designs:[D]},null,1)],{type:"application/json"}),fn=(D.name||"swimbait").replace(/[^\w\-]+/g,"-").replace(/^-|-$/g,"").toLowerCase()+"-design.json";if(DLS){DLS.save({filename:fn,data:bl}).then(()=>msg(fn+" saved"),e=>msg(e&&e.code==="declined"?CL.declined:CL.fail));return}const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg(fn+" saved")};
 $("impsaved").onclick=()=>$("impfile").click();
-$("impfile").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{const o=JSON.parse(await fl.text()),arr=Array.isArray(o)?o:o&&o.designs;if(!Array.isArray(arr))throw 0;
+$("impfile").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{const tx=await fl.text(),cm=tx.match(/BSS1:([A-Za-z0-9+\/=_-]+)/);let o;if(cm)o=[dec(cm[1])];else o=JSON.parse(tx);if(o&&!Array.isArray(o)&&o.len>0)o=[o];   // Design-Code (auch aus dem Produktionsblatt), einzelner Entwurf oder Sicherung
+ const arr=Array.isArray(o)?o:o&&o.designs;if(!Array.isArray(arr))throw 0;
  const L=getSaved()||[];let n=0;for(const d of arr){if(!d||typeof d!=="object"||!(d.len>0))continue;const c={};for(const k in d)if(k in PRE[0])c[k]=d[k];const nm=(c.name||"").trim(),j=nm?L.findIndex(x=>(x.name||"").trim()===nm):-1;if(j>=0)L[j]=c;else L.unshift(c);n++}
- if(!n)throw 0;const cut=L.length>24;if(cut)L.length=24;localStorage.setItem(KEY,JSON.stringify(L));saved();msg(n+" "+BKL.added+(cut?" · "+BKL.cut:""))}catch(_){msg(BKL.bad)}};
+ if(!n)throw 0;const cut=L.length>24;if(cut)L.length=24;localStorage.setItem(KEY,JSON.stringify(L));saved();if(n===1){setD(L[L.findIndex(x=>x.len===arr[0].len&&(x.name||"")===(arr[0].name||""))]||L[0]);$("dopen").close();msg((D.name||"Design")+" imported");return}msg(n+" "+BKL.added+(cut?" · "+BKL.cut:""))}catch(_){msg(BKL.bad)}};
 const shotGo=()=>{if(!T3||!T3.root){msg(CL.fail);return}msg("Rendering 3D image…");setTimeout(shot3D,40)};
 function shot3D(){const W=2400,H=1350,r=T3.r,c=r.domElement,ow=T3.w,oh=T3.h,pr=r.getPixelRatio();T3.root.rotation.set(T3.rx,T3.ry,0);   // freigestelltes Produktbild
  const bm=T3.piv[0]&&[].concat(T3.piv[0].mesh.material)[0],om=bm&&bm.map;let hx=null;try{if(bm){const hb=bake(Object.assign({},D,{view:"human"}),3);hx=new THREE.CanvasTexture(hb.flat);hx.encoding=THREE.sRGBEncoding;hx.anisotropy=8;bm.map=hx;bm.needsUpdate=true}}catch(e){}   // Lackierung in 3-facher Auflösung und Menschensicht
@@ -1619,13 +1608,12 @@ $("prod").addEventListener("input",()=>{if(!prodEdited){prodEdited=true;msg("Edi
 $("copyprod").onclick=async()=>{try{await navigator.clipboard.writeText($("prod").value);msg(PT.copied)}catch(e){$("prod").select();msg(PT.copied.replace(/ .*/,"")+" – Ctrl+C")}};
 $("copypaint").onclick=async()=>{try{await navigator.clipboard.writeText(paintText());msg("Paint schedule copied")}catch(e){const r=document.createRange();r.selectNodeContents($("paint"));getSelection().removeAllRanges();getSelection().addRange(r);msg("Copy blocked; the schedule is selected, press Ctrl+C.")}};
 $("copyscad").onclick=async()=>{try{await navigator.clipboard.writeText($("scad").value);msg("OpenSCAD code copied")}catch(e){$("scad").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);msg("Design code copied")}catch(e){$("code").select();msg("Copy blocked; the code is selected, press Ctrl+C.")}};
-$("load").onclick=()=>{try{const s=$("code").value.replace(/^BSS1:/,"");const o=dec(s);if(typeof o!=="object"||!o.len)throw 0;for(const k in o)if(!(k in PRE[0]))delete o[k];setD(o);msg("Code loaded")}catch(e){msg("That is not a valid design code.")}};
+const openD=()=>{saved();codeOut();const d=$("dopen");if(!d.open)d.showModal()};$("dopenb").onclick=openD;$("dopenx").onclick=()=>$("dopen").close();$("dopen").addEventListener("click",e=>{if(e.target===$("dopen"))$("dopen").close()});
 
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(const k in d)if(!(k in PRE[0]))delete d[k];d.slow=1;d.style="steady";D=hardify(Object.assign(D,d));BASE=JSON.parse(JSON.stringify(D))}}catch(e){}
 // ---------- Menüleiste und Tastenkürzel ----------
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
-{const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["Export…",()=>openWiz(0),"Ctrl+Shift+E"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()],["Export 3D image (PNG)",()=>shotGo()],["Exploded view (PNG)…",()=>openWiz(4)]]],
+{const MENU=[["File",[["Presets",()=>$("tab1").click()],["Open…",()=>openD(),"Ctrl+O"],["Save",()=>$("save").click(),"Ctrl+S"],["Export…",()=>openWiz(0),"Ctrl+Shift+E"],["-"],["Import file…",()=>$("impfile").click()],["Export this design",()=>$("expcur").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()],["Export 3D image (PNG)",()=>shotGo()],["Exploded view (PNG)…",()=>openWiz(4)]]],
  ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Suggest for conditions",()=>$("suggest").click()],["Auto-trim",()=>$("trim").click(),"T"]]],
  ["View",[["Side",()=>setView("side")],["Top",()=>setView("top")],["3D",()=>setView("persp")],["-"],["Play / pause",togglePlay,"Space"],["Real time",()=>segClick("slow","1"),"1"],["Half speed",()=>segClick("slow","0.5"),"2"],["Slow motion ¼",()=>segClick("slow","0.25"),"3"]]],
  ["Help",[["Notes on the math",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Keyboard shortcuts",()=>msg("Space play/pause · Ctrl+Z/Y · Ctrl+S save · Ctrl+E OpenSCAD · R random · B pin as B · T auto-trim · 1–3 speed")]]]];const bar=$("menubar");let openI=-1;
@@ -1636,7 +1624,7 @@ function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] butto
  bar.addEventListener("mouseover",e=>{const m=e.target.closest("[data-m]");if(m&&openI>=0&&+m.dataset.m!==openI){close();m.nextElementSibling.classList.add("open");m.setAttribute("aria-expanded","true");openI=+m.dataset.m}});
  document.addEventListener("click",e=>{if(!bar.contains(e.target))close()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();const tg=e.target.tagName;if(tg==="TEXTAREA"||(tg==="INPUT"&&e.target.type!=="range")||tg==="SELECT")return;const c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
-  if(c&&k==="s"){e.preventDefault();$("save").click()}else if(c&&k==="e"&&e.shiftKey){e.preventDefault();openWiz(0)}else if(c&&k==="e"){e.preventDefault();$("copyscad").click()}
+  if(c&&k==="s"){e.preventDefault();$("save").click()}else if(c&&k==="o"){e.preventDefault();openD()}else if(c&&k==="e"&&e.shiftKey){e.preventDefault();openWiz(0)}else if(c&&k==="e"){e.preventDefault();$("copyscad").click()}
   else if(!c&&!e.altKey&&k==="r"){$("dice").click()}else if(!c&&!e.altKey&&k==="t"){$("trim").click()}
   else if(!c&&!e.altKey&&["1","2","3"].includes(k)){segClick("slow",{1:"1",2:"0.5",3:"0.25"}[k])}})}
 

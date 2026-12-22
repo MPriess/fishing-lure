@@ -8,6 +8,7 @@
 - Eine große Ansicht statt drei, umschaltbar Side · Top · 3D, alle mit dem 3D-Modell. Spin, PNG und Water entfallen (3D-Bild weiter im Export unter Marketing).
 - Weißer Hintergrund mit Raster überall.
 - 3D-Farben entsprechen den gewählten Lackfarben; Hintergrund steht still; Umschalter unten rechts im Bild.
+- Linke Seitenleiste entfernt: Vorlagen im Reiter „Color“, gemerkte Entwürfe unter „Open…“; Design-Code kommt als Datei über den Import.
 - Fischsicht entfernt: Sie färbte Köder und Hintergrund um und wurde mit dem Entwurf gespeichert.
 - Alle Vorlagen neu austariert.
 
