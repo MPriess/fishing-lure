@@ -5,6 +5,7 @@
 - Beckentest sucht den besten Bleiplatz (eine oder zwei Taschen) und übernimmt ihn; „Test 12 builds“ prüft zufällige Fertigungsfehler. Die Druckdatei enthält die Taschen samt Pausenhöhe.
 - Relief als echte Geometrie: Schuppen, Kiemen, Maul, Nüstern, Augenbett, Seitenlinie, Brustflosse; Flossen mit Strahlen. Lackansicht, 3D und STL zeigen dasselbe.
 - Blei nur noch als handelsübliche Kugeln (Anzahl × Gewicht, Durchmesser) in Simulation, Druckdatei und Zeichnungen.
+- Lackansicht und Draufsicht zeigen jetzt das 3D-Modell statt einer Zeichnung.
 - Alle Vorlagen neu austariert.
 
 ## 2026-12-19 – Nur noch Bass Swimbait Studio

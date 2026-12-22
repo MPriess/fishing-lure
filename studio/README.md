@@ -12,7 +12,7 @@ Design-Studio für Hardbait-Swimbaits auf Schwarzbarsch (Largemouth), eine einze
 
 ## Simulation
 
-- Ein Viewport mit drei beschrifteten Ansichten: Lackier-/Seitenansicht mit Unterwasserlicht, Draufsicht mit Laufspur und 3D-Ansicht mit Haken und Ösen; Echtzeit, ½× und ¼×.
+- Ein Viewport mit drei beschrifteten Ansichten: Lackier-, Drauf- und freie 3D-Ansicht zeigen dasselbe 3D-Modell aus drei Kameras. Ein verdeckter WebGL-Renderer rendert je Bild alle drei; Maße, Raster und Wirbel liegen als Zeichnung darüber bzw. darunter. Auf langsamen Geräten sinken Bildrate und Auflösung, ohne WebGL bleibt die gezeichnete Ansicht. Echtzeit, ½× und ¼×.
 - Einholstil: nur gleichmäßiger Einzug (Tempo per Regler).
 - Fischsicht: klares und trübes Wasser, Dämmerung, von unten (Farbumrechnung je Pixel, Rotverlust mit der Tiefe).
 
