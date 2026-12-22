@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-22 – Bessere 3D-Darstellung
+- Schatten aus dem echten Umriss, schwingt mit; weiche Lichter statt ausgebrannter Stellen; dunkler Saum trennt helle Köder vom weißen Grund.
+- Vertiefungen (Schuppen, Zähne, Waben, Augenhöhlen) bekommen Verschattung und sind matter als die Kuppen.
+- Flossen mit plastischen Strahlen, Farbverlauf und gerundeter Kante; Augen mit Lidschatten und Glanzlicht. Kantenglättung auf normalen Bildschirmen.
+- Regler „Flash“, „Flash strength“ und „Gloss“ entfernt; die Werte kommen aus Modell und Farbsatz.
+
 ## 2026-12-22 – Totenkopf und 30 Aliens
 - Neuer „Character“ im Reiter „Shape“: Fish, Skull, Alien. Schädel, Zähne, Rippen, Panzer, Waben usw. sind echtes Relief und stehen in Lackierung, 3D und Druckdatei gleich.
 - 31 neue Modelle: „Grave Digger 7“ (Totenkopf) und 30 Aliens aus 5 Köpfen (Grey, Insect, Many eyes, Maw, Visor) × 6 Häuten (Rings, Armor, Hex cells, Tubes, Suckers, Veins); alle einzeln mit der Simulation ausgetrimmt.
