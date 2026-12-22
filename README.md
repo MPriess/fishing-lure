@@ -17,7 +17,8 @@ Es gibt keinen Server und keine Umgebungsvariablen. Entwürfe liegen im Browser 
 - **Lackierung:** Rücken, Flanke, Bauch, Querbinden, Seitenstreifen, Tupfen, Schuppen (rund oder Netz), Seitenlinie, Flash (Holo, Chrom, Gold, Perlmutt), Kiemen, Flossen, Auge, Glanz; sechs Lackschemata ändern nur die Farbe.
 - **Marke:** Signatur (Text, vier Schriften, Farbe, Größe, Position, Winkel) und Logo-Upload (PNG/SVG/JPG, verkleinert im Entwurf gespeichert); beides wird in die Lackierung eingebrannt, ist in 3D auf beiden Seiten lesbar und bleibt beim Vorlagenwechsel erhalten.
 - **Bau:** 3D-Druck (PETG, PLA oder ASA), Wandstärke und Füllgrad, Ballast und Position, Rassel, Klarlack, Hakenmontage, Schnurösenhöhe.
-- Vorlagen und Farbschemata im Reiter „Color“; Zufall, Rückgängig/Wiederholen. Gemerkte Entwürfe unter „Open…“ (Ctrl+O): Import aus Datei (JSON, Text mit Design-Code oder Produktionsblatt), Export des aktuellen Entwurfs oder aller.
+- **Character:** Fish, Skull oder Alien (Reiter „Shape“). Alien hat 5 Köpfe und 6 Häute; „Scale size“ ändert die Größe der Struktur, „Glow“ die Leuchtfarbe. Funktionen `skullFn` und `alienFn` liefern Höhe und Farbmaske für Lack, 3D und Druck.
+- Ganze Köder im Reiter „Models“ (Fish, Skull, Alien), Farbsätze im Reiter „Color“ (ändern nur Lackwerte); Zufall, Rückgängig/Wiederholen. Gemerkte Entwürfe unter „Open…“ (Ctrl+O): Import aus Datei (JSON, Text mit Design-Code oder Produktionsblatt), Export des aktuellen Entwurfs oder aller.
 - **Teilen:** „Share“ kopiert einen Link, der den ganzen Entwurf enthält (`#d=…`, komprimiert, kein Server); auf dem Handy öffnet sich das Teilen-Menü. Im Artifact und als lokale Datei wird stattdessen ein Code (`BSS2:…`) kopiert. Beides lässt sich unter „Open…“ einfügen. Das Logo ist nicht enthalten. Geteilte Werte werden beim Öffnen geprüft und begrenzt; Undo holt den eigenen Entwurf zurück.
 
 ## Simulation

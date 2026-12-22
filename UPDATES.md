@@ -1,5 +1,12 @@
 # Updates
 
+## 2026-12-22 – Totenkopf und 30 Aliens
+- Neuer „Character“ im Reiter „Shape“: Fish, Skull, Alien. Schädel, Zähne, Rippen, Panzer, Waben usw. sind echtes Relief und stehen in Lackierung, 3D und Druckdatei gleich.
+- 31 neue Modelle: „Grave Digger 7“ (Totenkopf) und 30 Aliens aus 5 Köpfen (Grey, Insect, Many eyes, Maw, Visor) × 6 Häuten (Rings, Armor, Hex cells, Tubes, Suckers, Veins); alle einzeln mit der Simulation ausgetrimmt.
+- Neuer Reiter „Models“ für ganze Köder. Unter „Color“ stehen nur noch Farbsätze; sie ändern nie Form, Blei oder Gelenke.
+- „Random“ nutzt abgestimmte Farbfamilien und mischt Fische, Totenköpfe und Aliens.
+- Druckfehler behoben: Die Bleitasche hinter einem Gelenk konnte in dessen Schlitz ragen. Betroffene Vorlagen sind neu ausgetrimmt; eigene Entwürfe bitte neu trimmen (Auto-tune) und neu exportieren.
+
 ## 2026-12-22 – Draufsicht im Beckentest, Zufallsfarben, dunkle Haken
 - „From above“ zeigt den echten Köder von oben: Breite, Farben, Augen, Flossen und abgeschrägte Gelenke statt gleich dicker Balken, seitlich nicht mehr 1,6-fach überzeichnet. Schwanzspur als Linie, beide Ansichten auf das Becken begrenzt, doppelte Auflösung.
 - Maßstab im Beckentest korrigiert (Balken war mit „1 m“ falsch beschriftet, jetzt 4 in; Tiefenskala genau in Zoll).
