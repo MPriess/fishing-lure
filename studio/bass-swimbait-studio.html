@@ -235,7 +235,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
       <label class="mini" for="i_temp" style="flex:0 1 190px">Water<output id="o_temp"></output><input type="range" id="i_temp" data-k="temp" min="38" max="88" step="1"></label>
       <label class="mini" for="i_depth" style="flex:0 1 160px">Depth<output id="o_depth"></output><input type="range" id="i_depth" data-k="depth" min="0" max="30" step="1"></label>
       <div class="seg" data-k="cover" role="group" aria-label="Cover"><button data-v="open">Open</button><button data-v="grass">Grass</button><button data-v="wood">Wood</button><button data-v="rock">Rock</button></div>
-      <div class="seg" data-k="view" role="group" aria-label="View"><button data-v="human">Human</button><button data-v="klar">Bass · clear</button><button data-v="trueb">Bass · stained</button><button data-v="nacht">Low light</button><button data-v="unten">From below</button></div></div>
+      <div class="seg" data-k="view" role="group" aria-label="Water clarity"><button data-v="klar">Clear</button><button data-v="trueb">Stained</button><button data-v="nacht">Low light</button></div></div>
     <div id="cverdict"></div>
     <ul id="clist"></ul>
   </div>
@@ -332,7 +332,7 @@ function drawMarks(c,D,g,mir){markDef(D=Object.assign({},D));
 function pc(v){return Math.round(v*100)+" %"}
 const RUN=[["speed",0,0,.05,.9,v=>`${(v*3.281).toFixed(1)} ft/s`],["depth",0,0,0,30,v=>v+" ft"],["temp",0,0,38,88,v=>v+" °F"]];
 // Nur Hardbaits: harte Materialien, Flossenschwanz, Drillinge; Vorlagen werden leicht sinkend austariert
-function hardify(o){o.style="steady";   // Simulation nur gleichmäßig / steady retrieve only
+function hardify(o){o.style="steady";if(o.view!=="trueb"&&o.view!=="nacht")o.view="klar";   // Simulation nur gleichmäßig / steady retrieve only
 if(!o.jspread)o.jspread=1;if(!o.finMat)o.finMat="hard";if(!o.coat)o.coat="epoxy";if(!o.scaleStyle)o.scaleStyle="round";if(o.detail==null)o.detail=.7;if(o.balpos==null)o.balpos=.42;if(o.lead2==null)o.lead2=0;if(!o.balpos2)o.balpos2=.6;if(o.tieH==null)o.tieH=0;if(!o.fil)o.fil="petg";if(o.jstop==null)o.jstop=30;if(!o.rattle)o.rattle="none";if(o.tail==="paddle"||o.tail==="boot")o.tail="fork";if(!(o.mat in MAT))o.mat="hollow";return o}
 function tuneBuoy(o){const g=geom(o);if(o.mat==="print"){o.wall=o.wall||1.2;o.infill=o.infill??20;const P=phys(o,g);if(P.need!=null)o.infill=Math.max(5,Math.min(100,Math.round(P.need+6)))}
  else if(o.mat!=="wood"){const P=phys(o,g);const b0=Math.max(.5,Math.round((o.ballast+3-P.net)*2)/2);let bb=b0,bd=1e9;for(let d=-2;d<=2;d+=.5){o.ballast=Math.max(.5,b0+d);const e=Math.abs(phys(o,g).net-3);if(e<bd-.01){bd=e;bb=o.ballast}}o.ballast=bb}}
@@ -470,7 +470,7 @@ function bake(D,k){
   if(D.flash==="holo"||D.flash==="chrome"){q.strokeStyle="rgba(255,255,255,.35)";q.lineWidth=1.2;for(let x=-200;x<DW;x+=7){q.beginPath();q.moveTo(x,0);q.lineTo(x+160,DH);q.stroke()}}
   q.globalCompositeOperation="destination-in";q.drawImage(colsMask(W,H,k,g,gr=>{gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.22,"rgba(0,0,0,.2)");gr.addColorStop(.46,"rgba(0,0,0,1)");gr.addColorStop(.66,"rgba(0,0,0,.55)");gr.addColorStop(.92,"rgba(0,0,0,0)")}),0,0,DW,DH);q.restore()}
  const flashed=mk(W,H),f=flashed.getContext("2d");f.drawImage(base,0,0);f.globalCompositeOperation="screen";f.globalAlpha=D.flashA;f.drawImage(fl,0,0);
- const v=D.view||"human";let V=D;
+ const v="human";let V=D;   // immer echte Lackfarben
  if(v!=="human"){seeCanvas(base,v);seeCanvas(flashed,v);seeCanvas(flat,v);V=Object.assign({},D);for(const c of CK)V[c]=seeHex(D[c],v)}
  let decL=null,decR=null,mb=null,mf=null;
  if(hasMarks(D)){const dl=(mir)=>{const d=mk(W,H),q=d.getContext("2d");q.scale(k,k);bodyPath(q,g);q.clip();drawMarks(q,D,g,mir);return d};decL=dl(false);decR=dl(true);if(v!=="human"){seeCanvas(decL,v);seeCanvas(decR,v)}
@@ -815,7 +815,6 @@ function frame(now){
  const go=playing?S.amp*(D.style==="glide"?.35:1):0,ph=S.ph,ys=S.ys*K.ppm,oy=Math.max(-28,Math.min(28,ys*.12));
  try{init3D();draw3D(K,go)}catch(e){if(T3)console.error(e);T3=false}const L3D=T3&&T3.L.side;
  tc.setTransform(s,0,0,s,0,0);tc.drawImage(BG,0,0,DW,VH);
- if(D.view==="trueb"){tc.fillStyle=`rgba(104,100,50,${(.34+.01*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,VH)}else if(D.view==="unten"){const sk=tc.createLinearGradient(0,0,0,VH);sk.addColorStop(0,"rgba(250,252,255,.95)");sk.addColorStop(1,"rgba(215,228,236,.8)");tc.fillStyle=sk;tc.fillRect(0,0,DW,VH)}else if(D.view==="nacht"){tc.fillStyle="rgba(20,22,26,.5)";tc.fillRect(0,0,DW,VH)}else if(D.view==="klar"){tc.fillStyle=`rgba(70,150,160,${(.08+.012*D.depth).toFixed(2)})`;tc.fillRect(0,0,DW,VH)}
  tc.save();tc.translate((g.x0+g.xMax)/2,VH-90);tc.scale(1,.1);const sh=Math.max(.06,.22-Math.abs(S.ys)/2000),sg=tc.createRadialGradient(0,0,0,0,0,(g.xMax-g.x0)*.48);sg.addColorStop(0,`rgba(0,0,0,${sh})`);sg.addColorStop(1,"rgba(0,0,0,0)");tc.fillStyle=sg;tc.beginPath();tc.arc(0,0,(g.xMax-g.x0)*.48,0,7);tc.fill();tc.restore();
  const surfY=D.style==="wake"?g.yTop+.18*(g.yBot-g.yTop)+oy-S.ys*K.ppm:-1;
  if(surfY>12){tc.fillStyle="rgba(255,255,255,.72)";tc.fillRect(12,12,DW-24,surfY-12)}
@@ -1192,7 +1191,7 @@ function buildUI(){let tabs="",panes="";UI.forEach(([name,items],ti)=>{tabs+=`<b
  $("panes").addEventListener("click",e=>{const b=e.target.closest("[data-sch]");if(!b)return;const x=SCH[+b.dataset.sch];push();Object.assign(D,x[2]);syncUI();rebake();push();msg(x[0]+" ✓")});
  for(const id of["panes","runbar","checkbox"]){$(id).addEventListener("input",onIn);$(id).addEventListener("change",()=>{push();if(rq||(BK&&BK.fast))rebake(false)})}
  $("panes").addEventListener("dblclick",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type!=="range"||!(k in BASE))return;D[k]=BASE[k];e.target.value=D[k];paintCtl(k);rebake();push();msg("Reset")});
- document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!sg.dataset.k)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="cover"){}if(k==="style"){S.tl=0;S.gt=0;S.trail=[];S.lat=0;S.ys=0;S.vz=0}syncSeg();if(k==="view")rebake();stats();codeOut();push()}))}
+ document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!sg.dataset.k)return;const k=sg.dataset.k;D[k]=k==="slow"?+b.dataset.v:b.dataset.v;if(k==="cover"){}if(k==="style"){S.tl=0;S.gt=0;S.trail=[];S.lat=0;S.ys=0;S.vz=0}syncSeg();stats();codeOut();push()}))}
 function syncSeg(){document.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;if(!k)return;sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(k==="slow"?+b.dataset.v===+D[k]:b.dataset.v===D[k])))})}
 const fmt={};UI.forEach(([,it])=>it.forEach(([k,,a,b,st,f])=>{if(typeof f==="function")fmt[k]=[f,a,b]}));RUN.forEach(([k,,,a,b,f])=>fmt[k]=[f,a,b]);
 function paintCtl(k){const el=$("i_"+k);if(!el)return;if(fmt[k]){const[f,a,b]=fmt[k];$("o_"+k).textContent=f(D[k]);el.style.setProperty("--p",((D[k]-a)/(b-a)*100)+"%")}}
@@ -1628,7 +1627,7 @@ try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&d.len){for(con
 function segClick(k,v){const b=document.querySelector(`.seg[data-k="${k}"] button[data-v="${v}"]`);if(b)b.click()}
 {const MENU=[["File",[["New from preset",()=>$("presets").querySelector(".card").click()],["Save",()=>$("save").click(),"Ctrl+S"],["Export…",()=>openWiz(0),"Ctrl+Shift+E"],["-"],["Copy design code",()=>$("copy").click()],["Load design code",()=>$("load").click()],["Copy OpenSCAD model",()=>$("copyscad").click(),"Ctrl+E"],["Copy paint schedule",()=>$("copypaint").click()],["Copy product copy",()=>$("copyprod").click()],["Export spec card (PNG)",()=>exportCard()],["Export colorway lineup (PNG)",()=>exportLineup()],["Export paint stencil (SVG, 1:1)",()=>exportStencil()],["Export 3D image (PNG)",()=>shotGo()],["Exploded view (PNG)…",()=>openWiz(4)]]],
  ["Edit",[["Undo",()=>goHist(-1),"Ctrl+Z"],["Redo",()=>goHist(1),"Ctrl+Y"],["-"],["Random design",()=>$("dice").click(),"R"],["Suggest for conditions",()=>$("suggest").click()],["Auto-trim",()=>$("trim").click(),"T"]]],
- ["View",[["Side",()=>setView("side")],["Top",()=>setView("top")],["3D",()=>setView("persp")],["-"],["Play / pause",togglePlay,"Space"],["Real time",()=>segClick("slow","1"),"1"],["Half speed",()=>segClick("slow","0.5"),"2"],["Slow motion ¼",()=>segClick("slow","0.25"),"3"],["-"],["Human",()=>segClick("view","human")],["Bass · clear",()=>segClick("view","klar")],["Bass · stained",()=>segClick("view","trueb")],["Low light",()=>segClick("view","nacht")],["From below",()=>segClick("view","unten")]]],
+ ["View",[["Side",()=>setView("side")],["Top",()=>setView("top")],["3D",()=>setView("persp")],["-"],["Play / pause",togglePlay,"Space"],["Real time",()=>segClick("slow","1"),"1"],["Half speed",()=>segClick("slow","0.5"),"2"],["Slow motion ¼",()=>segClick("slow","0.25"),"3"]]],
  ["Help",[["Notes on the math",()=>{const d=document.querySelector(".notes");d.open=true;d.scrollIntoView({block:"nearest"})}],["Keyboard shortcuts",()=>msg("Space play/pause · Ctrl+Z/Y · Ctrl+S save · Ctrl+E OpenSCAD · R random · B pin as B · T auto-trim · 1–3 speed")]]]];const bar=$("menubar");let openI=-1;
  bar.innerHTML=MENU.map(([n,items],i)=>`<div><button aria-expanded="false" data-m="${i}">${n}</button><div class="dd" role="menu">${items.map((it,j)=>it[0]==="-"?"<hr>":`<button role="menuitem" data-i="${i}" data-j="${j}"><span>${it[0]}</span>${it[2]?`<kbd>${it[2]}</kbd>`:""}</button>`).join("")}</div></div>`).join("");
  const close=()=>{bar.querySelectorAll(".dd").forEach(d=>d.classList.remove("open"));bar.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-expanded","false"));openI=-1};
