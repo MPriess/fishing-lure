@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-22 – Draufsicht im Beckentest, Zufallsfarben, dunkle Haken
+- „From above“ zeigt den echten Köder von oben: Breite, Farben, Augen, Flossen und abgeschrägte Gelenke statt gleich dicker Balken, seitlich nicht mehr 1,6-fach überzeichnet. Schwanzspur als Linie, beide Ansichten auf das Becken begrenzt, doppelte Auflösung.
+- Maßstab im Beckentest korrigiert (Balken war mit „1 m“ falsch beschriftet, jetzt 4 in; Tiefenskala genau in Zoll).
+- „Random“ mischt Rücken, Flanke, Bauch, Flossen, Kiemen und Augen neu; vorher kam fast immer dieselbe Palette.
+- Haken, Sprengringe und Schnuröse in dunklem Schwarznickel; gezeichnete Flossen deckend.
+
 ## 2026-12-22 – Entwürfe teilen
 - Neuer Knopf „Share“: Link mit allen Einstellungen des Köders (Signatur ja, Logo nein). Empfänger öffnen den Link oder fügen ihn unter „Open…“ ein.
 - Signatur geht beim Neuladen und beim Datei-Import nicht mehr verloren.
