@@ -32,6 +32,10 @@ Design-Studio für Hardbait-Swimbaits auf Schwarzbarsch (Largemouth), eine einze
 
 Alle Hinweise im Köder-Check sind Faustregeln aus Angelpraxis und Literatur, keine Messungen. Wassertest und Eimer-Trimmen ersetzen sie nicht.
 
+## Auto-tune
+
+Knopf „Auto-tune“ (Taste A): Ziel für Auftrieb (Floats, Suspends, Slow sink) und Ausschlag (Tight, Medium, Wide) wählen. Eine Suche mit der Schwimmsimulation variiert Gewicht bzw. Füllgrad, Bleikugeln und -lage, Gelenkverteilung, Gelenkanschlag, Schwanzgröße und Ösenhöhe (etwa 30 Varianten bei zwei Tempi); ein Köder ohne Gelenk bekommt eines. Körperform und Lack bleiben. Das Ergebnis zeigt Vorher/Nachher und zwölf Baue mit zufälligen Fehlern und wird erst auf „Apply“ übernommen. „Keep tuned while I design“ zieht nach Formänderungen nur Gewicht und Blei nach; von Hand gesetztes Blei bleibt bis zur nächsten Formänderung. Die Punktzahl vergleicht Entwürfe in der Simulation, sie ist kein Messwert.
+
 ## Relief
 
 Schuppen, Kiemendeckel, Vordeckel, Maul, Nüstern, Augenbett (für Klebeaugen), Seitenlinie und Brustflosse kommen aus einer Funktion (`reliefFn`, mm) und erscheinen in Lackansicht, 3D und Druckdatei gleich. Tiefe per Regler „Relief depth“. Rücken-, Bauch-, After- und Schwanzflosse werden mit erhabenen Strahlen gedruckt.
