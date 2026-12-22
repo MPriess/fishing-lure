@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>D34DB417 Köder und Shirts</title>
-<meta name="claude:search" content="Webseite der Angelmarke D34DB417 (Deadbait in Leetspeak) mit Totenkopf-Logo. T-Shirts mit wählbarer Farbe und wählbarem Motiv, Kunstköder, Entstehung, Fragen und Kontakt. Rot, Schwarz und Knochenweiß; Brand-Website, Streetwear, Landingpage.">
+<meta name="claude:search" content="Webseite der Angelmarke D34DB417 (Deadbait in Leetspeak) mit Totenkopf-Logo. Fotos von Models in T-Shirts, Shirts mit wählbarer Farbe und wählbarem Motiv, Kunstköder, Entstehung, Fragen und Kontakt. Rot, Schwarz und Knochenweiß; Brand-Website, Streetwear, Landingpage.">
 <meta name="description" content="Kunstköder und T-Shirts mit Totenkopf von D34DB417.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -21,7 +21,7 @@ header{position:sticky;top:0;z-index:5;background:var(--black)}
 header>div{display:flex;align-items:center;gap:20px;height:64px}
 header .marke{width:150px;flex:none}nav{display:flex;margin-left:auto;gap:4px}
 nav a{padding:10px 12px;text-decoration:none;font-weight:600;border-radius:4px}nav a:hover{background:#ffffff1f}
-.hero{background:var(--red);color:#fff;padding-block:clamp(24px,3vw,48px)}
+.hero{background:var(--red);color:#fff;padding-block:0}.hero .zwei{align-items:stretch}.hero .zwei>div{align-self:center;padding-block:32px}.hero .shirt{width:calc(100% + max(5vw,(100vw - 1240px)/2));max-width:none;height:min(78vh,760px);min-height:460px;object-fit:cover;object-position:50% 12%}
 .zwei{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,60px);align-items:center}
 .knopf{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin:24px 10px 0 0;border-radius:4px;background:var(--black);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--black)}
 .knopf.leer{background:none;border-color:#fff}.knopf:hover{filter:brightness(1.25)}
@@ -39,7 +39,7 @@ ol li{border-top:4px solid #fff;padding-top:14px}ol p{font-size:16px;margin-top:
 details{border-top:2px solid var(--black)}details:last-child{border-bottom:2px solid var(--black)}
 summary{padding:16px 0;font-weight:600;font-size:19px;cursor:pointer}details p{padding-bottom:20px}
 footer{padding-block:32px;border-top:1px solid #ffffff2e}footer>div{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer svg{width:130px}
-@media(max-width:760px){.zwei,.reihe{grid-template-columns:minmax(0,1fr)}.hero .shirt{order:-1;max-width:400px;margin-inline:auto}ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.zwei,.reihe{grid-template-columns:minmax(0,1fr)}.hero{padding-inline:0}.hero .shirt{order:-1;width:100%;height:auto;min-height:0;aspect-ratio:1}.hero .zwei{gap:0}.hero .zwei>div{padding:24px 16px 36px}ol{grid-template-columns:repeat(2,minmax(0,1fr))}
 #fotos .reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}#fotos figure{flex:0 0 82%;scroll-snap-align:start}
 header .marke{width:104px}header>div{gap:8px}nav{gap:0}nav a{padding:10px 8px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -52,15 +52,15 @@ header .marke{width:104px}header>div{gap:8px}nav{gap:0}nav a{padding:10px 8px;fo
 <header><div><a href="#start" class="marke" aria-label="D34DB417, zum Anfang"><svg viewBox="30 30 895 160"><use href="#schriftzug-weiss" width="955" height="220"/></svg></a>
 <nav aria-label="Hauptmenü"><a href="#shirts">Shirts</a><a href="#koeder">Köder</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav></div></header>
 
-<section class="hero" id="start"><div class="zwei"><div><h1>Kunstköder und Shirts mit Totenkopf</h1>
+<section class="hero" id="start"><div class="zwei"><div><h1>Kunstköder und Shirts mit kleinem Totenkopf</h1>
 <p>D34DB417 heißt Deadbait. Der Köder ist aus Kunststoff, der Fisch auf dem Shirt besteht nur noch aus Gräten.</p>
-<a class="knopf" href="#shirts">Shirts ansehen</a><a class="knopf leer" href="#koeder">Köder ansehen</a></div><div class="shirt" id="heroshirt"></div></div></section>
+<a class="knopf" href="#shirts">Shirts ansehen</a><a class="knopf leer" href="#koeder">Köder ansehen</a></div><img class="shirt" src="fotos/schwarz-strasse.jpg" alt="Mann mit Sonnenbrille in schwarzem T-Shirt mit kleinem weißem Totenkopf auf der Brust"></div></section>
 
-<section class="light" id="shirts"><div class="zwei"><div><h2>Stell dein Shirt zusammen</h2><p>Ein Motiv, eine Druckfarbe. Auf dunklem Stoff wird weiß gedruckt, auf hellem schwarz.</p>
+<section class="light" id="shirts"><div class="zwei"><div><h2>Stell dein Shirt zusammen</h2><p>Ein kleines Zeichen auf der Brust, mehr nicht. Weiß auf dunklem Stoff, schwarz auf hellem.</p>
 <fieldset id="farben"><legend>Stofffarbe</legend></fieldset><fieldset id="motive"><legend>Motiv</legend></fieldset></div><div id="wahl"></div></div></section>
 <section class="light" id="fotos" hidden><div class="reihe"></div></section>
 
-<section id="koeder"><h2>Köder mit Schädel auf der Flanke</h2><p>Mehrteilige Swimbaits, je nach Lackierung mit weißem oder schwarzem Motiv.</p><div class="reihe" id="koederliste"></div></section>
+<section id="koeder"><h2>Köder mit kleinem Schädel</h2><p>Mehrteilige Swimbaits, dezent markiert hinter dem Kiemendeckel oder vor dem Schwanz.</p><div class="reihe" id="koederliste"></div></section>
 
 <section class="rot"><h2>So entsteht ein Köder</h2><ol>
 <li><h3>Entwerfen</h3><p>Form, Gelenke und Schwanz werden am 3D-Modell festgelegt.</p></li>
@@ -74,31 +74,33 @@ header .marke{width:104px}header>div{gap:8px}nav{gap:0}nav a{padding:10px 8px;fo
 <details><summary>Kann ich schon bestellen?</summary><p>Noch nicht. Shirts und Köder sind in Vorbereitung.</p></details></div></section>
 
 <section id="kontakt"><h2>Kontakt</h2><p>Die Kontaktadresse wird vor dem Start der Seite hier eingetragen.</p></section>
-<footer><div><svg viewBox="0 0 955 220" role="img" aria-label="D34DB417"><use href="#schriftzug-weiss"/></svg><span>Impressum und Datenschutz folgen vor dem Start.</span></div></footer>
+<footer><div><svg viewBox="0 0 955 220" role="img" aria-label="D34DB417"><use href="#schriftzug-weiss"/></svg><span>Impressum und Datenschutz folgen vor dem Start.</span><span>Fotos: Unsplash, Beispielbilder mit eingesetztem Logo.</span></div></footer>
 
 <script>{
 // Model-Fotos: Dateien in website/fotos/ ablegen und hier eintragen. Ohne Einträge bleibt der Bereich ausgeblendet.
-const FOTOS=[/* {src:"fotos/model-1.jpg",titel:"Hauptlogo, Schwarz",text:"…"} */];
+const FOTOS=[
+ {src:"fotos/weiss-studio.jpg",titel:"Schädel auf Weiß",alt:"Mann in weißem T-Shirt mit kleinem schwarzem Totenkopf auf der Brust"},
+ {src:"fotos/weiss-garten.jpg",titel:"Logo auf Weiß",alt:"Mann mit Kappe in weitem weißem T-Shirt mit kleinem D34DB417-Logo"},
+ {src:"fotos/weiss-buegel.jpg",titel:"Schriftzug auf Weiß",alt:"Weißes T-Shirt auf einem Bügel mit kleinem D34DB417-Schriftzug"}];
 const $=i=>document.getElementById(i);
 const F=[["Schwarz","#1b1a1a",0],["Weiß","#f6f5f1",1],["Oliv","#4b5138",0],["Sand","#d3c3a0",1],["Grau","#a9aaab",1]];
-const M=[["logo","Hauptlogo",205,150,290,260],["emblem","Emblem",195,150,310,224],["koeder-graete","Gräte",190,170,320,146],["schriftzug","Schriftzug",190,170,320,74]];
+const M=[["mini","Schädel",428,176,34,50],["logo","Logo",412,172,66,59],["koeder-graete","Gräte",410,184,70,31],["schriftzug","Schriftzug",410,190,70,16]];
 const shirt=(f,m)=>{const[n,c,h]=F[f],[id,t,x,y,w,hh]=M[m];return`<svg viewBox="0 0 700 690" role="img" aria-label="T-Shirt in ${n} mit ${t}" style="color:${h?"#111":"#f7f5ef"}">
 <ellipse cx="350" cy="668" rx="225" ry="16" opacity=".22" fill="#000"/><path d="M250 34C290 20 410 20 450 34C430 90 270 90 250 34Z" style="fill:color-mix(in srgb,${c} 65%,#000)"/>
 <use href="#cut" fill="${c}"/><use href="#cut" fill="url(#fall)"/>
 <g fill="none" stroke="${h?"#0000003d":"#ffffff38"}" stroke-width="2.5" stroke-linecap="round"><path d="M238 40C268 104 432 104 462 40M30 250C62 274 102 292 143 300M670 250C638 274 598 292 557 300M168 248C172 210 166 160 150 120M532 248C528 210 534 160 550 120"/><path d="M165 638C280 661 420 661 535 638" stroke-dasharray="6 5"/></g>
 <use href="#${id}-${h?"schwarz":"weiss"}" x="${x}" y="${y}" width="${w}" height="${hh}"/></svg>`};
-$("heroshirt").innerHTML=shirt(0,0);
 const wahl=(id,name,L,start,i=()=>"")=>$(id).insertAdjacentHTML("beforeend",L.map((e,k)=>`<label><input type="radio" name="${name}" id="${name}-${k}" value="${k}"${k==start?" checked":""}>${i(e)}${name=="farbe"?e[0]:e[1]}</label>`).join(""));
 wahl("farben","farbe",F,3,e=>`<i style="background:${e[1]}"></i>`);wahl("motive","motiv",M,0);
 const zeig=()=>{const v=n=>+document.querySelector(`[name=${n}]:checked`).value;$("wahl").innerHTML=shirt(v("farbe"),v("motiv"))};
 $("shirts").addEventListener("change",zeig);zeig();
 const fig=(b,t,p)=>`<figure>${b}<figcaption><h3>${t}</h3><p>${p}</p></figcaption></figure>`;
-if(FOTOS.length){$("fotos").hidden=false;$("fotos").firstElementChild.innerHTML=FOTOS.map(f=>fig(`<img src="${f.src}" alt="${f.titel}" loading="lazy">`,f.titel,f.text)).join("")}
+if(FOTOS.length){$("fotos").hidden=false;$("fotos").firstElementChild.innerHTML=FOTOS.map(f=>`<figure><img src="${f.src}" alt="${f.alt}"><figcaption><h3>${f.titel}</h3></figcaption></figure>`).join("")}
 const haken=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#b9bdc0" stroke-width="5" stroke-linecap="round"><path d="M0 0V88M0 58C0 92-38 92-38 62L-30 70M0 58C0 92 38 92 38 62L30 70"/></g>`;
-const koeder=(k,[r,f,b],m,c,w,t,p)=>fig(`<svg viewBox="0 0 1000 330" role="img" aria-label="${t}"><defs><linearGradient id="k${k}" x2="0" y2="1"><stop offset=".08" stop-color="${r}"/><stop offset=".34" stop-color="${f}"/><stop offset=".7" stop-color="${f}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+const koeder=(k,[r,f,b],m,c,x,y,w,h,t,p)=>fig(`<svg viewBox="0 0 1000 330" role="img" aria-label="${t}"><defs><linearGradient id="k${k}" x2="0" y2="1"><stop offset=".08" stop-color="${r}"/><stop offset=".34" stop-color="${f}"/><stop offset=".7" stop-color="${f}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
 ${haken(300,232)}${haken(610,206)}<path d="M806 134C850 120 900 70 968 44C944 100 944 178 968 236C900 210 850 168 806 158Z" fill="${r}"/><path d="M380 46C430 8 500 6 548 22C540 36 542 48 550 60Z" fill="${r}"/><circle cx="24" cy="146" r="9" fill="none" stroke="#b9bdc0" stroke-width="5"/>
 <path d="M32 146C70 78 190 36 350 36C540 36 700 96 822 130V162C700 200 540 254 350 254C190 254 70 214 32 146Z" fill="url(#k${k})"/><path d="M120 84C210 46 390 36 580 80C400 60 230 62 120 84Z" fill="#fff" opacity=".4"/>
 <path d="M34 150C62 160 88 164 116 162M196 74C226 118 226 178 196 224" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M730 104Q716 146 730 190" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="6"/>
-<circle cx="130" cy="116" r="23" fill="#f4c21f" stroke="#111" stroke-width="4"/><circle cx="130" cy="116" r="10" fill="#111"/><use href="#${m}" x="222" y="50" width="${w}" height="190" color="${c}"/></svg>`,t,p);
-$("koederliste").innerHTML=[[["#8f1512","#d8312a","#f4d9c4"],"koeder-schrift-weiss","#fff",490,"Rot","Schädel mit Namen in Weiß"],[["#5d6468","#e9e8e1","#fff"],"koeder-graete-schwarz","#111",400,"Weißfisch","Schädel mit Gräte in Schwarz"],[["#43494f","#2a2d31","#6c7176"],"koeder-graete-weiss","#fff",400,"Anthrazit","Schädel mit Gräte in Weiß"],[["#3d4a22","#8b9a45","#f0dfa0"],"koeder-schrift-schwarz","#111",490,"Barsch","Schädel mit Namen in Schwarz"]].map((k,i)=>koeder(i,...k)).join("");
+<circle cx="130" cy="116" r="23" fill="#f4c21f" stroke="#111" stroke-width="4"/><circle cx="130" cy="116" r="10" fill="#111"/><use href="#${m}" x="${x}" y="${y}" width="${w}" height="${h}" opacity=".9" color="${c}"/></svg>`,t,p);
+$("koederliste").innerHTML=[[["#8f1512","#d8312a","#f4d9c4"],"mini-weiss","#fff",236,122,34,50,"Rot","Schädel in Weiß"],[["#5d6468","#e9e8e1","#fff"],"koeder-graete-schwarz","#111",590,128,100,44,"Weißfisch","Schädel mit Gräte in Schwarz"],[["#43494f","#2a2d31","#6c7176"],"mini-weiss","#fff",236,122,34,50,"Anthrazit","Schädel in Weiß"],[["#3d4a22","#8b9a45","#f0dfa0"],"koeder-schrift-schwarz","#111",570,130,130,34,"Barsch","Schädel mit Namen in Schwarz"]].map((k,i)=>koeder(i,...k)).join("");
 }</script></body></html>

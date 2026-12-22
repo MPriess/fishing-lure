@@ -238,7 +238,8 @@ def min_detail(g):
 
 if __name__ == "__main__":
     for name, fn, px in [("logo", full, 4500), ("emblem", emblem, 3000), ("schriftzug", lambda h: word(), 3000),
-                         ("koeder-graete", lure, 3000), ("koeder-schrift", lure_word, 3000)]:
+                         ("koeder-graete", lure, 3000), ("koeder-schrift", lure_word, 3000),
+                         ("mini", lambda h: kopf(h, SKG, 18)[0], 1500)]:
         for cn, col, hell in [("schwarz", "#000000", True), ("weiss", "#ffffff", False)]:
             g = fn(hell)
             s = svg(g, col)
