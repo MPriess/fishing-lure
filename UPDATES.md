@@ -7,6 +7,7 @@
 - Blei nur noch als handelsübliche Kugeln (Anzahl × Gewicht, Durchmesser) in Simulation, Druckdatei und Zeichnungen.
 - Eine große Ansicht statt drei, umschaltbar Side · Top · 3D, alle mit dem 3D-Modell. Spin, PNG und Water entfallen (3D-Bild weiter im Export unter Marketing).
 - Weißer Hintergrund mit Raster überall.
+- 3D-Farben entsprechen den gewählten Lackfarben; Hintergrund steht still; Umschalter unten rechts im Bild.
 - Alle Vorlagen neu austariert.
 
 ## 2026-12-19 – Nur noch Bass Swimbait Studio

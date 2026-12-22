@@ -12,7 +12,7 @@ Design-Studio für Hardbait-Swimbaits auf Schwarzbarsch (Largemouth), eine einze
 
 ## Simulation
 
-- Eine Ansicht mit drei Blickrichtungen (Side, Top, 3D) auf dasselbe 3D-Modell; in 3D mit Ziehen drehen und Mausrad/zwei Fingern zoomen. Weißes Zeichenblatt mit Raster überall, auch in Beckentest, Explosionszeichnung, Datenblatt und Farbreihe. Gerendert wird nur die sichtbare Ansicht; auf langsamen Geräten sinken Bildrate und Auflösung, ohne WebGL bleibt die gezeichnete Ansicht. Echtzeit, ½× und ¼×.
+- Eine Ansicht mit drei Blickrichtungen (Side, Top, 3D) auf dasselbe 3D-Modell; in 3D mit Ziehen drehen und Mausrad/zwei Fingern zoomen. Weißes Zeichenblatt mit Raster überall, auch in Beckentest, Explosionszeichnung, Datenblatt und Farbreihe. Das 3D-Modell trägt die reine Lackfarbe ohne gemalten Glanz und ohne Filmtonung; Licht kommt von der Kamera. Gerendert wird nur die sichtbare Ansicht; auf langsamen Geräten sinken Bildrate und Auflösung, ohne WebGL bleibt die gezeichnete Ansicht. Echtzeit, ½× und ¼×.
 - Einholstil: nur gleichmäßiger Einzug (Tempo per Regler).
 - Fischsicht: klares und trübes Wasser, Dämmerung, von unten (Farbumrechnung je Pixel, Rotverlust mit der Tiefe).
 
