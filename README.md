@@ -1,11 +1,11 @@
-# Bass Swimbait Studio
+# Swimbait Studio
 
 Design-Studio für Hardbait-Swimbaits auf Schwarzbarsch (Largemouth), eine einzelne HTML-Datei ohne Build-Schritt: `index.html`. Im Browser öffnen genügt; die 3D-Ansicht lädt three.js r128 von cdnjs. Oberfläche auf Englisch, Einheiten in, oz, ft/s, °F.
 
 ## Veröffentlichen mit Vercel
 
 1. Auf vercel.com „Add New… → Project“ wählen und dieses Repository importieren.
-2. Framework „Other“, Root Directory leer lassen, kein Build-Befehl. `vercel.json` gibt das bereits vor.
+2. Als Projektnamen `swimbait-studio` eintragen. Framework „Other“, Root Directory leer lassen, kein Build-Befehl. `vercel.json` gibt das bereits vor.
 3. „Deploy“. Jeder weitere Push auf den Produktions-Branch veröffentlicht automatisch neu.
 
 Es gibt keinen Server und keine Umgebungsvariablen. Entwürfe liegen im Browser (`localStorage`) und gehören zur jeweiligen Adresse; zum Umziehen „Open…“ → Export aller Entwürfe und am neuen Ort importieren. Lokal testen: `python3 -m http.server` im Projektordner.

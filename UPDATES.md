@@ -1,5 +1,8 @@
 # Updates
 
+## 2026-12-22 – Neuer Name: Swimbait Studio
+- Die App heißt jetzt „Swimbait Studio“ (Titel, Kopfzeile, Druckdatei, Zeichnungen). Gespeicherte Entwürfe bleiben erhalten.
+
 ## 2026-12-22 – Keine Transparenz mehr
 - Köder, Flossen, Signatur und Logo sind immer deckend; „Ghost“, „Fin opacity“ und beide „Opacity“-Regler entfallen, ältere Entwürfe werden beim Öffnen angepasst. „Ghost Shad 5“ heißt jetzt „Pearl Shad 5“, das Farbschema „Ghost“ heißt „Pearl“.
 - Flossen zeigen in 3D jetzt den eingestellten Farbton (vorher zu blass).

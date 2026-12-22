@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bass Swimbait Studio</title>
+<title>Swimbait Studio</title>
 <meta name="description" content="Design jointed bass swimbaits in the browser: shape, paint, swim simulation, real lead sizes and a print-ready STL.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -181,7 +181,7 @@ dialog.wiz.dopen{width:min(640px,96vw)}.dopen section{padding:0 0 18px}.dbtn{dis
 
 <div class="wrap">
 <header>
-  <div class="brand"><div><h1>Bass Swimbait Studio</h1></div></div>
+  <div class="brand"><div><h1>Swimbait Studio</h1></div></div>
   <nav class="menubar" id="menubar" aria-label="Menü"></nav>
   <div class="tools">
     <input id="nm" aria-label="Design name" maxlength="40">
@@ -1297,7 +1297,7 @@ function scadOut(){const E=eyeDim();const g=geom(D),ppm=(g.xMax-g.x0)/D.len,f=v=
   const pinY=f((row+1)*pitch+Math.max(10,...JP.map(j=>j[5]/2))),bedY=f(pinY+Math.max(10,...JP.map(j=>j[5]/2)));return{PL:out,PP:[6,pinY],w:f(Math.max(maxX,6+8*n)),h:n?bedY:f((row+1)*pitch),longest:f(longest)}})();
  const rt=D.rattle&&D.rattle!=="none"?(()=>{const PL2=pocket().list,free=x=>!J.some(j=>Math.abs(x-j)<9)&&!PL2.some(p=>Math.abs(x-p.x)<p.a+p.r+8),x=+(D.len*([.74,.7,.66,.78,.62,.58,.82,.54,.5,.46,.42,.38].find(q=>free(D.len*q))||.74)).toFixed(2),s=at(x),r=+Math.max(2.5,Math.min(5,s[2]*.3,s[1]*.5)).toFixed(2);return{x,z:s[3],r}})():null,pk=pocket(),nose=at(D.len),xb2=(()=>{let x=(g.xMax-g.at(.68).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz2=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb2*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm),xb=(()=>{let x=(g.xMax-g.at(D.rig==="two"?.34:.4).x)/ppm;for(const j of J)if(Math.abs(x-j)<5)x=j+(x>=j?5:-5);return f(x)})(),bz=f(-((g.at(Math.max(.05,Math.min(.95,(g.xMax-xb*ppm-g.x0)/g.Lb))).b)-g.cy)/ppm);   // Hakenöse nicht auf eine Gelenkebene legen
  const zbOf=()=>f(Math.min(...st.map(s=>s[3]-s[2]),bz-E[0]-E[1]-.8,finLow)-.2);
- return`// Bass Swimbait Studio – hard bait ${(D.name||"Design").replace(/[^\w .-]/g,"")}
+ return`// Swimbait Studio – hard bait ${(D.name||"Design").replace(/[^\w .-]/g,"")}
 // Millimeters, nose toward +x, back toward +z. Length ${D.len} mm, ${D.joints} joint(s).
 // Joints: tongue on the head-side segment, fork on the tail-side segment, vertical pin (parts "pin_*", print lying down).
 // Line tie at the nose, belly hanger for a split ring and treble. Print: ${fil()[0]}, ${D.wall} mm wall, ${D.infill} % infill, 5+ top/bottom layers.
@@ -1533,7 +1533,7 @@ function explodeView(cv){if(!T3||!T3.root||!window.THREE)return false;build3D();
   for(let k=0;k<6&&boxes.some(b=>Math.abs(b[1]-ly)<26&&lx<b[0]+b[2]+12&&lx+tw+12>b[0]);k++)ly+=up?-28:28;boxes.push([lx,ly,tw]);
   x.strokeStyle="rgba(0,0,0,.85)";x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(px,ly+(up?12:-12));x.stroke();x.fillStyle="#111";x.beginPath();x.arc(px,py,3,0,7);x.fill();x.fillText(t,lx,ly)}
  function h1c(){return 370}
- x.fillStyle="#111";x.font='500 30px "JetBrains Mono",monospace';x.textBaseline="alphabetic";x.fillText("BASS SWIMBAIT STUDIO",60,72);x.strokeStyle="rgba(0,0,0,.75)";x.beginPath();x.moveTo(470,44);x.lineTo(470,82);x.stroke();x.font='500 20px "JetBrains Mono",monospace';x.fillText("EXPLODED VIEW",492,70);
+ x.fillStyle="#111";x.font='500 30px "JetBrains Mono",monospace';x.textBaseline="alphabetic";x.fillText("SWIMBAIT STUDIO",60,72);x.strokeStyle="rgba(0,0,0,.75)";x.beginPath();x.moveTo(470,44);x.lineTo(470,82);x.stroke();x.font='500 20px "JetBrains Mono",monospace';x.fillText("EXPLODED VIEW",492,70);
  x.textAlign="right";x.fillText((D.name||"Swimbait").toUpperCase(),W-60,70);x.textAlign="left";
  {const sp=[...document.querySelectorAll("#specs .spec b")].map(e=>e.textContent).slice(0,4),bx=60,by=H-150,bw=620;x.strokeStyle="rgba(0,0,0,.85)";x.lineWidth=1.5;x.strokeRect(bx,by,bw,96);x.beginPath();x.moveTo(bx,by+44);x.lineTo(bx+bw,by+44);x.moveTo(bx+150,by);x.lineTo(bx+150,by+44);x.stroke();
   x.font='500 18px "JetBrains Mono",monospace';x.fillStyle="#111";x.fillText((nS-1)+" JOINT"+(nS===2?"":"S"),bx+18,by+29);x.fillText((D.name||"Swimbait").slice(0,34),bx+172,by+29);x.font='400 16px "JetBrains Mono",monospace';x.fillText(sp.join("  ·  ").slice(0,60),bx+18,by+75)}
