@@ -4,6 +4,8 @@
 - Schatten aus dem echten Umriss, schwingt mit; weiche Lichter statt ausgebrannter Stellen; dunkler Saum trennt helle Köder vom weißen Grund.
 - Vertiefungen (Schuppen, Zähne, Waben, Augenhöhlen) bekommen Verschattung und sind matter als die Kuppen.
 - Flossen mit plastischen Strahlen, Farbverlauf und gerundeter Kante; Augen mit Lidschatten und Glanzlicht. Kantenglättung auf normalen Bildschirmen.
+- Gelenke wie in der Druckdatei: abgeschrägte Flächen mit Zunge und Stift. Beim Einklappen treffen sich die Kanten, die Segmente schieben sich nicht mehr ineinander; Rücken- und Bauchflossen sind am Gelenk geteilt.
+- Oberfläche seidenmatt: Glanzstreifen und Regenbogenschimmer (Holo) in der 3D-Darstellung entfernt.
 - Regler „Flash“, „Flash strength“ und „Gloss“ entfernt; die Werte kommen aus Modell und Farbsatz.
 
 ## 2026-12-22 – Totenkopf und 30 Aliens

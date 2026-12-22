@@ -14,7 +14,7 @@ Es gibt keinen Server und keine Umgebungsvariablen. Entwürfe liegen im Browser 
 
 - **Form:** Körper (Länge, Höhe, höchste Stelle, Rücken, Bauch, Breite, flache Flanken, Hinterkörper, Schwanzwurzel), Kopf (Rundung, Maulhöhe, Stirn, Kiefer, Breite, Länge), Flossen (sechs Schwanzformen, fünf Rückenflossen, Größe und Lage), 0–4 Gelenke mit Verteilung und Anschlag. Alle Werte gelten für Ansicht, Simulation und Druckdatei.
 - **Augen:** acht Umrisse, sechs Pupillen, Farben, Größe, Lage und Winkel; das Augenbett im Druck hat denselben Umriss.
-- **Lackierung:** Rücken, Flanke, Bauch, Querbinden, Seitenstreifen, Tupfen, Schuppen (rund oder Netz), Seitenlinie, Kiemen, Flossen, Auge; Flash und Glanz kommen aus Modell und Farbsatz; sechs Lackschemata ändern nur die Farbe.
+- **Lackierung:** Rücken, Flanke, Bauch, Querbinden, Seitenstreifen, Tupfen, Schuppen (rund oder Netz), Seitenlinie, Kiemen, Flossen, Auge; Flash und Glanz kommen aus Modell und Farbsatz und erscheinen nur in den gezeichneten Bildern und im Lackierplan, die 3D-Ansicht ist seidenmatt; sechs Lackschemata ändern nur die Farbe.
 - **Marke:** Signatur (Text, vier Schriften, Farbe, Größe, Position, Winkel) und Logo-Upload (PNG/SVG/JPG, verkleinert im Entwurf gespeichert); beides wird in die Lackierung eingebrannt, ist in 3D auf beiden Seiten lesbar und bleibt beim Vorlagenwechsel erhalten.
 - **Bau:** 3D-Druck (PETG, PLA oder ASA), Wandstärke und Füllgrad, Ballast und Position, Rassel, Klarlack, Hakenmontage, Schnurösenhöhe.
 - **Character:** Fish, Skull oder Alien (Reiter „Shape“). Alien hat 5 Köpfe und 6 Häute; „Scale size“ ändert die Größe der Struktur, „Glow“ die Leuchtfarbe. Funktionen `skullFn` und `alienFn` liefern Höhe und Farbmaske für Lack, 3D und Druck.
