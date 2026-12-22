@@ -2,7 +2,7 @@
 
 ## 2026-12-22 – Eigenständiges Projekt für Vercel
 - Die App liegt jetzt als `index.html` im Hauptordner, dazu `vercel.json`, `.vercelignore` und `favicon.svg`.
-- Der Ordner `lures/` (74 gedruckte Köder) und der zugehörige `KATALOG.md` sind entfernt; beides bleibt in der Git-Historie (letzter Stand: Commit vor diesem Umbau).
+- Der Ordner `lures/` (74 gedruckte Köder), `KATALOG.md` und `agent.md` sind entfernt; alles bleibt in der Git-Historie (letzter Stand: Commit vor diesem Umbau).
 
 ## 2026-12-22 – Physik, Bleiplatz und Relief
 - Neue Mehrkörper-Simulation: Die Schwimmbewegung entsteht aus Masse, Auftrieb, Strömung, Schnur und Gelenken. Der Regler „Action“ entfällt, der Lauf ist jetzt ein Ergebnis.
