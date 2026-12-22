@@ -39,7 +39,7 @@ Knopf „Auto-tune“ (Taste A): Ziel für Auftrieb (Floats, Suspends, Slow sink
 
 ## Relief
 
-Schuppen, Kiemendeckel, Vordeckel, Maul, Nüstern, Augenbett (für Klebeaugen), Seitenlinie und Brustflosse kommen aus einer Funktion (`reliefFn`, mm) und erscheinen in Lackansicht, 3D und Druckdatei gleich. Tiefe per Regler „Relief depth“. Rücken-, Bauch-, After- und Schwanzflosse werden mit erhabenen Strahlen gedruckt.
+Schuppen, Kiemendeckel, Vordeckel, Maul, Nüstern, Augenbett (für Klebeaugen), Seitenlinie und Brustflosse kommen aus einer Funktion (`reliefFn`, mm) und erscheinen in Lackansicht, 3D und Druckdatei gleich. Tiefe per Regler „Relief depth“. Rücken-, Bauch-, After- und Schwanzflosse werden mit erhabenen Strahlen gedruckt. Dazu wählbar: Haut (Schuppen, feines Netz, glatt), abgesetzte Seitenfläche mit Kante, kantiger Kiemendeckel, genarbter Kopf. Das Reliefvolumen geht aus derselben Funktion in das Massenmodell ein.
 
 ## Ausgaben
 

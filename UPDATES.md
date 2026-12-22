@@ -10,6 +10,8 @@
 - 3D-Farben entsprechen den gewählten Lackfarben; Hintergrund steht still; Umschalter unten rechts im Bild.
 - Linke Seitenleiste entfernt: Vorlagen im Reiter „Color“, gemerkte Entwürfe unter „Open…“; Design-Code kommt als Datei über den Import.
 - Ansicht ohne Schriftfeld, Bedienleiste und Kennwerte; das Raster füllt die ganze Fläche.
+- Schärfere Darstellung und Studiolicht mit Klarlackglanz; die Auflösung sinkt nur noch auf wirklich langsamen Geräten.
+- Neue Oberflächen (Seitenfläche, feines Netz, kantiger Kiemendeckel, Kopfnarbung, Rückenkamm) und Vorlage „Slim Cruiser 7.5“.
 - Mehr Formregler für Körper, Kopf und Flossen; eigener Reiter „Eyes“ mit Augen- und Pupillenformen.
 - Neu: Auto-tune stimmt Gewicht, Blei, Gelenke, Schwanzgröße und Öse auf ein gewähltes Laufverhalten ab.
 - Fischsicht entfernt: Sie färbte Köder und Hintergrund um und wurde mit dem Entwurf gespeichert.
