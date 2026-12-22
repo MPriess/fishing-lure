@@ -34,7 +34,7 @@ button.pri{background:var(--ink);border-color:var(--ink);color:var(--inv)}
 .vlab{position:absolute;left:8px;top:8px;z-index:2;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 7px;pointer-events:none}   /* Beschriftung jeder Ansicht */
 #box3d h3.vl{position:static;display:inline-block;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 7px;margin:0}
 @media(max-width:979px){.stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:0 10px 24px #0002}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}}
-#tank{display:block;width:100%;aspect-ratio:1000/540;background:#fff}
+#tank{display:block;width:100%;aspect-ratio:1000/540}
 .under{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-top:1px solid var(--line)}
 dialog.wiz{width:min(1000px,96vw);max-height:92vh;padding:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--ink)}   /* Export-Assistent */
 dialog.wiz[open]{display:flex;flex-direction:column}.whead,.wsteps,.wfoot{flex:none}.wiz::backdrop{background:#0008}
@@ -50,8 +50,8 @@ dialog.wiz[open]{display:flex;flex-direction:column}.whead,.wsteps,.wfoot{flex:n
 .scadd{margin-top:14px}.scadd summary{cursor:pointer;font-size:13px;color:var(--mute)}.scadd .code{margin-top:8px}
 .wsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.wsum div{border:1px solid var(--line);padding:10px 12px}.wsum b{display:block;font-size:13px}.wsum span{font-size:12px;color:var(--mute)}
 @media(max-width:620px){dialog.wiz{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;box-shadow:none;border:0}}
-#top,#v3d{display:block;width:100%;aspect-ratio:1000/540;background:var(--grid)}#v3d{touch-action:pan-y;cursor:grab}#tank[hidden],#top[hidden],#v3d[hidden]{display:none}
-.pic{position:relative;background:var(--grid)}.vsw{position:absolute;right:14px;bottom:14px;z-index:3;background:var(--paper)}@media(max-width:620px){.pic{padding-bottom:44px}.vsw{right:8px;bottom:6px}}#v3dmsg{position:absolute;left:14px;top:54px;margin:0}#v3dmsg:empty{display:none}
+#top,#v3d{display:block;width:100%;aspect-ratio:1000/540}#v3d{touch-action:pan-y;cursor:grab}#tank[hidden],#top[hidden],#v3d[hidden]{display:none}
+.pic{position:relative;background:var(--grid)}.runbar[hidden],.specsbox[hidden]{display:none}.vsw{position:absolute;right:14px;bottom:14px;z-index:3;background:var(--paper)}@media(max-width:620px){.pic{padding-bottom:44px}.vsw{right:8px;bottom:6px}}#v3dmsg{position:absolute;left:14px;top:54px;margin:0}#v3dmsg:empty{display:none}
 .v3{padding:6px 10px 0;min-width:0;position:relative}.v3 .chead{flex-wrap:wrap;gap:4px 8px;margin:0}#box3d h3{margin:0;font-size:12px;font-weight:400;color:#5c5c5c}.v3 .seg button{min-height:28px;padding:0 8px;font-size:12px}.v3 #v3dmsg{font-size:11px;flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .specsbox{background:var(--paper);border:1px solid var(--line)}.specsbox .specs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .cap{position:absolute;left:10px;top:6px;font-size:12px;color:#5c5c5c}
@@ -135,6 +135,7 @@ kbd{font:inherit;border:1px solid var(--line);padding:0 4px}
  .tools button,.tools #nm{min-height:32px;font-size:13px}.tools #nm{width:13em;padding:2px}
  .center{grid-area:c;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
  .center>*{flex:none}
+ .center .stage{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}.center .pic{flex:1;display:flex;align-items:center;min-height:0}.center .pic canvas{max-height:100%;object-fit:contain}.center .pic #v3d{height:100%;aspect-ratio:auto}
  .insp{grid-area:i;overflow:auto;border-left:1px solid var(--line);background:var(--paper)}
  .insp .bench{border:0;border-bottom:1px solid var(--line)}
  .insp .tabs{position:sticky;top:0;background:var(--paper);z-index:2}
@@ -186,14 +187,13 @@ dialog.wiz.dopen{width:min(640px,96vw)}.dopen section{padding:0 0 18px}.dbtn{dis
     <canvas id="tank" aria-label="Side view of the swimbait on the drafting sheet"></canvas><canvas id="top" aria-label="Top view" hidden></canvas><canvas id="v3d" aria-label="3D view, drag to turn" hidden></canvas><span class="hint" id="v3dmsg"></span>
     <div class="seg vsw" id="vsw" role="group" aria-label="View"><button data-view="side" aria-pressed="true">Side</button><button data-view="top" aria-pressed="false">Top</button><button data-view="persp" aria-pressed="false">3D</button></div>
     </div>
-    <div class="runbar" id="runbar">
+    <div class="runbar" id="runbar" hidden>
       <button id="play" title="Play/pause (Space)">Pause</button>
       <span class="mini" style="flex:0 0 auto"><b>Steady retrieve</b></span>
-      <label class="mini" for="i_speed">Speed<output id="o_speed"></output><input type="range" id="i_speed" data-k="speed" min=".05" max=".9" step=".01"></label>
       <div class="seg" data-k="slow" role="group" aria-label="Playback"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
     </div>
   </div>
-  <div class="specsbox"><div class="specs" id="specs"></div></div>
+  <div class="specsbox" hidden><div class="specs" id="specs"></div></div>
 </main>
 <aside class="insp" aria-label="Design controls">
   <div class="bench">
@@ -304,7 +304,7 @@ const UI=[
  ["Finish",[
   ["flash","Flash",{none:"none",holo:"Holo",chrome:"Chrome",gold:"Gold",pearl:"Pearl"}],["flashA","Flash strength",0,1,.01,pc],["gloss","Gloss",0,1,.01,pc],
   ["ghost","Ghost (translucent)",0,1,.01,pc],["ballast","Hooks & weight",0,60,.5,v=>`${(v/28.35).toFixed(2)} oz · ${v} g`],["coat","Topcoat",{none:"none",epoxy:"2-part epoxy",urethane:"urethane (dip)"}],["rattle","Rattle",{none:"none (silent)",one:"single knocker",multi:"multi-ball"}],["tieH","Line tie height",-1,1,.05,v=>v>.02?"high "+Math.round(v*100)+" %":v<-.02?"low "+Math.round(-v*100)+" %":"center"],["balpos","Weight position",.1,.75,.01,v=>Math.round(v*100)+" % from nose"],["lead2","Rear weight share",0,.7,.05,v=>v?pc(v):"one pocket"],["balpos2","Rear weight position",.2,.78,.01,v=>Math.round(v*100)+" % from nose"],
-  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["fil","Filament",{petg:"PETG",pla:"PLA",asa:"ASA"}],["wall","Print: wall",.4,3,.1,v=>v.toFixed(1)+" mm"],["infill","Print: infill",0,100,1,v=>v+" %"],["seed","Pattern seed",1,9999,1,v=>"#"+v]]],
+  ["mat","Material",Object.fromEntries(Object.entries(MAT).map(([k,v])=>[k,v[0]]))],["fil","Filament",{petg:"PETG",pla:"PLA",asa:"ASA"}],["wall","Print: wall",.4,3,.1,v=>v.toFixed(1)+" mm"],["infill","Print: infill",0,100,1,v=>v+" %"],["seed","Pattern seed",1,9999,1,v=>"#"+v],["speed","Retrieve speed",.05,.9,.01,v=>`${(v*3.281).toFixed(1)} ft/s`]]],
  ["Brand",[
   ["sig","Signature","t"],["sigFont","Font",{script:"Script",block:"Block",serif:"Serif",mono:"Mono"}],["sigColor","Color","c"],["sigSize","Size",.2,1.6,.01,pc],["sigX","Position (from nose)",.1,.9,.01,pc],["sigY","Height (back → belly)",.1,.9,.01,pc],["sigRot","Angle",-30,30,1,v=>v+"°"],["sigA","Opacity",0,1,.01,pc],
   ["logo","Logo","f"],["logoSize","Logo size",.2,1.6,.01,pc],["logoX","Logo position",.1,.9,.01,pc],["logoY","Logo height",.1,.9,.01,pc],["logoA","Logo opacity",0,1,.01,pc]]]
@@ -512,13 +512,6 @@ function dims(g,K,P,oy){const c=tc,ink="#000000",yL=VH-84,p=g.at(D.tp),xh=g.x0-3
  arrow(c,g.x0,yL,-1,0);arrow(c,g.xMax,yL,1,0);arrow(c,xh,p.t+oy,0,-1);arrow(c,xh,p.b+oy,0,1);
  c.font="700 16px 'JetBrains Mono',monospace";c.textAlign="center";const lt=inch(D.len),tw=c.measureText(lt).width+14,mx=(g.x0+g.xMax)/2;c.fillStyle="#ffffff";c.fillRect(mx-tw/2,yL-10,tw,20);c.fillStyle=ink;c.fillText(lt,mx,yL+5);
  c.save();c.translate(xh,(p.t+p.b)/2+oy);c.rotate(-Math.PI/2);const ht=inch(hm),hw=c.measureText(ht).width+12;c.fillStyle="#ffffff";c.fillRect(-hw/2,-10,hw,20);c.fillStyle=ink;c.fillText(ht,0,5);c.restore();
- // Schriftfeld mit Live-Werten
- const bw=330,bx=DW-14-bw,by=14,bh=68,c3=bx+bw*2/3,c2=bx+bw/3;c.fillStyle="rgba(255,255,255,.94)";c.fillRect(bx,by,bw,bh);c.strokeStyle=ink;c.lineWidth=.8;c.strokeRect(bx,by,bw,bh);
- c.beginPath();c.moveTo(bx,by+28);c.lineTo(bx+bw,by+28);c.moveTo(c2,by+28);c.lineTo(c2,by+bh);c.moveTo(c3,by+28);c.lineTo(c3,by+bh);c.stroke();
- c.textAlign="left";c.fillStyle=ink;c.font="700 15px 'JetBrains Mono',monospace";c.fillText((D.name||"Untitled").slice(0,22),bx+8,by+19);
- c.textAlign="right";c.font="500 12px 'JetBrains Mono',monospace";c.fillText(D.style==="stopgo"?(S.pull?"Reel":"Pause"):"Reel",bx+bw-8,by+19);c.textAlign="left";
- c.fillStyle="#5c5c5c";c.fillText("Speed",bx+8,by+44);c.fillText("Tail beat",c2+8,by+44);c.fillText("Depth",c3+8,by+44);
- c.fillStyle=ink;c.font="700 13px 'JetBrains Mono',monospace";c.fillText(de(S.U*3.281,2)+" ft/s",bx+8,by+61);c.fillText(de(P.f)+" Hz",c2+8,by+61);c.fillText((S.ys>=0?"+":"−")+de(Math.abs(S.ys)/25.4)+" in",c3+8,by+61);
  c.restore()}
 function kin(D,g){ // Schwanzausschlag aus "Aktion", Welle vom Kopf zum Schwanz, bei Gelenken abschnittsweise starr
  const L=D.len,a=.07,App=2*a*L,ppm=(g.xMax-g.x0)/L;
@@ -801,7 +794,7 @@ function frame(now){
  {const SS=simLive(g);if(playing){SS.acc+=real*sl;let c=0;while(SS.acc>=1/600&&c<60){simStep(SS,1/600,Math.max(.02,S.U));SS.acc-=1/600;c++}if(c>=60)SS.acc=0}K.rl=SS.roll*180/Math.PI;S.rollR=SS.roll;const pp=K.ppm;K.lat=(x)=>simLat(SS,Math.max(0,(x-g.x0)/pp/1000))*1000*pp}   // Ansichten zeigen die laufende Simulation
  const go=playing?S.amp*(D.style==="glide"?.35:1):0,ph=S.ph,ys=S.ys*K.ppm,oy=Math.max(-28,Math.min(28,ys*.12));
  try{init3D();draw3D(K,go)}catch(e){if(T3)console.error(e);T3=false}const L3D=T3&&T3.L.side;
- tc.setTransform(s,0,0,s,0,0);tc.drawImage(BG,0,0,DW,VH);
+ tc.setTransform(s,0,0,s,0,0);tc.clearRect(0,0,DW,VH);
  tc.save();tc.translate((g.x0+g.xMax)/2,VH-90);tc.scale(1,.1);const sh=Math.max(.06,.22-Math.abs(S.ys)/2000),sg=tc.createRadialGradient(0,0,0,0,0,(g.xMax-g.x0)*.48);sg.addColorStop(0,`rgba(0,0,0,${sh})`);sg.addColorStop(1,"rgba(0,0,0,0)");tc.fillStyle=sg;tc.beginPath();tc.arc(0,0,(g.xMax-g.x0)*.48,0,7);tc.fill();tc.restore();
  const surfY=D.style==="wake"?g.yTop+.18*(g.yBot-g.yTop)+oy-S.ys*K.ppm:-1;
  if(surfY>12){tc.fillStyle="rgba(255,255,255,.72)";tc.fillRect(12,12,DW-24,surfY-12)}
@@ -977,7 +970,7 @@ function pass3D(dst,w,h,cam){const r=T3.r;keyLight(cam);w=Math.round(w);h=Math.r
 function camFlat(top,W,H,sc,cx,cy){const c=T3.cs,d=D.len*8,u=(W/2-cx)/sc,v=(cy-H/2)/sc;c.fov=2*Math.atan(H/sc/2/d)*180/Math.PI;c.aspect=W/H;c.near=d*.3;c.far=d*2;if(top){c.position.set(-u,d,v);c.up.set(0,0,1);c.lookAt(-u,0,v);c.layers.set(0)}else{c.position.set(-u,v,-d);c.up.set(0,1,0);c.lookAt(-u,v,0);c.layers.set(0);c.layers.enable(1)}c.updateProjectionMatrix();return c}
 function draw3D(K,go){if(!T3)return;const t0=performance.now();if(T3.root&&T3.n&&T3.bk===BK&&(t0<(T3.next||0)||$("xwiz").open||$("dopen").open))return;T3.n=(T3.n||0)+1;   // langsame Geräte: seltener und gröber; hinter dem Export-Fenster gar nicht
  pose3D(K,go);const g=BK.g,ppm=(g.xMax-g.x0)/D.len,wr=T3.root,shY=-(D.len*D.hr*.55+(D.rig!=="single"?D.len*.16+8:4));wr.rotation.order="XYZ";
- if(T3.shadow){if(T3.shadow.parent!==wr)wr.add(T3.shadow);T3.shadow.position.set(0,shY,0);T3.shadow.scale.set(D.len*1.15,D.len*(.25+.5*D.hr),1);T3.shadow.visible=false}
+ if(T3.shadow){if(T3.shadow.parent!==wr)wr.add(T3.shadow);T3.shadow.position.set(0,shY,0);T3.shadow.scale.set(D.len*.95,D.len*(.14+.26*D.hr),1);T3.shadow.visible=false}
  T3.r.setClearColor(0x000000,0);
     // farbtreu: weniger Licht als im Studio-Bild
  if(!tank.hidden){const L=T3.L.side||(T3.L.side=mk(2,2)),Q=T3.q||1,q=Math.min(1,1800/tank.width)*Q;wr.rotation.set(0,0,-(S.pitch||0)*Math.PI/180);pass3D(L,tank.width*q,tank.height*q,camFlat(0,DW,VH,ppm,(g.x0+g.xMax)/2,g.cy))}
@@ -1010,7 +1003,7 @@ function drawTop(K,go,dt){const V=BK.D,g=BK.g,s=top.width/TW,c=tvc,n=g.N,ph=S.ph
  c.save();c.translate(ex,cy+ed);c.rotate(ang);c.fillStyle=mix(V.flank,V.finColor,.3);c.strokeStyle="rgba(0,0,0,.5)";c.beginPath();
  if(D.tail==="paddle"||D.tail==="boot"){const hw=g.Hp*.16*D.tailSize;c.rect(0,-1.5,g.xMax-ex-4,3);c.fill();c.beginPath();c.ellipse(g.xMax-ex-4,0,3.5,hw,0,0,7)}
  else c.ellipse((g.xMax-ex)*.5,0,(g.xMax-ex)*.5,2.5,0,0,7);c.fill();c.stroke();c.restore();c.globalAlpha=1;c.restore()}
- c.fillStyle="#000000";c.font="700 22px 'JetBrains Mono',monospace";c.textAlign="right";c.fillText(D.style==="wake"?((S.wake||0)>.3?"V-wake 19.5°":"under the surface"):D.style==="glide"?`Glide ±${Math.round(glideAngle())}°`:`Tail swing ±${(K.App/2/25.4).toFixed(1)} in`,TW-16,30);c.textAlign="left";c.font="500 20px 'JetBrains Mono',monospace";c.fillText(`Thump ${K.press<.6?"subtle":K.press<1.4?"medium":"strong"}`,16,TH-14)}
+}
 
 let CMP=null;
 const bassFrom=o=>o.len/(o.hr>=.3?.34:o.hr>=.24?.4:.45)/25.4,glideOf=o=>([28,62,42,32,26][o.joints]||26)*.88*(o.joints?Math.min(1,(o.jstop||30)/30):1);   // wie im Köder-Check / same as the bait check

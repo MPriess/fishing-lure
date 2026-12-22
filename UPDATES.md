@@ -9,6 +9,7 @@
 - Weißer Hintergrund mit Raster überall.
 - 3D-Farben entsprechen den gewählten Lackfarben; Hintergrund steht still; Umschalter unten rechts im Bild.
 - Linke Seitenleiste entfernt: Vorlagen im Reiter „Color“, gemerkte Entwürfe unter „Open…“; Design-Code kommt als Datei über den Import.
+- Ansicht ohne Schriftfeld, Bedienleiste und Kennwerte; das Raster füllt die ganze Fläche.
 - Fischsicht entfernt: Sie färbte Köder und Hintergrund um und wurde mit dem Entwurf gespeichert.
 - Alle Vorlagen neu austariert.
 
