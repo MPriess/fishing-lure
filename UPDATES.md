@@ -1,5 +1,10 @@
 # Updates
 
+## 2026-12-22 – Keine Transparenz mehr
+- Köder, Flossen, Signatur und Logo sind immer deckend; „Ghost“, „Fin opacity“ und beide „Opacity“-Regler entfallen, ältere Entwürfe werden beim Öffnen angepasst. „Ghost Shad 5“ heißt jetzt „Pearl Shad 5“, das Farbschema „Ghost“ heißt „Pearl“.
+- Flossen zeigen in 3D jetzt den eingestellten Farbton (vorher zu blass).
+- Die gestrichelten Bleimarken erscheinen nur noch im Reiter „Finish“.
+
 ## 2026-12-22 – Eigenständiges Projekt für Vercel
 - Die App liegt jetzt als `index.html` im Hauptordner, dazu `vercel.json`, `.vercelignore` und `favicon.svg`.
 - Der Ordner `lures/` (74 gedruckte Köder), `KATALOG.md` und `agent.md` sind entfernt; alles bleibt in der Git-Historie (letzter Stand: Commit vor diesem Umbau).

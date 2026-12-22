@@ -14,14 +14,14 @@ Es gibt keinen Server und keine Umgebungsvariablen. Entwürfe liegen im Browser 
 
 - **Form:** Körper (Länge, Höhe, höchste Stelle, Rücken, Bauch, Breite, flache Flanken, Hinterkörper, Schwanzwurzel), Kopf (Rundung, Maulhöhe, Stirn, Kiefer, Breite, Länge), Flossen (sechs Schwanzformen, fünf Rückenflossen, Größe und Lage), 0–4 Gelenke mit Verteilung und Anschlag. Alle Werte gelten für Ansicht, Simulation und Druckdatei.
 - **Augen:** acht Umrisse, sechs Pupillen, Farben, Größe, Lage und Winkel; das Augenbett im Druck hat denselben Umriss.
-- **Lackierung:** Rücken, Flanke, Bauch, Querbinden, Seitenstreifen, Tupfen, Schuppen (rund oder Netz), Seitenlinie, Flash (Holo, Chrom, Gold, Perlmutt), Ghost, Kiemen, Flossen, Auge, Glanz; sechs Lackschemata ändern nur die Farbe.
-- **Marke:** Signatur (Text, vier Schriften, Farbe, Größe, Position, Winkel, Deckkraft) und Logo-Upload (PNG/SVG/JPG, verkleinert im Entwurf gespeichert); beides wird in die Lackierung eingebrannt, ist in 3D auf beiden Seiten lesbar und bleibt beim Vorlagenwechsel erhalten.
+- **Lackierung:** Rücken, Flanke, Bauch, Querbinden, Seitenstreifen, Tupfen, Schuppen (rund oder Netz), Seitenlinie, Flash (Holo, Chrom, Gold, Perlmutt), Kiemen, Flossen, Auge, Glanz; sechs Lackschemata ändern nur die Farbe.
+- **Marke:** Signatur (Text, vier Schriften, Farbe, Größe, Position, Winkel) und Logo-Upload (PNG/SVG/JPG, verkleinert im Entwurf gespeichert); beides wird in die Lackierung eingebrannt, ist in 3D auf beiden Seiten lesbar und bleibt beim Vorlagenwechsel erhalten.
 - **Bau:** 3D-Druck (PETG, PLA oder ASA), Wandstärke und Füllgrad, Ballast und Position, Rassel, Klarlack, Hakenmontage, Schnurösenhöhe.
 - Vorlagen und Farbschemata im Reiter „Color“; Zufall, Rückgängig/Wiederholen. Gemerkte Entwürfe unter „Open…“ (Ctrl+O): Import aus Datei (JSON, Text mit Design-Code oder Produktionsblatt), Export des aktuellen Entwurfs oder aller.
 
 ## Simulation
 
-- Eine Ansicht mit drei Blickrichtungen (Side, Top, 3D) auf dasselbe 3D-Modell; in 3D mit Ziehen drehen und Mausrad/zwei Fingern zoomen. Weißes Zeichenblatt mit Raster überall, auch in Beckentest, Explosionszeichnung, Datenblatt und Farbreihe. Das 3D-Modell trägt die reine Lackfarbe ohne gemalten Glanz und ohne Filmtonung; Licht kommt von der Kamera. Gerendert wird nur die sichtbare Ansicht; auf langsamen Geräten sinken Bildrate und Auflösung, ohne WebGL bleibt die gezeichnete Ansicht. Echtzeit, ½× und ¼×.
+- Eine Ansicht mit drei Blickrichtungen (Side, Top, 3D) auf dasselbe 3D-Modell; in 3D mit Ziehen drehen und Mausrad/zwei Fingern zoomen. Weißes Zeichenblatt mit Raster überall, auch in Beckentest, Explosionszeichnung, Datenblatt und Farbreihe. Körper, Flossen, Signatur und Logo sind immer deckend; die Bleilage wird nur im Reiter „Finish“ eingezeichnet. Das 3D-Modell trägt die reine Lackfarbe ohne gemalten Glanz und ohne Filmtonung; Licht kommt von der Kamera. Gerendert wird nur die sichtbare Ansicht; auf langsamen Geräten sinken Bildrate und Auflösung, ohne WebGL bleibt die gezeichnete Ansicht. Echtzeit, ½× und ¼×.
 - Nur gleichmäßiger Einzug; Tempo im Reiter „Finish“, Pause mit Leertaste, Zeitlupe über das Menü „View“. Kennwerte stehen im Export unter „Package“ und im Produktionsblatt.
 - Farben werden immer unverfälscht gezeigt; Wasserklarheit (klar, trüb, wenig Licht) ist nur eine Angabe für den Köder-Check.
 
