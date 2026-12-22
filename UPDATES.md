@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-22 – Eigenständiges Projekt für Vercel
+- Die App liegt jetzt als `index.html` im Hauptordner, dazu `vercel.json`, `.vercelignore` und `favicon.svg`.
+- Der Ordner `lures/` (74 gedruckte Köder) und der zugehörige `KATALOG.md` sind entfernt; beides bleibt in der Git-Historie (letzter Stand: Commit vor diesem Umbau).
+
 ## 2026-12-22 – Physik, Bleiplatz und Relief
 - Neue Mehrkörper-Simulation: Die Schwimmbewegung entsteht aus Masse, Auftrieb, Strömung, Schnur und Gelenken. Der Regler „Action“ entfällt, der Lauf ist jetzt ein Ergebnis.
 - Beckentest sucht den besten Bleiplatz (eine oder zwei Taschen) und übernimmt ihn; „Test 12 builds“ prüft zufällige Fertigungsfehler. Die Druckdatei enthält die Taschen samt Pausenhöhe.
