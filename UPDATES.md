@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-23 – Durchlaufkanal für die Schnur
+- Jeder Köder mit Bauchdrilling hat jetzt einen Kanal (Ø 2,2 mm, unter 130 mm Länge Ø 1,8 mm): Nase → Schlaufe am Bauch für den vorderen Drilling → hinterer Drilling. Gedruckte Ösen entfallen; der Zug geht auf die Schnur statt auf Druckteile und Gelenkstifte.
+- Der Kanal wird je Entwurf gesucht: Er umgeht Bleitaschen, Gelenkschlitze und Rassel, hat weiche Bögen und gerundete Mündungen. Die Gelenkstifte enden vor dem Kanal. Ist kein Platz, bleibt es bei gedruckten Ösen, und der Köder-Check meldet das.
+- Hakenlage und Blei weichen Gelenken und Öffnungen aus; der geflutete Kanal steckt im Massenmodell. Alle 43 Modelle neu ausgetrimmt.
+- 3D zeigt Schnur und Schlaufe, im Reiter „Finish“ auch den Verlauf. Export nennt Durchmesser, Länge und Einfädelweg.
+
 ## 2026-12-22 – Bessere 3D-Darstellung
 - Schatten aus dem echten Umriss, schwingt mit; weiche Lichter statt ausgebrannter Stellen; dunkler Saum trennt helle Köder vom weißen Grund.
 - Vertiefungen (Schuppen, Zähne, Waben, Augenhöhlen) bekommen Verschattung und sind matter als die Kuppen.
