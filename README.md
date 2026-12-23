@@ -1,6 +1,6 @@
 # Swimbait Studio
 
-Design-Studio für Hardbait-Swimbaits auf Schwarzbarsch (Largemouth), eine einzelne HTML-Datei ohne Build-Schritt: `index.html`. Im Browser öffnen genügt; die 3D-Ansicht lädt three.js r128 von cdnjs. Oberfläche auf Englisch, Einheiten in, oz, ft/s, °F.
+Design-Studio für Hardbait-Swimbaits auf Schwarzbarsch (Largemouth), ohne Build-Schritt: `index.html` und die Bibliothek `three.min.js` (three.js r128, MIT). Im Browser öffnen genügt; fehlt `three.min.js`, lädt die 3D-Ansicht sie von cdnjs. Oberfläche auf Englisch, Einheiten in, oz, ft/s, °F.
 
 ## Veröffentlichen mit Vercel
 
@@ -12,7 +12,9 @@ Es gibt keinen Server und keine Umgebungsvariablen. Entwürfe liegen im Browser 
 
 ## Entwerfen
 
-- **Form:** Körper (Länge, Höhe, höchste Stelle, Rücken, Bauch, Breite, flache Flanken, Hinterkörper, Schwanzwurzel), Kopf (Rundung, Maulhöhe, Stirn, Kiefer, Breite, Länge), Flossen (sechs Schwanzformen, fünf Rückenflossen, Größe und Lage), 0–4 Gelenke mit Verteilung und Anschlag. Alle Werte gelten für Ansicht, Simulation und Druckdatei.
+- **Form:** Körper (Länge, Höhe, höchste Stelle, Rücken, Bauch, Breite, flache Flanken, Hinterkörper, Schwanzwurzel), Kopf (Rundung, Maulhöhe, Stirn, Kiefer, Breite, Länge, Maullänge und -winkel, Biss, Lippen, Kiemendeckel), Querschnitt (Flanken an Kopf, Mitte und Schwanz getrennt, Bauchkiel), Flossen (sechs Schwanzformen mit Gabeltiefe und Lappen, fünf Rückenflossen, Fettflosse; Rücken-, Bauch-, After- und Brustflosse einzeln in Größe, Länge, Lage und Neigung, Brustflosse auch abstehend), 0–4 Gelenke mit Verteilung und Anschlag. Alle Werte gelten für Ansicht, Simulation und Druckdatei.
+- **Umriss ziehen:** „Edit shape“ (Taste E) zeigt je sechs Griffe an Rücken und Bauch (Side) und an der Breite (Top). Sie sind Faktoren auf die Grundform (Schlüssel `ct0–5`, `cb0–5`, `cw0–5`, Funktion `ctr`), die Regler bleiben also wirksam. Pfeiltasten in 1-%-, mit Umschalt in 5-%-Schritten, Doppelklick oder Entf setzt zurück.
+- **Fotovorlage:** im selben Modus über „Photo…“; verkleinert als JPEG nur in diesem Browser gespeichert, nicht im Entwurf und nicht im geteilten Link.
 - **Augen:** acht Umrisse, sechs Pupillen, Farben, Größe, Lage und Winkel; das Augenbett im Druck hat denselben Umriss.
 - **Lackierung:** Rücken, Flanke, Bauch, Querbinden, Seitenstreifen, Tupfen, Schuppen (rund oder Netz), Seitenlinie, Kiemen, Flossen, Auge; Flash und Glanz kommen aus Modell und Farbsatz und erscheinen nur in den gezeichneten Bildern und im Lackierplan, die 3D-Ansicht ist seidenmatt; sechs Lackschemata ändern nur die Farbe.
 - **Marke:** Signatur (Text, vier Schriften, Farbe, Größe, Position, Winkel) und Logo-Upload (PNG/SVG/JPG, verkleinert im Entwurf gespeichert); beides wird in die Lackierung eingebrannt, ist in 3D auf beiden Seiten lesbar und bleibt beim Vorlagenwechsel erhalten.

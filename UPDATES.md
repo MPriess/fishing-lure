@@ -1,5 +1,15 @@
 # Updates
 
+## 2026-12-23 – Fische einzeln formen
+- „Edit shape“ (Taste E): Umriss mit Griffen direkt am Köder ziehen, in Side an Rücken und Bauch, in Top an der Breite. Doppelklick setzt einen Griff zurück, „Reset outline“ alle.
+- Fotovorlage: „Photo…“ legt ein Bild über den Köder, je eines für Side und Top; verschieben, Größe, Winkel, Deckkraft, spiegeln. Das Foto bleibt im Browser und ist weder im Entwurf noch im geteilten Link.
+- Kopf: Maullänge und -winkel, Unter-/Überbiss, Lippen, Lage und Größe des Kiemendeckels.
+- Flossen einzeln: Rücken-, Bauch-, After- und Brustflosse mit eigener Größe, Länge, Lage und Neigung, dazu Fettflosse, Gabeltiefe und ungleiche Schwanzlappen; Brustflossen auf Wunsch abstehend.
+- Querschnitt für Kopf, Mitte und Schwanz getrennt, dazu ein Bauchkiel.
+- Gizzard Shad 7, Rainbow Trout 9 und Yellow Perch 6 haben eigene Köpfe und Flossen und sind neu ausgetrimmt. Eigene, bereits gespeicherte Entwürfe behalten ihre Form.
+- Druckfehler behoben: Flossen konnten hinten über einen Gelenkspalt ragen und dort ein loses Stück hinterlassen; sie enden jetzt davor (betrifft Argus Cell, Nebula Eye, Reactor Fang).
+- three.js liegt jetzt im Projekt (`three.min.js`), die 3D-Ansicht braucht kein CDN mehr.
+
 ## 2026-12-22 – Bessere 3D-Darstellung
 - Schatten aus dem echten Umriss, schwingt mit; weiche Lichter statt ausgebrannter Stellen; dunkler Saum trennt helle Köder vom weißen Grund.
 - Vertiefungen (Schuppen, Zähne, Waben, Augenhöhlen) bekommen Verschattung und sind matter als die Kuppen.
