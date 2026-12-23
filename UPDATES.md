@@ -6,6 +6,23 @@
 - Hakenlage und Blei weichen Gelenken und Öffnungen aus; der geflutete Kanal steckt im Massenmodell. Alle 43 Modelle neu ausgetrimmt.
 - 3D zeigt Schnur und Schlaufe, im Reiter „Finish“ auch den Verlauf. Export nennt Durchmesser, Länge und Einfädelweg.
 
+## 2026-12-23 – Einfacher formen: 3 Regler statt 49
+- Reiter „Shape“ zeigt nur noch Länge, Höhe und Breite, den Querschnitt als vier Bilder und die Auswahlfelder. Alle übrigen Werte stehen zugeklappt unter „Fine-tune“; gespeicherte Entwürfe ändern sich nicht.
+- „Edit shape“ hat vier Werkzeuge: Body (Umriss), Head (Schnauze, Auge, Maul, Unterkiefer, Kiemendeckel), Fins (Flosse antippen, dann an Spitze, Anfang und Ende ziehen; hinzufügen, entfernen, abstehen lassen) und Joints (Anzahl und Lage). Escape beendet den Modus.
+- Handy: Wischen über einen Regler verstellt ihn nicht mehr, die Vorschau bleibt beim Scrollen stehen, Griffe haben 44 px Trefferfläche, Kopf und Flossen werden beim Bearbeiten doppelt so groß gezeigt, Meldungen erscheinen oben im Bild.
+- Export: Der Schritt „3D print“ warnt vor dem Download, wenn das Blei nicht passt, die Wand zu dünn oder ein Gelenk zu schmal ist.
+- Gespeicherte Entwürfe löschen braucht ein zweites Tippen („Delete?“).
+
+## 2026-12-23 – Fische einzeln formen
+- „Edit shape“ (Taste E): Umriss mit Griffen direkt am Köder ziehen, in Side an Rücken und Bauch, in Top an der Breite. Doppelklick setzt einen Griff zurück, „Reset outline“ alle.
+- Fotovorlage: „Photo…“ legt ein Bild über den Köder, je eines für Side und Top; verschieben, Größe, Winkel, Deckkraft, spiegeln. Das Foto bleibt im Browser und ist weder im Entwurf noch im geteilten Link.
+- Kopf: Maullänge und -winkel, Unter-/Überbiss, Lippen, Lage und Größe des Kiemendeckels.
+- Flossen einzeln: Rücken-, Bauch-, After- und Brustflosse mit eigener Größe, Länge, Lage und Neigung, dazu Fettflosse, Gabeltiefe und ungleiche Schwanzlappen; Brustflossen auf Wunsch abstehend.
+- Querschnitt für Kopf, Mitte und Schwanz getrennt, dazu ein Bauchkiel.
+- Gizzard Shad 7, Rainbow Trout 9 und Yellow Perch 6 haben eigene Köpfe und Flossen und sind neu ausgetrimmt. Eigene, bereits gespeicherte Entwürfe behalten ihre Form.
+- Druckfehler behoben: Flossen konnten hinten über einen Gelenkspalt ragen und dort ein loses Stück hinterlassen; sie enden jetzt davor (betrifft Argus Cell, Nebula Eye, Reactor Fang).
+- three.js liegt jetzt im Projekt (`three.min.js`), die 3D-Ansicht braucht kein CDN mehr.
+
 ## 2026-12-22 – Bessere 3D-Darstellung
 - Schatten aus dem echten Umriss, schwingt mit; weiche Lichter statt ausgebrannter Stellen; dunkler Saum trennt helle Köder vom weißen Grund.
 - Vertiefungen (Schuppen, Zähne, Waben, Augenhöhlen) bekommen Verschattung und sind matter als die Kuppen.
