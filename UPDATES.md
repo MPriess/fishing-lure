@@ -1,5 +1,12 @@
 # Updates
 
+## 2026-12-23 – Einfacher formen: 3 Regler statt 49
+- Reiter „Shape“ zeigt nur noch Länge, Höhe und Breite, den Querschnitt als vier Bilder und die Auswahlfelder. Alle übrigen Werte stehen zugeklappt unter „Fine-tune“; gespeicherte Entwürfe ändern sich nicht.
+- „Edit shape“ hat vier Werkzeuge: Body (Umriss), Head (Schnauze, Auge, Maul, Unterkiefer, Kiemendeckel), Fins (Flosse antippen, dann an Spitze, Anfang und Ende ziehen; hinzufügen, entfernen, abstehen lassen) und Joints (Anzahl und Lage). Escape beendet den Modus.
+- Handy: Wischen über einen Regler verstellt ihn nicht mehr, die Vorschau bleibt beim Scrollen stehen, Griffe haben 44 px Trefferfläche, Kopf und Flossen werden beim Bearbeiten doppelt so groß gezeigt, Meldungen erscheinen oben im Bild.
+- Export: Der Schritt „3D print“ warnt vor dem Download, wenn das Blei nicht passt, die Wand zu dünn oder ein Gelenk zu schmal ist.
+- Gespeicherte Entwürfe löschen braucht ein zweites Tippen („Delete?“).
+
 ## 2026-12-23 – Fische einzeln formen
 - „Edit shape“ (Taste E): Umriss mit Griffen direkt am Köder ziehen, in Side an Rücken und Bauch, in Top an der Breite. Doppelklick setzt einen Griff zurück, „Reset outline“ alle.
 - Fotovorlage: „Photo…“ legt ein Bild über den Köder, je eines für Side und Top; verschieben, Größe, Winkel, Deckkraft, spiegeln. Das Foto bleibt im Browser und ist weder im Entwurf noch im geteilten Link.
