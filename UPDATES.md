@@ -1,10 +1,10 @@
 # Updates
 
-## 2026-12-23 – Durchlaufkanal für die Schnur
-- Jeder Köder mit Bauchdrilling hat jetzt einen Kanal (Ø 2,2 mm, unter 130 mm Länge Ø 1,8 mm): Nase → Schlaufe am Bauch für den vorderen Drilling → hinterer Drilling. Gedruckte Ösen entfallen; der Zug geht auf die Schnur statt auf Druckteile und Gelenkstifte.
-- Der Kanal wird je Entwurf gesucht: Er umgeht Bleitaschen, Gelenkschlitze und Rassel, hat weiche Bögen und gerundete Mündungen. Die Gelenkstifte enden vor dem Kanal. Ist kein Platz, bleibt es bei gedruckten Ösen, und der Köder-Check meldet das.
-- Hakenlage und Blei weichen Gelenken und Öffnungen aus; der geflutete Kanal steckt im Massenmodell. Alle 43 Modelle neu ausgetrimmt.
-- 3D zeigt Schnur und Schlaufe, im Reiter „Finish“ auch den Verlauf. Export nennt Durchmesser, Länge und Einfädelweg.
+## 2026-12-23 – Schraubösen für Haken und Schnur
+- Statt gedruckter Ösen bekommt jeder Köder Löcher für Edelstahl-Schraubösen: eine an der Nase, je eine über jedem Bauchdrilling. Schaft 1,2 / 1,4 / 1,6 mm und 10 / 14 / 18 mm lang, je nach Ködergröße; das Loch ist 0,2 mm enger und hat eine kleine Senkung, die Nase einen verstärkenden Bund.
+- Richtung und Tiefe je Loch werden so gewählt, dass Blei, Gelenkschlitz, Stift und Rassel frei bleiben; Blei und Hakenlage weichen den Ösen aus. Passt es nicht, meldet das der Köder-Check.
+- Gewicht der Ösen steckt im Massenmodell, betroffene Modelle sind neu ausgetrimmt. 3D zeigt die Ösen, im Reiter „Finish“ auch die Schäfte; der Export nennt Anzahl, Maß und Lochtiefe.
+- Der kurz davor eingeführte Durchlaufkanal für die Schnur ist wieder entfernt (steht in der Git-Historie).
 
 ## 2026-12-23 – Einfacher formen: 3 Regler statt 49
 - Reiter „Shape“ zeigt nur noch Länge, Höhe und Breite, den Querschnitt als vier Bilder und die Auswahlfelder. Alle übrigen Werte stehen zugeklappt unter „Fine-tune“; gespeicherte Entwürfe ändern sich nicht.
