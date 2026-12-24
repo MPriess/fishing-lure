@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-24 – Größere Bleikammern
+- Die Kammer hat jetzt 0,7 mm Spiel quer statt 0,3 mm und ist ein rundes Langloch statt eines Kastens. Gerechnet mit ±5 % Kugelgewicht (±1,64 % Durchmesser) und 0,3 mm engerem Druck; die Länge wächst mit der Kugelzahl.
+- Die Bohrungen für die Schraubösen halten zur neuen Kammer rundum Abstand, auch an deren Enden.
+- 10 Modelle neu ausgetrimmt, weil das Blei nicht mehr passte oder der Lauf sich änderte: Threadfin 3.5, Yellow Perch 6, Roswell Rider, Tall Whisper, Larva Nine, Watcher Coil, Deep Stalker, Void Maw, Dread Pilot, Cable Runner. Bei acht weiteren ändern sich nur Kugelteilung oder Lage leicht.
+- Export nennt Kugeldurchmesser und Kammermaß. Eigene Entwürfe bitte neu exportieren; meldet der Köder-Check „Lead does not fit“, einmal Auto-tune laufen lassen.
+
 ## 2026-12-23 – Schraubösen für Haken und Schnur
 - Statt gedruckter Ösen bekommt jeder Köder Löcher für Edelstahl-Schraubösen: eine an der Nase, je eine über jedem Bauchdrilling. Schaft 1,2 / 1,4 / 1,6 mm und 10 / 14 / 18 mm lang, je nach Ködergröße; das Loch ist 0,2 mm enger und hat eine kleine Senkung, die Nase einen verstärkenden Bund.
 - Richtung und Tiefe je Loch werden so gewählt, dass Blei, Gelenkschlitz, Stift und Rassel frei bleiben; Blei und Hakenlage weichen den Ösen aus. Passt es nicht, meldet das der Köder-Check.
