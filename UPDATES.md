@@ -1,5 +1,9 @@
 # Updates
 
+## 2026-12-26 – Alles in grauem PETG
+- Neue Vorgabe: Jeder Köder wird als unlackierter Druck in grauem PETG gezeigt, mit Schichtlinien. „Painted“ zeigt den gespeicherten Lack.
+- Angedacht: die Farbfunktion (Reiter Color, Pattern, Paint) langfristig ganz entfernen.
+
 ## 2026-12-26 – Besseres Rendering, sattere Farben
 - 3D: gerichtetes Licht mit Kantenlicht, Schattenwurf von Flossen und Haken, tiefes Schwarz, glänzender Stahl, feinere Flossenstrahlen, schärfere Lacktextur; „3D image“ mit doppelter Auflösung gerechnet.
 - Schuppenschatten in der Lackfarbe statt grau; einzelne Schuppen werden aus der Flankenfarbe getönt.
