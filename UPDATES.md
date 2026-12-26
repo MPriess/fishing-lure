@@ -1,5 +1,12 @@
 # Updates
 
+## 2026-12-26 – Tech-Köder: moderne Formen
+- Neuer Character „Tech“ mit sechs ausgetrimmten Modellen: Vector 7.5, Carbon Strike 8, Hexa Core 7, Mecha Shad 7, Mach Glide 8, Night Raid 6.5.
+- Kantiger Rumpf aus Planflächen, dazu Lamellen, Carbonfeld, Wabengitter, Pfeilsegmente oder Strakes als echtes Relief, auch in der Druckdatei. Gerade Klingenflossen und drei neue Schwänze (Blade, Delta, Twin blade), die auch für andere Köder wählbar sind.
+- Acht Tech-Farbsätze, Lackierplan mit Maskierkanten, „Random“ erzeugt auch Tech-Köder.
+- Neuer Regler „Clear coat gloss“; bestehende Köder bleiben seidenmatt.
+- Offen: kein Probedruck, kein Wassertest.
+
 ## 2026-12-26 – Signature-Köder und Handlackierung
 - Acht neue Modelle mit eigener Silhouette, Haut und Lackierung: Kasumi 7.5, Kohaku 7, Tora 6.5, Yamame 8, Sumi Glide 8, Kintsugi 7, Hyo Perch 6, Akagill 6.5; alle mit Auto-tune ausgetrimmt. Neue Besucher starten mit Kasumi 7.5.
 - Neuer Reiter „Paint“: sechs handgemalte Zeichnungen, jede Schuppe einzeln getönt, Schuppenkanten, Schulter- und Akzentton, Augenmaske, Kehle, Flossensaum, Iris in Lagen. Der Lackierplan nennt die Schritte dazu.
