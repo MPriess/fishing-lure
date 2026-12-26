@@ -1,5 +1,10 @@
 # Updates
 
+## 2026-12-26 – Besseres Rendering, sattere Farben
+- 3D: gerichtetes Licht mit Kantenlicht, Schattenwurf von Flossen und Haken, tiefes Schwarz, glänzender Stahl, feinere Flossenstrahlen, schärfere Lacktextur; „3D image“ mit doppelter Auflösung gerechnet.
+- Schuppenschatten in der Lackfarbe statt grau; einzelne Schuppen werden aus der Flankenfarbe getönt.
+- Farbwerte der Signature-, Tech- und Fischmodelle überarbeitet; die Fischmodelle haben jetzt ebenfalls Handlackierung und etwas Glanz. Form, Relief und Blei sind gleich. Gespeicherte Entwürfe behalten ihre Farbwerte, erscheinen aber im neuen Licht.
+
 ## 2026-12-26 – Tech-Köder: moderne Formen
 - Neuer Character „Tech“ mit sechs ausgetrimmten Modellen: Vector 7.5, Carbon Strike 8, Hexa Core 7, Mecha Shad 7, Mach Glide 8, Night Raid 6.5.
 - Kantiger Rumpf aus Planflächen, dazu Lamellen, Carbonfeld, Wabengitter, Pfeilsegmente oder Strakes als echtes Relief, auch in der Druckdatei. Gerade Klingenflossen und drei neue Schwänze (Blade, Delta, Twin blade), die auch für andere Köder wählbar sind.
