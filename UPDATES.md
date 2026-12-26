@@ -1,8 +1,14 @@
 # Updates
 
+## 2026-12-26 – Lack entfernt, App vereinfacht
+- Nur noch die Ansicht in grauem PETG. Die Reiter Color, Paint und Brand, die Farbregler, Signatur und Logo, Lackierplan, Schablone, Farbreihe und alle Farbhinweise im Köder-Check sind weg.
+- Fünf Reiter: Shape, Skin (Haut und Relief), Build (vorher Finish), Eyes, Models. Der Export hat fünf statt sechs Schritte.
+- Form, Relief, Gewicht und Blei aller 57 Modelle sind unverändert. Alte Entwürfe und Links öffnen weiter, ihre Farben fallen weg; ein grobes Netz wird zu Schuppen.
+- „Clear seal“ (vorher Topcoat) bleibt, weil der Klarlack den Druck abdichtet und sein Gewicht zur Austrimmung gehört.
+- Behoben: Die Bleilage wurde im falschen Reiter eingezeichnet, jetzt im Reiter „Build“.
+
 ## 2026-12-26 – Alles in grauem PETG
 - Neue Vorgabe: Jeder Köder wird als unlackierter Druck in grauem PETG gezeigt, mit Schichtlinien. „Painted“ zeigt den gespeicherten Lack.
-- Angedacht: die Farbfunktion (Reiter Color, Pattern, Paint) langfristig ganz entfernen.
 
 ## 2026-12-26 – Besseres Rendering, sattere Farben
 - 3D: gerichtetes Licht mit Kantenlicht, Schattenwurf von Flossen und Haken, tiefes Schwarz, glänzender Stahl, feinere Flossenstrahlen, schärfere Lacktextur; „3D image“ mit doppelter Auflösung gerechnet.
