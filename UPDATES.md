@@ -1,5 +1,20 @@
 # Updates
 
+## 2026-12-26 – Lack entfernt, App vereinfacht
+- Nur noch die Ansicht in grauem PETG. Die Reiter Color, Paint und Brand, die Farbregler, Signatur und Logo, Lackierplan, Schablone, Farbreihe und alle Farbhinweise im Köder-Check sind weg.
+- Fünf Reiter: Shape, Skin (Haut und Relief), Build (vorher Finish), Eyes, Models. Der Export hat fünf statt sechs Schritte.
+- Form, Relief, Gewicht und Blei aller 57 Modelle sind unverändert. Alte Entwürfe und Links öffnen weiter, ihre Farben fallen weg; ein grobes Netz wird zu Schuppen.
+- „Clear seal“ (vorher Topcoat) bleibt, weil der Klarlack den Druck abdichtet und sein Gewicht zur Austrimmung gehört.
+- Behoben: Die Bleilage wurde im falschen Reiter eingezeichnet, jetzt im Reiter „Build“.
+
+## 2026-12-26 – Alles in grauem PETG
+- Neue Vorgabe: Jeder Köder wird als unlackierter Druck in grauem PETG gezeigt, mit Schichtlinien. „Painted“ zeigt den gespeicherten Lack.
+
+## 2026-12-26 – Besseres Rendering, sattere Farben
+- 3D: gerichtetes Licht mit Kantenlicht, Schattenwurf von Flossen und Haken, tiefes Schwarz, glänzender Stahl, feinere Flossenstrahlen, schärfere Lacktextur; „3D image“ mit doppelter Auflösung gerechnet.
+- Schuppenschatten in der Lackfarbe statt grau; einzelne Schuppen werden aus der Flankenfarbe getönt.
+- Farbwerte der Signature-, Tech- und Fischmodelle überarbeitet; die Fischmodelle haben jetzt ebenfalls Handlackierung und etwas Glanz. Form, Relief und Blei sind gleich. Gespeicherte Entwürfe behalten ihre Farbwerte, erscheinen aber im neuen Licht.
+
 ## 2026-12-26 – Tech-Köder: moderne Formen
 - Neuer Character „Tech“ mit sechs ausgetrimmten Modellen: Vector 7.5, Carbon Strike 8, Hexa Core 7, Mecha Shad 7, Mach Glide 8, Night Raid 6.5.
 - Kantiger Rumpf aus Planflächen, dazu Lamellen, Carbonfeld, Wabengitter, Pfeilsegmente oder Strakes als echtes Relief, auch in der Druckdatei. Gerade Klingenflossen und drei neue Schwänze (Blade, Delta, Twin blade), die auch für andere Köder wählbar sind.
