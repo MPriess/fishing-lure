@@ -1,5 +1,11 @@
 # Updates
 
+## 2026-12-26 – Speichern und Import repariert, Tests
+- Behoben: Ab dem 25. gespeicherten Entwurf wurde der älteste ohne Hinweis gelöscht. Es gibt keine feste Grenze mehr; ist der Browserspeicher voll, sagt die App das und lässt die vorhandenen Entwürfe unberührt.
+- Behoben: Der Import aus Dateien prüft und begrenzt Werte jetzt wie geteilte Links; fehlende Felder werden ergänzt.
+- Hilfe: das nicht mehr vorhandene Kürzel „B pin as B“ entfernt.
+- Automatische Tests in `tests/`, bei jedem Push über GitHub Actions.
+
 ## 2026-12-26 – Lack entfernt, App vereinfacht
 - Nur noch die Ansicht in grauem PETG. Die Reiter Color, Paint und Brand, die Farbregler, Signatur und Logo, Lackierplan, Schablone, Farbreihe und alle Farbhinweise im Köder-Check sind weg.
 - Fünf Reiter: Shape, Skin (Haut und Relief), Build (vorher Finish), Eyes, Models. Der Export hat fünf statt sechs Schritte.

@@ -24,7 +24,7 @@ Es gibt keinen Server und keine Umgebungsvariablen. Entwürfe liegen im Browser 
 - **Licht in 3D:** Hauptlicht schräg von oben, Kantenlicht von hinten, Schattenwurf (`keyLight`; auf langsamen Geräten aus). Vertiefungen werden abgedunkelt. „3D image“ wird in doppelter Auflösung gerechnet und verkleinert.
 - **Bau:** 3D-Druck (PETG, PLA oder ASA), Wandstärke und Füllgrad, Ballast und Position, Rassel, Klarlack, Hakenmontage, Schnurösenhöhe.
 - **Character:** Fish, Skull, Alien oder Tech (Reiter „Shape“). Alien hat 5 Köpfe und 6 Häute; „Scale size“ ändert die Größe der Struktur. Funktionen `skullFn` und `alienFn` liefern die Höhe für Zeichnung, 3D und Druck.
-- Ganze Köder im Reiter „Models“ (Signature, Tech, Fish, Skull, Alien); Zufall, Rückgängig/Wiederholen. Gemerkte Entwürfe unter „Open…“ (Ctrl+O): Import aus Datei (JSON, Text mit Design-Code oder Produktionsblatt), Export des aktuellen Entwurfs oder aller.
+- Ganze Köder im Reiter „Models“ (Signature, Tech, Fish, Skull, Alien); Zufall, Rückgängig/Wiederholen. Gemerkte Entwürfe unter „Open…“ (Ctrl+O): Import aus Datei (JSON, Text mit Design-Code oder Produktionsblatt), Export des aktuellen Entwurfs oder aller. Die Zahl der Entwürfe ist nur durch den Browserspeicher begrenzt; importierte Werte werden wie bei geteilten Links geprüft und begrenzt.
 - **Teilen:** „Share“ kopiert einen Link, der den ganzen Entwurf enthält (`#d=…`, komprimiert, kein Server); auf dem Handy öffnet sich das Teilen-Menü. Im Artifact und als lokale Datei wird stattdessen ein Code (`BSS2:…`) kopiert. Beides lässt sich unter „Open…“ einfügen. Geteilte Werte werden beim Öffnen geprüft und begrenzt; Undo holt den eigenen Entwurf zurück.
 
 ## Simulation
@@ -70,4 +70,15 @@ Schuppen, Kiemendeckel, Vordeckel, Maul, Nüstern, Augenbett (für Klebeaugen), 
 
 ## Prüfen
 
-Die Studios wurden mit Playwright geprüft: alle Vorlagen in allen Laufstilen, Zufallsentwürfe auf NaN/undefined, jeder Knopf und Menüeintrag, Handy- und Tablet-Breite. Die Testskripte liegen nicht im Repository.
+Die Studios wurden mit Playwright geprüft: alle Vorlagen in allen Laufstilen, Zufallsentwürfe auf NaN/undefined, jeder Knopf und Menüeintrag, Handy- und Tablet-Breite.
+
+Automatische Tests liegen in `tests/` und laufen bei jedem Push über GitHub Actions (`.github/workflows/test.yml`): alle Modelle und Zufallsentwürfe ohne NaN, Speichern, Import und Export, geteilte Links, Rückgängig, 3D-Ansicht und eine geschlossene STL. Lokal (Node und Python 3 nötig):
+
+```
+cd tests
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Die App selbst braucht weiterhin keine Installation; Vercel lässt den Ordner weg.
