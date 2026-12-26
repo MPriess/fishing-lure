@@ -1,5 +1,13 @@
 # Updates
 
+## 2026-12-26 – Signature-Köder und Handlackierung
+- Acht neue Modelle mit eigener Silhouette, Haut und Lackierung: Kasumi 7.5, Kohaku 7, Tora 6.5, Yamame 8, Sumi Glide 8, Kintsugi 7, Hyo Perch 6, Akagill 6.5; alle mit Auto-tune ausgetrimmt. Neue Besucher starten mit Kasumi 7.5.
+- Neuer Reiter „Paint“: sechs handgemalte Zeichnungen, jede Schuppe einzeln getönt, Schuppenkanten, Schulter- und Akzentton, Augenmaske, Kehle, Flossensaum, Iris in Lagen. Der Lackierplan nennt die Schritte dazu.
+- Drei neue Häute als echtes Relief, auch im Druck: „Tapered scales“, „Hammered“, „Hand-carved“.
+- „Random“ nutzt das alles für Fische; zwei gleiche Köder kommen praktisch nicht vor.
+- Gelenkflächen in 3D sind dunkel in der Rückenfarbe statt grau. Form, Relief und Lack bestehender Modelle und gespeicherter Entwürfe bleiben unverändert.
+- Offen: noch kein Probedruck der neuen Häute und kein Wassertest.
+
 ## 2026-12-23 – Schraubösen für Haken und Schnur
 - Statt gedruckter Ösen bekommt jeder Köder Löcher für Edelstahl-Schraubösen: eine an der Nase, je eine über jedem Bauchdrilling. Schaft 1,2 / 1,4 / 1,6 mm und 10 / 14 / 18 mm lang, je nach Ködergröße; das Loch ist 0,2 mm enger und hat eine kleine Senkung, die Nase einen verstärkenden Bund.
 - Richtung und Tiefe je Loch werden so gewählt, dass Blei, Gelenkschlitz, Stift und Rassel frei bleiben; Blei und Hakenlage weichen den Ösen aus. Passt es nicht, meldet das der Köder-Check.
