@@ -1,5 +1,10 @@
 # Updates
 
+## 2026-12-27 – Glatte Reliefkanten in der Druckdatei
+- Schuppen, Augenrand, Maul und Paneelfugen waren im Druckmodell gezackt, weil das Netz des Körpers zu grob war. `bodyMesh` rechnet jetzt feiner (etwa 0,3 statt 0,45 mm), verteilt die Punkte nach Bogenlänge, mittelt das Relief über jede Zelle und legt die Dreiecke entlang der Kanten.
+- Volumen, Gewicht und Blei bleiben gleich (Abweichung höchstens 0,03 %). Die STL wird etwa doppelt so groß, bis rund 25 MB, und braucht im Browser länger.
+- Offen: kein Probedruck.
+
 ## 2026-12-26 – Lack entfernt, App vereinfacht
 - Nur noch die Ansicht in grauem PETG. Die Reiter Color, Paint und Brand, die Farbregler, Signatur und Logo, Lackierplan, Schablone, Farbreihe und alle Farbhinweise im Köder-Check sind weg.
 - Fünf Reiter: Shape, Skin (Haut und Relief), Build (vorher Finish), Eyes, Models. Der Export hat fünf statt sechs Schritte.
